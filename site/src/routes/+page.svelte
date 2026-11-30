@@ -9,7 +9,12 @@
 	const total = sectionIndex.reduce((n, s) => n + s.count, 0);
 </script>
 
-<svelte:head><title>heyramzi/ui</title></svelte:head>
+<svelte:head
+	><title>heyramzi/ui</title><meta
+		name="description"
+		content="Svelte 5 components for our product teams: UI primitives, charts, effects, tasks, agents and slides."
+	/></svelte:head
+>
 
 <div class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
 	<!-- The pitch on the left, the kit running on the right: the first screen shows parts

@@ -13,12 +13,10 @@
 	);
 </script>
 
+<!-- No description here: Svelte keeps every <meta> a page and its layout add, so a layout
+     description sat first on every component page and Google read the site blurb for all of them. -->
 <svelte:head>
 	<title>heyramzi/ui | Svelte 5 components and charts</title>
-	<meta
-		name="description"
-		content="Svelte 5 components for our product teams: UI primitives, charts, effects, tasks, agents and slides."
-	/>
 </svelte:head>
 
 <!-- Follows the system until someone picks. "theme" is the key the site stored before, so an

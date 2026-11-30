@@ -8,7 +8,12 @@
 	const count = $derived(section.categories.reduce((n, c) => n + c.items.length, 0));
 </script>
 
-<svelte:head><title>{section.title} | heyramzi/ui</title></svelte:head>
+<svelte:head
+	><title>{section.title} | heyramzi/ui</title><meta
+		name="description"
+		content="{section.title} in heyramzi/ui: {count} Svelte 5 parts, each with a live demo, its source and its props."
+	/></svelte:head
+>
 
 <div class="pb-16 pt-10">
 	<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{section.title}</h1>
