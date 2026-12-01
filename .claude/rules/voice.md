@@ -13,7 +13,7 @@
 
 **No mannered prose.** Metaphor and flourish in place of a direct statement ("a dial worth turning" for "a parameter worth varying", "earns its keep" for "still matters") shows off the writer and drags in meanings nobody chose. When a literal phrase exists, use it.
 
-**No em dashes or en dashes** in a reply, a commit message, a code comment or CLI output. No gate reads those.
+**No em dashes or en dashes** in a reply, a commit message, a code comment or CLI output. The commit-msg hook and the `no-em-dash` lint refuse them in commit messages and code; a reply has no gate.
 
 **No ", and" plus a pronoun starting a second clause** ("I typed it, and it ran"). Split it into 2 sentences. The copy gate's `comma-and-clause` pattern holds copy.
 
