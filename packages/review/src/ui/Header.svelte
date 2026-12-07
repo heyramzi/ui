@@ -7,6 +7,7 @@
 	import RenderFinal from "#src/ui/RenderFinal.svelte";
 	import SaveStatus from "#src/ui/SaveStatus.svelte";
 	import Swap from "#src/ui/Swap.svelte";
+	import Versions from "#src/ui/Versions.svelte";
 
 	const app = useApp();
 	const model = $derived(app.review.model);
@@ -83,6 +84,7 @@
 
 	<div class="right">
 		{#if model?.descript}<OpenInDescript links={model.descript} />{/if}
+		<Versions />
 		<RenderFinal />
 		<SaveStatus status={app.review.save} onretry={() => app.review.retry()} />
 		<button
