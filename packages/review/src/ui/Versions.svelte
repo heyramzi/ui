@@ -178,20 +178,34 @@
 				<section class="compare" aria-label="Compare two versions">
 					<div class="pair">
 						{#each [{ side: "a" as const, v: left }, { side: "b" as const, v: right }] as slot (slot.side)}
+							{@const at = versions.indexOf(slot.v)}
+							{@const older = versions[at + 1]}
+							{@const newer = versions[at - 1]}
 							<div class="slot">
 								<div class="pick">
-									<label class="choose">
-										<span class="sr-only">{slot.side === "a" ? "Left video" : "Right video"}</span>
-										<select
-											value={slot.v.n}
-											onchange={(event) => pick(slot.side, Number(event.currentTarget.value))}
+									<div
+										class="choose"
+										role="group"
+										aria-label={slot.side === "a" ? "Left video" : "Right video"}
+									>
+										<button
+											class="btn icon back"
+											aria-label="Older version"
+											disabled={!older}
+											onclick={() => older && pick(slot.side, older.n)}
+											><Icon name="chevron" small /></button
 										>
-											{#each versions as v (v.n)}
-												<option value={v.n}>v{v.n}, {versionDate(v.at)}</option>
-											{/each}
-										</select>
-										<Icon name="chevron" small />
-									</label>
+										<span class="current num" aria-live="polite"
+											>v{slot.v.n}<span class="date">, {versionDate(slot.v.at)}</span></span
+										>
+										<button
+											class="btn icon"
+											aria-label="Newer version"
+											disabled={!newer}
+											onclick={() => newer && pick(slot.side, newer.n)}
+											><Icon name="chevron" small /></button
+										>
+									</div>
 									<button
 										class="btn icon"
 										aria-label="Hear v{slot.v.n}"
@@ -410,44 +424,36 @@
 		min-width: 0;
 	}
 	.choose {
-		position: relative;
-		display: inline-grid;
+		display: flex;
 		align-items: center;
 		min-width: 0;
-	}
-	.choose select {
-		width: 100%;
-		min-height: var(--control);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		padding: 0 30px 0 10px;
+		padding: 1px;
 		border: 1px solid var(--line);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		background: var(--surface);
+	}
+	.choose .back :global(.ic) {
+		rotate: 180deg;
+	}
+	.current {
+		overflow: hidden;
+		padding: 0 6px;
 		font-size: var(--fs-sm);
 		font-weight: 550;
-		font-variant-numeric: tabular-nums;
-		appearance: none;
-		cursor: pointer;
-		transition: border-color var(--duration-quick) var(--ease-smooth-out);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.date {
+		color: var(--dim);
+		font-weight: 500;
 	}
 	@media (hover: hover) and (pointer: fine) {
-		.choose select:hover {
-			border-color: var(--line-strong);
-		}
 		.play:hover {
 			background: color-mix(in oklch, var(--text) 85%, var(--ground));
 		}
 		.changes summary:hover {
 			color: var(--text);
 		}
-	}
-	.choose :global(.ic) {
-		position: absolute;
-		right: 9px;
-		rotate: 90deg;
-		color: var(--faint);
-		pointer-events: none;
 	}
 	/* The frame's box is sized by the room left, so a tall sheet and a short one both show the whole 9:16. */
 	.fit {
@@ -721,20 +727,11 @@
 		.top {
 			padding-left: var(--gutter);
 		}
-		.choose select {
-			padding-right: 26px;
-			font-size: var(--fs-xs);
-		}
-		.choose :global(.ic) {
-			right: 7px;
+		.date {
+			display: none;
 		}
 		.pick {
 			gap: 2px;
-		}
-	}
-	@media (pointer: coarse) {
-		.choose select {
-			min-height: 40px;
 		}
 	}
 </style>
