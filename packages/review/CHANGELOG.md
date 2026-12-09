@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/heyramzi/ui/compare/review-v1.1.5...review-v1.2.0) (2026-12-09)
+
+### Features
+
+* feat(review): compare and restore kept finals side by side (TSK-4252)
+
+### Bug Fixes
+
+* fix(review): step through versions with arrows, not a native select (TSK-4252)
+* fix(review): shoot.sh screenshots through Orca, not ego-browser (TSK-3552)
+* fix(deps): every dependency to latest, @xyflow/svelte 2 and jsdom 31 (TSK-3088)
+
+
 ## [1.1.5](https://github.com/heyramzi/ui/compare/review-v1.1.4...review-v1.1.5) (2026-11-16)
 
 ### Bug Fixes
