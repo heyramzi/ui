@@ -1,7 +1,8 @@
 name: CI
 
-# Typecheck, unit tests and lint, each its own job, beside the gallery suite: every site page at 390 and 1280 wide,
-# light and dark, failing on console errors, new axe violations and screenshot diffs.
+# What changed since the last green run (lint, its tests, its typecheck), whole-repo lint, and the
+# gallery specs the diff reaches: site pages at 390 and 1280 wide, light and dark, failing on console
+# errors, new axe violations and screenshot diffs. A baseline or axe rewrite runs the whole gallery.
 #
 # Dispatch only, on the VPS runners (vibe-kit ai-doc/references/github-actions-cost.md). Run it with
 # `gh workflow run ci.yml -R heyramzi/ui`, and tick update_baselines to rewrite the screenshots,
@@ -23,42 +24,42 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# `pnpm verify` split into 3 light jobs, each in its own 2560M container: setup is about 35 s
-# against a 386 s verify step, and sharing one container got a build killed (137) before.
+# Light jobs, each in its own 2560M container: sharing one container got a build killed (137) before.
 jobs:
+  # Lint, the tests that import each changed file and its typecheck, since the last green run (TSK-4458).
   check:
     if: ${{ !inputs.update_baselines && !inputs.record_axe }}
     runs-on: [self-hosted, Linux, X64, studio-linux]
     timeout-minutes: 20
     steps:
+      # Full history: the base is the last green run's commit, however far back.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-
-  test:
-    if: ${{ !inputs.update_baselines && !inputs.record_axe }}
-    runs-on: [self-hosted, Linux, X64, studio-linux]
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-      - run: pnpm install --frozen-lockfile
-      # review's build.test.ts builds dist when it's missing. Inside `pnpm test` that build ran
-      # beside the other packages' suites and the light runner killed it (137, run 42860821936).
-      - run: pnpm --filter @heyramzi/review build
-      - run: pnpm test
+      # The diff runners live in the private kit; the runner's packages key reads it, in a header only.
+      - name: Diff scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          header="http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_PRIVATE_PACKAGES_TOKEN" | base64 -w0)"
+          git -c "$header" clone --depth 1 --filter=blob:none --sparse --quiet https://github.com/heyramzi/upsys "$RUNNER_TEMP/upsys"
+          git -c "$header" -C "$RUNNER_TEMP/upsys" sparse-checkout set kit/scripts
+          node "$RUNNER_TEMP/upsys/kit/scripts/ci-diff.mjs"
+      - if: env.SKIP != '1'
+        run: pnpm install --frozen-lockfile
+      - if: env.SKIP != '1'
+        run: check-changed --since "$PUSH_BASE"
 
   lint:
     if: ${{ !inputs.update_baselines && !inputs.record_axe }}
@@ -97,11 +98,28 @@ jobs:
       - name: Build the site
         run: pnpm --filter site build
 
+      # The specs whose imports changed since the last green run (TSK-4458).
+      - name: Diff scope
+        if: ${{ !inputs.update_baselines && !inputs.record_axe }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          header="http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_PRIVATE_PACKAGES_TOKEN" | base64 -w0)"
+          git -c "$header" clone --depth 1 --filter=blob:none --sparse --quiet https://github.com/heyramzi/upsys "$RUNNER_TEMP/upsys"
+          git -c "$header" -C "$RUNNER_TEMP/upsys" sparse-checkout set kit/scripts
+          node "$RUNNER_TEMP/upsys/kit/scripts/ci-diff.mjs"
+
       - name: Gallery suite
+        if: ${{ !inputs.update_baselines && !inputs.record_axe && env.SKIP != '1' }}
+        run: pnpm --filter site exec playwright test --only-changed="$PUSH_BASE" --pass-with-no-tests
+
+      - name: Rewrite the gallery
+        if: ${{ inputs.update_baselines || inputs.record_axe }}
         env:
           GALLERY_AXE: ${{ inputs.record_axe && 'record' || '' }}
           UPDATE: ${{ inputs.update_baselines && '--update-snapshots=all' || '' }}
-        run: pnpm --filter site exec playwright test $UPDATE
+        # whole-suite: a baseline or axe rewrite has to photograph every page
+        run: pnpm --filter site exec playwright test ${UPDATE:+"$UPDATE"}
 
       # results/ and report/ are ignored, so this stages only baselines and the allowlist.
       - name: Commit what the run rewrote
@@ -113,7 +131,7 @@ jobs:
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git commit -m "test(gallery): rewrite baselines or the axe allowlist from CI" -m "Run ${{ github.run_id }}."
           # The run takes 20 minutes and main moves meanwhile (18 commits on 10 Nov 2026).
-          for try in 1 2 3; do
+          for _ in 1 2 3; do
             git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && exit 0
             sleep 10
           done
