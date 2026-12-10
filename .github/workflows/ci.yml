@@ -28,7 +28,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 # Light jobs, each in its own 2560M container: sharing one container got a build killed (137) before.
 jobs:
