@@ -121,14 +121,35 @@ if [ "$DRY_RUN" = "1" ]; then
   exit 0
 fi
 
+# Diff mode (Ramzi, 13 Dec 2026, TSK-4546): the gate judges what changed in the shipping packages since the oldest tag in
+# the plan. A first release has no tag to diff from, so it and FULL_CHECK=1 run every suite.
+base=""
+shipping=()
+while read -r component dir version next bump first_release; do
+  [ -n "$component" ] || continue
+  if [ "$first_release" = "1" ]; then
+    base=""
+    break
+  fi
+  shipping+=("$dir")
+  tagged=$(git rev-parse "$component-v$version^{commit}")
+  if [ -z "$base" ] || git merge-base --is-ancestor "$tagged" "$base"; then base="$tagged"; fi
+done <<< "$plan"
+
 # Gate before the bump: a failure after it leaves a local release commit, and a rerun then reads
 # the new version as never tagged. SKIP_VERIFY=1 is for a rerun that already passed.
 if [ "${SKIP_VERIFY:-0}" = "1" ]; then
-  echo "release: SKIP_VERIFY=1, not running pnpm verify or the gallery suite." >&2
-else
+  echo "release: SKIP_VERIFY=1, not running the checks or the gallery suite." >&2
+elif [ "${FULL_CHECK:-0}" = "1" ] || [ -z "$base" ]; then
   FULL_CHECK=1 pnpm verify
   # Every site page in both widths and themes: console errors and axe. Pixels compare in CI only.
   FULL_CHECK=1 pnpm test:gallery
+else
+  echo "release: checking what changed since $(git log -1 --format='%h %s' "$base")"
+  check-changed --since "$base" "${shipping[@]}"
+  # The gallery specs whose imports changed, against a fresh build.
+  pnpm --filter site exec vp build
+  pnpm --filter site exec playwright test --only-changed="$base" --pass-with-no-tests
 fi
 
 printf '%s' "$plan" | while read -r component dir version next bump first_release; do
