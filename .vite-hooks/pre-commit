@@ -24,13 +24,23 @@ vp() {
   [ "${1-}" = "staged" ] || { command vp "$@"; return; }
   __pc_before=$(mktemp)
   git diff --cached --name-only > "$__pc_before"
-  command vp "$@" || { __pc_rc=$?; rm -f "$__pc_before"; return "$__pc_rc"; }
+  command vp "$@" || {
+    __pc_rc=$?
+    rm -f "$__pc_before"
+    # WHY: heavy-gate's swap brake SIGTERMs the biggest job, and a busy checkout's vp staged is it (4 agents, TSK-3721).
+    if [ "$__pc_rc" -eq 143 ] || [ "$__pc_rc" -eq 137 ]; then
+      echo "pre-commit: heavy-gate stopped vp staged (swap brake, ~/bin/heavy-gate.py status)." >&2
+      echo "pre-commit: commit from a clean tree instead: git worktree add --detach <dir> origin/main, copy your files in, link node_modules, commit, push HEAD:main." >&2
+    fi
+    return "$__pc_rc"
+  }
   __pc_extra=$(git diff --cached --name-only | grep -vxF -f "$__pc_before" || true)
   rm -f "$__pc_before"
   [ -z "$__pc_extra" ] && return 0
   echo "pre-commit: vp staged added files this commit was never given (another session edited them mid-run):" >&2
   printf '%s\n' "$__pc_extra" | sed 's/^/  /' >&2
   echo "pre-commit: commit refused, nothing committed or staged; run the same commit again." >&2
+  echo "pre-commit: refused twice? Those files keep changing. Commit from 'git worktree add --detach <tmp> origin/main' with your diff applied, then 'git push origin HEAD:main'." >&2
   return 1
 }
 # <<< studio pre-commit guards (managed) <<<
