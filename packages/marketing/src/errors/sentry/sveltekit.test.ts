@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { isStaleChunk, reloadForStaleChunk, shouldReport } from "#src/errors/sentry/sveltekit.js";
+import {
+  createHandleClientError,
+  isStaleChunk,
+  reloadForStaleChunk,
+  shouldReport,
+} from "#src/errors/sentry/sveltekit.js";
 
 describe("shouldReport", () => {
   it("never reports an error() throw", () => {
@@ -84,5 +89,34 @@ describe("reloadForStaleChunk", () => {
     expect(reloadForStaleChunk({ storage: blocked, now: Date.now, reload })).toBe(false);
     expect(reloadForStaleChunk(null)).toBe(false);
     expect(reload).not.toHaveBeenCalled();
+  });
+});
+
+describe("createHandleClientError", () => {
+  // LEONIDA-BUDDY-WEB-B, 13 Dec 2026: a second failed chunk in the page that was already reloading got reported.
+  it("doesn't report a second stale chunk while its reload is under way", async () => {
+    const store = new Map<string, string>();
+    const reload = vi.fn();
+    vi.stubGlobal("sessionStorage", {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => void store.set(key, value),
+    });
+    vi.stubGlobal("location", { reload });
+    const send = vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(null));
+    const handle = createHandleClientError({
+      dsn: "https://key@o1.ingest.de.sentry.io/2",
+      dev: false,
+      release: "r1",
+      surface: "hooks.client",
+      log: false,
+    });
+    const event = { url: new URL("https://example.com/"), route: { id: "/" } };
+    const stale = new Error("Importing a module script failed.");
+    await handle({ kind: "unknown", error: stale, event });
+    await handle({ kind: "unknown", error: stale, event });
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(send).not.toHaveBeenCalled();
+    send.mockRestore();
+    vi.unstubAllGlobals();
   });
 });

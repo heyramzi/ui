@@ -148,11 +148,15 @@ async function respondTo<R>(options: BaseOptions<R>, input: CaughtInput): Promis
  * and release.
  */
 export function createHandleClientError<R = undefined>(options: ClientErrorOptions<R>) {
+  // WHY: a page that failed several chunks reads the guard's fresh stamp on the second one, while it's still unloading.
+  let reloading = false;
   return async (input: CaughtInput): Promise<R | undefined> => {
     try {
       let tags: Record<string, SentryScalar> | undefined;
       if (isStaleChunk(input.error)) {
-        if (reloadForStaleChunk()) return respondTo(options, input);
+        if (reloading) return respondTo(options, input);
+        reloading = reloadForStaleChunk();
+        if (reloading) return respondTo(options, input);
         // Already reloaded once: report it, tagged so it filters apart from a real bug.
         tags = { stale_chunk: true };
       }
