@@ -286,23 +286,77 @@ if [ "${HUSKY-}" != "0" ] && [ "${VITE_GIT_HOOKS-}" != "0" ]; then
   if [ -z "${__push_code-}" ]; then
     echo "code gate: skip (no code in this push)"
   else
-    __cg_n=$(printf '%s\n' "$__push_code" | wc -l | tr -d ' ')
-    if [ -x "$__cg_root/node_modules/.bin/vp" ]; then
-      echo "code gate: format and lint $__cg_n pushed files ..."
+    # A monorepo keeps Vite+ and .oxlintrc.json per package, so each file is checked from its nearest package (TSK-4762).
+    __cg_owned=$(printf '%s\n' "$__push_code" | while IFS= read -r f; do
+      [ -f "$__cg_root/$f" ] || continue
+      d=$(dirname "$f")
+      while [ "$d" != "." ] && [ ! -x "$__cg_root/$d/node_modules/.bin/vp" ]; do d=$(dirname "$d"); done
+      [ "$d" = "." ] && printf '.\t%s\n' "$f" || printf '%s\t%s\n' "$d" "${f#"$d/"}"
+    done)
+    for __cg_pkg in $(printf '%s\n' "$__cg_owned" | cut -f1 | sort -u); do
+      __cg_dir="$__cg_root/$__cg_pkg"
+      __cg_files=$(printf '%s\n' "$__cg_owned" | awk -F '\t' -v p="$__cg_pkg" '$1 == p { print $2 }')
+      if [ ! -x "$__cg_dir/node_modules/.bin/vp" ]; then
+        echo "code gate: skip $__cg_pkg (Vite+ not installed)"
+        continue
+      fi
+      echo "code gate: format and lint $(printf '%s\n' "$__cg_files" | wc -l | tr -d ' ') pushed files in $__cg_pkg ..."
       __cg_cfg=""
-      [ -f "$__cg_root/.oxlintrc.json" ] && __cg_cfg="-c .oxlintrc.json"
-      ( cd "$__cg_root" && printf '%s\n' "$__push_code" | while IFS= read -r f; do [ -f "$f" ] && printf '%s\0' "$f"; done \
+      [ -f "$__cg_dir/.oxlintrc.json" ] && __cg_cfg="-c .oxlintrc.json"
+      ( cd "$__cg_dir" && printf '%s\n' "$__cg_files" | tr '\n' '\0' \
         | xargs -0 node_modules/.bin/vp fmt --check --no-error-on-unmatched-pattern ) || exit 1
-      ( cd "$__cg_root" && printf '%s\n' "$__push_code" | while IFS= read -r f; do [ -f "$f" ] && printf '%s\0' "$f"; done \
+      ( cd "$__cg_dir" && printf '%s\n' "$__cg_files" | tr '\n' '\0' \
         | xargs -0 node_modules/.bin/vp lint --quiet --no-error-on-unmatched-pattern $__cg_cfg ) || exit 1
-    else
-      echo "code gate: skip (Vite+ not installed)"
-    fi
+    done
   fi
 fi
 }
 __gate_bg code __gate_code
 # <<< code gate pre-push guard (managed) <<<
+
+# >>> lockfile pre-push guard (managed) >>>
+# CI's `pnpm install --frozen-lockfile`, on the pnpm packageManager pins, over the pushed manifests. Leonida's
+# deploy died on a lockfile the local pnpm let through (TSK-4821). Installed by pre-push-hooks.sh.
+__gate_lockfile() {
+if [ "${HUSKY-}" != "0" ] && [ "${VITE_GIT_HOOKS-}" != "0" ]; then
+  __lf_root=$(git rev-parse --show-toplevel)
+  __lf_tip=${__push_tip:-HEAD}
+  __lf_re='(^|/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc|\.pnpmfile\.cjs)$|\.patch$'
+  if [ ! -f "$__lf_root/pnpm-lock.yaml" ]; then
+    echo "lockfile: skip (no pnpm-lock.yaml)"
+  elif ! printf '%s\n' "$PUSH_FILES" | grep -qE "$__lf_re"; then
+    echo "lockfile: skip (no manifest or lockfile in this push)"
+  else
+    __lf_pm=$(git show "$__lf_tip:package.json" 2>/dev/null | sed -n 's/.*"packageManager": *"pnpm@\([^"+]*\).*/\1/p' | head -n 1)
+    # Only the files pnpm reads, copied from the pushed commit, so nothing is written beside a running dev server.
+    __lf_dir=$(mktemp -d "${TMPDIR:-/tmp}/push-lockfile.XXXXXX") || exit 1
+    git ls-tree -r --name-only "$__lf_tip" | grep -E "$__lf_re" | grep -v 'node_modules/' | tr '\n' '\0' \
+      | xargs -0 git archive --format=tar "$__lf_tip" -- | tar -x -C "$__lf_dir" || { rm -rf "${__lf_dir:?}"; exit 1; }
+    if [ -n "$__lf_pm" ]; then
+      echo "lockfile: pnpm@$__lf_pm install --frozen-lockfile --lockfile-only ..."
+      __lf_out=$(cd "$__lf_dir" && npx -y "pnpm@$__lf_pm" install --frozen-lockfile --lockfile-only --ignore-scripts 2>&1)
+    else
+      echo "lockfile: pnpm install --frozen-lockfile --lockfile-only (no packageManager pin) ..."
+      __lf_out=$(cd "$__lf_dir" && pnpm install --frozen-lockfile --lockfile-only --ignore-scripts 2>&1)
+    fi
+    __lf_rc=$?
+    rm -rf "${__lf_dir:?}"
+    if [ "$__lf_rc" -eq 0 ]; then
+      printf '%s\n' "$__lf_out" | tail -n 2
+    elif printf '%s\n' "$__lf_out" | grep -qE 'ERR_PNPM_META_FETCH_FAIL|NETWORK_ERROR|ECONNREFUSED|ECONNRESET|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|ENETUNREACH|Connection refused|dns error'; then
+      # Offline, the registry can't say how old a package is, so the push goes and CI checks it.
+      printf '%s\n' "$__lf_out" | tail -n 4
+      echo "lockfile: WARNING registry unreachable, lockfile not checked; CI will check it"
+    else
+      printf '%s\n' "$__lf_out"
+      echo "lockfile: CI's pnpm install --frozen-lockfile would refuse this lockfile"
+      exit 1
+    fi
+  fi
+fi
+}
+__gate_bg lockfile __gate_lockfile
+# <<< lockfile pre-push guard (managed) <<<
 
 # >>> slop pre-push guard (managed) >>>
 # The slop check over this repo's copy. Installed by
@@ -426,7 +480,11 @@ if [ "${FLOWS_PUBLISH-}" != "0" ] && [ -f "$HOME/Studio/upsys/kit/scripts/flows.
     __fl_dir=$(dirname "$__fl_json")
     [ "$__fl_dir" = "." ] && __fl_match='' || __fl_match="$__fl_dir/"
     printf '%s\n' "$PUSH_FILES" | grep -qE "^${__fl_match}.*\.(svelte|ts|css|swift|xcstrings|json)$" || continue
-    mkdir -p "$__fl_root/$__fl_dir/build/flows"
+    # build/ can link to an unplugged external drive; a background republish never fails a push.
+    if ! mkdir -p "$__fl_root/$__fl_dir/build/flows" 2>/dev/null; then
+      echo "flows: skipped $__fl_dir, its build folder can't be written (external drive unplugged?)"
+      continue
+    fi
     nohup node "$HOME/Studio/upsys/kit/scripts/flows.mjs" publish "$__fl_root/$__fl_dir" --capture \
       > "$__fl_root/$__fl_dir/build/flows/publish.log" 2>&1 </dev/null &
     echo "flows: republishing $__fl_dir in the background ($__fl_dir/build/flows/publish.log)"
