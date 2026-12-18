@@ -161,8 +161,10 @@
 			background-color var(--duration-quick) var(--ease-smooth-out),
 			color var(--duration-quick) var(--ease-smooth-out);
 	}
-	.tab:hover {
-		color: var(--text);
+	@media (hover: hover) and (pointer: fine) {
+		.tab:hover {
+			color: var(--text);
+		}
 	}
 	.tab[aria-selected="true"] {
 		background: var(--raised);

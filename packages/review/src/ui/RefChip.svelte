@@ -89,10 +89,15 @@
 	.ref.live {
 		cursor: help;
 	}
-	.ref.live:hover,
 	.ref.live:focus-visible {
 		background: color-mix(in oklab, var(--accent) 24%, var(--surface));
 		box-shadow: inset 0 0 0 1px var(--accent);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.ref.live:hover {
+			background: color-mix(in oklab, var(--accent) 24%, var(--surface));
+			box-shadow: inset 0 0 0 1px var(--accent);
+		}
 	}
 	.ref.gone {
 		background: var(--raised);

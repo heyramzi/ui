@@ -1,4 +1,5 @@
 {
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "extends": "$app/tsconfig",
   "compilerOptions": { "strict": true, "skipLibCheck": true },
   "exclude": ["node_modules", "build", ".svelte-kit", ".wrangler", "e2e/report", "e2e/results"]

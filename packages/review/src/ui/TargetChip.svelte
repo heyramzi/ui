@@ -69,7 +69,9 @@
 		border-radius: var(--radius-xs);
 		transition: color var(--duration-quick) var(--ease-smooth-out);
 	}
-	.x:hover {
-		color: var(--text);
+	@media (hover: hover) and (pointer: fine) {
+		.x:hover {
+			color: var(--text);
+		}
 	}
 </style>

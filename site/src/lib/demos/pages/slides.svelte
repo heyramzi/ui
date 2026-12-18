@@ -48,14 +48,28 @@
 				</div>
 			{/snippet}
 		</ToggleGroup.Root>
-		<label class="demo__field">
-			<span>Transition</span>
-			<select bind:value={transition}>
-				{#each transitions as option (option)}
-					<option value={option}>{option}</option>
-				{/each}
-			</select>
-		</label>
+		<ToggleGroup.Root
+			type="single"
+			aria-label="Transition"
+			bind:value={
+				() => transition,
+				(next) => {
+					if (next) transition = next as DeckTransition;
+				}
+			}
+		>
+			{#snippet child({ props })}
+				<div {...props} class="demo__group">
+					{#each transitions as option (option)}
+						<ToggleGroup.Item value={option}>
+							{#snippet child({ props: item })}
+								<button {...item} class="demo__option">{option}</button>
+							{/snippet}
+						</ToggleGroup.Item>
+					{/each}
+				</div>
+			{/snippet}
+		</ToggleGroup.Root>
 		<div class="demo__actions">
 			<button type="button" class="demo__action" onclick={() => deck?.toggleOverview()}>
 				Overview
@@ -130,21 +144,6 @@
 		background: color-mix(in srgb, currentColor 14%, transparent);
 		opacity: 1;
 	}
-	.demo__field {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		opacity: 0.85;
-	}
-	.demo__field select {
-		padding: 5px 8px;
-		font: inherit;
-		color: inherit;
-		text-transform: capitalize;
-		background: color-mix(in srgb, currentColor 7%, transparent);
-		border: 0;
-		border-radius: 8px;
-	}
 	.demo__actions {
 		display: inline-flex;
 		gap: 6px;
@@ -168,8 +167,7 @@
 		}
 	}
 	.demo__option:focus-visible,
-	.demo__action:focus-visible,
-	.demo__field select:focus-visible {
+	.demo__action:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 2px;
 	}

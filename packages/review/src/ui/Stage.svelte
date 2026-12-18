@@ -615,11 +615,13 @@
 			background var(--duration-quick) var(--ease-smooth-out),
 			transform var(--duration-quick) var(--ease-smooth-out);
 	}
-	.play:hover:not(:disabled) {
-		background: color-mix(in oklch, var(--text) 85%, var(--ground));
+	@media (hover: hover) and (pointer: fine) {
+		.play:hover:not(:disabled) {
+			background: color-mix(in oklch, var(--text) 85%, var(--ground));
+		}
 	}
 	.play:active:not(:disabled) {
-		transform: scale(0.92);
+		transform: scale(0.95);
 	}
 	/* Locked while the preview updates: a quiet ring instead of the solid disc, and no pointer. */
 	.play:disabled {
