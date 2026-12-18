@@ -13,8 +13,9 @@
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import * as Table from "@heyramzi/ui/shadcn/table";
 	import { ArrowLeft, ArrowRight, ArrowUpRight, GithubLogo, MarkdownLogo } from "phosphor-svelte";
+	import type { PageProps } from "./$types";
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 	const entry = $derived(data.entry);
 	const section = $derived(data.section);
 	const index = $derived(cards.findIndex((c) => c.slug === entry.slug));
