@@ -298,29 +298,35 @@
 		</div>
 		<!-- The clock and the tools take equal columns, so play sits on the video's centre line. -->
 		<div class="bar">
-			<span class="clock num"
-				>{clockTenths(p.time)}<span class="of">{" / "}{clock(duration)}</span></span
-			>
+			<span class="clock num">
+				{clockTenths(p.time)}<span class="of">{" / "}{clock(duration)}</span>
+			</span>
 			<div class="transport">
 				<button
 					class="btn icon"
 					aria-label="Back 5 seconds"
 					data-tip="Back 5s (Shift ←)"
-					onclick={() => p.seek(p.time - 5)}><Icon name="skip-back" small /></button
+					onclick={() => p.seek(p.time - 5)}
 				>
+					<Icon name="skip-back" small />
+				</button>
 				<button
 					class="play"
 					aria-label={p.paused ? "Play" : "Pause"}
 					data-tip={p.locked ? COPY.playTip : p.paused ? "Play (Space)" : "Pause (Space)"}
 					disabled={p.locked}
-					onclick={() => p.toggle()}><Icon name={p.paused ? "play" : "pause"} /></button
+					onclick={() => p.toggle()}
 				>
+					<Icon name={p.paused ? "play" : "pause"} />
+				</button>
 				<button
 					class="btn icon"
 					aria-label="Forward 5 seconds"
 					data-tip="Forward 5s (Shift →)"
-					onclick={() => p.seek(p.time + 5)}><Icon name="skip-fwd" small /></button
+					onclick={() => p.seek(p.time + 5)}
 				>
+					<Icon name="skip-fwd" small />
+				</button>
 			</div>
 			<div class="tools">
 				<div class="zoom" role="group" aria-label="Zoom the timeline">
@@ -329,29 +335,37 @@
 						aria-label="Zoom out"
 						data-tip="Zoom out (-)"
 						disabled={zoom.level === 1}
-						onclick={() => zoom.out()}><Icon name="minus" small /></button
+						onclick={() => zoom.out()}
 					>
+						<Icon name="minus" small />
+					</button>
 					{#if zoom.level > 1}<button
 							class="btn level num"
 							aria-label="Fit the whole video"
 							data-tip="Fit (0)"
-							onclick={() => zoom.fit()}>{zoom.level.toFixed(1)}x</button
-						>{/if}
+							onclick={() => zoom.fit()}
+						>
+							{zoom.level.toFixed(1)}x
+						</button>{/if}
 					<button
 						class="btn icon"
 						aria-label="Zoom in"
 						data-tip="Zoom in (=)"
 						disabled={!zoom.canZoomIn}
-						onclick={() => zoom.in()}><Icon name="plus" small /></button
+						onclick={() => zoom.in()}
 					>
+						<Icon name="plus" small />
+					</button>
 				</div>
 				<button
 					class="btn icon pin"
 					aria-label="Pin a note to the frame"
 					aria-pressed={app.pinning}
 					data-tip="Pin to frame (F)"
-					onclick={() => (app.pinning = !app.pinning)}><Icon name="frame" small /></button
+					onclick={() => (app.pinning = !app.pinning)}
 				>
+					<Icon name="frame" small />
+				</button>
 			</div>
 		</div>
 		<input

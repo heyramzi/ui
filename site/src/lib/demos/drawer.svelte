@@ -27,9 +27,9 @@
 
 <div class="flex flex-col items-center gap-3">
 	<Drawer.Root bind:open direction={isMobile.current ? "bottom" : "right"}>
-		<Drawer.Trigger class={buttonVariants({ variant: "outline" })}
-			>Snooze this thread</Drawer.Trigger
-		>
+		<Drawer.Trigger class={buttonVariants({ variant: "outline" })}>
+			Snooze this thread
+		</Drawer.Trigger>
 		<Drawer.Content>
 			<Drawer.Header>
 				<Drawer.Title>Snooze until</Drawer.Title>

@@ -129,9 +129,9 @@
 				{#if say}
 					<div class="say">
 						<q>{say}</q>
-						<button class="btn solid" onclick={() => void copy()}
-							>{copied ? "Copied" : "Copy"}</button
-						>
+						<button class="btn solid" onclick={() => void copy()}>
+							{copied ? "Copied" : "Copy"}
+						</button>
 					</div>
 				{/if}
 			</article>

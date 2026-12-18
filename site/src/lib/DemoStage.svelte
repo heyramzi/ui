@@ -28,13 +28,16 @@
 				<button
 					type="button"
 					class="t-press h-7 rounded-(--radius-lg) border border-border bg-card px-2.5 text-xs font-medium"
-					onclick={onaction}>{actionLabel}</button
+					onclick={onaction}
 				>
+					{actionLabel}
+				</button>
 			{/if}
 			{#if importPath}<code
 					class="rounded-md bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground"
-					>{importPath}</code
-				>{/if}
+				>
+					{importPath}
+				</code>{/if}
 		</div>
 	</header>
 	<div class="flex min-h-28 items-center justify-center p-6">{@render children()}</div>

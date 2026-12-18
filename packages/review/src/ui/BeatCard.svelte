@@ -89,18 +89,18 @@
 	</div>
 	<div class="body">
 		<div class="meta">
-			<span class="chip tinted"
-				>{#if kind}<Icon name={kind.icon} small />{/if}{kind?.label ?? beat.kind}</span
-			>
+			<span class="chip tinted">
+				{#if kind}<Icon name={kind.icon} small />{/if}{kind?.label ?? beat.kind}
+			</span>
 			{#if option?.alpha}<span class="chip">Transparent</span>{/if}
 			<span class="at num">{beat.at}</span>
-			{#if shown !== hideState}<span class="state s-{shown}"
-					><Swap value={STATE_LABEL[shown]} /></span
-				>{/if}
+			{#if shown !== hideState}<span class="state s-{shown}">
+					<Swap value={STATE_LABEL[shown]} />
+				</span>{/if}
 			{#if beat.orphaned}<span class="chip" data-tip="That moment was cut.">Line cut</span>{/if}
-			{#if noted > 0}<span class="chip tinted tone-accent"
-					><Icon name="note" small /><Swap value={noted} /></span
-				>{/if}
+			{#if noted > 0}<span class="chip tinted tone-accent">
+					<Icon name="note" small /><Swap value={noted} />
+				</span>{/if}
 		</div>
 		<p class="line">{beat.line}</p>
 
@@ -113,8 +113,10 @@
 						aria-checked={opt.id === shownOption?.id}
 						data-staged={opt.id === stagedOption?.id || undefined}
 						title={opt.meta ?? opt.name}
-						onclick={() => choose(opt.id)}>{opt.name}</button
+						onclick={() => choose(opt.id)}
 					>
+						{opt.name}
+					</button>
 				{/each}
 			</div>
 		{:else if option && !compact}
@@ -125,9 +127,9 @@
 
 		<div class="acts">
 			{#if stagedOption}
-				<button class="btn" class:primary={current} class:solid={!current} onclick={confirm}
-					>Use {stagedOption.name}</button
-				>
+				<button class="btn" class:primary={current} class:solid={!current} onclick={confirm}>
+					Use {stagedOption.name}
+				</button>
 				<button class="btn solid" onclick={() => (staged = undefined)}>Cancel</button>
 			{:else if isOpenBeat(beat) || beat.orphaned}
 				{#if !beat.orphaned}
@@ -135,20 +137,22 @@
 						class="btn"
 						class:primary={current}
 						class:solid={!current}
-						onclick={() => decide("approved")}>Keep<Kbd combo="y" /></button
+						onclick={() => decide("approved")}
 					>
+						Keep<Kbd combo="y" />
+					</button>
 				{/if}
 				<button class="btn solid" onclick={() => decide("skipped")}>Skip<Kbd combo="n" /></button>
 			{:else if beat.state === "proposed"}
 				<button class="btn solid" onclick={() => decide("skipped")}>Skip<Kbd combo="n" /></button>
 			{:else}
-				<button class="btn solid" onclick={() => decide("proposed")}
-					><Icon name="undo" small />Undo<Kbd combo="u" /></button
-				>
+				<button class="btn solid" onclick={() => decide("proposed")}>
+					<Icon name="undo" small />Undo<Kbd combo="u" />
+				</button>
 			{/if}
-			<button class="btn" onclick={() => app.compose.start({ kind: "beat", beat: beat.id })}
-				><Icon name="note" small />Note<Kbd combo="c" /></button
-			>
+			<button class="btn" onclick={() => app.compose.start({ kind: "beat", beat: beat.id })}>
+				<Icon name="note" small />Note<Kbd combo="c" />
+			</button>
 		</div>
 	</div>
 </article>

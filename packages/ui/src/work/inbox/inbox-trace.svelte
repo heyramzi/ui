@@ -24,9 +24,9 @@
 	<Trace.CollapsibleTrigger class="gap-2">
 		<Trace.Line>
 			<Trace.Icon><Brain aria-hidden="true" /></Trace.Icon>
-			<Trace.Title
-				>Trace{count > 0 ? ` · ${count} ${count === 1 ? "quote" : "quotes"}` : ""}</Trace.Title
-			>
+			<Trace.Title>
+				Trace{count > 0 ? ` · ${count} ${count === 1 ? "quote" : "quotes"}` : ""}
+			</Trace.Title>
 		</Trace.Line>
 	</Trace.CollapsibleTrigger>
 	<Trace.CollapsibleContent class="mt-3 mb-0 ml-0 border-l-2 pr-0 pl-3">
@@ -37,8 +37,10 @@
 					{#if safeHref(trace.source.href)}
 						<a
 							href={safeHref(trace.source.href)}
-							class="text-foreground underline underline-offset-2">Open source</a
+							class="text-foreground underline underline-offset-2"
 						>
+							Open source
+						</a>
 					{/if}
 				</p>
 			{/if}
@@ -48,9 +50,9 @@
 						<li>
 							<blockquote class="text-foreground">&ldquo;{evidence.quote}&rdquo;</blockquote>
 							{#if evidence.by || evidence.at}
-								<span class="text-xs tabular-nums"
-									>{[evidence.by, evidence.at].filter(Boolean).join(", ")}</span
-								>
+								<span class="text-xs tabular-nums">
+									{[evidence.by, evidence.at].filter(Boolean).join(", ")}
+								</span>
 							{/if}
 						</li>
 					{/each}

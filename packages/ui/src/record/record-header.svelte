@@ -61,9 +61,9 @@
 				{#if stage || facts.length > 0}
 					<p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
 						{#if stage}
-							<StatusBadge tone={stage.tone} dot capitalize={false}
-								>{stage.detail ? `${stage.label} · ${stage.detail}` : stage.label}</StatusBadge
-							>
+							<StatusBadge tone={stage.tone} dot capitalize={false}>
+								{stage.detail ? `${stage.label} · ${stage.detail}` : stage.label}
+							</StatusBadge>
 						{/if}
 						{#each facts as fact, i (i)}
 							<span class="tabular-nums">{fact}</span>

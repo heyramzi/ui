@@ -134,9 +134,9 @@
 				onpointerenter={() => onHover(row.id, true)}
 				onpointerleave={() => onHover(row.id, false)}
 			>
-				<span class="size-5 [&>svg]:size-full" aria-hidden="true"
-					><FlagPennant aria-hidden="true" weight="fill" /></span
-				>
+				<span class="size-5 [&>svg]:size-full" aria-hidden="true">
+					<FlagPennant aria-hidden="true" weight="fill" />
+				</span>
 			</button>
 		{:else if !row.own}
 			<!-- A parent with no dates of its own: the span of what is below it. Not draggable. -->

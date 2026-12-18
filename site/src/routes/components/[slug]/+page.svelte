@@ -83,18 +83,15 @@
 	};
 </script>
 
-<svelte:head
-	><title>{entry.title} | heyramzi/ui</title><meta
-		name="description"
-		content={entry.description}
-	/></svelte:head
->
+<svelte:head>
+	<title>{entry.title} | heyramzi/ui</title><meta name="description" content={entry.description} />
+</svelte:head>
 
 {#snippet key(name: string)}
 	<Kbd class="h-6 min-w-6 border border-border bg-card px-1.5 font-mono text-foreground">
-		{#if glyphs[name]}<span aria-hidden="true">{glyphs[name]}</span><span class="sr-only"
-				>{name.replace("Arrow", "Arrow ")}</span
-			>{:else}{name}{/if}
+		{#if glyphs[name]}<span aria-hidden="true">{glyphs[name]}</span><span class="sr-only">
+				{name.replace("Arrow", "Arrow ")}
+			</span>{:else}{name}{/if}
 	</Kbd>
 {/snippet}
 
@@ -104,15 +101,18 @@
 		<nav aria-label="Breadcrumb">
 			<ol class="flex items-center gap-1.5 text-[13px] text-muted-foreground">
 				<li>
-					<a href="/{section.id}" class="transition-colors hover:text-foreground">{section.title}</a
-					>
+					<a href="/{section.id}" class="transition-colors hover:text-foreground">
+						{section.title}
+					</a>
 				</li>
 				<li aria-hidden="true">/</li>
 				<li>
 					<a
 						href="/{section.id}#{categoryId(entry.category)}"
-						class="transition-colors hover:text-foreground">{entry.category}</a
+						class="transition-colors hover:text-foreground"
 					>
+						{entry.category}
+					</a>
 				</li>
 			</ol>
 		</nav>
@@ -169,9 +169,9 @@
 				{#key entry.slug}
 					{#each data.examples as example (example.name)}
 						<div class="mt-8 first-of-type:mt-5">
-							<DocHeading id={exampleAnchor(example.name)} level={3} mono={false}
-								>{example.title}</DocHeading
-							>
+							<DocHeading id={exampleAnchor(example.name)} level={3} mono={false}>
+								{example.title}
+							</DocHeading>
 							<p class="mt-1 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground">
 								{example.note}
 							</p>
@@ -202,18 +202,18 @@
 												{#each row.keys as alt (alt)}
 													<span class="flex items-center gap-1">
 														{#each alt.split("+") as part, i (part)}
-															{#if i}<span aria-hidden="true" class="text-xs text-muted-foreground"
-																	>+</span
-																>{/if}
+															{#if i}<span aria-hidden="true" class="text-xs text-muted-foreground">
+																	+
+																</span>{/if}
 															{@render key(part)}
 														{/each}
 													</span>
 												{/each}
 											</span>
 										</Table.Cell>
-										<Table.Cell wrap class="py-3 pr-4 align-top text-sm text-muted-foreground"
-											>{row.does}</Table.Cell
-										>
+										<Table.Cell wrap class="py-3 pr-4 align-top text-sm text-muted-foreground">
+											{row.does}
+										</Table.Cell>
 									</Table.Row>
 								{/each}
 							</Table.Body>
@@ -242,12 +242,12 @@
 						href="/components/{prev.slug}"
 						class="group flex min-w-0 flex-col gap-0.5 rounded-(--radius-xl) border border-border px-4 py-3 transition-[border-color] duration-(--duration-quick) hover:border-foreground/20"
 					>
-						<span class="flex items-center gap-1 text-xs text-muted-foreground"
-							><ArrowLeft
+						<span class="flex items-center gap-1 text-xs text-muted-foreground">
+							<ArrowLeft
 								class="size-3.5 transition-transform duration-(--duration-quick) group-hover:-translate-x-0.5 motion-reduce:transition-none"
 								aria-hidden="true"
-							/> Previous</span
-						>
+							/> Previous
+						</span>
 						<span class="truncate text-sm font-medium">{prev.title}</span>
 					</a>
 				{:else}<span></span>{/if}
@@ -256,12 +256,12 @@
 						href="/components/{next.slug}"
 						class="group flex min-w-0 flex-col items-end gap-0.5 rounded-(--radius-xl) border border-border px-4 py-3 text-right transition-[border-color] duration-(--duration-quick) hover:border-foreground/20"
 					>
-						<span class="flex items-center gap-1 text-xs text-muted-foreground"
-							>Next <ArrowRight
+						<span class="flex items-center gap-1 text-xs text-muted-foreground">
+							Next <ArrowRight
 								class="size-3.5 transition-transform duration-(--duration-quick) group-hover:translate-x-0.5 motion-reduce:transition-none"
 								aria-hidden="true"
-							/></span
-						>
+							/>
+						</span>
 						<span class="max-w-full truncate text-sm font-medium">{next.title}</span>
 					</a>
 				{/if}

@@ -37,9 +37,9 @@
 			>
 				<SfSymbol {name} class="size-6" />
 			</span>
-			<span class="w-full truncate text-center text-[11px] text-muted-foreground" title={name}
-				>{name}</span
-			>
+			<span class="w-full truncate text-center text-[11px] text-muted-foreground" title={name}>
+				{name}
+			</span>
 		</li>
 	{/each}
 </ul>

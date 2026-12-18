@@ -25,8 +25,10 @@
 				onclick={() => {
 					executing = true;
 					onDelete();
-				}}>Delete</ConfirmationAction
+				}}
 			>
+				Delete
+			</ConfirmationAction>
 		</ConfirmationActions>
 	</ConfirmationState>
 	<ConfirmationState when="accepted">Deleted.</ConfirmationState>

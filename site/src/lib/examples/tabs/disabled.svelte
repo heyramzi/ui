@@ -8,10 +8,10 @@
 		<Tabs.Trigger value="billing" disabled>Billing</Tabs.Trigger>
 		<Tabs.Trigger value="team">Team</Tabs.Trigger>
 	</Tabs.List>
-	<Tabs.Content value="profile" class="text-muted-foreground text-sm"
-		>Your name, photo and email.</Tabs.Content
-	>
-	<Tabs.Content value="team" class="text-muted-foreground text-sm"
-		>Who can see this workspace.</Tabs.Content
-	>
+	<Tabs.Content value="profile" class="text-muted-foreground text-sm">
+		Your name, photo and email.
+	</Tabs.Content>
+	<Tabs.Content value="team" class="text-muted-foreground text-sm">
+		Who can see this workspace.
+	</Tabs.Content>
 </Tabs.Root>

@@ -139,8 +139,10 @@
 					font-size={fontSize(box)}
 					text-anchor="middle"
 					dominant-baseline="central"
-					filter="url(#{uid}-lift)">{words(box)}</text
+					filter="url(#{uid}-lift)"
 				>
+					{words(box)}
+				</text>
 			{/if}
 		{/each}
 	</g>

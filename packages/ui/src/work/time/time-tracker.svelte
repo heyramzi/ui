@@ -262,15 +262,17 @@
 			>
 				{#if running}
 					<TimeDot running size={6} />
-					<span role="timer" aria-label={labels.elapsed}
-						>{clock.hours}:{clock.minutes}:{clock.seconds}</span
-					>
+					<span role="timer" aria-label={labels.elapsed}>
+						{clock.hours}:{clock.minutes}:{clock.seconds}
+					</span>
 				{:else if total > 0}
-					<span
-						>{formatMinutes(total)}{#if estimate}<span
-								class="ms-1 font-normal text-muted-foreground">/ {formatMinutes(estimate)}</span
-							>{/if}</span
-					>
+					<span>
+						{formatMinutes(total)}{#if estimate}<span
+								class="ms-1 font-normal text-muted-foreground"
+							>
+								/ {formatMinutes(estimate)}
+							</span>{/if}
+					</span>
 				{:else}
 					<span class="text-muted-foreground">{labels.timer}</span>
 				{/if}
@@ -332,9 +334,9 @@
 			{#if entries.length > 0 || estimate}
 				<div class="flex flex-col gap-2 border-t border-border/60 pt-3">
 					<div class="flex items-baseline justify-between gap-2">
-						<span id={loggedId} class="text-xs font-medium text-muted-foreground"
-							>{labels.logged}</span
-						>
+						<span id={loggedId} class="text-xs font-medium text-muted-foreground">
+							{labels.logged}
+						</span>
 						{#key total}
 							<span class="time-pop font-medium tabular-nums">{formatMinutes(total)}</span>
 						{/key}
@@ -398,9 +400,9 @@
 								<h3 class="text-xs font-medium text-muted-foreground">
 									{dayLabel(group.day, locale)}
 								</h3>
-								<span class="text-xs font-medium text-muted-foreground tabular-nums"
-									>{formatMinutes(group.minutes)}</span
-								>
+								<span class="text-xs font-medium text-muted-foreground tabular-nums">
+									{formatMinutes(group.minutes)}
+								</span>
 							</div>
 							<ul>
 								{#each group.items as entry (getId(entry))}
@@ -418,19 +420,20 @@
 											<Avatar.Fallback
 												class="text-xs font-semibold text-white"
 												style="background: {personColor(getPersonId?.(entry) ?? name)}"
-												>{initial(name)}</Avatar.Fallback
 											>
+												{initial(name)}
+											</Avatar.Fallback>
 										</Avatar.Root>
 										<span class="min-w-0 flex-1 truncate">
 											<span class="sr-only">{name},</span>
 											{#if text}{text}{:else}<span class="text-muted-foreground">{name}</span>{/if}
-											{#if renderMeta}<span class="ms-1.5 text-xs text-muted-foreground"
-													>{@render renderMeta(entry)}</span
-												>{/if}
+											{#if renderMeta}<span class="ms-1.5 text-xs text-muted-foreground">
+													{@render renderMeta(entry)}
+												</span>{/if}
 										</span>
-										<span class="shrink-0 font-medium tabular-nums"
-											>{formatMinutes(getMinutes(entry))}</span
-										>
+										<span class="shrink-0 font-medium tabular-nums">
+											{formatMinutes(getMinutes(entry))}
+										</span>
 										{#if onDelete && (canDelete?.(entry) ?? true)}
 											<Button
 												variant="ghost"

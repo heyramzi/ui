@@ -79,8 +79,9 @@
 						<a
 							href={safeHref(project.href)}
 							class="font-medium text-foreground underline-offset-2 hover:underline"
-							>{project.name}</a
 						>
+							{project.name}
+						</a>
 					{:else}
 						<span class="font-medium text-foreground">{project.name}</span>
 					{/if}

@@ -4,9 +4,9 @@
 	let { combo }: { combo: string } = $props();
 </script>
 
-<span class="caps"
-	>{#each keycaps(combo) as cap (cap)}<kbd>{cap}</kbd>{/each}</span
->
+<span class="caps">
+	{#each keycaps(combo) as cap (cap)}<kbd>{cap}</kbd>{/each}
+</span>
 
 <style>
 	.caps {

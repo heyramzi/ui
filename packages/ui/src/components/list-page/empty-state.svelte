@@ -125,8 +125,10 @@
 		<Empty.Title
 			class={look.title}
 			role={heading ? "heading" : undefined}
-			aria-level={heading ? 2 : undefined}>{title}</Empty.Title
+			aria-level={heading ? 2 : undefined}
 		>
+			{title}
+		</Empty.Title>
 		{#if description}
 			<Empty.Description class={look.description}>{description}</Empty.Description>
 		{/if}

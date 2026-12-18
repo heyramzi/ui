@@ -177,8 +177,9 @@
 												<a
 													href={safeHref(event.href)}
 													class="-my-1 inline-block py-1 underline-offset-2 hover:underline"
-													>{event.title}</a
 												>
+													{event.title}
+												</a>
 											{:else}
 												{event.title}
 											{/if}
@@ -222,9 +223,9 @@
 									<p
 										class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground"
 									>
-										<span class="tabular-nums"
-											>{formatTime(event.occurredAt, locale, timeZone)}</span
-										>
+										<span class="tabular-nums">
+											{formatTime(event.occurredAt, locale, timeZone)}
+										</span>
 										<span>{kind.label}</span>
 										{#if event.amount != null}
 											<span class="font-medium text-foreground tabular-nums">

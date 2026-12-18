@@ -169,9 +169,9 @@
 			{/each}
 		</span>
 	{:else if row.tone && row.value}
-		<StatusBadge tone={row.tone} capitalize={false} class="w-fit max-w-full"
-			>{row.value}</StatusBadge
-		>
+		<StatusBadge tone={row.tone} capitalize={false} class="w-fit max-w-full">
+			{row.value}
+		</StatusBadge>
 	{:else if safeHref(row.href) && row.value}
 		<a
 			href={safeHref(row.href)}
@@ -179,16 +179,20 @@
 			class={cn(
 				"min-w-0 truncate text-sm font-medium underline-offset-2 hover:underline",
 				clamp && "rounded-xs focus-visible:shadow-(--ring-focus) focus-visible:outline-none",
-			)}>{row.value}</a
+			)}
 		>
+			{row.value}
+		</a>
 	{:else if row.value}
 		<span
 			class={cn(
 				"min-w-0 text-sm font-medium tabular-nums",
 				clamp ? "truncate" : "wrap-anywhere whitespace-pre-line",
 				row.muted && "text-muted-foreground",
-			)}>{row.value}</span
+			)}
 		>
+			{row.value}
+		</span>
 	{:else}
 		<span class="text-sm font-normal text-muted-foreground">{t.add(row.label)}</span>
 	{/if}
@@ -259,9 +263,9 @@
 						{#if row.content}
 							{@render row.content()}
 						{:else if isEmpty(row)}
-							<span class="min-w-0 truncate text-sm text-muted-foreground" title={row.placeholder}
-								>{row.placeholder ?? "-"}</span
-							>
+							<span class="min-w-0 truncate text-sm text-muted-foreground" title={row.placeholder}>
+								{row.placeholder ?? "-"}
+							</span>
 						{:else}
 							{@render display(row, true)}
 						{/if}
@@ -340,9 +344,9 @@
 								</Select.Trigger>
 								<Select.Content>
 									{#each row.options as option (option.value)}
-										<Select.Item value={option.value} label={option.label}
-											>{option.label}</Select.Item
-										>
+										<Select.Item value={option.value} label={option.label}>
+											{option.label}
+										</Select.Item>
 									{/each}
 								</Select.Content>
 							</Select.Root>

@@ -66,9 +66,9 @@
 			</AlertDialog.Header>
 			<AlertDialog.Footer band>
 				<AlertDialog.Cancel>Keep it</AlertDialog.Cancel>
-				<AlertDialog.Action class={buttonVariants({ variant: "destructive" })}
-					>Delete project</AlertDialog.Action
-				>
+				<AlertDialog.Action class={buttonVariants({ variant: "destructive" })}>
+					Delete project
+				</AlertDialog.Action>
 			</AlertDialog.Footer>
 		</AlertDialog.Content>
 	</AlertDialog.Root>

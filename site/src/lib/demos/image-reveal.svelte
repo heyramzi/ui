@@ -24,6 +24,7 @@
 		type="button"
 		onclick={() => reveal?.triggerReveal()}
 		class="self-start rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium"
-		>Reveal image</button
 	>
+		Reveal image
+	</button>
 </div>

@@ -41,9 +41,9 @@
 	<div class="head">
 		<Icon name="alert" small />
 		<strong>Speech, no words</strong>
-		<span class="range num"
-			>{clock(gap.start)} to {clock(gap.end)}, {length}s{gap.cut ? ", in a cut stretch" : ""}</span
-		>
+		<span class="range num">
+			{clock(gap.start)} to {clock(gap.end)}, {length}s{gap.cut ? ", in a cut stretch" : ""}
+		</span>
 	</div>
 	<textarea
 		bind:value={text}
@@ -53,15 +53,12 @@
 		disabled={sent}
 		onkeydown={onkey}></textarea>
 	<div class="foot">
-		<span class="count num"
-			>{#if sent}Spreading the words over the speech{:else if words}{plural(
-					words,
-					"word",
-				)}{/if}</span
-		>
-		<button class="btn primary" disabled={!text.trim() || sent} onclick={submit}
-			>Add the words<Kbd combo="mod+enter" /></button
-		>
+		<span class="count num">
+			{#if sent}Spreading the words over the speech{:else if words}{plural(words, "word")}{/if}
+		</span>
+		<button class="btn primary" disabled={!text.trim() || sent} onclick={submit}>
+			Add the words<Kbd combo="mod+enter" />
+		</button>
 	</div>
 </div>
 

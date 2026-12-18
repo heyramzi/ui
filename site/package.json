@@ -18,24 +18,24 @@
   },
   "dependencies": {
     "@heyramzi/ui": "workspace:*",
-    "@xyflow/svelte": "^2.0.1",
+    "@xyflow/svelte": "^2.1.0",
     "phosphor-svelte": "^3.1.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@heyramzi/utils": "^1.24.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@heyramzi/utils": "^1.24.4",
     "@internationalized/date": "^3.12.4",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.0",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.2.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.61.1",
+    "svelte-check": "^4.8.1",
     "svelte-sonner": "^1.2.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "catalog:",
-    "wrangler": "^4.163.0"
+    "wrangler": "^4.175.0"
   }
 }

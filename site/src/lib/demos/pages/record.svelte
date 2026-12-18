@@ -210,9 +210,9 @@
 							]}
 						>
 							{#snippet actions()}
-								<Button variant="ghost" size="sm" icon aria-label="More actions"
-									><DotsThree aria-hidden="true" weight="bold" /></Button
-								>
+								<Button variant="ghost" size="sm" icon aria-label="More actions">
+									<DotsThree aria-hidden="true" weight="bold" />
+								</Button>
 							{/snippet}
 						</RecordHeader>
 					{/snippet}

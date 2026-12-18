@@ -79,9 +79,9 @@
 		{/if}
 	</span>
 	{#if project.whereWeAre?.text}
-		<span class="line-clamp-2 text-xs leading-snug text-muted-foreground"
-			>{project.whereWeAre.text}</span
-		>
+		<span class="line-clamp-2 text-xs leading-snug text-muted-foreground">
+			{project.whereWeAre.text}
+		</span>
 	{/if}
 	{#if project.progress && project.progress.total > 0}
 		<span class="flex items-center gap-2">
@@ -101,9 +101,9 @@
 		<span class="flex flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground">
 			<span>{t.next}</span>
 			{#if next.date}
-				<span class={cn("tabular-nums", late && TONE_TEXT.warning)}
-					>{formatRange(next.date, next.endDate, locale)}</span
-				>
+				<span class={cn("tabular-nums", late && TONE_TEXT.warning)}>
+					{formatRange(next.date, next.endDate, locale)}
+				</span>
 			{/if}
 			<span class="min-w-0 truncate text-foreground">{next.label}</span>
 		</span>

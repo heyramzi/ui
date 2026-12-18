@@ -48,8 +48,9 @@
 							e.preventDefault();
 							picker.show(tab.id);
 						}}
-						>{#if tab.id !== "all"}<Icon name={shelfIcon(tab.id)} small />{/if}{tab.label}</button
 					>
+						{#if tab.id !== "all"}<Icon name={shelfIcon(tab.id)} small />{/if}{tab.label}
+					</button>
 				{/each}
 				<span class="hint">&larr; &rarr;</span>
 			</div>

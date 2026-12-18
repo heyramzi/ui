@@ -241,14 +241,15 @@
 							type="button"
 							class="rounded-sm outline-none focus-visible:shadow-[var(--ring-focus)]"
 							onclick={() => onAnchor(comment)}
-							><TagChip
-								>{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}</TagChip
-							></button
 						>
+							<TagChip>
+								{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}
+							</TagChip>
+						</button>
 					{:else}
-						<TagChip
-							>{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}</TagChip
-						>
+						<TagChip>
+							{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}
+						</TagChip>
 					{/if}
 				{/if}
 				{#if editingId !== comment.id}
@@ -308,9 +309,9 @@
 					class="mt-1 w-full resize-y rounded-md border border-input bg-transparent px-2.5 py-2 text-sm leading-relaxed outline-none focus-visible:border-ring focus-visible:shadow-(--ring-focus)"
 				></textarea>
 				<div class="mt-2 flex justify-end gap-1.5">
-					<Button variant="ghost" size="sm" onclick={() => closeEdit(comment.id)}
-						>{labels.cancel}</Button
-					>
+					<Button variant="ghost" size="sm" onclick={() => closeEdit(comment.id)}>
+						{labels.cancel}
+					</Button>
 					<Button size="sm" onclick={() => saveEdit(comment)}>{labels.save}</Button>
 				</div>
 			{:else if comment.content}

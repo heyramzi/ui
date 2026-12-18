@@ -74,9 +74,9 @@
 				{#each sample.slice(0, 5) as p (p.id)}
 					<div class="flex items-center gap-2">
 						<Mark src={p.avatar} label={p.name} shape="circle" />
-						<Avatar.Root size="sm"
-							><Avatar.Fallback>{initials(p.name)}</Avatar.Fallback></Avatar.Root
-						>
+						<Avatar.Root size="sm">
+							<Avatar.Fallback>{initials(p.name)}</Avatar.Fallback>
+						</Avatar.Root>
 						<StatusBadge tone="neutral">{p.status}</StatusBadge>
 					</div>
 				{/each}
@@ -133,9 +133,9 @@
 									shape="circle"
 									class="size-8"
 								/>{/snippet}
-							{#snippet trailing()}<StatusBadge tone="info" capitalize={false}
-									>{p.status}</StatusBadge
-								>{/snippet}
+							{#snippet trailing()}<StatusBadge tone="info" capitalize={false}>
+									{p.status}
+								</StatusBadge>{/snippet}
 						</RailRow>
 					{:else}
 						<p class="p-4 text-sm text-muted-foreground">No rows</p>
@@ -148,9 +148,9 @@
 							meta={[first.email, first.role]}
 							note={BAD_URL}
 						>
-							{#snippet badge()}<StatusBadge tone="warning" capitalize={false}
-									>{first.status}</StatusBadge
-								>{/snippet}
+							{#snippet badge()}<StatusBadge tone="warning" capitalize={false}>
+									{first.status}
+								</StatusBadge>{/snippet}
 							{#snippet actions()}<Button size="sm">Resend invitation</Button>{/snippet}
 						</DetailHeader>
 					{/if}

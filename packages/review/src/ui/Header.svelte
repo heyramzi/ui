@@ -54,9 +54,9 @@
 <header class="head">
 	<!-- Each panel toggle sits over the panel it opens: steps on the left, notes on the right. -->
 	<div class="left">
-		<a class="btn icon" href={app.backHref} aria-label="Back" data-tip="Back"
-			><Icon name="back" /></a
-		>
+		<a class="btn icon" href={app.backHref} aria-label="Back" data-tip="Back">
+			<Icon name="back" />
+		</a>
 		<button
 			class="btn icon rail-toggle"
 			aria-label="Steps"

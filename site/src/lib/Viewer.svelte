@@ -33,9 +33,9 @@
 	<header class="flex h-11 items-center gap-2 border-b border-border bg-muted/40 pl-1.5 pr-1.5">
 		<SegmentedFilter options={views} bind:value={tab} ariaLabel="View" block={false} />
 		{#if link}
-			<a href="/components/{entry.slug}" class="ml-1 text-sm font-medium hover:underline"
-				>{entry.title}</a
-			>
+			<a href="/components/{entry.slug}" class="ml-1 text-sm font-medium hover:underline">
+				{entry.title}
+			</a>
 		{/if}
 		<div class="ml-auto flex items-center gap-0.5">
 			<button

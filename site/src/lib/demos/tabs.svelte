@@ -9,13 +9,13 @@
 		<TabsTrigger value="activity">Activity</TabsTrigger>
 		<TabsTrigger value="members">Members</TabsTrigger>
 	</TabsList>
-	<TabsContent value="overview" class="pt-4 text-sm text-muted-foreground"
-		>A sliding indicator follows the active tab.</TabsContent
-	>
-	<TabsContent value="activity" class="pt-4 text-sm text-muted-foreground"
-		>Nothing here yet.</TabsContent
-	>
-	<TabsContent value="members" class="pt-4 text-sm text-muted-foreground"
-		>Two people have access.</TabsContent
-	>
+	<TabsContent value="overview" class="pt-4 text-sm text-muted-foreground">
+		A sliding indicator follows the active tab.
+	</TabsContent>
+	<TabsContent value="activity" class="pt-4 text-sm text-muted-foreground">
+		Nothing here yet.
+	</TabsContent>
+	<TabsContent value="members" class="pt-4 text-sm text-muted-foreground">
+		Two people have access.
+	</TabsContent>
 </Tabs>

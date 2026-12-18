@@ -326,8 +326,10 @@
 												class={cn(
 													"min-w-0 flex-1 truncate",
 													step.hidden && "text-muted-foreground line-through",
-												)}>{step.label}</span
+												)}
 											>
+												{step.label}
+											</span>
 										</Button>
 									{/snippet}
 								</MenuPrimitive.CheckboxItem>
@@ -433,8 +435,10 @@
 															? "text-muted-foreground"
 															: "text-foreground",
 														(kind === "current" || active) && "font-medium text-foreground",
-													)}>{step.label}</span
+													)}
 												>
+													{step.label}
+												</span>
 												{#if when}
 													<span
 														class={cn(
@@ -442,8 +446,10 @@
 															kind === "late"
 																? "text-warning-800 dark:text-warning-400"
 																: "text-muted-foreground",
-														)}>{when}</span
+														)}
 													>
+														{when}
+													</span>
 												{/if}
 											{/if}
 										</span>

@@ -57,13 +57,13 @@
 			</select>
 		</label>
 		<div class="demo__actions">
-			<button type="button" class="demo__action" onclick={() => deck?.toggleOverview()}
-				>Overview</button
-			>
+			<button type="button" class="demo__action" onclick={() => deck?.toggleOverview()}>
+				Overview
+			</button>
 			{#if presenter}
-				<a class="demo__action" href={presenter} target="heyramzi-slides-demo-presenter"
-					>Presenter</a
-				>
+				<a class="demo__action" href={presenter} target="heyramzi-slides-demo-presenter">
+					Presenter
+				</a>
 			{/if}
 			<button type="button" class="demo__action" onclick={() => window.print()}>Print</button>
 		</div>

@@ -15,9 +15,9 @@
 		<Slide align="start">
 			<h2 class="deck-title">Highlights</h2>
 			<ul class="mt-6 grid gap-3 p-0 text-left">
-				<Fragment as="li" step={1}
-					><p class="deck-heading">Launched the new pricing page</p></Fragment
-				>
+				<Fragment as="li" step={1}>
+					<p class="deck-heading">Launched the new pricing page</p>
+				</Fragment>
 				<Fragment as="li" step={2}><p class="deck-heading">Cut load time in half</p></Fragment>
 				<Fragment as="li" step={3}><p class="deck-heading">Published forty components</p></Fragment>
 			</ul>

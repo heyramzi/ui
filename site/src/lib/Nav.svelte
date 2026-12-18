@@ -42,15 +42,17 @@
 		>
 			<span
 				class="grid size-5 place-items-center rounded-md bg-foreground text-[11px] font-bold text-background"
-				>h</span
 			>
+				h
+			</span>
 			<span class="hidden sm:inline">heyramzi/ui</span>
 		</a>
 		<a
 			href="https://www.npmjs.com/package/@heyramzi/ui"
 			class="rounded-full border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-			>v{version}</a
 		>
+			v{version}
+		</a>
 		<!-- WHY the padding pulled back by a negative margin: the strip scrolls sideways, and a
 		     scroller clips its children's box-shadow, so a pill's focus ring drew as two side arcs. -->
 		<nav
@@ -62,8 +64,10 @@
 					{href}
 					class="whitespace-nowrap rounded-full px-3 py-1.5 transition-colors {active(href)
 						? 'bg-foreground/6 font-medium text-foreground'
-						: 'text-muted-foreground hover:text-foreground'}">{label}</a
+						: 'text-muted-foreground hover:text-foreground'}"
 				>
+					{label}
+				</a>
 			{/each}
 		</nav>
 		<SearchPalette />

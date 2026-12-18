@@ -30,12 +30,13 @@
 
 <div class="ruler" aria-hidden="true">
 	{#each ticks as tick (tick.at)}
-		<i class="tick" class:major={tick.major} style:left="{pct(tick.at)}%"
-			>{#if tick.label}<span class="num">{tick.label}</span>{/if}</i
-		>
+		<i class="tick" class:major={tick.major} style:left="{pct(tick.at)}%">
+			{#if tick.label}<span class="num">{tick.label}</span>{/if}
+		</i>
 	{/each}
-	{#if hover !== null}<span class="at num" style:left="{pct(hover)}%">{clockTenths(hover)}</span
-		>{/if}
+	{#if hover !== null}<span class="at num" style:left="{pct(hover)}%">
+			{clockTenths(hover)}
+		</span>{/if}
 </div>
 
 <style>

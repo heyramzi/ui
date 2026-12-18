@@ -89,8 +89,10 @@
 				{#if showValue}
 					<span class="hr-legend-value">
 						{formatValue(item.value)}{#if showPercentage && item.maxValue}<span
-								class="hr-legend-pct">{formatPercentage(pct(item))}</span
-							>{/if}
+								class="hr-legend-pct"
+							>
+								{formatPercentage(pct(item))}
+							</span>{/if}
 					</span>
 				{/if}
 				{#if showProgress && item.maxValue}

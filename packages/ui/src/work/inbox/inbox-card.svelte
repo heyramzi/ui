@@ -222,9 +222,9 @@
 						<p class="text-muted-foreground flex flex-wrap items-baseline gap-x-1.5 text-xs">
 							<span class="text-foreground font-medium">Replying to</span>
 							{#if replyingTo.author}
-								<span class="min-w-0 truncate"
-									>{replyingTo.author}{#if replyingTo.kind}&rsquo;s {replyingTo.kind}{/if}</span
-								>
+								<span class="min-w-0 truncate">
+									{replyingTo.author}{#if replyingTo.kind}&rsquo;s {replyingTo.kind}{/if}
+								</span>
 							{/if}
 							{#if replyingHref}
 								<a
@@ -435,9 +435,9 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<Button size="sm" onclick={submitSteer} disabled={!note.trim()}>Send to agent</Button>
 				<Button size="sm" variant="ghost" onclick={() => (steering = false)}>Cancel</Button>
-				<span class="text-muted-foreground text-xs max-sm:hidden"
-					>The agent retries with your note.</span
-				>
+				<span class="text-muted-foreground text-xs max-sm:hidden">
+					The agent retries with your note.
+				</span>
 			</div>
 		</div>
 	{:else if open}

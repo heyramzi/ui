@@ -231,9 +231,9 @@
 							class="resize-y px-3 leading-relaxed"
 						/>
 						<div class="mt-1 flex justify-end gap-1.5">
-							<Button variant="ghost" size="sm" onclick={() => (editingDescription = false)}
-								>{labels.cancel}</Button
-							>
+							<Button variant="ghost" size="sm" onclick={() => (editingDescription = false)}>
+								{labels.cancel}
+							</Button>
 							<Button size="sm" onclick={saveDescription} disabled={savingDescription}>
 								{savingDescription ? labels.saving : labels.save}
 							</Button>

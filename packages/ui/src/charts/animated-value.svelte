@@ -105,6 +105,6 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<span class={cn("hr-animated-value tabular-nums", className)} {style}
-	>{prefix ?? ""}{text}{suffix ?? ""}</span
->
+<span class={cn("hr-animated-value tabular-nums", className)} {style}>
+	{prefix ?? ""}{text}{suffix ?? ""}
+</span>

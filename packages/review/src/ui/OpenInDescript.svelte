@@ -110,9 +110,9 @@
 					<span class="name">{row.label}</span>
 					<span class="note">{row.note}</span>
 				</span>
-				<span class="mark"
-					>{#if row.id === current}<Icon name="check" small />{/if}</span
-				>
+				<span class="mark">
+					{#if row.id === current}<Icon name="check" small />{/if}
+				</span>
 			</a>
 		{/each}
 	</div>

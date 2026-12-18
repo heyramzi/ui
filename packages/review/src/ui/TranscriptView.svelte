@@ -286,8 +286,9 @@
 				disabled={removedCount === 0}
 				title={removedCount === 0 ? "No removed text in this transcript." : undefined}
 				onclick={() => (app.showRemovedText = !app.showRemovedText)}
-				>{app.showRemovedText ? "Hide removed text" : "Show removed text"}</button
-			>{/if}
+			>
+				{app.showRemovedText ? "Hide removed text" : "Show removed text"}
+			</button>{/if}
 		{#if counts.some((c) => c.n > 0)}
 			<ul class="legend" aria-label="What this step changed">
 				{#each counts.filter((c) => c.n > 0) as { mark, n } (mark)}
@@ -317,9 +318,9 @@
 					: "Ask your agent to transcribe it, then load again."}
 			>
 				{#if model?.descript}
-					<a class="btn solid" href={model.descript.web} target="_blank" rel="noreferrer"
-						>Open in Descript</a
-					>
+					<a class="btn solid" href={model.descript.web} target="_blank" rel="noreferrer">
+						Open in Descript
+					</a>
 				{/if}
 				<button class="btn solid" onclick={() => void app.review.refresh()}>Load again</button>
 			</Empty>
@@ -355,8 +356,9 @@
 													onfocus={(event) => peekSoon(beat.id, event.currentTarget)}
 													onblur={unpeekSoon}
 													onclick={() => (unpeek(), toggle(beat.id))}
-													><Icon name={kind?.icon ?? "video"} small /></button
-												>{" "}{/each}{#if piece.text}<span
+												>
+													<Icon name={kind?.icon ?? "video"} small />
+												</button>{" "}{/each}{#if piece.text}<span
 													class="line"
 													class:m-cut={marks.includes("cut")}
 													class:m-moved={marks.includes("moved")}
@@ -371,12 +373,15 @@
 														if (note) ((app.activeNote = note.id), app.panels.showPanel());
 														seekToWord(event, line);
 													}}
-													>{#each piece.text.split(" ") as word, wi (wi)}{#if wi > 0}{" "}{/if}<span
+												>
+													{#each piece.text.split(" ") as word, wi (wi)}{#if wi > 0}{" "}{/if}<span
 															class="w"
 															class:now={now === wordKey(pi, li, piece.from + wi)}
-															data-w={piece.from + wi}>{word}</span
-														>{/each}</span
-												>{" "}{/if}{/each}
+															data-w={piece.from + wi}
+														>
+															{word}
+														</span>{/each}
+												</span>{" "}{/if}{/each}
 									{/each}
 								</p>
 							</div>

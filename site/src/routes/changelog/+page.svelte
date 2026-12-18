@@ -6,12 +6,9 @@
 		"Every @heyramzi/ui release, newest first: breaking changes, new parts and fixes.";
 </script>
 
-<svelte:head
-	><title>Changelog | heyramzi/ui</title><meta
-		name="description"
-		content={description}
-	/></svelte:head
->
+<svelte:head>
+	<title>Changelog | heyramzi/ui</title><meta name="description" content={description} />
+</svelte:head>
 
 <article class="max-w-3xl py-12">
 	<h1 class="text-4xl font-semibold tracking-tight">Changelog</h1>
@@ -25,8 +22,9 @@
 					<time
 						datetime={release.date}
 						class="text-sm font-normal tracking-normal text-muted-foreground"
-						>{formatDay(release.date)}</time
 					>
+						{formatDay(release.date)}
+					</time>
 				{/if}
 			</h2>
 			{#if release.body}

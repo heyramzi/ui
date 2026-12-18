@@ -259,8 +259,10 @@
 												<Toolbar.GroupItem
 													value={String(size)}
 													class="cv-btn cv-figure"
-													aria-label="{labels.font}: {size}">{size}</Toolbar.GroupItem
+													aria-label="{labels.font}: {size}"
 												>
+													{size}
+												</Toolbar.GroupItem>
 											{/each}
 										</Toolbar.Group>
 										<Toolbar.Group
@@ -279,8 +281,9 @@
 															value={weight}
 															class="cv-btn cv-figure"
 															style="font-weight: {weight === 'bold' ? 700 : 400}"
-															>Aa</Toolbar.GroupItem
 														>
+															Aa
+														</Toolbar.GroupItem>
 													{/snippet}
 												</BarTooltip>
 											{/each}

@@ -170,9 +170,9 @@
 										</Toolbar.GroupItem>
 									{/snippet}
 								</Tooltip.Trigger>
-								<Tooltip.Content
-									>{@render tip(`Heading ${level}`, `Cmd+Alt+${level}`)}</Tooltip.Content
-								>
+								<Tooltip.Content>
+									{@render tip(`Heading ${level}`, `Cmd+Alt+${level}`)}
+								</Tooltip.Content>
 							</Tooltip.Root>
 						{/each}
 					</Toolbar.Group>

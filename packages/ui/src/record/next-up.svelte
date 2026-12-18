@@ -58,14 +58,14 @@
 		<ArrowRight class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
 		<span class="font-medium">{t.next}</span>
 		{#if when}
-			<span class={cn("tabular-nums", late ? TONE_TEXT.warning : "text-muted-foreground")}
-				>{when}</span
-			>
+			<span class={cn("tabular-nums", late ? TONE_TEXT.warning : "text-muted-foreground")}>
+				{when}
+			</span>
 		{/if}
 		{#if safeHref(next.href)}
-			<a href={safeHref(next.href)} class="min-w-0 truncate underline-offset-2 hover:underline"
-				>{next.label}</a
-			>
+			<a href={safeHref(next.href)} class="min-w-0 truncate underline-offset-2 hover:underline">
+				{next.label}
+			</a>
 		{:else}
 			<span class="min-w-0 truncate">{next.label}</span>
 		{/if}

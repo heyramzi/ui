@@ -65,8 +65,10 @@
 				<button
 					type="button"
 					class="t-press font-medium text-foreground underline underline-offset-4"
-					onclick={start}>Try again</button
+					onclick={start}
 				>
+					Try again
+				</button>
 			</p>
 		</div>
 	{:else}

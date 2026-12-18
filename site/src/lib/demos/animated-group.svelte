@@ -16,6 +16,8 @@
 	<button
 		type="button"
 		onclick={() => run++}
-		class="rounded-lg border border-border bg-card px-2.5 py-1 text-xs">Replay</button
+		class="rounded-lg border border-border bg-card px-2.5 py-1 text-xs"
 	>
+		Replay
+	</button>
 </div>

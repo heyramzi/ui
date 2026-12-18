@@ -281,9 +281,9 @@
 									/>
 									<span class="flex-1 truncate">{item.label}</span>
 									{#if item.shortcut}
-										<CommandShortcut class="text-xs tracking-normal"
-											>{shortcutLabel(item.shortcut)}</CommandShortcut
-										>
+										<CommandShortcut class="text-xs tracking-normal">
+											{shortcutLabel(item.shortcut)}
+										</CommandShortcut>
 									{:else if item.submenu}
 										<CaretRight size={12} class="text-muted-foreground" aria-hidden="true" />
 									{/if}

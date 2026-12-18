@@ -26,8 +26,9 @@
 <a
 	href="#content"
 	class="fixed top-3 left-3 z-50 -translate-y-[200%] rounded-lg bg-foreground px-3 py-2 text-sm font-medium text-background shadow-(--elev-raised) focus-visible:translate-y-0"
-	>Skip to content</a
 >
+	Skip to content
+</a>
 
 <!-- The providers an app mounts once at its root: the primitives' demos assume they're there. -->
 <!-- The toaster loads after the page, and never on the bare pages: they raise no toast. -->
@@ -60,8 +61,8 @@
 	<nav aria-label="Footer" class="flex items-center gap-5">
 		<a class="transition-colors hover:text-foreground" href="/docs">Docs</a>
 		<a class="transition-colors hover:text-foreground" href="/changelog">Changelog</a>
-		<a class="transition-colors hover:text-foreground" href="https://github.com/heyramzi/ui"
-			>GitHub</a
-		>
+		<a class="transition-colors hover:text-foreground" href="https://github.com/heyramzi/ui">
+			GitHub
+		</a>
 	</nav>
 </footer>

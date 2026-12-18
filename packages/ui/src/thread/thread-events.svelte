@@ -39,16 +39,17 @@
 					{before}{#if recordHref}<a
 							href={recordHref}
 							class="rounded-sm align-middle outline-none focus-visible:shadow-[var(--ring-focus)]"
-							><TagChip>
+						>
+							<TagChip>
 								{#snippet icon()}{#if record.icon}{@const RecordIcon = record.icon}<RecordIcon
 											aria-hidden="true"
-										/>{/if}{/snippet}{record.label}</TagChip
-							></a
-						>{:else}<TagChip class="align-middle">
+										/>{/if}{/snippet}{record.label}
+							</TagChip>
+						</a>{:else}<TagChip class="align-middle">
 							{#snippet icon()}{#if record.icon}{@const RecordIcon = record.icon}<RecordIcon
 										aria-hidden="true"
-									/>{/if}{/snippet}{record.label}</TagChip
-						>{/if}{after}
+									/>{/if}{/snippet}{record.label}
+						</TagChip>{/if}{after}
 				{:else}
 					{event.title}
 				{/if}

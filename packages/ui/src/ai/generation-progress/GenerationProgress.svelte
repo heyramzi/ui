@@ -93,9 +93,9 @@
 						<!-- #key is the reflow: Svelte drops the node and builds a new one,
 						     which is what replays the pop-in on every step. -->
 						{#key progress.completed}
-							<span class="t-digit-group is-animating"
-								><span class="t-digit">{progress.completed}</span></span
-							>
+							<span class="t-digit-group is-animating">
+								<span class="t-digit">{progress.completed}</span>
+							</span>
 						{/key}<span class="gen-total">/{progress.total}</span>
 					</span>
 				{/if}

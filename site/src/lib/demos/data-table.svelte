@@ -71,18 +71,23 @@
 			<Table.Root>
 				<Table.Header>
 					<Table.Row>
-						<SortableHead key="name" {sort} onSort={(k) => (sort = toggleSort(sort, k))}
-							>Client</SortableHead
+						<SortableHead key="name" {sort} onSort={(k) => (sort = toggleSort(sort, k))}>
+							Client
+						</SortableHead>
+						<SortableHead key="city" {sort} onSort={(k) => (sort = toggleSort(sort, k))}>
+							City
+						</SortableHead>
+						<SortableHead
+							key="projects"
+							{sort}
+							onSort={(k) => (sort = toggleSort(sort, k))}
+							numeric
 						>
-						<SortableHead key="city" {sort} onSort={(k) => (sort = toggleSort(sort, k))}
-							>City</SortableHead
-						>
-						<SortableHead key="projects" {sort} onSort={(k) => (sort = toggleSort(sort, k))} numeric
-							>Projects</SortableHead
-						>
-						<SortableHead key="revenue" {sort} onSort={(k) => (sort = toggleSort(sort, k))} numeric
-							>Revenue</SortableHead
-						>
+							Projects
+						</SortableHead>
+						<SortableHead key="revenue" {sort} onSort={(k) => (sort = toggleSort(sort, k))} numeric>
+							Revenue
+						</SortableHead>
 						<Table.Head class="w-8"></Table.Head>
 					</Table.Row>
 				</Table.Header>
@@ -92,16 +97,16 @@
 							<Table.Cell class="font-medium">{row.name}</Table.Cell>
 							<Table.Cell class="text-muted-foreground">{row.city}</Table.Cell>
 							<Table.Cell class="text-right tabular-nums">{row.projects}</Table.Cell>
-							<Table.Cell class="text-right tabular-nums"
-								>€{row.revenue.toLocaleString("en-US")}</Table.Cell
-							>
+							<Table.Cell class="text-right tabular-nums">
+								€{row.revenue.toLocaleString("en-US")}
+							</Table.Cell>
 							<Table.Cell><RowArrow /></Table.Cell>
 						</Table.Row>
 					{:else}
 						<Table.Row>
-							<Table.Cell colspan={5} class="h-24 text-center text-muted-foreground"
-								>No client matches "{query}"</Table.Cell
-							>
+							<Table.Cell colspan={5} class="h-24 text-center text-muted-foreground">
+								No client matches "{query}"
+							</Table.Cell>
 						</Table.Row>
 					{/each}
 				</Table.Body>

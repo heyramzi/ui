@@ -111,8 +111,9 @@
 		class="meta"
 		class:warn={effectiveState(pass) === "blocked"}
 		class:left={(pass.open ?? 0) > 0}
-		>{#if text}<Swap value={text} />{/if}</span
 	>
+		{#if text}<Swap value={text} />{/if}
+	</span>
 {/snippet}
 
 <nav class="rail" class:strip={app.panels.compact} aria-label="Steps">
@@ -153,8 +154,9 @@
 								{#if open > 0}<span
 										class="notes num"
 										aria-label="{open} {open === 1 ? 'note' : 'notes'} open"
-										><Swap value={open} /></span
-									>{/if}
+									>
+										<Swap value={open} />
+									</span>{/if}
 							</button>
 						{:else}
 							<div class="row status" data-pass-status={pass.id} data-tip={strip(pass)}>

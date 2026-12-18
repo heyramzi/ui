@@ -58,16 +58,17 @@
 								{#if prop.bindable}
 									<span
 										class="rounded-(--radius-sm) border border-border px-1.5 font-mono text-xs leading-5 text-muted-foreground"
-										>bindable</span
 									>
+										bindable
+									</span>
 								{/if}
 							</span>
 							{#if typeOf(prop)}
 								<code class="font-mono text-xs leading-5 text-foreground">{typeOf(prop)}</code>
 							{:else if part.bases[0]}
-								<code class="font-mono text-xs leading-5 text-muted-foreground"
-									>{part.bases[0].label}</code
-								>
+								<code class="font-mono text-xs leading-5 text-muted-foreground">
+									{part.bases[0].label}
+								</code>
 							{/if}
 						</dt>
 						{#if prop.default !== undefined}
@@ -112,8 +113,9 @@
 										{#if prop.bindable}
 											<span
 												class="rounded-(--radius-sm) border border-border px-1.5 font-mono text-xs leading-5 text-muted-foreground"
-												>bindable</span
 											>
+												bindable
+											</span>
 										{/if}
 									</span>
 									{#if prop.description}
@@ -126,9 +128,9 @@
 									{#if typeOf(prop)}
 										<code class="font-mono text-xs leading-5 text-foreground">{typeOf(prop)}</code>
 									{:else if part.bases[0]}
-										<code class="font-mono text-xs leading-5 text-muted-foreground"
-											>{part.bases[0].label}</code
-										>
+										<code class="font-mono text-xs leading-5 text-muted-foreground">
+											{part.bases[0].label}
+										</code>
 									{/if}
 								</Table.Cell>
 								<Table.Cell wrap class="py-3 pr-4 align-top">

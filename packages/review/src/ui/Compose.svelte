@@ -122,9 +122,9 @@
 		<div class="box">
 			<div class="meta">
 				<TargetChip target={c.target} onclear={c.pinned ? () => c.pin(null) : undefined} />
-				<button class="btn icon close" aria-label="Close" data-tip="Close (Esc)" onclick={cancel}
-					><Icon name="x" small /></button
-				>
+				<button class="btn icon close" aria-label="Close" data-tip="Close (Esc)" onclick={cancel}>
+					<Icon name="x" small />
+				</button>
 			</div>
 			<div class="field">
 				<textarea
@@ -152,22 +152,26 @@
 								disabled={!canSpan}
 								data-tip={time.span ? "Back to one moment" : "Stretch to the playhead"}
 								onclick={() => c.setSpan(time.span ? null : app.player.time)}
-								><Icon name="span" small />Stretch</button
 							>
+								<Icon name="span" small />Stretch
+							</button>
 							<button
 								class="btn tog"
 								aria-pressed={!!time.frame || app.pinning}
 								data-tip={time.frame ? "Drop the spot" : "Click or drag on the video"}
-								onclick={frame}><Icon name="frame" small />Spot</button
+								onclick={frame}
 							>
+								<Icon name="frame" small />Spot
+							</button>
 						{/if}
 						<button
 							class="btn tog"
 							aria-pressed={general}
 							data-tip="Whole video, no time"
 							onclick={() => c.toggleGeneral()}
-							><Icon name="video" small />Whole video<Kbd combo="g" /></button
 						>
+							<Icon name="video" small />Whole video<Kbd combo="g" />
+						</button>
 					</div>
 				{/if}
 				<span class="spacer"></span>
@@ -179,12 +183,14 @@
 						onclick={mention}
 						data-tip="Mention a {app.library.shelves
 							.map((s) => s.label.toLowerCase())
-							.join(', ')} item"><Icon name="plus" small />Mention<Kbd combo="@" /></button
+							.join(', ')} item"
 					>
+						<Icon name="plus" small />Mention<Kbd combo="@" />
+					</button>
 				{/if}
-				<button class="btn primary" disabled={!c.text.trim()} onclick={submit}
-					>Add note<Kbd combo="enter" /></button
-				>
+				<button class="btn primary" disabled={!c.text.trim()} onclick={submit}>
+					Add note<Kbd combo="enter" />
+				</button>
 			</div>
 		</div>
 	{/if}

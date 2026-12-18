@@ -106,8 +106,9 @@
 >
 	<MagnifyingGlass class="size-4" aria-hidden="true" />
 	<span class="max-sm:sr-only">Search</span>
-	<Kbd class="hidden bg-background/80 sm:inline-flex" aria-hidden="true">{mac ? "⌘" : "Ctrl"} K</Kbd
-	>
+	<Kbd class="hidden bg-background/80 sm:inline-flex" aria-hidden="true">
+		{mac ? "⌘" : "Ctrl"} K
+	</Kbd>
 </button>
 
 <Command.Dialog

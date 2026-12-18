@@ -99,8 +99,10 @@
 	<div class="flex flex-1 flex-col gap-1 px-4 py-3.5">
 		<a
 			href="/components/{entry.slug}"
-			class="text-sm font-medium leading-5 after:absolute after:inset-0">{entry.title}</a
+			class="text-sm font-medium leading-5 after:absolute after:inset-0"
 		>
+			{entry.title}
+		</a>
 		<p class="text-pretty text-[13px] leading-5 text-muted-foreground">{blurb}</p>
 	</div>
 </div>

@@ -105,7 +105,9 @@
 			onclick={() => {
 				status = "reminded";
 				tab = "activity";
-			}}>Send reminder</Button
+			}}
 		>
+			Send reminder
+		</Button>
 	</div>
 </div>

@@ -46,8 +46,10 @@
 				onclick={() => (picked = b.name)}
 				class="rounded-full border px-3 py-1 text-[13px] transition-colors {picked === b.name
 					? 'border-foreground bg-foreground text-background'
-					: 'border-border bg-card text-muted-foreground hover:text-foreground'}">{b.name}</button
+					: 'border-border bg-card text-muted-foreground hover:text-foreground'}"
 			>
+				{b.name}
+			</button>
 		{/each}
 	</div>
 	<div class="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-5">

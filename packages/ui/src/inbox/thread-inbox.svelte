@@ -443,8 +443,9 @@
 									size="sm"
 									variant="outline"
 									onclick={() => (filter = { ...NO_FILTER, view: filter.view })}
-									>{labels.clearFilters}</Button
 								>
+									{labels.clearFilters}
+								</Button>
 							{/if}
 						</li>
 					{/each}
@@ -552,21 +553,24 @@
 	<footer
 		class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground max-sm:hidden"
 	>
-		<span class="inline-flex items-center gap-1.5"
-			><KbdGroup><Kbd>j</Kbd><Kbd>k</Kbd></KbdGroup> {labels.hintMove}</span
-		>
+		<span class="inline-flex items-center gap-1.5">
+			<KbdGroup><Kbd>j</Kbd><Kbd>k</Kbd></KbdGroup>
+			{labels.hintMove}
+		</span>
 		<span class="inline-flex items-center gap-1.5"><Kbd>u</Kbd> {labels.hintRead}</span>
 		{#if onReadAll}
-			<span class="inline-flex items-center gap-1.5"
-				><KbdGroup><Kbd>⌥</Kbd><Kbd>u</Kbd></KbdGroup> {labels.hintReadAll}</span
-			>
+			<span class="inline-flex items-center gap-1.5">
+				<KbdGroup><Kbd>⌥</Kbd><Kbd>u</Kbd></KbdGroup>
+				{labels.hintReadAll}
+			</span>
 		{/if}
 		<span class="inline-flex items-center gap-1.5"><Kbd>h</Kbd> {labels.hintSnooze}</span>
 		{#if onClear}
 			<span class="inline-flex items-center gap-1.5"><Kbd>⌫</Kbd> {labels.hintClear}</span>
 		{/if}
-		<span class="inline-flex items-center gap-1.5"
-			><KbdGroup><Kbd>a</Kbd><Kbd>d</Kbd><Kbd>s</Kbd><Kbd>e</Kbd></KbdGroup> {labels.hintAct}</span
-		>
+		<span class="inline-flex items-center gap-1.5">
+			<KbdGroup><Kbd>a</Kbd><Kbd>d</Kbd><Kbd>s</Kbd><Kbd>e</Kbd></KbdGroup>
+			{labels.hintAct}
+		</span>
 	</footer>
 </div>

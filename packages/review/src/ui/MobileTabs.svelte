@@ -12,20 +12,24 @@
 	<button
 		class="tab"
 		aria-current={tab === "work" ? "page" : undefined}
-		onclick={() => p.hideSheet()}><Icon name="check" />Work</button
+		onclick={() => p.hideSheet()}
 	>
+		<Icon name="check" />Work
+	</button>
 	<button
 		class="tab"
 		aria-current={tab === "notes" ? "page" : undefined}
 		onclick={() => (tab === "notes" ? p.hideSheet() : p.showPanel())}
-		><Icon name="note" />Notes</button
 	>
+		<Icon name="note" />Notes
+	</button>
 	<button
 		class="tab"
 		aria-current={tab === "steps" ? "page" : undefined}
 		onclick={() => (tab === "steps" ? p.hideSheet() : p.toggleSteps())}
-		><Icon name="layout" />Steps</button
 	>
+		<Icon name="layout" />Steps
+	</button>
 </nav>
 
 <style>

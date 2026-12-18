@@ -36,8 +36,10 @@
 						"size-2.5 transition-transform duration-fast ease-smooth-out motion-reduce:transition-none [&>svg]:size-full",
 						!rail.railOpen && "-rotate-90",
 					)}
-					aria-hidden="true"><CaretDown aria-hidden="true" weight="bold" /></span
+					aria-hidden="true"
 				>
+					<CaretDown aria-hidden="true" weight="bold" />
+				</span>
 				{hiddenLabel}
 			</Button>
 		{/snippet}
@@ -75,9 +77,9 @@
 					{:else}
 						<span class="truncate whitespace-nowrap">{column.label}</span>
 						{#if count > 0}
-							<span class="ms-auto text-xs text-muted-foreground/60 tabular-nums"
-								>{count.toLocaleString()}</span
-							>
+							<span class="ms-auto text-xs text-muted-foreground/60 tabular-nums">
+								{count.toLocaleString()}
+							</span>
 						{/if}
 					{/if}
 				</Button>

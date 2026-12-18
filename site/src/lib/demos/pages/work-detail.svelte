@@ -226,13 +226,14 @@
 			{/snippet}
 			{#snippet properties()}
 				<PropertyRow label="Status" icon={CircleHalf} layout="responsive">
-					<TaskChip aria-label="Status: {statusLabel}"
-						><StatusDot {statuses} {status} size={14} animate={false} />{statusLabel}</TaskChip
-					>
+					<TaskChip aria-label="Status: {statusLabel}">
+						<StatusDot {statuses} {status} size={14} animate={false} />{statusLabel}
+					</TaskChip>
 				</PropertyRow>
 				<PropertyRow label="Priority" icon={Flag} layout="responsive">
-					<TaskChip><Flag weight="fill" class="text-destructive" aria-hidden="true" />High</TaskChip
-					>
+					<TaskChip>
+						<Flag weight="fill" class="text-destructive" aria-hidden="true" />High
+					</TaskChip>
 				</PropertyRow>
 				<PropertyRow label="Assignee" icon={UserCircle} layout="responsive">
 					{#if assignee}

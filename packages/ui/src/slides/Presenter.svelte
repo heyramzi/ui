@@ -87,9 +87,9 @@
 		<h1 class="presenter__title">{title ?? labels.deck}</h1>
 		{#if now}
 			<span class="presenter__where">
-				{labels.slide(now.ordinal.n, now.ordinal.of)}{#if steps > 0}<span class="presenter__steps"
-						>{now.position.step}/{steps}</span
-					>{/if}
+				{labels.slide(now.ordinal.n, now.ordinal.of)}{#if steps > 0}<span class="presenter__steps">
+						{now.position.step}/{steps}
+					</span>{/if}
 			</span>
 		{/if}
 		<div class="presenter__timer" role="timer" aria-label={labels.timer}>
@@ -97,9 +97,9 @@
 			<button type="button" class="presenter__button" onclick={() => (running = !running)}>
 				{running ? labels.pauseTimer : labels.startTimer}
 			</button>
-			<button type="button" class="presenter__button" onclick={() => (elapsed = 0)}
-				>{labels.resetTimer}</button
-			>
+			<button type="button" class="presenter__button" onclick={() => (elapsed = 0)}>
+				{labels.resetTimer}
+			</button>
 		</div>
 	</header>
 

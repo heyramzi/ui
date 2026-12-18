@@ -47,9 +47,9 @@
 <span class="target chip">
 	<Icon name={view.icon} small />
 	<span class="text">{view.text}</span>
-	{#if onclear}<button class="x" aria-label="Clear the pin" onclick={onclear}
-			><Icon name="x" small /></button
-		>{/if}
+	{#if onclear}<button class="x" aria-label="Clear the pin" onclick={onclear}>
+			<Icon name="x" small />
+		</button>{/if}
 </span>
 
 <style>

@@ -57,9 +57,9 @@
 				<!-- svelte-ignore a11y_media_has_caption -->
 				<video src="{src}#t=0.8" autoplay muted loop playsinline></video>
 			{/if}
-			<span class="cap"
-				>{found?.item.name}<small>{found?.item.meta ?? found?.shelf.label}</small></span
-			>
+			<span class="cap">
+				{found?.item.name}<small>{found?.item.meta ?? found?.shelf.label}</small>
+			</span>
 		{/if}
 	</span>
 {/if}

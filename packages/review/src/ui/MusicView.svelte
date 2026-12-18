@@ -50,8 +50,9 @@
 				class="btn solid"
 				aria-pressed={music.decision === "skipped"}
 				onclick={() => music.decision !== "skipped" && decide({ type: "music", skip: true })}
-				>No music</button
 			>
+				No music
+			</button>
 		{/if}
 	</PassHead>
 
@@ -69,8 +70,9 @@
 			{#if !music?.more}<button
 					class="btn primary"
 					onclick={() => app.review.act({ type: "music", more: true })}
-					><Icon name="plus" small />Ask for tracks</button
-				>{/if}
+				>
+					<Icon name="plus" small />Ask for tracks
+				</button>{/if}
 		</Empty>
 	{:else}
 		<ul class="tracks">
@@ -93,9 +95,9 @@
 					{#if kept}
 						<span class="chosen"><Icon name="check" small />In use</span>
 					{:else}
-						<button class="btn solid" onclick={() => decide({ type: "music", keep: track.id })}
-							>Use</button
-						>
+						<button class="btn solid" onclick={() => decide({ type: "music", keep: track.id })}>
+							Use
+						</button>
 					{/if}
 				</li>
 			{/each}

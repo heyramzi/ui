@@ -175,9 +175,9 @@
 									{option.label}
 								</span>
 								{#if option.hint}
-									<span class="text-muted-foreground shrink-0 text-xs tabular-nums"
-										>{option.hint}</span
-									>
+									<span class="text-muted-foreground shrink-0 text-xs tabular-nums">
+										{option.hint}
+									</span>
 								{/if}
 							</Command.Item>
 						{/each}

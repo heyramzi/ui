@@ -132,8 +132,9 @@
 						{#if message.label}
 							<span class="call-name">{message.label}</span>
 						{/if}
-						<span class="call-chev" aria-hidden="true"><ChatGlyph src={I.chevron} size={14} /></span
-						>
+						<span class="call-chev" aria-hidden="true">
+							<ChatGlyph src={I.chevron} size={14} />
+						</span>
 					</p>
 				{/if}
 			</li>

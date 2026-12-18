@@ -134,8 +134,9 @@
 						<span class="truncate" title={preview}>{preview}</span>
 					{/if}
 					{#if trailing}
-						<span class="ml-auto flex shrink-0 items-center gap-1.5 pl-2">{@render trailing()}</span
-						>
+						<span class="ml-auto flex shrink-0 items-center gap-1.5 pl-2">
+							{@render trailing()}
+						</span>
 					{/if}
 				</span>
 			{/if}
@@ -147,9 +148,9 @@
 						{/if}
 						{@const flexible =
 							facts.length > 1 && i === (metaTruncate === "last" ? facts.length - 1 : 0)}
-						<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}
-							>{fact}</span
-						>
+						<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}>
+							{fact}
+						</span>
 					{/each}
 					{#if metaTrail}
 						<span class="ml-1.5 flex shrink-0 items-center gap-1">{@render metaTrail()}</span>

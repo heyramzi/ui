@@ -129,14 +129,18 @@
 					token.block && "hr-reveal__segment--line",
 					"hr-reveal__item",
 				)}
-				style="--i:{token.i}">{token.text}</span
+				style="--i:{token.i}"
 			>
-		{:else}<span class="hr-reveal__segment" aria-hidden="true"
-				>{#each token.chars as char, c (c)}<span
+				{token.text}
+			</span>
+		{:else}<span class="hr-reveal__segment" aria-hidden="true">
+				{#each token.chars as char, c (c)}<span
 						class="hr-reveal__segment hr-reveal__item"
-						style="--i:{char.i}">{char.text}</span
-					>{/each}</span
-			>
+						style="--i:{char.i}"
+					>
+						{char.text}
+					</span>{/each}
+			</span>
 		{/if}
 	{/each}
 </svelte:element>

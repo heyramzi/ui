@@ -43,9 +43,9 @@
 	<span class="glyphs">
 		<Icon name={phase === "copied" ? "check" : "spark"} />
 	</span>
-	<span class="sr" aria-live="polite"
-		>{phase === "copied" ? "Copied" : phase === "failed" ? "Couldn't copy" : ""}</span
-	>
+	<span class="sr" aria-live="polite">
+		{phase === "copied" ? "Copied" : phase === "failed" ? "Couldn't copy" : ""}
+	</span>
 </button>
 
 <style>

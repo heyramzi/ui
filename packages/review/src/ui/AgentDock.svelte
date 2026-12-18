@@ -110,9 +110,9 @@
 	>
 		<p class="tip">{copy.tip}</p>
 		{#if connect}
-			<button class="btn primary copy" onclick={copyPrompt}
-				><Swap value={said ?? "Copy prompt"} /></button
-			>
+			<button class="btn primary copy" onclick={copyPrompt}>
+				<Swap value={said ?? "Copy prompt"} />
+			</button>
 		{/if}
 	</div>
 </div>

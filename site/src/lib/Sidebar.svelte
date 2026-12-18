@@ -39,8 +39,10 @@
 				href={section.href}
 				class="mb-2 block px-2 text-sm font-semibold {current(section.href)
 					? 'text-foreground'
-					: 'text-foreground/90 hover:text-foreground'}">{section.title}</a
+					: 'text-foreground/90 hover:text-foreground'}"
 			>
+				{section.title}
+			</a>
 			{#each section.categories as category (category.title)}
 				{#if category.title}
 					<p class="mb-1 mt-3 px-2 text-2xs font-medium text-muted-foreground">
@@ -56,8 +58,10 @@
 								aria-current={current(item.href) ? "page" : undefined}
 								class="block rounded-md px-2 py-1 transition-colors {current(item.href)
 									? 'bg-muted font-medium text-foreground'
-									: 'text-muted-foreground hover:text-foreground'}">{item.title}</a
+									: 'text-muted-foreground hover:text-foreground'}"
 							>
+								{item.title}
+							</a>
 						</li>
 					{/each}
 				</ul>

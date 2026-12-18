@@ -92,8 +92,9 @@
 						{#each facts as fact, i (i)}
 							<span
 								class="relative ps-3 before:absolute before:start-1 before:opacity-40 before:content-['·']"
-								>{fact}</span
 							>
+								{fact}
+							</span>
 						{/each}
 					</p>
 				</div>

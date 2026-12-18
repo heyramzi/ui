@@ -170,8 +170,10 @@
 					aria-label="Close"
 					data-tip="Close (Esc)"
 					data-tip-end
-					onclick={() => dialog?.close()}><Icon name="x" /></button
+					onclick={() => dialog?.close()}
 				>
+					<Icon name="x" />
+				</button>
 			</header>
 
 			<div class="body">
@@ -193,18 +195,20 @@
 											aria-label="Older version"
 											disabled={!older}
 											onclick={() => older && pick(slot.side, older.n)}
-											><Icon name="chevron" small /></button
 										>
-										<span class="current num" aria-live="polite"
-											>v{slot.v.n}<span class="date">, {versionDate(slot.v.at)}</span></span
-										>
+											<Icon name="chevron" small />
+										</button>
+										<span class="current num" aria-live="polite">
+											v{slot.v.n}<span class="date">, {versionDate(slot.v.at)}</span>
+										</span>
 										<button
 											class="btn icon"
 											aria-label="Newer version"
 											disabled={!newer}
 											onclick={() => newer && pick(slot.side, newer.n)}
-											><Icon name="chevron" small /></button
 										>
+											<Icon name="chevron" small />
+										</button>
 									</div>
 									<button
 										class="btn icon"
@@ -212,8 +216,10 @@
 										aria-pressed={sound === slot.side}
 										data-tip={sound === slot.side ? "You hear this one" : "Hear this one"}
 										data-tip-end={slot.side === "b" || undefined}
-										onclick={() => (sound = slot.side)}><Icon name="sound" small /></button
+										onclick={() => (sound = slot.side)}
 									>
+										<Icon name="sound" small />
+									</button>
 								</div>
 								<div class="fit">
 									<div class="frame" class:heard={sound === slot.side}>
@@ -250,8 +256,10 @@
 							class="play"
 							aria-label={playing ? "Pause both" : "Play both"}
 							data-tip={playing ? "Pause both (Space)" : "Play both (Space)"}
-							onclick={toggle}><Icon name={playing ? "pause" : "play"} /></button
+							onclick={toggle}
 						>
+							<Icon name={playing ? "pause" : "play"} />
+						</button>
 						<input
 							class="scrub"
 							type="range"
@@ -263,9 +271,9 @@
 							aria-valuetext="{clock(time)} of {clock(duration)}"
 							oninput={(event) => seek(Number(event.currentTarget.value))}
 						/>
-						<span class="clock num"
-							>{clockTenths(time)}<span class="of">{" / "}{clock(duration)}</span></span
-						>
+						<span class="clock num">
+							{clockTenths(time)}<span class="of">{" / "}{clock(duration)}</span>
+						</span>
 					</div>
 				</section>
 
@@ -283,8 +291,10 @@
 									onclick={() => {
 										asking = v.n;
 										problem = null;
-									}}>Restore</button
+									}}
 								>
+									Restore
+								</button>
 							{/if}
 
 							{#if v.changes.length}
@@ -305,8 +315,9 @@
 											class="btn primary"
 											disabled={working === v.n}
 											onclick={() => void restore(v.n)}
-											>{working === v.n ? "Restoring" : `Restore v${v.n}`}</button
 										>
+											{working === v.n ? "Restoring" : `Restore v${v.n}`}
+										</button>
 									</div>
 								</div>
 							{:else if problem?.n === v.n}
@@ -315,10 +326,10 @@
 								</p>
 							{:else if restored === v.n}
 								<p class="note tone-ok" role="status">
-									<Icon name="check" small /><span
-										>v{v.n} is the final again. The edit isn't rewound, so the next final renders your
-										latest edit.</span
-									>
+									<Icon name="check" small /><span>
+										v{v.n} is the final again. The edit isn't rewound, so the next final renders your
+										latest edit.
+									</span>
 								</p>
 							{/if}
 						</li>

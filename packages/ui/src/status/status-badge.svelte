@@ -75,7 +75,7 @@
 	{...restProps}
 >
 	<!-- One line: a break before the busy note would read as a space before its comma. -->
-	{#if children}{@render children()}{:else}{resolvedLabel}{/if}{#if busy}<span class="sr-only"
-			>, {busyLabel}</span
-		>{/if}
+	{#if children}{@render children()}{:else}{resolvedLabel}{/if}{#if busy}<span class="sr-only">
+			, {busyLabel}
+		</span>{/if}
 </StatusPill>

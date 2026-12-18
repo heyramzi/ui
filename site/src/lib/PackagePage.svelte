@@ -10,9 +10,9 @@
 	}: { title: string; from: string; blurb: string; children: Snippet } = $props();
 </script>
 
-<svelte:head
-	><title>{title} | heyramzi/ui</title><meta name="description" content={blurb} /></svelte:head
->
+<svelte:head>
+	<title>{title} | heyramzi/ui</title><meta name="description" content={blurb} />
+</svelte:head>
 
 <div class="py-12">
 	<p class="text-sm text-muted-foreground print:hidden">

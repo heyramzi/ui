@@ -154,9 +154,9 @@
 							<FileText size={14} aria-hidden="true" />
 							<span class="truncate">Reporting</span>
 						</Breadcrumb.Item>
-						<Breadcrumb.Separator class="px-0.5 text-muted-foreground/60 @max-xl/doc:hidden"
-							>›</Breadcrumb.Separator
-						>
+						<Breadcrumb.Separator class="px-0.5 text-muted-foreground/60 @max-xl/doc:hidden">
+							›
+						</Breadcrumb.Separator>
 						<Breadcrumb.Item class="min-w-0">
 							<Breadcrumb.Page class="flex min-w-0 items-center gap-1.5 font-medium">
 								<FileText size={14} class="shrink-0 text-muted-foreground" aria-hidden="true" />

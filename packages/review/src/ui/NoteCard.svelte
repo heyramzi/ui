@@ -97,13 +97,15 @@
 >
 	<header>
 		<TargetChip target={note.target} />
-		{#if note.check}<span class="tag">Automatic check</span>{:else if captionCheck}<span class="tag"
-				>Caption</span
-			>{:else if agentTag}<span class="tag">From your agent</span>{/if}
+		{#if note.check}<span class="tag">Automatic check</span>{:else if captionCheck}<span
+				class="tag"
+			>
+				Caption
+			</span>{:else if agentTag}<span class="tag">From your agent</span>{/if}
 		{#if note.orphaned}<span class="cut" data-tip="That moment was cut.">Line cut</span>{/if}
-		{#if showStatus}<span class="status s-{note.status}"
-				><i></i><Swap value={pending ? "Sending" : STATUS[note.status]} /></span
-			>{/if}
+		{#if showStatus}<span class="status s-{note.status}">
+				<i></i><Swap value={pending ? "Sending" : STATUS[note.status]} />
+			</span>{/if}
 	</header>
 
 	{#if active && beat}
@@ -211,8 +213,10 @@
 					<button
 						class="btn icon send"
 						aria-label={captionCheck ? "Save caption correction" : "Send reply"}
-						disabled={!reply.trim()}><Icon name="send" small /></button
+						disabled={!reply.trim()}
 					>
+						<Icon name="send" small />
+					</button>
 				</form>
 			{/if}
 		</footer>

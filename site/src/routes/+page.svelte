@@ -9,12 +9,12 @@
 	const total = sectionIndex.reduce((n, s) => n + s.count, 0);
 </script>
 
-<svelte:head
-	><title>heyramzi/ui</title><meta
+<svelte:head>
+	<title>heyramzi/ui</title><meta
 		name="description"
 		content="Svelte 5 components for our product teams: UI primitives, charts, effects, tasks, agents and slides."
-	/></svelte:head
->
+	/>
+</svelte:head>
 
 <div class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
 	<!-- The pitch on the left, the kit running on the right: the first screen shows parts
@@ -32,18 +32,18 @@
 			<div
 				class="mt-8 flex h-11 w-full max-w-sm items-center justify-between gap-3 rounded-(--radius-lg) bg-card pl-4 pr-1.5 font-mono text-[13px] shadow-(--elev-card)"
 			>
-				<span class="flex min-w-0 gap-2 truncate"
-					><span class="select-none text-muted-foreground" aria-hidden="true">$</span
-					>{install}</span
-				>
+				<span class="flex min-w-0 gap-2 truncate">
+					<span class="select-none text-muted-foreground" aria-hidden="true">$</span>{install}
+				</span>
 				<CopyButton value={install} label="Copy install command" />
 			</div>
 			<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
 				<a
 					href="/docs"
 					class="t-press inline-flex h-10 items-center rounded-(--radius-lg) bg-foreground px-4 text-sm font-medium text-background transition-opacity duration-(--duration-quick) hover:opacity-85"
-					>Read the docs</a
 				>
+					Read the docs
+				</a>
 				<a
 					href="/components"
 					class="group inline-flex min-h-10 items-center gap-1 text-sm font-medium text-muted-foreground transition-colors duration-(--duration-quick) hover:text-foreground"
@@ -93,8 +93,9 @@
 						<span class="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
 							<span
 								class="shrink-0 text-lg font-semibold tracking-tight transition-colors duration-(--duration-quick) group-hover:text-foreground/70 sm:w-48"
-								>{section.title}</span
 							>
+								{section.title}
+							</span>
 							<span class="text-sm text-muted-foreground">{section.categories}</span>
 						</span>
 						<span

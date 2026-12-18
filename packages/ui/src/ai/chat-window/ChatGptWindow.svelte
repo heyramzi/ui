@@ -81,9 +81,9 @@
 			<span class="lights"><i></i><i></i><i></i></span>
 		{/if}
 		<span class="ib"><ChatGlyph src={I.sidebar} /></span>
-		<span class="model"
-			>{model}<span class="dim"><ChatGlyph src={I.chevron} size={16} /></span></span
-		>
+		<span class="model">
+			{model}<span class="dim"><ChatGlyph src={I.chevron} size={16} /></span>
+		</span>
 		<span class="share wide"><ChatGlyph src={I.share} />{text.share}</span>
 		<span class="ib end"><ChatGlyph src={I.more} /></span>
 	</div>
@@ -134,9 +134,9 @@
 							{#if message.label}
 								<span class="tool-label">{message.label}</span>
 							{/if}
-							<span class="tool-chev" aria-hidden="true"
-								><ChatGlyph src={I.chevron} size={16} /></span
-							>
+							<span class="tool-chev" aria-hidden="true">
+								<ChatGlyph src={I.chevron} size={16} />
+							</span>
 						</p>
 					{/if}
 				</li>

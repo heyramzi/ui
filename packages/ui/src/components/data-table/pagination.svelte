@@ -37,9 +37,9 @@
 
 {#if pages > 1}
 	<div class="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
-		<span class="tabular-nums"
-			>{start.toLocaleString()}-{end.toLocaleString()} of {total.toLocaleString()}</span
-		>
+		<span class="tabular-nums">
+			{start.toLocaleString()}-{end.toLocaleString()} of {total.toLocaleString()}
+		</span>
 		<div class="flex items-center gap-1">
 			{#if buildHref}
 				{#if hasPrev}
