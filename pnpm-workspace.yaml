@@ -12,6 +12,9 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
+# WHY: TypeScript 7.1.2 (and its svelte2tsx 0.7.67) were under a day old on 18 Dec 2026 and
+# Ramzi asked to skip the 24h wait (TSK-4762). Pinned to those versions, so later releases
+# still wait.
 minimumReleaseAgeExclude:
   - '@heyramzi/*'
   - '@typescript/typescript-aix-ppc64@7.1.2'
@@ -35,6 +38,7 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-sunos-x64@7.1.2'
   - '@typescript/typescript-win32-arm64@7.1.2'
   - '@typescript/typescript-win32-x64@7.1.2'
+  - 'typescript@7.1.2'
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vite-plus: 1.11.0
