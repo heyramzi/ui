@@ -17,7 +17,7 @@ function render(props: Record<string, unknown>) {
 describe("ThemeProvider", () => {
   beforeEach(() => {
     localStorage.clear();
-    // WHY: jsdom has no matchMedia, and the watcher asks it for the system mode on mount.
+    // WHY: the watcher asks matchMedia for the system mode on mount, so it's pinned to light here.
     Object.defineProperty(window, "matchMedia", {
       configurable: true,
       value: (query: string) => ({

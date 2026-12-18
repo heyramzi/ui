@@ -37,7 +37,9 @@ globalThis.IntersectionObserver ??= class {
   }
 } as unknown as typeof IntersectionObserver;
 
-globalThis.matchMedia ??= ((query: string) => ({
+// WHY assigned, not ??=: jsdom 31.3 ships a matchMedia that measures a 1024px window, so
+// `(min-width: ...)` queries match and demos render their desktop branch. Every query reports false.
+globalThis.matchMedia = ((query: string) => ({
   matches: false,
   media: query,
   onchange: null,
