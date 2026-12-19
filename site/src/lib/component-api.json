@@ -951,6 +951,11 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
         }
       ],
       "bases": [
@@ -4792,6 +4797,10 @@
       "file": "packages/ui/src/shadcn/context-menu/context-menu-sub-content.svelte",
       "props": [
         {
+          "name": "portalProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof ContextMenuPortal>>"
+        },
+        {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
@@ -5311,6 +5320,11 @@
           "name": "labelLead",
           "type": "Snippet",
           "description": "A mark the icon set lacks (a platform logo), drawn ahead of the label at the same size."
+        },
+        {
+          "name": "heading",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "description": "Makes the label a heading at this level, for a panel that opens a page section."
         },
         {
           "name": "sublabel",
@@ -6865,10 +6879,19 @@
       "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-sub-content.svelte",
       "props": [
         {
+          "name": "portalProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof DropdownMenuPortal>>"
+        },
+        {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         },
         {
           "name": "class",
@@ -9887,6 +9910,11 @@
           "name": "labelLead",
           "type": "Snippet",
           "description": "A mark the icon set lacks (a platform logo), drawn ahead of the label at the same size."
+        },
+        {
+          "name": "heading",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "description": "Makes the label a heading at this level, for a panel that opens a page section."
         },
         {
           "name": "sublabel",
@@ -16541,7 +16569,13 @@
           "name": "searchLabel",
           "type": "string",
           "default": "\"Search\"",
-          "description": "The label of the narrow search button. Translate at the call site."
+          "description": "The search box's name, and the folded search button's. Translate at the call site."
+        },
+        {
+          "name": "closeSearchLabel",
+          "type": "string",
+          "default": "\"Close search\"",
+          "description": "The close button's name once the folded search is open."
         },
         {
           "name": "tabs",
