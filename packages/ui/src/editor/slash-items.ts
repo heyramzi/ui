@@ -1,4 +1,6 @@
 import type { Editor } from "@tiptap/core";
+// The preset type also loads the extensions, whose commands extend `editor.chain()`.
+import type { EditorPreset } from "#src/editor/extensions.js";
 import {
   TextB,
   TextHOne,
@@ -24,7 +26,7 @@ export type SlashItem = {
 };
 
 export type SlashOptions = {
-  preset: "full" | "notes";
+  preset: EditorPreset;
   insertImage: () => void;
   insertYoutube: () => void;
 };

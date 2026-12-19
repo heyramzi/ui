@@ -3,6 +3,8 @@
 	// IMPORTS
 	// =========================
 	import type { Editor } from "@tiptap/core";
+	// The preset type also loads the extensions, whose commands extend `editor.chain()`.
+	import type { EditorPreset } from "#src/editor/extensions.js";
 	import { Toolbar } from "bits-ui";
 	import { Button } from "#src/shadcn/button/index.js";
 	import { Input } from "#src/shadcn/input/index.js";
@@ -28,7 +30,7 @@
 		editor: Editor | null;
 		/** Bumped by the parent on every transaction, so active states re-read. */
 		tick: number;
-		preset: "full" | "notes";
+		preset: EditorPreset;
 		onInsertYoutube: () => void;
 	}
 

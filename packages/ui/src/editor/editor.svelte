@@ -7,7 +7,7 @@
 	import { untrack } from "svelte";
 	import "#src/editor/content.css";
 	import "#src/editor/doc-page.css";
-	import { buildExtensions } from "#src/editor/extensions.js";
+	import { buildExtensions, type EditorPreset } from "#src/editor/extensions.js";
 	import { buildSlashItems, type SlashItem } from "#src/editor/slash-items.js";
 	import { SLASH_WINDOW, slashQueryAt } from "#src/editor/slash-query.js";
 	import { parseYoutubeUrl } from "#src/editor/youtube-url.js";
@@ -25,7 +25,7 @@
 		onContentChange?: (json: Record<string, unknown>) => void;
 		placeholder?: string;
 		minHeight?: string;
-		preset?: "full" | "notes";
+		preset?: EditorPreset;
 		blockIds?: boolean;
 		/**
 		 * `box` is the framed editor with a toolbar. `page` is a document: no frame, no toolbar,

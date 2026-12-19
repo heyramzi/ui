@@ -141,8 +141,11 @@ function dragHandle() {
   });
 }
 
+/** `full` is the CMS editor, `notes` the lighter one. */
+export type EditorPreset = "full" | "notes";
+
 export type ExtensionOptions = {
-  preset: "full" | "notes";
+  preset: EditorPreset;
   placeholder: string;
   blockIds: boolean;
   /** A document page: heading anchors with a hover "Copy link", and the label for it. */
