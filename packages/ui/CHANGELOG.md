@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.13.4](https://github.com/heyramzi/ui/compare/ui-v3.13.3...ui-v3.13.4) (2026-12-19)
+
+### Bug Fixes
+
+* fix(ui): editor toolbar and slash items load the extension command types (TSK-4856)
+* fix(ui): dropdown submenu renders in a portal, so a scrolling menu no longer clips it (TSK-4856)
+* fix(ui): test setup replaces jsdom 31.3's real matchMedia (TSK-4762)
+* fix(deps): TypeScript 7 checks Svelte through the content mapper (TSK-4762)
+
+
 ## [3.13.3](https://github.com/heyramzi/ui/compare/ui-v3.13.2...ui-v3.13.3) (2026-11-27)
 
 ### Bug Fixes
