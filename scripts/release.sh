@@ -266,28 +266,8 @@ pack_rewritten() {
   return "$status"
 }
 
-# npmjs gets the same tarball from this Mac, with the npm token `heyramzi-publish` in ~/.npmrc
-# (write on @heyramzi, bypasses 2FA, expires 7 Jan 2027). Until 10 Nov 2026 a hosted workflow
-# published it with npm trusted publishing, but GitHub refuses hosted jobs on this account and npm
-# trusts no self-hosted runner. A version already on npmjs is skipped, so a rerun is safe.
-# NPMJS_DRY_RUN=1 makes it a dry run. </dev/null: npm in a `while read` loop eats its stdin.
-publish_npmjs() {
-  local tgz=$1 id npmjs=https://registry.npmjs.org/
-  id=$(tar -xOzf "$tgz" package/package.json | node -p 'const j = JSON.parse(require("fs").readFileSync(0, "utf8")); j.name + "@" + j.version')
-  # The scope flag too: without it the repo's .npmrc sends the lookup to GitHub Packages, which
-  # just got this version, so 3.3.0 and 3.3.1 read "already on npmjs" and were never sent there.
-  if [ -z "${NPMJS_DRY_RUN:-}" ] && npm view "$id" version --registry="$npmjs" "--@heyramzi:registry=$npmjs" </dev/null >/dev/null 2>&1; then
-    echo "$id already on npmjs"
-    return
-  fi
-  (cd "$(dirname "$tgz")" && npm publish "$tgz" ${NPMJS_DRY_RUN:+--dry-run} --access public \
-    --registry="$npmjs" "--@heyramzi:registry=$npmjs" </dev/null) || {
-    echo "release: npmjs refused $id. Check \`npm whoami --registry=$npmjs\` and the token's expiry (\`npm token list\`), then rerun: npm publish <tarball from the $id GitHub release> --access public --registry=$npmjs" >&2
-    return 1
-  }
-}
-
-# The build can't run in CI because it calls vibe-kit's build-dist.mjs, and vibe-kit is private.
+# The build can't run in CI because it calls upsys/kit's build-dist.mjs, and upsys is private.
+# Publishing the release fires publish-npmjs.yml, which sends its tarball to npmjs over OIDC.
 printf '%s' "$plan" | while read -r component dir version next bump first_release; do
   tag="$component-v$next"
   out=$(mktemp -d)
@@ -302,7 +282,6 @@ printf '%s' "$plan" | while read -r component dir version next bump first_releas
     gh release delete "$tag" --repo heyramzi/ui --yes 2>/dev/null || true
     sleep $((try * 20))
   done
-  publish_npmjs "$(ls "$out"/*.tgz)"
   rm -rf "${out:?}"
 done
 
@@ -310,4 +289,4 @@ rm -rf "$NOTES_DIR"
 # The site's nav shows the ui version, so every release ships it too.
 (cd site && pnpm run deploy)
 
-echo "release: done."
+echo "release: done. npmjs gets each tarball from publish-npmjs.yml: gh run list -R heyramzi/ui -w publish-npmjs.yml"

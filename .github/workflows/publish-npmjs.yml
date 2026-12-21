@@ -1,0 +1,77 @@
+name: Publish to npmjs
+
+# ui, marketing and review are open source on npmjs, so a client app installs them with no token.
+# scripts/release.sh packs each package on the Mac, publishes it to GitHub Packages and attaches
+# the tarball to the GitHub release. This publishes that same tarball to npmjs.
+#
+# WHY a GitHub-hosted runner: npm trusted publishing (OIDC) trusts only GitHub-hosted runners, and
+# this repo is public, so its hosted minutes are free. Each package trusts heyramzi/ui and this
+# file name on npmjs, so no npm token exists to leak or expire, and npm adds provenance.
+#
+# WHY the tarball and not a build here: the build calls upsys/kit's build-dist.mjs, and upsys is
+# private. Both registries get the same bytes this way.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, like ui-v3.13.4
+        required: true
+      dry_run:
+        description: npm publish --dry-run only, publish nothing.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npmjs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # No registry-url: setup-node would write an npmrc that expects NODE_AUTH_TOKEN, and OIDC
+      # needs none.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Check npm version
+        run: |
+          if [ "$(printf '%s\n' 11.5.1 "$(npm -v)" | sort -V | head -1)" != 11.5.1 ]; then
+            npm install -g npm@11
+          fi
+          npm -v
+
+      # A version already on npmjs is skipped, so a rerun does nothing. A dry run still packs and
+      # checks the tarball for a version that's already up.
+      - name: Publish the release tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          NPMJS=https://registry.npmjs.org/
+          dry=()
+          [ -n "$DRY_RUN" ] && dry=(--dry-run)
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz' --dir out
+          for tgz in out/*.tgz; do
+            id=$(tar -xOzf "$tgz" package/package.json | node -p 'const j = JSON.parse(require("fs").readFileSync(0, "utf8")); j.name + "@" + j.version')
+            if [ -z "$DRY_RUN" ] && npm view "$id" version --registry="$NPMJS" >/dev/null 2>&1; then
+              echo "$id already on npmjs"
+              continue
+            fi
+            # ENEEDAUTH or E404 here means npmjs has no valid trusted publisher for this package.
+            if ! npm publish "./$tgz" "${dry[@]}" --access public --provenance --registry="$NPMJS"; then
+              echo "::error::$id: npmjs refused the OIDC publish. From a 2FA npm login run: npm trust github ${id%@*} --repo heyramzi/ui --file publish-npmjs.yml --allow-publish, then rerun this run."
+              exit 1
+            fi
+            echo "${DRY_RUN:+dry run: }published $id to npmjs"
+          done
