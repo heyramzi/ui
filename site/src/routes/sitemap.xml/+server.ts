@@ -3,8 +3,16 @@ import { cards, sections } from "#lib/nav.js";
 
 export const prerender = true;
 
-// Keys only: every page route, read off the folder tree so a new page joins the sitemap unasked.
-const pages = Object.keys(import.meta.glob("/src/routes/**/+page.svelte"));
+// Every page route, read off the folder tree so a new page joins the sitemap unasked.
+const sources = import.meta.glob<string>("/src/routes/**/+page.svelte", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+// WHY: a page that tells robots noindex has no place in the sitemap. /layer-check (a dev check)
+// sat in it, and Search Console mailed "pages in a sitemap excluded by noindex" (TSK-4921).
+const noindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
+const pages = Object.keys(sources).filter((file) => !noindex.test(sources[file]));
 // Whole modules, since most never export `prerender` and a named glob import fails the build.
 const pageModules = import.meta.glob<{ prerender?: boolean }>("/src/routes/**/+page.ts", {
   eager: true,
