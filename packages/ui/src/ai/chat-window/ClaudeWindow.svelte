@@ -40,7 +40,7 @@
 	let {
 		title,
 		messages,
-		model = "Opus 5.5",
+		model = "Opus 5.6",
 		placeholder = "Reply to Claude…",
 		theme = "auto",
 		reveal = false,
