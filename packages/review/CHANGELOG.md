@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/heyramzi/ui/compare/review-v1.2.0...review-v1.2.1) (2026-12-21)
+
+### Bug Fixes
+
+* fix(deps): TypeScript 7 checks Svelte through the content mapper (TSK-4762)
+
+
 ## [1.2.0](https://github.com/heyramzi/ui/compare/review-v1.1.5...review-v1.2.0) (2026-12-09)
 
 ### Features

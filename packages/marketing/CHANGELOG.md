@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.20.4](https://github.com/heyramzi/ui/compare/marketing-v1.20.3...marketing-v1.20.4) (2026-12-21)
+
+### Bug Fixes
+
+* fix(marketing): a second stale chunk in a page already reloading isn't reported (TSK-4520)
+
+
 ## [1.20.3](https://github.com/heyramzi/ui/compare/marketing-v1.20.2...marketing-v1.20.3) (2026-11-15)
 
 ### Bug Fixes
