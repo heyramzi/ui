@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/heyramzi/ui/compare/review-v1.2.1...review-v1.2.2) (2026-12-21)
+
+### Bug Fixes
+
+* fix(review): the publish build types .svelte imports again (TSK-4006)
+
+
 ## [1.2.1](https://github.com/heyramzi/ui/compare/review-v1.2.0...review-v1.2.1) (2026-12-21)
 
 ### Bug Fixes
