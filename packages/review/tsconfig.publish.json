@@ -13,6 +13,7 @@
     "src/core/types.ts",
     "src/diagrams/figure.ts",
     "src/diagrams/placeholder.ts",
-    "src/env.d.ts"
+    "src/env.d.ts",
+    "src/svelte-publish.d.ts"
   ]
 }
