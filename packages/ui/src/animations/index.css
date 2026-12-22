@@ -5,6 +5,7 @@
    README.md. */
 
 @import "./modal.css";
+@import "./drawer.css";
 @import "./dropdown.css";
 @import "./text-swap.css";
 @import "./resize.css";

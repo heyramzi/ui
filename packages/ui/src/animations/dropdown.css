@@ -79,6 +79,18 @@
       opacity var(--dropdown-close-dur) var(--dropdown-ease);
   }
 
+  /* bits-ui mounts a surface already open, so these 2 need a start value. Menus and selects get none:
+     people open them all day, so they open at once and animate only as they close (TSK-4974). */
+  @starting-style {
+    .t-dropdown:is(
+        [data-slot="popover-content"],
+        [data-slot="hover-card-content"]
+      )[data-state="open"] {
+      transform: scale(var(--dropdown-pre-scale));
+      opacity: 0;
+    }
+  }
+
   /* WHY the floating var first: bits-ui knows the trigger's point after a flip or shift,
      so a nudged menu still grows from its trigger. Corners are the fallback off bits-ui. */
   .t-dropdown[data-side="bottom"][data-align="start"] {

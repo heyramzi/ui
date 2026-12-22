@@ -280,7 +280,7 @@
 			data-dragging={dragging || undefined}
 			class={cn(
 				"group/zone flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-muted/40 px-6 py-7 text-center",
-				"transition-[border-color,background-color,box-shadow] duration-quick ease-smooth-out motion-reduce:transition-none",
+				"transition-[border-color,background-color] duration-quick ease-smooth-out motion-reduce:transition-none",
 				"hover:border-foreground/30 hover:bg-muted/70",
 				"peer-focus-visible:border-ring peer-focus-visible:shadow-[var(--ring-focus)]",
 				"data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary/6",

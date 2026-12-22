@@ -108,13 +108,12 @@
      one place; the `t-` prefix matches the transitions-dev snippets. */
 
   /* A key-like control travels down a pixel under the finger, because a colour change alone
-     reads as a hover, not a press. */
+     reads as a hover, not a press. No box-shadow: the focus ring is one, and it never fades. */
   .t-press {
     transition:
       background-color var(--duration-quick) var(--ease-smooth-out),
       border-color var(--duration-quick) var(--ease-smooth-out),
       color var(--duration-quick) var(--ease-smooth-out),
-      box-shadow var(--duration-quick) var(--ease-smooth-out),
       transform var(--duration-micro) var(--ease-smooth-out);
   }
 
@@ -128,6 +127,10 @@
     transition:
       box-shadow var(--duration-fast) var(--ease-smooth-out),
       transform var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .t-lift:focus-visible {
+    transition: none;
   }
 
   /* Only where a pointer hovers: on a phone a tap would leave the card lifted. */

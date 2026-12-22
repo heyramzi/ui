@@ -1,0 +1,64 @@
+@layer theme, base, components, utilities;
+
+/* Drawer open/close on transitions. vaul-svelte ships keyframes, which start from their first
+   frame, so a drawer closed mid-open jumped to fully open before it left (TSK-4974). */
+
+/* WHY !important: vaul's rules are unlayered, and a drag leaves an inline transform behind. A
+   drawer with snap points already moves on transitions, so it keeps vaul's own rules. */
+@layer components {
+  :root {
+    --drawer-dur: 500ms;
+    --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  [data-slot="drawer-overlay"][data-vaul-snap-points="false"] {
+    animation: none !important;
+    transition: opacity var(--drawer-dur) var(--drawer-ease);
+  }
+
+  [data-slot="drawer-overlay"][data-vaul-snap-points="false"][data-state="closed"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity var(--drawer-dur) var(--drawer-ease) !important;
+  }
+
+  [data-slot="drawer-content"][data-vaul-snap-points="false"] {
+    --drawer-away: translate3d(0, 100%, 0);
+    animation: none !important;
+  }
+
+  [data-slot="drawer-content"][data-vaul-drawer-direction="top"] {
+    --drawer-away: translate3d(0, -100%, 0);
+  }
+
+  [data-slot="drawer-content"][data-vaul-drawer-direction="left"] {
+    --drawer-away: translate3d(-100%, 0, 0);
+  }
+
+  [data-slot="drawer-content"][data-vaul-drawer-direction="right"] {
+    --drawer-away: translate3d(100%, 0, 0);
+  }
+
+  [data-slot="drawer-content"][data-vaul-snap-points="false"][data-state="closed"] {
+    transform: var(--drawer-away) !important;
+    transition: transform var(--drawer-dur) var(--drawer-ease) !important;
+  }
+
+  /* A drawer that is open on first render has data-vaul-animate="false" and just appears. */
+  @starting-style {
+    [data-slot="drawer-overlay"][data-vaul-snap-points="false"][data-vaul-animate="true"] {
+      opacity: 0 !important;
+    }
+
+    [data-slot="drawer-content"][data-vaul-snap-points="false"][data-vaul-animate="true"] {
+      transform: var(--drawer-away);
+    }
+  }
+
+  /* Reduced motion keeps the overlay's fade and drops the slide. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="drawer-content"][data-vaul-snap-points="false"] {
+      transition: none !important;
+    }
+  }
+}

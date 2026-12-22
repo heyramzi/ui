@@ -78,6 +78,18 @@
     transition: opacity var(--modal-close-dur) var(--modal-ease);
   }
 
+  /* bits-ui mounts a dialog already open, so without a start value it skipped its opening (TSK-4974). */
+  @starting-style {
+    .t-modal[data-state="open"] {
+      transform: scale(var(--modal-scale));
+      opacity: 0;
+    }
+
+    .t-modal-backdrop[data-state="open"] {
+      opacity: 0;
+    }
+  }
+
   /* Reduced motion keeps the fade and drops the scale (DESIGN.md rule 13). The
      backdrop only ever fades, so it keeps its transition. */
   @media (prefers-reduced-motion: reduce) {

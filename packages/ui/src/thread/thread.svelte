@@ -177,9 +177,7 @@
 	set: (next: string) => void,
 	isReply: boolean,
 )}
-	<div
-		class="rounded-lg border border-input transition-shadow focus-within:ring-3 focus-within:ring-ring/50"
-	>
+	<div class="rounded-lg border border-input focus-within:ring-3 focus-within:ring-ring/50">
 		<!-- svelte-ignore a11y_autofocus -->
 		<textarea
 			{value}

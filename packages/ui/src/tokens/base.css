@@ -67,6 +67,11 @@
     [data-slot="dialog-content"]:not([data-command-dialog]).t-modal[data-state="open"] {
       transform: translateY(0);
     }
+    @starting-style {
+      [data-slot="dialog-content"]:not([data-command-dialog]).t-modal[data-state="open"] {
+        transform: translateY(100%);
+      }
+    }
     [data-slot="dialog-content"]:not([data-command-dialog]).t-modal[data-state="closed"] {
       transform: translateY(100%);
       transition:

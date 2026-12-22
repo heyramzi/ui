@@ -19,7 +19,7 @@
 <Card
 	{...rest}
 	class={cn(
-		"gap-2.5 px-3 py-2.5 transition-shadow duration-quick ease-smooth-out hover:shadow-card-hover",
+		"gap-2.5 px-3 py-2.5 transition-shadow duration-quick ease-smooth-out hover:shadow-card-hover focus-visible:transition-none",
 		className,
 	)}
 >

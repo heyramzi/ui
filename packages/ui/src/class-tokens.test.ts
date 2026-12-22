@@ -9,11 +9,11 @@ import { describe, expect, it } from "vite-plus/test";
 
 const src = dirname(fileURLToPath(import.meta.url));
 
-function svelteFiles(dir: string): string[] {
+function sourceFiles(dir: string, ends = /\.svelte$/): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) return svelteFiles(path);
-    return entry.name.endsWith(".svelte") ? [path] : [];
+    if (entry.isDirectory()) return sourceFiles(path, ends);
+    return ends.test(entry.name) ? [path] : [];
   });
 }
 
@@ -22,7 +22,7 @@ const GLUED = /[a-z0-9](?:data|aria)-\[/g;
 
 describe("class strings", () => {
   it("never glue a variant onto the class before it", () => {
-    const found = svelteFiles(src).flatMap((file) => {
+    const found = sourceFiles(src).flatMap((file) => {
       const source = readFileSync(file, "utf8");
       return [...source.matchAll(GLUED)].map((match) => {
         const line = source.slice(0, match.index).split("\n").length;
@@ -30,5 +30,25 @@ describe("class strings", () => {
       });
     });
     expect(found).toEqual([]);
+  });
+
+  // Keyframes restart from their first frame, so a popup closed mid-open jumped open first (TSK-4974).
+  it("never open or close a surface on keyframes", () => {
+    const found = sourceFiles(join(src, "shadcn")).filter((file) =>
+      /(?:open|closed)\]?:animate-(?:in|out)/.test(readFileSync(file, "utf8")),
+    );
+    expect(found.map((file) => relative(src, file))).toEqual([]);
+  });
+
+  it("never fade a focus ring in", () => {
+    const strings = sourceFiles(src, /(?<!\.test)\.(?:svelte|ts)$/).flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(/"[^"]*"/g)].map((m) => [relative(src, file), m[0]]),
+    );
+    const found = strings.filter(
+      ([, text]) =>
+        /focus(?:-visible|-within)?:(?:shadow|ring)-/.test(text) &&
+        /(?<![\w-])transition(?:-all|-shadow|-\[[^\]]*box-shadow[^\]]*\])?(?=[\s"])/.test(text),
+    );
+    expect(found.map(([file]) => file)).toEqual([]);
   });
 });

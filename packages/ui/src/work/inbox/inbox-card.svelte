@@ -192,7 +192,7 @@
 	onfocusin={onSelect}
 	onpointerdown={onSelect}
 	class={cn(
-		"flex flex-col gap-3 p-3 outline-none transition-[background-color,box-shadow] duration-quick ease-smooth-out motion-reduce:transition-none",
+		"flex flex-col gap-3 p-3 outline-none transition-[background-color] duration-quick ease-smooth-out motion-reduce:transition-none",
 		"focus-visible:shadow-(--ring-focus)",
 		open ? workLooks.panel : cn(workLooks.card, "bg-muted/30"),
 		selected && open && "ring-ring ring-1",
