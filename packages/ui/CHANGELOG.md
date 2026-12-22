@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.14.0](https://github.com/heyramzi/ui/compare/ui-v3.13.4...ui-v3.14.0) (2026-12-22)
+
+### Features
+
+* feat(ui): ClaudeWindow shows Opus 5.6 by default (TSK-4953)
+
+### Bug Fixes
+
+* fix(ui): focus rings show at once, and popups turn around mid-way (TSK-4974)
+
+
 ## [3.13.4](https://github.com/heyramzi/ui/compare/ui-v3.13.3...ui-v3.13.4) (2026-12-19)
 
 ### Bug Fixes
