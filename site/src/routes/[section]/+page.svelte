@@ -6,18 +6,19 @@
 	let { data } = $props();
 	const section = $derived(data.section);
 	const count = $derived(section.categories.reduce((n, c) => n + c.items.length, 0));
+	// Shown on the page too: a bare grid of demos read as a soft 404 to Google (TSK-4960).
+	const lede = $derived(
+		`${section.title} in heyramzi/ui holds ${count} Svelte 5 parts. Each one has a live demo, its source and its props.`,
+	);
 </script>
 
 <svelte:head>
-	<title>{section.title} | heyramzi/ui</title><meta
-		name="description"
-		content="{section.title} in heyramzi/ui: {count} Svelte 5 parts, each with a live demo, its source and its props."
-	/>
+	<title>{section.title} | heyramzi/ui</title><meta name="description" content={lede} />
 </svelte:head>
 
 <div class="pb-16 pt-10">
 	<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{section.title}</h1>
-	<p class="mt-2 text-sm text-muted-foreground tabular-nums">{count} parts</p>
+	<p class="mt-2 max-w-prose text-sm text-muted-foreground tabular-nums">{lede}</p>
 
 	{#each section.categories as category (category.title)}
 		<section class="mt-12" aria-labelledby={categoryId(category.title)}>
