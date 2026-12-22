@@ -8,7 +8,7 @@
 	const count = $derived(section.categories.reduce((n, c) => n + c.items.length, 0));
 	// Shown on the page too: a bare grid of demos read as a soft 404 to Google (TSK-4960).
 	const lede = $derived(
-		`${section.title} in heyramzi/ui holds ${count} Svelte 5 parts. Each one has a live demo, its source and its props.`,
+		`${section.title} in heyramzi/ui holds ${count} Svelte 5 parts, with a live demo, the source and the props for every one.`,
 	);
 </script>
 
