@@ -46,6 +46,35 @@
       opacity var(--sheet-open-dur) var(--sheet-ease);
   }
 
+  /* WHY !important: bits-ui writes `pointer-events: auto` inline. See animations/leaving.css. */
+  .t-sheet[data-state="closed"] {
+    pointer-events: none !important;
+  }
+
+  /* bits-ui mounts a sheet already open, so without a start value it never slid in (TSK-5090).
+     `:where` keeps these level with the reduced-motion block below, which has to win. */
+  @starting-style {
+    .t-sheet:where([data-state="open"])[data-side] {
+      opacity: 0;
+    }
+
+    .t-sheet:where([data-state="open"])[data-side="right"] {
+      transform: translateX(var(--sheet-translate));
+    }
+
+    .t-sheet:where([data-state="open"])[data-side="left"] {
+      transform: translateX(calc(-1 * var(--sheet-translate)));
+    }
+
+    .t-sheet:where([data-state="open"])[data-side="top"] {
+      transform: translateY(calc(-1 * var(--sheet-translate)));
+    }
+
+    .t-sheet:where([data-state="open"])[data-side="bottom"] {
+      transform: translateY(var(--sheet-translate));
+    }
+  }
+
   /* Reduced motion keeps the fade and drops the slide (DESIGN.md rule 13). */
   @media (prefers-reduced-motion: reduce) {
     .t-sheet,

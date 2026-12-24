@@ -79,7 +79,7 @@
       opacity var(--dropdown-close-dur) var(--dropdown-ease);
   }
 
-  /* bits-ui mounts a surface already open, so these 2 need a start value. Menus and selects get none:
+  /* bits-ui mounts a surface already open, so these 3 need a start value. Menus and selects get none:
      people open them all day, so they open at once and animate only as they close (TSK-4974). */
   @starting-style {
     .t-dropdown:is(
@@ -89,6 +89,16 @@
       transform: scale(var(--dropdown-pre-scale));
       opacity: 0;
     }
+
+    .t-dropdown[data-slot="tooltip-content"][data-state="delayed-open"] {
+      transform: scale(var(--dropdown-pre-scale));
+      opacity: 0;
+    }
+  }
+
+  /* A tooltip is a hint, so it arrives on the quick step (DESIGN.md rule 7). */
+  .t-dropdown[data-slot="tooltip-content"] {
+    --dropdown-open-dur: var(--duration-quick);
   }
 
   /* WHY the floating var first: bits-ui knows the trigger's point after a flip or shift,

@@ -1,0 +1,52 @@
+@layer theme, base, components, utilities;
+
+/* A body that folds to any height: accordion, trace and reasoning. It moves on a transition, since
+   the height keyframes it replaces started over from 0 or full height on every click (TSK-5090).
+   Put the class on the bits-ui content and one plain wrapper inside it. Padding, margin and borders
+   go on a box inside that wrapper, or 0fr never closes all the way. */
+
+/* WHY !important: bits-ui measures the content on every toggle with an inline
+   `transition-duration: 0s`, and that swallowed the transition before it could start. */
+
+@layer components {
+  :root {
+    --fold-open-dur: var(--duration-fast);
+    --fold-close-dur: var(--duration-quick);
+    --fold-ease: var(--ease-smooth-out);
+  }
+
+  .t-fold {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--fold-open-dur) var(--fold-ease) !important;
+  }
+
+  .t-fold[hidden]:not([hidden="until-found"]) {
+    display: none;
+  }
+
+  .t-fold[data-state="closed"] {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--fold-close-dur) var(--fold-ease) !important;
+  }
+
+  .t-fold > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* WHY the attribute: bits-ui sets it on a click, not on a fold that is open when the page loads. */
+  @starting-style {
+    .t-fold[data-state="open"][data-starting-style] {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-fold,
+    .t-fold[data-state] {
+      transition: none !important;
+    }
+  }
+}

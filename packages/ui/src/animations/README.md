@@ -24,6 +24,7 @@ The script writes pristine upstream copies to `.upstream/transitions/` and hashe
 | `input-clear-dissolve.css` | `.t-clear`, `.t-clear-mirror`, `.t-clear-glow` | standalone |
 | `input-shake.css` | `.t-input-wrap`, `.t-input`, `.t-error-msg` | (none, form layer moved to upsys) |
 | `learn-more-hover.css` | `.t-learn`, `.t-learn-chevron` | standalone |
+| `leaving.css` | `[data-state="closed"]` on the surfaces above | dialogs, sheets, drawers, popups: a closing one lets clicks through to the page |
 | `like-button.css` | `.t-like`, `.t-like-particles` | standalone |
 | `modal.css` | `.t-modal`, `.t-modal-backdrop` | `shadcn/dialog`, `shadcn/alert-dialog` |
 | `page-side-by-side.css` | `.t-page` | standalone |
@@ -50,7 +51,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
 | `tabs-sliding` | `shadcn/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
 | `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
-| `accordion` | `shadcn/accordion/accordion-content.svelte` — the expand and collapse keyframes. |
+| `accordion` | `shadcn/accordion/accordion-content.svelte` with `shadcn/collapsible/fold.css` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `shadcn/skeleton/skeleton.svelte` — the pulse. |
 | `notification-badge` | `shadcn/badge/badge.svelte` — the badge. |
 | `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |

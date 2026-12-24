@@ -48,12 +48,34 @@ export function revealTheme(
     apply();
   });
 
-  transition.ready.then(() => {
-    document.documentElement.animate(
-      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
-      { duration, easing, pseudoElement: "::view-transition-new(root)" },
-    );
-  });
+  // Pressing anywhere ends the wipe and the page answers, so a second toggle never waits for the first.
+  const press = () => {
+    window.addEventListener("click", passOn, { capture: true, once: true });
+    transition.skipTransition();
+  };
+  window.addEventListener("pointerdown", press, true);
+  const done = () => window.removeEventListener("pointerdown", press, true);
+  transition.finished.then(done, done);
+
+  // A second click skips the wipe that is still running, which rejects its `ready`.
+  transition.ready.then(
+    () => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+        { duration, easing, pseudoElement: "::view-transition-new(root)" },
+      );
+    },
+    () => {},
+  );
+}
+
+// The browser sends a click made during a wipe to <html>, over whatever the pointer was on, so it
+// goes on to the element under it (TSK-5090).
+function passOn(event: MouseEvent): void {
+  if (event.target !== document.documentElement) return;
+  const under = document.elementFromPoint(event.clientX, event.clientY);
+  if (under && under !== document.documentElement)
+    under.dispatchEvent(new MouseEvent("click", event));
 }
 
 function centreOf(element: Element): { x: number; y: number } {

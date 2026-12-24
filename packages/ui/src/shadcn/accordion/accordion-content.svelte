@@ -1,4 +1,5 @@
 <script lang="ts">
+	import "#src/shadcn/collapsible/fold.css";
 	import { Accordion as AccordionPrimitive } from "bits-ui";
 	import { cn, type WithoutChild } from "#src/lib/utils.js";
 
@@ -13,10 +14,12 @@
 <AccordionPrimitive.Content
 	bind:ref
 	data-slot="accordion-content"
-	class="data-open:animate-accordion-down data-closed:animate-accordion-up text-sm overflow-hidden"
+	class="t-fold text-sm"
 	{...restProps}
 >
-	<div class={cn("pt-0 pb-4 [&_p:not(:last-child)]:mb-4", className)}>
-		{@render children?.()}
+	<div>
+		<div class={cn("pt-0 pb-4 [&_p:not(:last-child)]:mb-4", className)}>
+			{@render children?.()}
+		</div>
 	</div>
 </AccordionPrimitive.Content>

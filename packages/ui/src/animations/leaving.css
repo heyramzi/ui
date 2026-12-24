@@ -1,0 +1,31 @@
+@layer theme, base, components, utilities;
+
+/* A surface stops taking clicks the moment it starts to leave, and so does the lock it put on the
+   page. bits-ui writes `pointer-events: auto` inline on the surface and `none` on the body, and
+   holds both until the element is gone, so every click in the 150 to 500ms of a close was lost:
+   a dialog's trigger, clicked as the dialog left, did nothing (TSK-5090). */
+
+/* WHY !important: all of those are inline styles, the popup wrapper's included. */
+@layer components {
+  .t-dropdown[data-state="closed"],
+  .t-modal[data-state="closed"],
+  .t-modal-backdrop[data-state="closed"],
+  [data-slot="drawer-content"][data-state="closed"] {
+    pointer-events: none !important;
+  }
+
+  [data-bits-floating-content-wrapper]:has(> .t-dropdown[data-state="closed"]) {
+    pointer-events: none !important;
+  }
+
+  /* Portals land right under the body, and the child combinators keep this check that shallow.
+     Anything still open keeps its lock, like the dialog under a select that closes. */
+  body:has(
+      > [data-state="closed"],
+      > [data-bits-floating-content-wrapper] > [data-state="closed"]
+    ):not(
+      :has(> [data-state="open"], > [data-bits-floating-content-wrapper] > [data-state="open"])
+    ) {
+    pointer-events: auto !important;
+  }
+}

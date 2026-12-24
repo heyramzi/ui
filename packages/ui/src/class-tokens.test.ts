@@ -34,8 +34,10 @@ describe("class strings", () => {
 
   // Keyframes restart from their first frame, so a popup closed mid-open jumped open first (TSK-4974).
   it("never open or close a surface on keyframes", () => {
-    const found = sourceFiles(join(src, "shadcn")).filter((file) =>
-      /(?:open|closed)\]?:animate-(?:in|out)/.test(readFileSync(file, "utf8")),
+    const found = sourceFiles(src).filter((file) =>
+      /(?:open|closed)\]?:animate-(?:in|out|accordion|collapsible)\b/.test(
+        readFileSync(file, "utf8"),
+      ),
     );
     expect(found.map((file) => relative(src, file))).toEqual([]);
   });

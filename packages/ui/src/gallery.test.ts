@@ -36,6 +36,8 @@ describe("site gallery coverage", () => {
       .join("\n");
     const missing = readdirSync(join(PKG, "src", "animations"))
       .filter((file) => file.endsWith(".css") && file !== "index.css")
+      // `leaving.css` only sets who takes the clicks: nothing in it moves, so there's nothing to stage.
+      .filter((file) => file !== "leaving.css")
       .filter((file) => !section.includes(`animations/${file.replace(".css", "")}`));
     expect(missing).toEqual([]);
   });

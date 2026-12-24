@@ -47,6 +47,9 @@
 	let isHolding = $state(false);
 	let rafId: number | null = $state(null);
 	let startTime: number | null = $state(null);
+	// Where the fill stood when this hold began: above 0 when the last one was still draining.
+	let from = 0;
+	let fill = $state<HTMLElement | null>(null);
 	let armed = $state(false);
 	let armTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -58,6 +61,8 @@
 	function startHold() {
 		// A held key repeats keydown, and restarting the clock on each one stalled the fill at 6%.
 		if (disabled || isHolding) return;
+		// The hold still takes its full duration from here, so quick taps never add up to a confirm.
+		from = fill ? new DOMMatrixReadOnly(getComputedStyle(fill).transform).a : 0;
 		isHolding = true;
 		startTime = performance.now();
 		tick();
@@ -66,10 +71,10 @@
 	function tick() {
 		if (!isHolding || startTime === null) return;
 
-		const elapsed = performance.now() - startTime;
-		progress = Math.min(elapsed / duration, 1);
+		const held = Math.min((performance.now() - startTime) / duration, 1);
+		progress = from + (1 - from) * held;
 
-		if (progress >= 1) {
+		if (held >= 1) {
 			complete();
 			return;
 		}
@@ -168,14 +173,19 @@
 >
 	<!-- Fill sweep: scales from the left across the whole control -->
 	<span
-		class="hold-to-confirm-fill pointer-events-none absolute inset-0 z-0 origin-left bg-destructive"
-		class:is-holding={isHolding}
+		bind:this={fill}
+		class={[
+			"hold-to-confirm-fill pointer-events-none absolute inset-0 z-0 origin-left bg-destructive",
+			{ "is-holding": isHolding },
+		]}
 	></span>
 
 	<!-- Leading edge: a bright sliver that rides the head of the fill -->
 	<span
-		class="hold-to-confirm-edge pointer-events-none absolute inset-y-0 z-0"
-		class:is-holding={isHolding}
+		class={[
+			"hold-to-confirm-edge pointer-events-none absolute inset-0 z-0",
+			{ "is-holding": isHolding },
+		]}
 	></span>
 
 	<!-- Content -->
@@ -223,22 +233,28 @@
 			transition: none;
 		}
 
-		/* Leading edge: positioned (not scaled) so its glow stays crisp at any
-		   width. Sits exactly at the head of the fill and fades in while held. */
+		/* Leading edge: a full-width layer slid along, not scaled, so its glow stays crisp at any
+		   width. The sliver on its right rides the head of the fill and fades in while held. */
 		.hold-to-confirm-edge {
-			left: calc(var(--progress, 0) * 100%);
-			width: 2px;
-			margin-left: -2px;
+			transform: translateX(calc((var(--progress, 0) - 1) * 100%));
 			opacity: 0;
+			transition:
+				transform var(--duration-quick) var(--ease-smooth-out),
+				opacity var(--duration-quick) var(--ease-out);
+		}
+
+		.hold-to-confirm-edge::after {
+			content: "";
+			position: absolute;
+			inset-block: 0;
+			right: 0;
+			width: 2px;
 			background: color-mix(
 				in oklch,
 				var(--color-destructive-foreground) 65%,
 				var(--color-destructive)
 			);
 			box-shadow: 0 0 4px 0 color-mix(in oklch, var(--color-destructive) 92%, transparent);
-			transition:
-				left var(--duration-quick) var(--ease-smooth-out),
-				opacity var(--duration-quick) var(--ease-out);
 		}
 
 		.hold-to-confirm-edge.is-holding {
@@ -264,6 +280,9 @@
 
 			.hold-to-confirm-edge {
 				transition: none;
+			}
+
+			.hold-to-confirm-edge::after {
 				box-shadow: none;
 			}
 
