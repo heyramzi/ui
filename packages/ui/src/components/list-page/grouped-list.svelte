@@ -91,9 +91,9 @@
 	class={cn("flex w-full flex-col", className)}
 >
 	{#each groups as group, index (getKey(group))}
-		{@const key = getKey(group)}
-		{@const isCollapsed = collapsed.has(key)}
-		{@const rowsId = `${uid}-rows-${index}`}
+		{const key = $derived(getKey(group))}
+		{const isCollapsed = $derived(collapsed.has(key))}
+		{const rowsId = $derived(`${uid}-rows-${index}`)}
 		<!-- Groups part by space, not a rule: the header band already marks where one starts
 		     (DESIGN.md rule 19). -->
 		<Accordion.Item

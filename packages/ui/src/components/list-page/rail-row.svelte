@@ -2,6 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { revealInScroller } from "#src/lib/reveal-in-scroller.js";
 	import type { Snippet } from "svelte";
 	import { getContext } from "svelte";
 	import { cn } from "#src/lib/utils.js";
@@ -72,7 +73,7 @@
 
 	// A row picked from a link, a shortcut or the next arrow can sit below the fold.
 	$effect(() => {
-		if (selected) row?.scrollIntoView({ block: "nearest" });
+		if (selected && row) revealInScroller(row);
 	});
 
 	let pane = getContext<MasterDetailPane | undefined>(MASTER_DETAIL_PANE);
@@ -146,8 +147,9 @@
 						{#if i > 0}
 							<span aria-hidden="true" class="mx-1.5 shrink-0 opacity-40">&middot;</span>
 						{/if}
-						{@const flexible =
-							facts.length > 1 && i === (metaTruncate === "last" ? facts.length - 1 : 0)}
+						{const flexible = $derived(
+							facts.length > 1 && i === (metaTruncate === "last" ? facts.length - 1 : 0),
+						)}
 						<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}>
 							{fact}
 						</span>
