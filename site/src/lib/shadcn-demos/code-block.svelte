@@ -4,19 +4,19 @@
 	import { useHighlightedCode } from "@heyramzi/ui/shadcn/hooks/use-highlighted-code.svelte";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 
-	const code = `import { convertToModelMessages, streamText } from "ai"
+	const code = `import { json } from "@sveltejs/kit"
 import type { RequestHandler } from "./$types"
 
-export const POST: RequestHandler = async ({ request }) => {
-  const { messages } = await request.json()
+export const POST: RequestHandler = async ({ request, locals }) => {
+  const { client, lines } = await request.json()
 
-  const result = streamText({
-    model: "anthropic/claude-sonnet-4.5",
-    system: "You are a helpful assistant. Answer in one short paragraph.",
-    messages: await convertToModelMessages(messages),
+  const quote = await locals.quotes.create({
+    client,
+    total: lines.reduce((sum, line) => sum + line.hours * line.rate, 0),
+    expiresInDays: 30,
   })
 
-  return result.toUIMessageStreamResponse()
+  return json(quote, { status: 201 })
 }`;
 
 	function download(value: string, filename: string) {
@@ -41,7 +41,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		<CodeBlock.Header>
 			<CodeBlock.Title>
 				<FileCode aria-hidden="true" />
-				src/routes/api/chat/+server.ts
+				src/routes/api/quotes/+server.ts
 			</CodeBlock.Title>
 			<CodeBlock.Actions>
 				<Button

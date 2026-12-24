@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import PageHeading from "#lib/PageHeading.svelte";
 
 	// A block that needs a whole page to show: the task app, the tour, the deck.
 	let {
@@ -7,23 +8,23 @@
 		from,
 		blurb,
 		children,
-	}: { title: string; from: string; blurb: string; children: Snippet } = $props();
+	}: { title: string; from: string; blurb?: string; children: Snippet } = $props();
 </script>
 
 <svelte:head>
-	<title>{title} | heyramzi/ui</title><meta name="description" content={blurb} />
+	<title>{title} | heyramzi/ui</title>
+	{#if blurb}<meta name="description" content={blurb} />{/if}
 </svelte:head>
 
-<div class="py-12">
-	<p class="text-sm text-muted-foreground print:hidden">
-		<a href="/blocks" class="hover:text-foreground">Blocks</a>
-	</p>
-	<h1 class="mt-3 text-4xl font-semibold tracking-tight print:hidden">{title}</h1>
-	<p class="mt-2 max-w-2xl text-muted-foreground print:hidden">{blurb}</p>
-	<p
-		class="mt-4 inline-flex rounded-lg border border-border bg-muted/50 px-2.5 py-1 font-mono text-xs text-muted-foreground print:hidden"
-	>
-		{from}
-	</p>
-	<div class="mt-10">{@render children()}</div>
+<div class="pb-12">
+	<PageHeading {title} lede={blurb} crumbs={[{ label: "Blocks", href: "/blocks" }]}>
+		{#snippet meta()}
+			<code
+				class="flex h-7 items-center rounded-(--radius-md) border border-border px-2.5 font-mono text-xs text-muted-foreground"
+			>
+				{from}
+			</code>
+		{/snippet}
+	</PageHeading>
+	<div>{@render children()}</div>
 </div>

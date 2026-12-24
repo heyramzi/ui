@@ -11,19 +11,17 @@
 	<Sheet.Trigger class={buttonVariants({ variant: "outline" })}>Open from the right</Sheet.Trigger>
 	<Sheet.Content side="right">
 		<Sheet.Header>
-			<Sheet.Title>Edit profile</Sheet.Title>
-			<Sheet.Description>
-				Make changes to your profile here. Click save when you're done.
-			</Sheet.Description>
+			<Sheet.Title>Edit client</Sheet.Title>
+			<Sheet.Description>Your invoices and the portal use these.</Sheet.Description>
 		</Sheet.Header>
 		<div class="grid flex-1 auto-rows-min gap-6 px-4">
 			<div class="grid gap-3">
-				<Label for="name" class="text-end">Name</Label>
-				<Input id="name" value="Pedro Duarte" />
+				<Label for="client-name" class="text-end">Name</Label>
+				<Input id="client-name" value="Atelier Morel" />
 			</div>
 			<div class="grid gap-3">
-				<Label for="username" class="text-end">Username</Label>
-				<Input id="username" value="@peduarte" />
+				<Label for="client-city" class="text-end">City</Label>
+				<Input id="client-city" value="Paris" />
 			</div>
 		</div>
 		<Sheet.Footer>

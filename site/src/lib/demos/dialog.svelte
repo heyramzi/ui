@@ -30,7 +30,7 @@
 					</div>
 					<div class="grid gap-2">
 						<Label for="demo-company">Company</Label>
-						<Input id="demo-company" placeholder="Acme Corp" />
+						<Input id="demo-company" placeholder="Atelier Morel" />
 					</div>
 					<div class="flex items-center justify-between">
 						<Label>Language</Label>
@@ -59,7 +59,7 @@
 		</AlertDialog.Trigger>
 		<AlertDialog.Content>
 			<AlertDialog.Header>
-				<AlertDialog.Title>Delete Acme Corp?</AlertDialog.Title>
+				<AlertDialog.Title>Delete Atelier Morel?</AlertDialog.Title>
 				<AlertDialog.Description>
 					Its tasks, invoices and files go with it. You can't undo this.
 				</AlertDialog.Description>
@@ -84,11 +84,11 @@
 			<Sheet.Body>
 				<div class="grid gap-2">
 					<Label for="demo-client">Name</Label>
-					<Input id="demo-client" value="Acme Corp" />
+					<Input id="demo-client" value="Atelier Morel" />
 				</div>
 				<div class="grid gap-2">
 					<Label for="demo-email">Billing email</Label>
-					<Input id="demo-email" value="billing@acme.example" />
+					<Input id="demo-email" value="billing@ateliermorel.example" />
 				</div>
 			</Sheet.Body>
 			<Sheet.Footer band>

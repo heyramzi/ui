@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	import { magnetic } from "@heyramzi/ui/effects/magnetic";
 </script>
 
 <div class="stage">
-	<button class="cta" use:magnetic={{ intensity: 0.5, range: 130 }}>Book a call</button>
+	<button class="cta" {@attach fromAction(magnetic, () => ({ intensity: 0.5, range: 130 }))}>
+		Book a call
+	</button>
 	<p class="hint">Move the pointer near the button.</p>
 </div>
 

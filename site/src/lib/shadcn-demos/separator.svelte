@@ -4,9 +4,9 @@
 
 <div class="flex max-w-sm flex-col gap-4 text-sm">
 	<div class="flex flex-col gap-1.5">
-		<div class="leading-none font-medium">shadcn/ui</div>
-		<div class="text-muted-foreground">The Foundation for your Design System</div>
+		<div class="leading-none font-medium">Atelier Morel</div>
+		<div class="text-muted-foreground">Brand and shop signage</div>
 	</div>
 	<Separator />
-	<div>A set of beautifully designed components that you can customize, extend, and build on.</div>
+	<div>The sign maker gets the final files on Thursday. The invoice goes out the day after.</div>
 </div>

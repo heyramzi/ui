@@ -23,8 +23,7 @@
 >
 	<span
 		bind:this={digitGroup}
-		class="t-digit-group digit-display"
-		class:is-animating={digitAnimating}
+		class={["t-digit-group digit-display", { "is-animating": digitAnimating }]}
 	>
 		{#each digitValue.split("") as ch, i (i + ch)}
 			<span class="t-digit" data-stagger={i}>{ch}</span>

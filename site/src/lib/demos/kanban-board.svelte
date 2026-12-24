@@ -37,7 +37,7 @@
 	}
 </script>
 
-<div class="flex h-105 w-full flex-col gap-2">
+<div class="flex max-h-105 w-full flex-col gap-2">
 	<KanbanBoard
 		{columns}
 		items={tasks}

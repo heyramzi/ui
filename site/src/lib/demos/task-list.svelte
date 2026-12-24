@@ -31,7 +31,7 @@
 	}
 </script>
 
-<div class="flex h-105 w-full flex-col">
+<div class="flex max-h-105 w-full flex-col">
 	<TaskList
 		{groups}
 		items={tasks}

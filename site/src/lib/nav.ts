@@ -191,7 +191,6 @@ export const sections: Section[] = [
         title: "Chat",
         items: [
           "message",
-          "bubble",
           "attachment",
           "marker",
           "message-scroller",
@@ -277,16 +276,20 @@ const written: Card[] = Object.keys(meta).map((slug) => ({
   demo: `./demos/${slug}.svelte`,
 }));
 
+/** shadcn titles its demos in Title Case; the site is in sentence case (DESIGN.md). */
+const sentenceCase = (title: string) =>
+  title.replace(/(?<=\s)[A-Z](?=[a-z])/g, (letter) => letter.toLowerCase());
+
 /**
  * The other shadcn primitives, with upstream's demos: `pnpm sync:shadcn` writes the list, so a
  * primitive reaches the site by being synced, never typed here.
  */
 const primitives: Card[] = SHADCN_DEMOS.filter((demo) => !(demo.name in meta)).map((demo) => ({
   slug: demo.name,
-  title: demo.title,
+  title: sentenceCase(demo.title),
   ...place(demo.name),
   icon: "square",
-  description: demo.note || `The ${demo.title} primitive.`,
+  description: demo.note || `The ${sentenceCase(demo.title)} primitive.`,
   height: 280,
   demo: `./shadcn-demos/${demo.name}.svelte`,
 }));

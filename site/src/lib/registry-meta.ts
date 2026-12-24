@@ -266,7 +266,7 @@ export const meta: Record<string, Meta> = {
     height: 240,
   },
   "native-select": {
-    title: "Native Select",
+    title: "Native select",
     icon: "select",
     description:
       "The browser's own select, styled like the kit's fields. Phones open their own picker.",
@@ -287,7 +287,7 @@ export const meta: Record<string, Meta> = {
     height: 320,
   },
   "date-picker": {
-    title: "Date Picker",
+    title: "Date picker",
     icon: "select",
     description: "A button that opens a Calendar in a Popover and shows the picked date in words.",
     height: 420,
@@ -467,6 +467,13 @@ export const meta: Record<string, Meta> = {
     description:
       "A picture of a Claude conversation that calls your connector, for a product page.",
     height: 620,
+  },
+  message: {
+    title: "Message",
+    icon: "conversation",
+    description:
+      "One turn in a chat: the avatar, name and footer around it, and the bubble that holds the words. Bubbles group, take reactions and come in 7 variants.",
+    height: 460,
   },
   "chat-typing": {
     title: "Typing dots",

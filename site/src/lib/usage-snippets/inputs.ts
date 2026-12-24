@@ -3,7 +3,7 @@ export const inputs: Record<string, string> = {
   field: `
 <Field.Set>
   <Field.Legend>Payment method</Field.Legend>
-  <Field.Description>All transactions are secure and encrypted.</Field.Description>
+  <Field.Description>We charge this card on the 1st of each month.</Field.Description>
   <Field.Group>
     <Field.Field>
       <Field.Label for="card-number">Card number</Field.Label>

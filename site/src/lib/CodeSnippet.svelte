@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Component, Snippet } from "svelte";
+	import type { Component } from "svelte";
 	import * as CodeBlock from "@heyramzi/ui/shadcn/code-block";
 	import { CopyButton } from "@heyramzi/ui/components/copy";
 
@@ -8,9 +8,8 @@
 		code,
 		lang,
 		label,
-		header,
 		wrap = true,
-	}: { code: string; lang?: string; label: string; header?: Snippet; wrap?: boolean } = $props();
+	}: { code: string; lang?: string; label: string; wrap?: boolean } = $props();
 
 	let box = $state<HTMLElement | null>(null);
 	let Lines = $state<Component<{ code: string; lang: string }> | null>(null);
@@ -28,11 +27,6 @@
 </script>
 
 <div bind:this={box} class="overflow-hidden rounded-(--radius-xl) border border-border bg-card">
-	{#if header}
-		<div class="flex h-11 items-center border-b border-border bg-muted/40 px-1.5">
-			{@render header()}
-		</div>
-	{/if}
 	<div class="relative">
 		<CodeBlock.Root class="rounded-none border-0 bg-transparent dark:bg-transparent">
 			<CodeBlock.Content {wrap} class="max-h-80 py-3.5 pr-14 text-[13px]">

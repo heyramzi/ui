@@ -6,13 +6,13 @@
 <Button
 	variant="outline"
 	onclick={() =>
-		toast("Event has been created", {
-			description: "Sunday, December 03, 2023 at 9:00 AM",
+		toast("Kickoff call booked", {
+			description: "Thursday at 10:00, with Atelier Morel",
 			action: {
 				label: "Undo",
 				onClick: () => console.info("Undo"),
 			},
 		})}
 >
-	Show Toast
+	Book the call
 </Button>

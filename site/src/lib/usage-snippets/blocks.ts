@@ -1,31 +1,31 @@
 /** Usage snippets for the Blocks pages, by slug. */
 export const blocks: Record<string, string> = {
   message: `
-<Message.Root align="end">
+<Message.Root>
   <Message.Avatar>
-    <img src="/avatars/10.png" alt="@me" />
+    <img src="/avatars/02.png" alt="Julien Morel" />
   </Message.Avatar>
   <Message.Content>
-    It's a one-line change.
-    <Message.Footer>Delivered</Message.Footer>
+    <Message.Header>Julien, Atelier Morel</Message.Header>
+    <Message.BubbleGroup>
+      <Message.Bubble variant="muted">
+        <Message.BubbleContent>The sign maker needs the logo by Thursday.</Message.BubbleContent>
+      </Message.Bubble>
+      <Message.Bubble variant="muted">
+        <Message.BubbleContent>Can you send me the vector file?</Message.BubbleContent>
+        <Message.BubbleReactions>2 likes</Message.BubbleReactions>
+      </Message.Bubble>
+    </Message.BubbleGroup>
+  </Message.Content>
+</Message.Root>
+<Message.Root align="end">
+  <Message.Content>
+    <Message.Bubble>
+      <Message.BubbleContent>It's in the project folder.</Message.BubbleContent>
+    </Message.Bubble>
+    <Message.Footer>Read at 10:42</Message.Footer>
   </Message.Content>
 </Message.Root>`,
-
-  bubble: `
-<Bubble.Root align="end">
-  <Bubble.Content>Hey there! What's up?</Bubble.Content>
-</Bubble.Root>
-<Bubble.Group>
-  <Bubble.Root variant="muted">
-    <Bubble.Content>Hey! Want to see chat bubbles?</Bubble.Content>
-  </Bubble.Root>
-  <Bubble.Root variant="muted">
-    <Bubble.Content>I can group messages and switch sides.</Bubble.Content>
-    <Bubble.Reactions role="img" aria-label="2 reactions">
-      <span>+2</span>
-    </Bubble.Reactions>
-  </Bubble.Root>
-</Bubble.Group>`,
 
   attachment: `
 <Attachment.Root>

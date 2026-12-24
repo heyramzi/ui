@@ -14,7 +14,7 @@
 			</Command.Item>
 			<Command.Item>
 				<Smiley aria-hidden="true" />
-				<span>Search Emoji</span>
+				<span>Search emoji</span>
 			</Command.Item>
 			<Command.Item disabled>
 				<Calculator aria-hidden="true" />

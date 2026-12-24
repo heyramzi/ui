@@ -22,7 +22,9 @@
 
 <script lang="ts">
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
-	import CodeSnippet from "#lib/CodeSnippet.svelte";
+	import { CopyButton } from "@heyramzi/ui/components/copy";
+	import * as CodeBlock from "@heyramzi/ui/shadcn/code-block";
+	import BandFrame from "#lib/BandFrame.svelte";
 
 	let { packages }: { packages: string } = $props();
 
@@ -43,8 +45,8 @@
 	const command = $derived(`${managers.find((m) => m.value === manager)?.add} ${packages}`);
 </script>
 
-<CodeSnippet code={command} label="Copy install command">
-	{#snippet header()}
+<BandFrame>
+	{#snippet band()}
 		<SegmentedFilter
 			options={managers}
 			value={manager}
@@ -53,4 +55,15 @@
 			block={false}
 		/>
 	{/snippet}
-</CodeSnippet>
+	<div class="relative">
+		<CodeBlock.Root class="rounded-none border-0 dark:bg-transparent">
+			<CodeBlock.Content wrap class="py-3.5 pr-14 text-[13px]">{command}</CodeBlock.Content>
+		</CodeBlock.Root>
+		<CopyButton
+			value={command}
+			label="Copy install command"
+			size="md"
+			class="absolute right-2 top-2"
+		/>
+	</div>
+</BandFrame>

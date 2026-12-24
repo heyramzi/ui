@@ -31,7 +31,13 @@
 	note="Pointer-tracked 3D tilt with a glare"
 	importPath={"import '@heyramzi/ui/animations/card-tilt.css';"}
 >
-	<div bind:this={tiltEl} class="t-tilt" onpointermove={tiltMove} onpointerleave={tiltLeave}>
+	<div
+		bind:this={tiltEl}
+		class="t-tilt"
+		role="presentation"
+		onpointermove={tiltMove}
+		onpointerleave={tiltLeave}
+	>
 		<div bind:this={tiltCard} class="t-tilt-card tilt-card">
 			<strong>Pro</strong>
 			<span class="tilt-price">39 EUR</span>

@@ -165,7 +165,7 @@
 				variant=area: edge-to-edge chart, trend pill, count-up value
 			</p>
 			<StatCard
-				label="Total Revenue"
+				label="Total revenue"
 				value={8200}
 				delta={12.4}
 				caption="Avg"

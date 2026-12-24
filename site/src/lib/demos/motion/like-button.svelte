@@ -34,8 +34,7 @@
 >
 	<button
 		type="button"
-		class="t-like like-demo"
-		class:is-bursting={bursting}
+		class={["t-like like-demo", { "is-bursting": bursting }]}
 		data-liked={liked ? "true" : "false"}
 		aria-pressed={liked}
 		onclick={toggleLike}

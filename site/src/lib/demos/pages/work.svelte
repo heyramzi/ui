@@ -25,6 +25,9 @@
 	} from "phosphor-svelte";
 	import { StatusBadge, StatusDot, StatusPill, defineStatuses } from "@heyramzi/ui/status";
 	import { Card } from "@heyramzi/ui/shadcn/card";
+	import { Label } from "@heyramzi/ui/shadcn/label";
+	import * as Select from "@heyramzi/ui/shadcn/select";
+	import { Switch } from "@heyramzi/ui/shadcn/switch";
 	import { WorkCard } from "@heyramzi/ui/components/work-parts";
 	import type { Tone } from "@heyramzi/ui/lib/tone.js";
 
@@ -183,6 +186,12 @@
 		{ id: "due", label: "Due date", compare: (a: Task, b: Task) => a.end.localeCompare(b.end) },
 	];
 
+	const sortOptions = [
+		{ value: "manual", label: "Manual" },
+		...sortKeys.map((key) => ({ value: key.id, label: key.label })),
+	];
+	let sortLabel = $derived(sortOptions.find((option) => option.value === sortKey)?.label);
+
 	const priorityTone: Record<Priority, Tone> = {
 		low: "neutral",
 		medium: "warning",
@@ -230,7 +239,16 @@
 		note?: string;
 	};
 
-	const estimates: Record<string, number> = { t3: 360, t4: 480, t5: 180, t6: 240 };
+	const estimates: Record<string, number> = {
+		t1: 120,
+		t2: 300,
+		t3: 360,
+		t4: 480,
+		t5: 180,
+		t6: 240,
+		t7: 60,
+		t8: 120,
+	};
 
 	let tracking = $state(true);
 	let timeTaskId = $state("t4");
@@ -266,6 +284,7 @@
 		{ id: "e7", taskId: "t3", person: "Ada", day: on(-1), minutes: 85, note: "Review changes" },
 		{ id: "e8", taskId: "t5", person: "Bo", day: on(0), minutes: 40 },
 		{ id: "e9", taskId: "t1", person: "Bo", day: on(-12), minutes: 60 },
+		{ id: "e10", taskId: "t2", person: "Cleo", day: on(-6), minutes: 240, note: "Five calls" },
 	]);
 	// The host keeps the running timer. A reload would read it back from storage.
 	let timer = $state<{ taskId: string; startedAt: number } | null>({
@@ -278,6 +297,8 @@
 		for (const entry of entries) totals[entry.taskId] = (totals[entry.taskId] ?? 0) + entry.minutes;
 		return totals;
 	});
+	let timeTaskOptions = $derived(tasks.map((task) => ({ value: task.id, label: task.title })));
+	let timeTaskTitle = $derived(tasks.find((task) => task.id === timeTaskId)?.title);
 	let timeEntries = $derived(entries.filter((entry) => entry.taskId === timeTaskId));
 	let timeRunning = $derived(timer?.taskId === timeTaskId ? { startedAt: timer.startedAt } : null);
 
@@ -299,7 +320,7 @@
 </script>
 
 {#snippet priority(level: Priority)}
-	{@const Icon = priorityIcon[level]}
+	{const Icon = $derived(priorityIcon[level])}
 	<StatusPill tone={priorityTone[level]} class="capitalize">
 		{#snippet icon()}<Icon weight="bold" aria-hidden="true" />{/snippet}
 		{level}
@@ -317,20 +338,17 @@
 {/snippet}
 
 <Card class="gap-6 p-4">
-	<div class="flex h-[600px] flex-col gap-3">
+	<!-- Every view ends where its rows or cards end, and scrolls past 600px. -->
+	<div class="flex max-h-150 flex-col gap-3">
 		<div class="flex flex-wrap items-center gap-2">
 			<SegmentedFilter options={views} bind:value={view} ariaLabel="Task view" block={false} />
 			<div class="ml-auto flex items-center gap-3">
-				<label
-					class="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-muted-foreground"
-				>
-					<input
-						type="checkbox"
-						bind:checked={tracking}
-						class="size-3.5 accent-[var(--tone-accent,var(--color-primary))]"
-					/>
-					Time tracking
-				</label>
+				<div class="flex items-center gap-2">
+					<Switch id="tasks-tracking" size="sm" bind:checked={tracking} />
+					<Label for="tasks-tracking" class="cursor-pointer text-xs text-muted-foreground">
+						Time tracking
+					</Label>
+				</div>
 				{#if view === "gantt"}
 					<SegmentedFilter
 						options={scales}
@@ -339,17 +357,26 @@
 						block={false}
 					/>
 				{:else}
-					<label for="tasks-sort" class="text-xs font-medium text-muted-foreground">Sort</label>
-					<select
-						id="tasks-sort"
-						bind:value={sortKey}
-						class="h-8 rounded-md border border-border bg-card px-2 text-xs text-foreground"
-					>
-						<option value="manual">Manual</option>
-						{#each sortKeys as key (key.id)}
-							<option value={key.id}>{key.label}</option>
-						{/each}
-					</select>
+					<div class="flex items-center gap-2">
+						<span id="tasks-sort-label" class="text-xs font-medium text-muted-foreground">
+							Sort
+						</span>
+						<Select.Root type="single" items={sortOptions} bind:value={sortKey}>
+							<Select.Trigger
+								id="tasks-sort"
+								size="sm"
+								class="w-28"
+								aria-labelledby="tasks-sort-label tasks-sort"
+							>
+								{sortLabel}
+							</Select.Trigger>
+							<Select.Content align="end">
+								{#each sortOptions as option (option.value)}
+									<Select.Item value={option.value} label={option.label} />
+								{/each}
+							</Select.Content>
+						</Select.Root>
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -368,10 +395,21 @@
 						{onMove}
 					>
 						{#snippet renderCard(task)}
-							{@const d = due(task)}
+							{const d = $derived(due(task))}
 							<WorkCard>
 								{task.title}
 								{#snippet meta()}
+									<!-- Time has a line of its own: beside the date it pushed priority to a second
+									     line on some cards and not others. The line under it is the same on every card. -->
+									{#if tracking}
+										<span class="flex basis-full">
+											<TimeChip
+												minutes={minutesByTask[task.id] ?? 0}
+												estimate={estimates[task.id]}
+												running={timer?.taskId === task.id}
+											/>
+										</span>
+									{/if}
 									<span
 										class="flex items-center gap-1 {d.late
 											? 'font-medium text-destructive-ink'
@@ -380,13 +418,6 @@
 										<CalendarBlank class="size-3.5" aria-hidden="true" />
 										{d.label}
 									</span>
-									{#if tracking}
-										<TimeChip
-											minutes={minutesByTask[task.id] ?? 0}
-											estimate={estimates[task.id]}
-											running={timer?.taskId === task.id}
-										/>
-									{/if}
 									<span class="ms-auto flex items-center gap-1.5">
 										{@render priority(task.priority)}
 										{@render avatar(task.assignee)}
@@ -415,16 +446,20 @@
 							</div>
 						{/snippet}
 						{#snippet renderRow(task)}
-							{@const d = due(task)}
+							{const d = $derived(due(task))}
 							<div class="{listGrid} px-2 text-sm">
 								<span class="flex min-w-0 items-center gap-2.5">
 									{#key task.status}
 										<StatusDot {statuses} status={task.status} />
 									{/key}
 									<span
-										class="truncate"
-										class:text-muted-foreground={task.status === "done"}
-										class:line-through={task.status === "done"}
+										class={[
+											"truncate",
+											{
+												"text-muted-foreground": task.status === "done",
+												"line-through": task.status === "done",
+											},
+										]}
 									>
 										{task.title}
 									</span>
@@ -492,15 +527,16 @@
 		<section class="flex flex-col gap-3 border-t border-border pt-4">
 			<div class="flex items-center justify-between gap-3">
 				<h3 class="text-xs font-semibold text-muted-foreground">Task time</h3>
-				<select
-					bind:value={timeTaskId}
-					aria-label="Task"
-					class="h-8 max-w-[60%] rounded-md border border-border bg-card px-2 text-xs text-foreground"
-				>
-					{#each tasks as task (task.id)}
-						<option value={task.id}>{task.title}</option>
-					{/each}
-				</select>
+				<Select.Root type="single" items={timeTaskOptions} bind:value={timeTaskId}>
+					<Select.Trigger size="sm" class="max-w-[60%]" aria-label="Task: {timeTaskTitle}">
+						<span class="truncate">{timeTaskTitle}</span>
+					</Select.Trigger>
+					<Select.Content align="end">
+						{#each timeTaskOptions as option (option.value)}
+							<Select.Item value={option.value} label={option.label} />
+						{/each}
+					</Select.Content>
+				</Select.Root>
 			</div>
 			<TimeTracker
 				class="w-full max-w-xl"

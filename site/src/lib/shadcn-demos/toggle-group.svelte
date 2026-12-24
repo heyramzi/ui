@@ -10,7 +10,7 @@
 	<ToggleGroup.Item value="italic" aria-label="Toggle italic">
 		<TextItalic aria-hidden="true" class="h-4 w-4" />
 	</ToggleGroup.Item>
-	<ToggleGroup.Item value="strikethrough" aria-label="Toggle strikethrough">
+	<ToggleGroup.Item value="underline" aria-label="Toggle underline">
 		<TextUnderline aria-hidden="true" class="h-4 w-4" />
 	</ToggleGroup.Item>
 </ToggleGroup.Root>

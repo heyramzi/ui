@@ -10,7 +10,7 @@
 	importPath={"import '@heyramzi/ui/animations/resize.css';"}
 	onaction={() => (resizeSmall = !resizeSmall)}
 >
-	<div class="t-resize sk-card" class:is-small={resizeSmall}>
+	<div class={["t-resize sk-card", { "is-small": resizeSmall }]}>
 		<span class="sk sk-1"></span>
 		<span class="sk sk-2"></span>
 		<span class="sk sk-3"></span>

@@ -56,7 +56,7 @@
 		color: var(--td-text-subtle);
 		font-size: 0.875rem;
 	}
-	.shake-input.is-error {
+	.shake-input:global(.is-error) {
 		border-color: var(--destructive);
 	}
 	.shake-msg {

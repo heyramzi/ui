@@ -9,6 +9,7 @@
 	import ExampleViewer from "#lib/ExampleViewer.svelte";
 	import InstallCommand from "#lib/InstallCommand.svelte";
 	import OnThisPage, { type TocItem } from "#lib/OnThisPage.svelte";
+	import PageHeading from "#lib/PageHeading.svelte";
 	import Viewer from "#lib/Viewer.svelte";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import * as Table from "@heyramzi/ui/shadcn/table";
@@ -97,35 +98,18 @@
 {/snippet}
 
 <!-- At least one viewport tall less the nav band, so a short page's pager sits at the bottom. -->
-<div class="flex min-h-[calc(100dvh-5rem)] gap-12 pb-10 pt-10">
+<div class="flex min-h-[calc(100dvh-5rem)] gap-12 pb-10">
 	<article class="flex min-w-0 max-w-4xl flex-1 flex-col">
-		<nav aria-label="Breadcrumb">
-			<ol class="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-				<li>
-					<a href="/{section.id}" class="transition-colors hover:text-foreground">
-						{section.title}
-					</a>
-				</li>
-				<li aria-hidden="true">/</li>
-				<li>
-					<a
-						href="/{section.id}#{categoryId(entry.category)}"
-						class="transition-colors hover:text-foreground"
-					>
-						{entry.category}
-					</a>
-				</li>
-			</ol>
-		</nav>
-		<h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{entry.title}</h1>
-		<p
-			class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+		<PageHeading
+			title={entry.title}
+			lede={entry.description}
+			crumbs={[
+				{ label: section.title, href: `/${section.id}` },
+				{ label: entry.category, href: `/${section.id}#${categoryId(entry.category)}` },
+			]}
 		>
-			{entry.description}
-		</p>
-		<ul class="mt-5 flex flex-wrap gap-2">
-			{#each links as link (link.label)}
-				<li>
+			{#snippet meta()}
+				{#each links as link (link.label)}
 					<a
 						href={link.href}
 						class="flex h-7 items-center gap-1.5 rounded-(--radius-md) border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors duration-(--duration-quick) hover:border-foreground/20 hover:text-foreground"
@@ -133,13 +117,11 @@
 						<link.icon class="size-3.5" aria-hidden="true" />
 						{link.label}
 					</a>
-				</li>
-			{/each}
-		</ul>
+				{/each}
+			{/snippet}
+		</PageHeading>
 
-		<div class="mt-8">
-			{#key entry.slug}<Viewer {entry} />{/key}
-		</div>
+		{#key entry.slug}<Viewer {entry} />{/key}
 
 		<section aria-labelledby="installation" class="mt-14">
 			<DocHeading id="installation">Installation</DocHeading>
@@ -270,7 +252,8 @@
 		</div>
 	</article>
 
-	<aside class="hidden w-48 shrink-0 xl:block print:hidden">
+	<!-- pt-14 puts the first line level with the title and the sidebar's first row. -->
+	<aside class="hidden w-48 shrink-0 pt-14 xl:block print:hidden">
 		<div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto [scrollbar-width:thin]">
 			{#key entry.slug}<OnThisPage items={toc} />{/key}
 		</div>

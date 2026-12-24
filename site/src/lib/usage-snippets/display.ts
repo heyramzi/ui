@@ -2,8 +2,8 @@
 export const display: Record<string, string> = {
   avatar: `
 <Avatar.Root>
-  <Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" />
-  <Avatar.Fallback>CN</Avatar.Fallback>
+  <Avatar.Image src="/avatars/10.png" alt="Ada Okafor" />
+  <Avatar.Fallback>AO</Avatar.Fallback>
 </Avatar.Root>`,
 
   kbd: `
@@ -26,7 +26,7 @@ export const display: Record<string, string> = {
 
   table: `
 <Table.Root>
-  <Table.Caption>A list of your recent invoices.</Table.Caption>
+  <Table.Caption>Invoices sent this month</Table.Caption>
   <Table.Header>
     <Table.Row>
       <Table.Head>Invoice</Table.Head>
@@ -96,10 +96,10 @@ export const display: Record<string, string> = {
 
   collapsible: `
 <Collapsible.Root>
-  <Collapsible.Trigger>Show all repositories</Collapsible.Trigger>
+  <Collapsible.Trigger>All files</Collapsible.Trigger>
   <Collapsible.Content>
-    <p>@melt-ui/melt-ui</p>
-    <p>@sveltejs/svelte</p>
+    <p>brand-guidelines.pdf</p>
+    <p>signage-mockup.png</p>
   </Collapsible.Content>
 </Collapsible.Root>`,
 
@@ -114,7 +114,7 @@ export const display: Record<string, string> = {
 <Item.Root variant="outline">
   <Item.Content>
     <Item.Title>Two-factor sign-in</Item.Title>
-    <Item.Description>A code from your phone at each new sign-in.</Item.Description>
+    <Item.Description>Your phone gets a code at each new sign-in.</Item.Description>
   </Item.Content>
 </Item.Root>`,
 };

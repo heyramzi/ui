@@ -6,7 +6,7 @@
 			invoice: "INV001",
 			paymentStatus: "Paid",
 			totalAmount: "$250.00",
-			paymentMethod: "Credit Card",
+			paymentMethod: "Credit card",
 		},
 		{
 			invoice: "INV002",
@@ -18,13 +18,13 @@
 			invoice: "INV003",
 			paymentStatus: "Unpaid",
 			totalAmount: "$350.00",
-			paymentMethod: "Bank Transfer",
+			paymentMethod: "Bank transfer",
 		},
 		{
 			invoice: "INV004",
 			paymentStatus: "Paid",
 			totalAmount: "$450.00",
-			paymentMethod: "Credit Card",
+			paymentMethod: "Credit card",
 		},
 		{
 			invoice: "INV005",
@@ -36,19 +36,19 @@
 			invoice: "INV006",
 			paymentStatus: "Pending",
 			totalAmount: "$200.00",
-			paymentMethod: "Bank Transfer",
+			paymentMethod: "Bank transfer",
 		},
 		{
 			invoice: "INV007",
 			paymentStatus: "Unpaid",
 			totalAmount: "$300.00",
-			paymentMethod: "Credit Card",
+			paymentMethod: "Credit card",
 		},
 	];
 </script>
 
 <Table.Root>
-	<Table.Caption>A list of your recent invoices.</Table.Caption>
+	<Table.Caption>Invoices sent this month</Table.Caption>
 	<Table.Header>
 		<Table.Row>
 			<Table.Head class="w-[100px]">Invoice</Table.Head>

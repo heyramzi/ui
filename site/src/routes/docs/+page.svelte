@@ -1,6 +1,8 @@
 <script lang="ts">
 	import * as CodeBlock from "@heyramzi/ui/shadcn/code-block";
 	import { useHighlightedCode } from "@heyramzi/ui/shadcn/hooks/use-highlighted-code.svelte";
+	import DocHeading from "#lib/DocHeading.svelte";
+	import PageHeading from "#lib/PageHeading.svelte";
 	import { sections } from "#lib/nav.js";
 	import { docBlocks, docsIntro, docsTitle, peers, peersTitle } from "#lib/docs-content.js";
 
@@ -18,26 +20,25 @@
 
 <svelte:head><title>{docsTitle} | heyramzi/ui</title></svelte:head>
 
-<article class="max-w-3xl py-12">
-	<h1 class="text-4xl font-semibold tracking-tight">{docsTitle}</h1>
-	<p class="mt-4 text-lg text-muted-foreground">{docsIntro}</p>
+<article class="max-w-3xl pb-12">
+	<PageHeading title={docsTitle} lede={docsIntro} />
 
-	<ol class="mt-8 grid gap-2 sm:grid-cols-5">
-		{#each sections as s, i (s.id)}
+	<ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+		{#each sections as s (s.id)}
 			<li>
 				<a
 					href="/{s.id}"
-					class="flex h-full flex-col gap-1 rounded-xl bg-card p-3 text-sm shadow-card transition-shadow duration-quick ease-smooth-out hover:shadow-card-hover"
+					class="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
 				>
-					<span class="font-mono text-xs text-muted-foreground">{i + 1}</span>{s.title}
+					{s.title}
 				</a>
 			</li>
 		{/each}
-	</ol>
+	</ul>
 
 	{#each blocks as block (block.id)}
-		<section id={block.id} class="mt-16 scroll-mt-24">
-			<h2 class="text-2xl font-semibold tracking-tight">{block.title}</h2>
+		<section aria-labelledby={block.id} class="mt-14">
+			<DocHeading id={block.id}>{block.title}</DocHeading>
 			{#each block.steps as step (step.label)}
 				<h3 class="mb-3 mt-8 text-sm font-medium">{step.label}</h3>
 				<CodeBlock.Root class="rounded-2xl border-0 bg-card shadow-card dark:bg-card">

@@ -43,8 +43,8 @@ export const overlays: Record<string, string> = {
 
   "hover-card": `
 <HoverCard.Root>
-  <HoverCard.Trigger href="https://github.com/sveltejs">@sveltejs</HoverCard.Trigger>
-  <HoverCard.Content>Cybernetically enhanced web apps.</HoverCard.Content>
+  <HoverCard.Trigger href="/team/ada">Ada Okafor</HoverCard.Trigger>
+  <HoverCard.Content>Ada runs the Atelier Morel project.</HoverCard.Content>
 </HoverCard.Root>`,
 
   popover: `
@@ -93,7 +93,7 @@ export const overlays: Record<string, string> = {
       <Dialog.Description>It shows up on the board right away.</Dialog.Description>
     </Dialog.Header>
     <Dialog.Body>
-      <input aria-label="Company" placeholder="Acme Corp" />
+      <input aria-label="Company" placeholder="Atelier Morel" />
     </Dialog.Body>
     <Dialog.Footer band>
       <Dialog.Close>Cancel</Dialog.Close>
@@ -106,12 +106,12 @@ export const overlays: Record<string, string> = {
   <AlertDialog.Trigger>Delete project</AlertDialog.Trigger>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
-      <AlertDialog.Description>This action cannot be undone.</AlertDialog.Description>
+      <AlertDialog.Title>Delete the Atelier Morel project?</AlertDialog.Title>
+      <AlertDialog.Description>Its tasks, invoices and files go with it.</AlertDialog.Description>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-      <AlertDialog.Action>Continue</AlertDialog.Action>
+      <AlertDialog.Cancel>Keep it</AlertDialog.Cancel>
+      <AlertDialog.Action>Delete project</AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>`,
@@ -125,7 +125,7 @@ export const overlays: Record<string, string> = {
       <Sheet.Description>Shown on invoices and the portal.</Sheet.Description>
     </Sheet.Header>
     <Sheet.Body>
-      <input aria-label="Name" value="Acme Corp" />
+      <input aria-label="Name" value="Atelier Morel" />
     </Sheet.Body>
     <Sheet.Footer band>
       <Sheet.Close>Cancel</Sheet.Close>

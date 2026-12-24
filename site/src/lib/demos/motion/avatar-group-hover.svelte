@@ -47,6 +47,7 @@
 		{#each avatars as person, i (person.initials)}
 			<div
 				class="t-avatar avatar-chip"
+				role="presentation"
 				style="z-index: {avatars.length -
 					i}; background: linear-gradient(145deg, hsl({person.hue} 52% 52%), hsl({person.hue} 56% 38%)); color: #fff;"
 				onmouseenter={() => liftAvatars(i)}

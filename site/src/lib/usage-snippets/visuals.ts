@@ -21,12 +21,16 @@ export const visuals: Record<string, string> = {
 </div>`,
 
   "in-view": `
+<script lang="ts">
+  import { fromAction } from "svelte/attachments";
+</script>
+
 <InView preset="slide" amount={0.4}>
   {#snippet children()}
     <span>Block 1</span>
   {/snippet}
 </InView>
-<p use:onInView={{ amount: 0.6, onEnter: () => (seen = true) }}>Keep scrolling.</p>`,
+<p {@attach fromAction(onInView, () => ({ amount: 0.6, onEnter: () => (seen = true) }))}>Keep scrolling.</p>`,
 
   "animated-group": `
 <AnimatedGroup preset="blur-slide" stagger={70} onMount>
@@ -44,7 +48,11 @@ export const visuals: Record<string, string> = {
 />`,
 
   magnetic: `
-<button use:magnetic={{ intensity: 0.5, range: 130 }}>Book a call</button>`,
+<script lang="ts">
+  import { fromAction } from "svelte/attachments";
+</script>
+
+<button {@attach fromAction(magnetic, () => ({ intensity: 0.5, range: 130 }))}>Book a call</button>`,
 
   "area-chart": `
 <AreaChart

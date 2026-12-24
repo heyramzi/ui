@@ -6,6 +6,8 @@ export const chatNotes: Record<string, A11yNote> = {
     notes: [
       "Message is layout only, with no role. Put messages in a MessageScroller or your own list.",
       'align="end" flips the row with CSS only, so the reading order stays avatar, then content.',
+      'Message.BubbleReactions has no name of its own. Give it role="img" and an aria-label that says the reactions in words.',
+      "A bubble that opens something takes its own button or link through the child snippet of Message.BubbleContent, which draws the focus ring.",
     ],
   },
   attachment: {

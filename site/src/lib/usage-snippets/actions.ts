@@ -8,18 +8,18 @@ export const actions: Record<string, string> = {
 
   alert: `
 <Alert.Root>
-  <Alert.Title>Your changes have been saved</Alert.Title>
-  <Alert.Description>This is an alert with a title and a description.</Alert.Description>
+  <Alert.Title>Atelier Morel has your quote</Alert.Title>
+  <Alert.Description>Julien has until Friday to sign it.</Alert.Description>
 </Alert.Root>
 <Alert.Root variant="destructive">
-  <Alert.Title>Unable to process your payment.</Alert.Title>
+  <Alert.Title>The bank declined your card</Alert.Title>
 </Alert.Root>`,
 
   empty: `
 <Empty.Root>
   <Empty.Header>
-    <Empty.Title>No projects yet</Empty.Title>
-    <Empty.Description>Create your first project to get started.</Empty.Description>
+    <Empty.Title>Start your first project</Empty.Title>
+    <Empty.Description>Add the client and a due date.</Empty.Description>
   </Empty.Header>
   <Empty.Content>
     <button type="button">Create project</button>

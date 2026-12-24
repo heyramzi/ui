@@ -44,7 +44,7 @@
 	{:else}
 		<div class="mx-auto flex max-w-[88rem] gap-10 px-6">
 			<aside
-				class="sticky top-20 hidden h-[calc(100dvh-5rem)] w-56 shrink-0 overflow-y-auto py-10 [scrollbar-width:thin] lg:block print:hidden"
+				class="sticky top-20 hidden h-[calc(100dvh-5rem)] w-56 shrink-0 overflow-y-auto mask-y-from-[calc(100%-2.5rem)] py-10 [scrollbar-width:thin] lg:block print:hidden"
 			>
 				<Sidebar />
 			</aside>

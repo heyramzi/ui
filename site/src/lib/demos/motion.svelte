@@ -2,6 +2,7 @@
 	import AvatarGroupHover from "#lib/demos/motion/avatar-group-hover.svelte";
 	import CardTilt from "#lib/demos/motion/card-tilt.svelte";
 	import DigitPopIn from "#lib/demos/motion/digit-pop-in.svelte";
+	import DrawerMotion from "#lib/demos/motion/drawer.svelte";
 	import Dropdown from "#lib/demos/motion/dropdown.svelte";
 	import InputClear from "#lib/demos/motion/input-clear.svelte";
 	import InputShake from "#lib/demos/motion/input-shake.svelte";
@@ -24,6 +25,7 @@
 	<Resize />
 	<Modal />
 	<Dropdown />
+	<DrawerMotion />
 	<PageSideBySide />
 	<SuccessCheck />
 	<AvatarGroupHover />

@@ -12,7 +12,7 @@
 >
 	<div class="dropdown-stack">
 		<div class="sk-trigger"></div>
-		<div class="t-dropdown sk-dropdown" class:is-open={dropdownOpen}>
+		<div class={["t-dropdown sk-dropdown", { "is-open": dropdownOpen }]}>
 			<div class="sk sk-row full"></div>
 			<div class="sk sk-row three-q"></div>
 			<div class="sk sk-row half"></div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	import { InView, onInView } from "@heyramzi/ui/effects/reveal";
 
 	const blocks = [1, 2, 3, 4];
@@ -16,7 +17,10 @@
 			{/snippet}
 		</InView>
 	{/each}
-	<p class="hint" use:onInView={{ amount: 0.6, onEnter: () => (seen = true) }}>
+	<p
+		class="hint"
+		{@attach fromAction(onInView, () => ({ amount: 0.6, onEnter: () => (seen = true) }))}
+	>
 		{seen ? "The onInView action fired." : "Keep scrolling."}
 	</p>
 </div>

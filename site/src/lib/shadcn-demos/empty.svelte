@@ -9,18 +9,18 @@
 		<Empty.Media variant="icon">
 			<FolderOpen aria-hidden="true" />
 		</Empty.Media>
-		<Empty.Title>No Projects Yet</Empty.Title>
+		<Empty.Title>Start your first project</Empty.Title>
 		<Empty.Description>
-			You haven't created any projects yet. Get started by creating your first project.
+			Add the client and a due date, and its tasks, files and invoices get one page.
 		</Empty.Description>
 	</Empty.Header>
 	<Empty.Content>
 		<div class="flex gap-2">
-			<Button>Create Project</Button>
-			<Button variant="outline">Import Project</Button>
+			<Button>Create project</Button>
+			<Button variant="outline">Import project</Button>
 		</div>
 	</Empty.Content>
 	<Button variant="ghost" class="text-muted-foreground" size="sm" href="#/">
-		Learn More <ArrowUpRight class="inline" aria-hidden="true" />
+		How projects work <ArrowUpRight class="inline" aria-hidden="true" />
 	</Button>
 </Empty.Root>

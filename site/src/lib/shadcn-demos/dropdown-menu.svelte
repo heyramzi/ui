@@ -10,7 +10,7 @@
 		{/snippet}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content class="w-56" align="start">
-		<DropdownMenu.Label>My Account</DropdownMenu.Label>
+		<DropdownMenu.Label>My account</DropdownMenu.Label>
 		<DropdownMenu.Group>
 			<DropdownMenu.Item>
 				Profile
@@ -42,8 +42,8 @@
 				</DropdownMenu.SubContent>
 			</DropdownMenu.Sub>
 			<DropdownMenu.Item>
-				New Team
-				<DropdownMenu.Shortcut>⌘+T</DropdownMenu.Shortcut>
+				New team
+				<DropdownMenu.Shortcut>⌘T</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />

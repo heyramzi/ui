@@ -1,12 +1,15 @@
 <script lang="ts">
 	import Demo from "#lib/demos/pages/slides.svelte";
+	import { pages } from "#lib/pages.js";
 	import { slidesAsData, slidesAsMarkup } from "#lib/slides-examples.js";
+	import DocHeading from "#lib/DocHeading.svelte";
 	import PackagePage from "#lib/PackagePage.svelte";
 	import * as CodeBlock from "@heyramzi/ui/shadcn/code-block";
 	import { useHighlightedCode } from "@heyramzi/ui/shadcn/hooks/use-highlighted-code.svelte";
 
 	const examples = [
 		{
+			id: "write-slides",
 			title: "Write slides",
 			lines: useHighlightedCode(
 				() => slidesAsMarkup,
@@ -14,6 +17,7 @@
 			),
 		},
 		{
+			id: "write-data",
 			title: "Or write data",
 			lines: useHighlightedCode(
 				() => slidesAsData,
@@ -23,17 +27,13 @@
 	];
 </script>
 
-<PackagePage
-	title="Deck and presenter"
-	from="@heyramzi/ui/slides"
-	blurb="Decks on a fixed canvas that scales to any screen. Press O for the overview."
->
-	<Demo presenter="/slides/presenter" />
+<PackagePage {...pages["/slides"]}>
+	<div data-demo-stage><Demo presenter="/slides/presenter" /></div>
 
-	<div class="mt-16 grid gap-6 lg:grid-cols-2 print:hidden">
-		{#each examples as example (example.title)}
+	<div class="mt-14 grid gap-6 lg:grid-cols-2 print:hidden">
+		{#each examples as example (example.id)}
 			<div class="min-w-0">
-				<h2 class="mb-3 text-lg font-semibold tracking-tight">{example.title}</h2>
+				<DocHeading id={example.id} class="mb-4">{example.title}</DocHeading>
 				<CodeBlock.Root class="rounded-2xl">
 					<CodeBlock.Content>
 						{#each example.lines.current as line, index (index)}

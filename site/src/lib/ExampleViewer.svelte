@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { LoadedExample } from "#lib/examples/index.js";
+	import BandFrame from "#lib/BandFrame.svelte";
 	import { scrollFocus } from "#lib/scroll-focus.js";
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { Check, Copy } from "phosphor-svelte";
@@ -26,8 +27,8 @@
 	}
 </script>
 
-<div class="overflow-hidden rounded-(--radius-xl) border border-border">
-	<header class="flex h-11 items-center gap-2 border-b border-border bg-muted/40 px-1.5">
+<BandFrame>
+	{#snippet band()}
 		<SegmentedFilter
 			options={views}
 			bind:value={tab}
@@ -44,14 +45,15 @@
 					aria-hidden="true"
 				/> Copy{/if}
 		</button>
-	</header>
+	{/snippet}
 
 	{#if tab === "preview"}
 		<div
-			class="grid min-h-44 place-items-center overflow-x-auto bg-card px-4 py-8 sm:px-10"
+			data-demo-stage
+			class="grid min-h-44 grid-cols-1 place-items-center overflow-x-auto px-4 py-8 sm:px-10"
 			{@attach scrollFocus}
 		>
-			<div class="flex w-full justify-center">
+			<div class="flex w-full min-w-0 justify-center">
 				<example.component />
 			</div>
 		</div>
@@ -60,4 +62,4 @@
 			<ViewerCode source={example.source} height={176} />
 		{/await}
 	{/if}
-</div>
+</BandFrame>

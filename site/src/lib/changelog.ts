@@ -24,6 +24,17 @@ export function formatDay(iso: string): string {
 const VERSION_HEADING =
   /^\[?(\d+)\.(\d+)\.(\d+)[^\]\s]*\]?(?:\([^)]*\))?\s*(?:\((\d{4}-\d{2}-\d{2})\))?/;
 
+// The release script pastes commit subjects. A reader needs neither the `fix(ui):` under a heading
+// that already says it, nor our ticket number.
+const readable = (body: string) =>
+  body
+    .replace(/^### Bug Fixes$/gm, "### Fixes")
+    .replace(
+      /^([*-] )[a-z]+(?:\([^)]*\))?!?: (.)/gm,
+      (_, bullet, first) => bullet + first.toUpperCase(),
+    )
+    .replace(/ \(TSK-\d+(?:, TSK-\d+)*\)/g, "");
+
 type Parsed = Release & { rank: number[] };
 
 function parse(markdown: string): Parsed[] {
@@ -31,7 +42,7 @@ function parse(markdown: string): Parsed[] {
   return chunks.map((chunk) => {
     const newline = chunk.indexOf("\n");
     const heading = (newline === -1 ? chunk : chunk.slice(0, newline)).trim();
-    const body = newline === -1 ? "" : chunk.slice(newline + 1).trim();
+    const body = newline === -1 ? "" : readable(chunk.slice(newline + 1).trim());
     const match = heading.match(VERSION_HEADING);
     if (!match) {
       // Unreleased sorts above every number, and any other heading below them all.

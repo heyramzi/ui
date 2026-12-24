@@ -10,7 +10,7 @@
 	importPath={"import '@heyramzi/ui/animations/modal.css';"}
 	onaction={() => (modalOpen = !modalOpen)}
 >
-	<div class="t-modal sk-modal" class:is-open={modalOpen}>
+	<div class={["t-modal sk-modal", { "is-open": modalOpen }]}>
 		<div class="sk sk-mtitle"></div>
 		<div class="sk sk-mclose"></div>
 		<div class="sk sk-line full"></div>

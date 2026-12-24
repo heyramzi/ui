@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { Response } from "@heyramzi/ui/ai/response";
+	import DocHeading from "#lib/DocHeading.svelte";
+	import PageHeading from "#lib/PageHeading.svelte";
 	import { formatDay, releases } from "#lib/changelog.js";
 
 	const description =
@@ -10,23 +12,19 @@
 	<title>Changelog | heyramzi/ui</title><meta name="description" content={description} />
 </svelte:head>
 
-<article class="max-w-3xl py-12">
-	<h1 class="text-4xl font-semibold tracking-tight">Changelog</h1>
-	<p class="mt-4 text-lg text-muted-foreground">{description}</p>
+<article class="max-w-3xl pb-12">
+	<PageHeading title="Changelog" lede={description} />
 
 	{#each releases as release (release.id)}
-		<section id={release.id} class="mt-16 scroll-mt-24">
-			<h2 class="flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold tracking-tight">
-				<a href="#{release.id}" class="hover:underline">{release.version}</a>
+		<section aria-labelledby={release.id} class="mt-14 first-of-type:mt-0">
+			<div class="flex flex-wrap items-baseline gap-x-3">
+				<DocHeading id={release.id}>{release.version}</DocHeading>
 				{#if release.date}
-					<time
-						datetime={release.date}
-						class="text-sm font-normal tracking-normal text-muted-foreground"
-					>
+					<time datetime={release.date} class="text-sm text-muted-foreground">
 						{formatDay(release.date)}
 					</time>
 				{/if}
-			</h2>
+			</div>
 			{#if release.body}
 				<Response
 					content={release.body}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Entry } from "#lib/registry.js";
 	import { copyAiContext } from "#lib/ai-context.js";
+	import BandFrame from "#lib/BandFrame.svelte";
 	import { scrollFocus } from "#lib/scroll-focus.js";
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { ArrowCounterClockwise, Check, Copy } from "phosphor-svelte";
@@ -29,8 +30,8 @@
 <!-- One border, no shadow, no pattern: the demo is the only thing on the stage. The stage is
      the card surface, the white panel an app puts its content on: on the grey canvas an input,
      a select trigger or a key cap was a hairline on its own colour. -->
-<section id={entry.slug} class="overflow-hidden rounded-(--radius-xl) border border-border">
-	<header class="flex h-11 items-center gap-2 border-b border-border bg-muted/40 pl-1.5 pr-1.5">
+<BandFrame id={entry.slug}>
+	{#snippet band()}
 		<SegmentedFilter options={views} bind:value={tab} ariaLabel="View" block={false} />
 		{#if link}
 			<a href="/components/{entry.slug}" class="ml-1 text-sm font-medium hover:underline">
@@ -58,16 +59,17 @@
 					/> Copy{/if}
 			</button>
 		</div>
-	</header>
+	{/snippet}
 
 	{#if tab === "preview"}
 		<div
-			class="grid place-items-center overflow-x-auto bg-card px-4 py-10 sm:px-10 sm:py-12"
+			data-demo-stage
+			class="grid grid-cols-1 place-items-center overflow-x-auto px-4 py-10 sm:px-10 sm:py-12"
 			style="min-height:{entry.height ?? 240}px"
 			{@attach scrollFocus}
 		>
 			{#key run}
-				<div class="w-full">
+				<div class="w-full min-w-0">
 					<div class="mx-auto flex w-full justify-center">
 						<entry.component />
 					</div>
@@ -79,4 +81,4 @@
 			<ViewerCode source={entry.source} height={entry.height ?? 240} />
 		{/await}
 	{/if}
-</section>
+</BandFrame>

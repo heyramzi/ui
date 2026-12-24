@@ -14,16 +14,16 @@
 	<form>
 		<Field.Group>
 			<Field.Set>
-				<Field.Legend>Payment Method</Field.Legend>
-				<Field.Description>All transactions are secure and encrypted</Field.Description>
+				<Field.Legend>Payment method</Field.Legend>
+				<Field.Description>We charge this card on the 1st of each month.</Field.Description>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-card-name-43j">Name on Card</Field.Label>
-						<Input id="checkout-7j9-card-name-43j" placeholder="John Doe" required />
+						<Field.Label for="checkout-7j9-card-name-43j">Name on card</Field.Label>
+						<Input id="checkout-7j9-card-name-43j" placeholder="Julien Morel" required />
 					</Field.Field>
 					<div class="grid grid-cols-3 gap-4">
 						<Field.Field class="col-span-2">
-							<Field.Label for="checkout-7j9-card-number-uw1">Card Number</Field.Label>
+							<Field.Label for="checkout-7j9-card-number-uw1">Card number</Field.Label>
 							<Input id="checkout-7j9-card-number-uw1" placeholder="1234 5678 9012 3456" required />
 							<Field.Description>Enter your 16-digit number.</Field.Description>
 						</Field.Field>
@@ -66,12 +66,12 @@
 									</span>
 								</Select.Trigger>
 								<Select.Content>
-									<Select.Item value="2024">2024</Select.Item>
-									<Select.Item value="2025">2025</Select.Item>
 									<Select.Item value="2026">2026</Select.Item>
 									<Select.Item value="2027">2027</Select.Item>
 									<Select.Item value="2028">2028</Select.Item>
 									<Select.Item value="2029">2029</Select.Item>
+									<Select.Item value="2030">2030</Select.Item>
+									<Select.Item value="2031">2031</Select.Item>
 								</Select.Content>
 							</Select.Root>
 						</Field.Field>
@@ -80,15 +80,15 @@
 			</Field.Set>
 			<Field.Separator />
 			<Field.Set>
-				<Field.Legend>Billing Address</Field.Legend>
+				<Field.Legend>Billing address</Field.Legend>
 				<Field.Description>
-					The billing address associated with your payment method
+					We print it on every invoice.
 				</Field.Description>
 				<Field.Group>
 					<Field.Field orientation="horizontal">
 						<Checkbox id="checkout-7j9-same-as-shipping-wgm" checked={true} />
 						<Field.Label for="checkout-7j9-same-as-shipping-wgm" class="font-normal">
-							Same as shipping address
+							Same as the company address
 						</Field.Label>
 					</Field.Field>
 				</Field.Group>
@@ -100,14 +100,14 @@
 						<Field.Label for="checkout-7j9-optional-comments">Comments</Field.Label>
 						<Textarea
 							id="checkout-7j9-optional-comments"
-							placeholder="Add any additional comments"
+							placeholder="A purchase order number, for example"
 							class="resize-none"
 						/>
 					</Field.Field>
 				</Field.Group>
 			</Field.Set>
 			<Field.Field orientation="horizontal">
-				<Button type="submit">Submit</Button>
+				<Button type="submit">Save card</Button>
 				<Button variant="outline" type="button">Cancel</Button>
 			</Field.Field>
 		</Field.Group>

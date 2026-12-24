@@ -2228,147 +2228,6 @@
       ]
     }
   ],
-  "bubble": [
-    {
-      "name": "Bubble.Root",
-      "file": "packages/ui/src/shadcn/bubble/bubble.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "BubbleVariant",
-          "values": [
-            "\"default\"",
-            "\"secondary\"",
-            "\"muted\"",
-            "\"tinted\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\""
-          ],
-          "default": "\"default\""
-        },
-        {
-          "name": "align",
-          "type": "\"start\" | \"end\"",
-          "default": "\"start\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Bubble.Content",
-      "file": "packages/ui/src/shadcn/bubble/bubble-content.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Bubble.Group",
-      "file": "packages/ui/src/shadcn/bubble/bubble-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Bubble.Reactions",
-      "file": "packages/ui/src/shadcn/bubble/bubble-reactions.svelte",
-      "props": [
-        {
-          "name": "side",
-          "type": "BubbleReactionsSide",
-          "values": ["\"top\"", "\"bottom\""],
-          "default": "\"bottom\""
-        },
-        {
-          "name": "align",
-          "type": "BubbleReactionsAlign",
-          "values": ["\"start\"", "\"end\""],
-          "default": "\"end\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    }
-  ],
   "button": [
     {
       "name": "Button",
@@ -4084,6 +3943,10 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "disableInitialScroll",
+          "default": "!value"
         }
       ],
       "bases": [
@@ -4121,6 +3984,10 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "disableInitialScroll",
+          "default": "!value"
         }
       ],
       "bases": [
@@ -4668,6 +4535,11 @@
           "type": "HTMLElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         },
         {
           "name": "class",
@@ -7623,6 +7495,12 @@
           "type": "Partial<Labels>"
         },
         {
+          "name": "locale",
+          "type": "string",
+          "default": "\"fr-FR\"",
+          "description": "How file sizes read: \"1,4 Mo\" in French, \"1.4 MB\" elsewhere."
+        },
+        {
           "name": "class",
           "type": "string"
         }
@@ -10547,6 +10425,172 @@
       ]
     },
     {
+      "name": "Message.Header",
+      "file": "packages/ui/src/shadcn/message/message-header.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Message.BubbleGroup",
+      "file": "packages/ui/src/shadcn/message/bubble-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Message.Bubble",
+      "file": "packages/ui/src/shadcn/message/bubble.svelte",
+      "props": [
+        {
+          "name": "variant",
+          "type": "BubbleVariant",
+          "values": [
+            "\"default\"",
+            "\"secondary\"",
+            "\"muted\"",
+            "\"tinted\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"destructive\""
+          ],
+          "default": "\"default\""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "default": "\"start\""
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Message.BubbleContent",
+      "file": "packages/ui/src/shadcn/message/bubble-content.svelte",
+      "props": [
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Message.BubbleReactions",
+      "file": "packages/ui/src/shadcn/message/bubble-reactions.svelte",
+      "props": [
+        {
+          "name": "side",
+          "type": "BubbleReactionsSide",
+          "values": ["\"top\"", "\"bottom\""],
+          "default": "\"bottom\""
+        },
+        {
+          "name": "align",
+          "type": "BubbleReactionsAlign",
+          "values": ["\"start\"", "\"end\""],
+          "default": "\"end\""
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Message.Footer",
       "file": "packages/ui/src/shadcn/message/message-footer.svelte",
       "props": [
@@ -10576,33 +10620,6 @@
     {
       "name": "Message.Group",
       "file": "packages/ui/src/shadcn/message/message-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Message.Header",
-      "file": "packages/ui/src/shadcn/message/message-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -11861,7 +11878,8 @@
         },
         {
           "name": "preset",
-          "type": "\"full\" | \"notes\"",
+          "type": "EditorPreset",
+          "values": ["\"full\"", "\"notes\""],
           "default": "\"full\""
         },
         {

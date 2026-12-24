@@ -9,7 +9,7 @@
 
 <ButtonGroup.Root>
 	<ButtonGroup.Root class="hidden sm:flex">
-		<Button variant="outline" icon aria-label="Go Back">
+		<Button variant="outline" icon aria-label="Go back">
 			<ArrowLeft aria-hidden="true" />
 		</Button>
 	</ButtonGroup.Root>
@@ -22,7 +22,7 @@
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="outline" icon aria-label="More Options">
+					<Button {...props} variant="outline" icon aria-label="More options">
 						<DotsThree aria-hidden="true" />
 					</Button>
 				{/snippet}
@@ -31,7 +31,7 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<EnvelopeSimpleOpen aria-hidden="true" />
-						Mark as Read
+						Mark as read
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<Archive aria-hidden="true" />
@@ -46,16 +46,16 @@
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CalendarPlus aria-hidden="true" />
-						Add to Calendar
+						Add to calendar
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<FunnelSimple aria-hidden="true" />
-						Add to List
+						Add to list
 					</DropdownMenu.Item>
 					<DropdownMenu.Sub>
 						<DropdownMenu.SubTrigger>
 							<Tag aria-hidden="true" />
-							Label As...
+							Label as...
 						</DropdownMenu.SubTrigger>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.RadioGroup bind:value={label}>

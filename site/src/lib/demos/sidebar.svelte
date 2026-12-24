@@ -18,7 +18,7 @@
 >
 	<Sidebar.Root collapsible="none" class="border-r border-sidebar-border">
 		<Sidebar.Header>
-			<span class="px-2 py-1 text-sm font-semibold">Acme</span>
+			<span class="px-2 py-1 text-sm font-semibold">Brightwell</span>
 		</Sidebar.Header>
 		<Sidebar.Content>
 			<Sidebar.Group>

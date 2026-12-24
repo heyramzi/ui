@@ -42,6 +42,8 @@ for (const path of galleryPages()) {
     const response = await page.goto(path, { waitUntil: "networkidle" });
     expect(response?.status(), `${path} answered`).toBe(200);
     await page.evaluate(() => document.fonts.ready);
+    // A demo that scrolls itself into view on mount drags the reader down the page (TSK-5090).
+    expect(await page.evaluate(() => window.scrollY), "opens at the top").toBe(0);
 
     const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
     if (recording) {
