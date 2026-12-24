@@ -11,7 +11,18 @@ export function sha256(text) {
   return createHash("sha256").update(text).digest("hex").slice(0, 16);
 }
 
-const get = (url) => fetch(url, { headers: { "user-agent": "heyramzi-ui-sync" } });
+// One stalled HTTP/2 stream holds a run for undici's 5 minute header timeout, so each try gets 20s.
+async function get(url, tries = 3) {
+  try {
+    return await fetch(url, {
+      headers: { "user-agent": "heyramzi-ui-sync" },
+      signal: AbortSignal.timeout(20_000),
+    });
+  } catch (error) {
+    if (tries === 1) throw new Error(`no answer from ${url}`, { cause: error });
+    return get(url, tries - 1);
+  }
+}
 
 export async function fetchText(url) {
   const res = await get(url);

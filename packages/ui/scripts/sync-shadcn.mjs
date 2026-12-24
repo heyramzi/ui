@@ -52,6 +52,11 @@ const REROUTE = {
   "highlighter/highlighter.ts": "src/shadcn/hooks/highlighter.ts",
   "use-highlighted-code/use-highlighted-code.svelte.ts":
     "src/shadcn/hooks/use-highlighted-code.svelte.ts",
+  // Bubble's parts ship inside Message, one import path for both.
+  "bubble/bubble/bubble.svelte": "src/shadcn/message/bubble.svelte",
+  "bubble/bubble/bubble-content.svelte": "src/shadcn/message/bubble-content.svelte",
+  "bubble/bubble/bubble-group.svelte": "src/shadcn/message/bubble-group.svelte",
+  "bubble/bubble/bubble-reactions.svelte": "src/shadcn/message/bubble-reactions.svelte",
 };
 
 const DOCS = "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs";
@@ -91,7 +96,8 @@ const NOT_SHIPPED = new Set([
   "questionnaire",
 ]);
 
-/* No demo to take: `hooks`, `is-mobile` and `utils` are not components, and `sidebar` demos as a page block. */
+/* No demo to take: `hooks`, `is-mobile` and `utils` are not components, `sidebar` demos as a page block,
+ * and `bubble` has no page of its own: Message's demo, ours in site/src/lib/demos, shows both. */
 const NO_DEMO = new Set([
   "hooks",
   "is-mobile",
@@ -99,6 +105,8 @@ const NO_DEMO = new Set([
   "use-highlighted-code",
   "sidebar",
   "utils",
+  "bubble",
+  "message",
 ]);
 
 const adapt = (text) => ALIASES.reduce((acc, [from, to]) => acc.replaceAll(from, to), text);
@@ -305,6 +313,11 @@ for (const name of demoNames) {
   }
   await writeFileDeep(`${DEMO_VENDOR}/${name}.svelte`, raw);
 }
+
+/* A vendored demo we stopped taking goes too: gallery.test.ts wants a page for each one here. */
+if (!CHECK)
+  for (const file of walk(DEMO_VENDOR))
+    if (!demoNames.includes(basename(file, ".svelte"))) await removeDeep(`${DEMO_VENDOR}/${file}`);
 
 if (!CHECK) await writeManifest(manifest);
 

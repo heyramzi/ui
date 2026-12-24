@@ -141,7 +141,6 @@ there, use its page for props and examples:
 | `avatar` | https://shadcn-svelte.com/docs/components/avatar |
 | `badge` | https://shadcn-svelte.com/docs/components/badge |
 | `breadcrumb` | https://shadcn-svelte.com/docs/components/breadcrumb |
-| `bubble` | https://shadcn-svelte.com/docs/components/bubble |
 | `button` | https://shadcn-svelte.com/docs/components/button |
 | `calendar` | https://shadcn-svelte.com/docs/components/calendar |
 | `card` | https://shadcn-svelte.com/docs/components/card |

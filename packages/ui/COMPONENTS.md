@@ -16,7 +16,6 @@ The style layer lives in [`src/tokens`](./src/tokens) and the motion CSS in
 - `avatar` — Avatar
 - `badge` — Badge, badgeVariants, BadgeVariant
 - `breadcrumb` — Breadcrumb
-- `bubble` — Bubble
 - `button` — Button
 - `calendar` — Calendar
 - `card` — Card

@@ -1,7 +1,7 @@
 {
 	"source": "https://github.com/huntabyte/shadcn-svelte",
 	"registry": "https://shadcn-svelte.com/registry/styles/vega/index.json",
-	"fetchedAt": "2026-11-12",
+	"fetchedAt": "2026-12-24",
 	"components": 57,
 	"localOnly": [
 		"hooks"
@@ -124,7 +124,10 @@
 		"button-group": {
 			"type": "registry:ui",
 			"files": 4,
-			"sha256": "f48c94b5abf10866"
+			"sha256": "f48c94b5abf10866",
+			"adapted": [
+				"button-group/button-group-separator.svelte"
+			]
 		},
 		"calendar": {
 			"type": "registry:ui",
@@ -164,7 +167,7 @@
 		"checkbox": {
 			"type": "registry:ui",
 			"files": 2,
-			"sha256": "fa650770e2ed3c7a",
+			"sha256": "7edf7a58852b4214",
 			"adapted": [
 				"checkbox/checkbox.svelte",
 				"checkbox/index.ts"
@@ -244,7 +247,10 @@
 		"drawer": {
 			"type": "registry:ui",
 			"files": 12,
-			"sha256": "c7918bfa9fca7c47"
+			"sha256": "c7918bfa9fca7c47",
+			"adapted": [
+				"drawer/drawer-overlay.svelte"
+			]
 		},
 		"dropdown-menu": {
 			"type": "registry:ui",
@@ -280,7 +286,7 @@
 		"field": {
 			"type": "registry:ui",
 			"files": 11,
-			"sha256": "1c9550ac3d155502",
+			"sha256": "da16021afea7f18c",
 			"adapted": [
 				"field/field-content.svelte",
 				"field/field-description.svelte",
@@ -316,7 +322,10 @@
 		"input-group": {
 			"type": "registry:ui",
 			"files": 7,
-			"sha256": "84cbc16768e8790b"
+			"sha256": "547272e1f003b0c7",
+			"adapted": [
+				"input-group/input-group.svelte"
+			]
 		},
 		"input-otp": {
 			"type": "registry:ui",
@@ -333,7 +342,7 @@
 		"item": {
 			"type": "registry:ui",
 			"files": 11,
-			"sha256": "d070c7d2acc164e9"
+			"sha256": "74074bb57a3156e3"
 		},
 		"kbd": {
 			"type": "registry:ui",

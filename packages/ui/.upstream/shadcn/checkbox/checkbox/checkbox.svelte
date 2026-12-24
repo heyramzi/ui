@@ -28,21 +28,21 @@
 			data-slot="checkbox-indicator"
 			class="[&>svg]:size-3.5 grid place-content-center text-current transition-none"
 		>
-			{#if checked}
-				<IconPlaceholder
-					lucide="CheckIcon"
-					tabler="IconCheck"
-					hugeicons="Tick02Icon"
-					phosphor="CheckIcon"
-					remixicon="RiCheckLine"
-				/>
-			{:else if indeterminate}
+			{#if indeterminate}
 				<IconPlaceholder
 					lucide="MinusIcon"
 					tabler="IconMinus"
 					hugeicons="MinusSignIcon"
 					phosphor="MinusIcon"
 					remixicon="RiSubtractLine"
+				/>
+			{:else if checked}
+				<IconPlaceholder
+					lucide="CheckIcon"
+					tabler="IconCheck"
+					hugeicons="Tick02Icon"
+					phosphor="CheckIcon"
+					remixicon="RiCheckLine"
 				/>
 			{/if}
 		</div>
