@@ -6,7 +6,7 @@
 		base: "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:shadow-(--ring-focus-inset) group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
 		variants: {
 			variant: {
-				default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
+				default: "border border-border text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
 				destructive: "border border-destructive/30 text-destructive-ink dark:border-destructive/40",
 			},
 		},

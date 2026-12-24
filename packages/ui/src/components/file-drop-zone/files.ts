@@ -73,19 +73,21 @@ export function checkFiles(
 export const removeFile = (files: readonly File[], file: File): File[] =>
   files.filter((other) => other !== file);
 
-const UNITS = ["o", "Ko", "Mo", "Go"] as const;
+const FRENCH_UNITS = ["o", "Ko", "Mo", "Go"];
+const UNITS = ["B", "KB", "MB", "GB"];
 
-/** A byte count the way a French reader says it: "820 o", "12 Ko", "1,4 Mo". */
+/** A byte count the way the locale's reader says it: "1,4 Mo" in French, "1.4 MB" elsewhere. */
 export function formatSize(bytes: number, locale = "fr-FR"): string {
+  const units = locale.startsWith("fr") ? FRENCH_UNITS : UNITS;
   let value = bytes;
   let unit = 0;
-  while (value >= 1024 && unit < UNITS.length - 1) {
+  while (value >= 1024 && unit < units.length - 1) {
     value /= 1024;
     unit += 1;
   }
   const digits = unit === 0 || value >= 10 ? 0 : 1;
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
-  return `${number} ${UNITS[unit]}`;
+  return `${number} ${units[unit]}`;
 }
 
 const GROUPS: Record<string, string> = {

@@ -26,10 +26,10 @@
 			data-slot="checkbox-indicator"
 			class="[&>svg]:size-3.5 grid place-content-center text-current"
 		>
-			{#if checked}
-				<Check aria-hidden="true" size={14} />
-			{:else if indeterminate}
+			{#if indeterminate}
 				<Minus aria-hidden="true" size={14} />
+			{:else if checked}
+				<Check aria-hidden="true" size={14} />
 			{/if}
 		</div>
 	{/snippet}

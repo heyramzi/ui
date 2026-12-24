@@ -6,7 +6,7 @@ export const toggleVariants = tv({
     variant: {
       default: "bg-transparent",
       outline:
-        "border-input hover:bg-accent hover:text-accent-foreground border bg-transparent shadow-btn",
+        "border-border hover:bg-accent hover:text-accent-foreground border bg-transparent shadow-btn",
     },
     size: {
       // Same steps as Button: sm 28, default 32, lg 36. 40 went with the scale.

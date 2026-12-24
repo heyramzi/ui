@@ -33,8 +33,9 @@ above, and no `transition: all`.
    ([How we redesigned the Linear UI](https://linear.app/now/how-we-redesigned-the-linear-ui)).
    Our palette is OKLCH in `palette.css`. The accent marks focus, selection and the one
    primary action on a screen. It's never decoration. An input's edge holds 3:1 against the
-   surfaces it sits on: dark `--color-input` is paper mixed 45% into the card colour, L 0.547,
-   3.7:1 on the card and 4.0:1 on the canvas.
+   surfaces it sits on: light `--color-input` is L 0.62, 3.6:1 on the card and 3.1:1 on the
+   canvas; dark is paper mixed 45% into the card colour, L 0.547, 3.7:1 and 4.0:1. A line
+   that isn't a field's edge is `border-border`.
 2. **Radius by role.** `--radius-sm` chip and badge, `--radius-lg` control, `--radius-xl` card
    and panel, `--radius-2xl` overlay, `--radius-3xl` the shell panel. A component picks the
    role, never a number.

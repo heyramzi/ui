@@ -245,7 +245,7 @@
   --color-destructive-foreground: var(--gray-50);
 
   --color-border: var(--brand-line-light);
-  --color-input: var(--brand-line-light);
+  --color-input: oklch(0.62 0 0);
   /* WHY the accent, not gray-900: a near-black halo reads as an error first.
      Focus is the one moment the brand speaks in chrome. */
   --color-ring: var(--brand);

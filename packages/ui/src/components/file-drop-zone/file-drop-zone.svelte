@@ -64,6 +64,8 @@
 		/** Called with each file turned away and why. */
 		onFileRejected?: (rejected: Rejection[]) => void;
 		labels?: Partial<Labels>;
+		/** How file sizes read: "1,4 Mo" in French, "1.4 MB" elsewhere. */
+		locale?: string;
 		class?: string;
 	}
 
@@ -83,6 +85,7 @@
 		files = $bindable([]),
 		onUpload,
 		onFileRejected,
+		locale = "fr-FR",
 		labels,
 		class: className,
 	}: Props = $props();
@@ -121,7 +124,7 @@
 				reason === "type"
 					? text.wrongType(file.name)
 					: reason === "size"
-						? text.tooLarge(file.name, formatSize(maxFileSize ?? 0))
+						? text.tooLarge(file.name, formatSize(maxFileSize ?? 0, locale))
 						: text.tooMany(room),
 			),
 		),
@@ -233,7 +236,7 @@
 </script>
 
 {#snippet kindIcon(file: File)}
-	{@const kind = fileKind(file)}
+	{const kind = $derived(fileKind(file))}
 	{#if kind === "pdf"}
 		<FilePdf weight="regular" aria-hidden="true" />
 	{:else if kind === "image"}
@@ -281,7 +284,7 @@
 			class={cn(
 				"group/zone flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-muted/40 px-6 py-7 text-center",
 				"transition-[border-color,background-color] duration-quick ease-smooth-out motion-reduce:transition-none",
-				"hover:border-foreground/30 hover:bg-muted/70",
+				"hover:border-foreground/60 hover:bg-muted/70",
 				"peer-focus-visible:border-ring peer-focus-visible:shadow-[var(--ring-focus)]",
 				"data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary/6",
 				disabled && "pointer-events-none cursor-not-allowed opacity-50",
@@ -318,7 +321,7 @@
 						<Attachment.Content>
 							<Attachment.Title title={file.name}>{file.name}</Attachment.Title>
 							<Attachment.Description class="tabular-nums">
-								{formatSize(file.size)}
+								{formatSize(file.size, locale)}
 							</Attachment.Description>
 						</Attachment.Content>
 						<Attachment.Actions>
