@@ -36,6 +36,6 @@ Install from npm:
 pnpm add @heyramzi/ui
 ```
 
-Our own apps map the whole `@heyramzi` scope to GitHub Packages for private packages, so they keep installing these from there. Same versions, both registries.
+Our own apps map the whole `@heyramzi` scope to GitHub Packages for private packages, so they keep installing these from there. Both registries carry the same versions.
 
 Cloudflare builds and ships ui.heyramzi.com on every push to main. `pnpm release` pushes, then waits until the site shows the new version. Don't deploy by hand right after a push: the two builds overlap and pages lose their scripts. It's public: the Worker only serves the built assets.

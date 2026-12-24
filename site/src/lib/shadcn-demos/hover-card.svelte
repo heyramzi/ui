@@ -22,7 +22,7 @@
 				<p class="text-sm">Ada runs the Atelier Morel project at Brightwell Studio.</p>
 				<div class="flex items-center pt-2">
 					<CalendarDots aria-hidden="true" class="me-2 size-4 opacity-70" />
-					<span class="text-xs text-muted-foreground"> Joined in September 2022 </span>
+					<span class="text-xs text-muted-foreground"> Member since September 2022 </span>
 				</div>
 			</div>
 		</div>

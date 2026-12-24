@@ -79,7 +79,7 @@
 		<Sheet.Content side="right">
 			<Sheet.Header>
 				<Sheet.Title>Edit client</Sheet.Title>
-				<Sheet.Description>Shown on invoices and the portal.</Sheet.Description>
+				<Sheet.Description>Your client sees this on invoices and in the portal.</Sheet.Description>
 			</Sheet.Header>
 			<Sheet.Body>
 				<div class="grid gap-2">

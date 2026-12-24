@@ -19,7 +19,7 @@ export const meta: Record<string, Meta> = {
   icon: {
     title: "Icon",
     icon: "sparkles",
-    description: "A Phosphor icon rendered as its own component, and a raw SVG file drawn inline.",
+    description: "A Phosphor icon is its own component. A raw SVG file draws inline.",
     height: 260,
   },
   "sf-symbols": {
@@ -186,7 +186,7 @@ export const meta: Record<string, Meta> = {
   button: {
     title: "Button",
     icon: "click",
-    description: "Five variants and sizes, one source of truth.",
+    description: "The button comes in 6 variants and 3 sizes. Each size has an icon-only form.",
     height: 220,
   },
   badge: {
@@ -376,7 +376,8 @@ export const meta: Record<string, Meta> = {
   "task-list": {
     title: "Task list",
     icon: "list",
-    description: "Rows grouped by status that fold, with drag between groups.",
+    description:
+      "Tasks sit in status groups that fold, and you drag a row from one group to another.",
     height: 440,
   },
   "task-gantt": {
