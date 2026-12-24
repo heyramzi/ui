@@ -55,10 +55,12 @@
   border: 3px solid transparent;
   background-clip: content-box;
 }
-.rv ::-webkit-scrollbar-thumb:hover {
-  background: var(--line-strong);
-  background-clip: content-box;
-  border: 3px solid transparent;
+@media (hover: hover) and (pointer: fine) {
+  .rv ::-webkit-scrollbar-thumb:hover {
+    background: var(--line-strong);
+    background-clip: content-box;
+    border: 3px solid transparent;
+  }
 }
 .rv {
   scrollbar-color: var(--line) transparent;
@@ -138,9 +140,11 @@
     border-color var(--duration-quick) var(--ease-smooth-out),
     transform var(--duration-micro) var(--ease-smooth-out);
 }
-.rv .btn:hover {
-  background: var(--hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
 }
 .rv .btn:active {
   background: var(--press);
@@ -152,25 +156,41 @@
   cursor: not-allowed;
 }
 /* WHY: still hoverable so its data-tip can say why. Faded by colour, since opacity would fade the tip too. */
-.rv .btn:is(:disabled, [aria-disabled="true"]):is(:hover, :active) {
+.rv .btn:is(:disabled, [aria-disabled="true"]):active {
   background: transparent;
   color: var(--faint);
   transform: none;
 }
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn:is(:disabled, [aria-disabled="true"]):hover {
+    background: transparent;
+    color: var(--faint);
+    transform: none;
+  }
+}
 .rv .btn:is(.solid, .primary):is(:disabled, [aria-disabled="true"]),
-.rv .btn:is(.solid, .primary):is(:disabled, [aria-disabled="true"]):is(:hover, :active) {
+.rv .btn:is(.solid, .primary):is(:disabled, [aria-disabled="true"]):active {
   background: var(--raised);
   border-color: var(--line);
   color: var(--faint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn:is(.solid, .primary):is(:disabled, [aria-disabled="true"]):hover {
+    background: var(--raised);
+    border-color: var(--line);
+    color: var(--faint);
+  }
 }
 .rv .btn.solid {
   background: var(--raised);
   border-color: var(--line);
   color: var(--text);
 }
-.rv .btn.solid:hover {
-  border-color: var(--line-strong);
-  background: color-mix(in oklab, var(--raised) 86%, var(--text));
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn.solid:hover {
+    border-color: var(--line-strong);
+    background: color-mix(in oklab, var(--raised) 86%, var(--text));
+  }
 }
 .rv .btn.primary {
   background: var(--accent);
@@ -178,8 +198,10 @@
   color: var(--on-accent);
   font-weight: 600;
 }
-.rv .btn.primary:hover {
-  background: color-mix(in oklab, var(--accent) 86%, var(--text));
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn.primary:hover {
+    background: color-mix(in oklab, var(--accent) 86%, var(--text));
+  }
 }
 .rv .btn.primary:active {
   background: color-mix(in oklab, var(--accent) 78%, var(--text));
@@ -195,12 +217,16 @@
 .rv .btn.ok {
   color: var(--ok);
 }
-.rv .btn.ok:hover {
-  background: var(--ok-soft);
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn.ok:hover {
+    background: var(--ok-soft);
+  }
 }
-.rv .btn.bad:hover {
-  color: var(--bad);
-  background: var(--bad-soft);
+@media (hover: hover) and (pointer: fine) {
+  .rv .btn.bad:hover {
+    color: var(--bad);
+    background: var(--bad-soft);
+  }
 }
 @media (pointer: coarse) {
   .rv .btn {
@@ -288,13 +314,21 @@
   translate: 0 0;
   transform-origin: top right;
 }
-.rv [data-tip]:hover::after,
 .rv [data-tip]:focus-visible::after {
   opacity: 1;
   scale: 1;
   transition:
     opacity var(--tt-in-dur) var(--ease-out) var(--tt-delay),
     scale var(--tt-in-dur) var(--ease-out) var(--tt-delay);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rv [data-tip]:hover::after {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--tt-in-dur) var(--ease-out) var(--tt-delay),
+      scale var(--tt-in-dur) var(--ease-out) var(--tt-delay);
+  }
 }
 @media (hover: none) {
   .rv [data-tip]::after {
