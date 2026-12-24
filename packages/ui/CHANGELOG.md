@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.15.0](https://github.com/heyramzi/ui/compare/ui-v3.14.0...ui-v3.15.0) (2026-12-24)
+
+### Breaking changes
+
+* `@heyramzi/ui/shadcn/bubble` is gone. Import `Bubble`, `BubbleContent`, `BubbleGroup` and `BubbleReactions` from `@heyramzi/ui/shadcn/message`. The props are the same.
+* `--color-input` is darker in light mode, so every field, checkbox and switch has an edge you can see. A line that isn't a field's edge should use `border-border`.
+
+### Features
+
+* feat(ui): Message holds the bubble parts, so import Bubble from shadcn/message (TSK-5090)
+
+### Bug Fixes
+
+* fix(ui): a table that scrolls sideways can be reached and scrolled from the keyboard (TSK-5090)
+* fix(review): the expand button shows on touch, and hover styles stay off a tap (TSK-5090)
+* fix(ui): TaskList ends at its last row, and showing all kanban columns grows each one in (TSK-5090)
+* fix(ui): Command and list rows no longer scroll the page to their selected row (TSK-5090)
+* fix(ui): field edges hold 3:1 in light, and InputGroup matches Input in height, radius and focus (TSK-5090)
+* fix(ui): a closing dialog, sheet or menu lets clicks through, and every fold turns around mid-way (TSK-5090)
+
+
 ## [3.14.0](https://github.com/heyramzi/ui/compare/ui-v3.13.4...ui-v3.14.0) (2026-12-22)
 
 ### Features

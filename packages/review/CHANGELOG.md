@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/heyramzi/ui/compare/review-v1.2.2...review-v1.2.3) (2026-12-24)
+
+### Bug Fixes
+
+* fix(review): the expand button shows on touch, and hover styles stay off a tap (TSK-5090)
+
+
 ## [1.2.2](https://github.com/heyramzi/ui/compare/review-v1.2.1...review-v1.2.2) (2026-12-21)
 
 ### Bug Fixes

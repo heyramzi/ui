@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.20.5](https://github.com/heyramzi/ui/compare/marketing-v1.20.4...marketing-v1.20.5) (2026-12-24)
+
+### Changes
+
+* refactor(ui): const tags, class arrays and attachments replace the syntax Svelte 5.62 deprecated (TSK-5090)
+* chore(deps): Svelte 5.63, SvelteKit 3.7, bits-ui 2.24 and Vite+ 1.11.1 (TSK-5090)
+
+
 ## [1.20.4](https://github.com/heyramzi/ui/compare/marketing-v1.20.3...marketing-v1.20.4) (2026-12-21)
 
 ### Bug Fixes
