@@ -250,32 +250,37 @@
 </script>
 
 {#snippet section(group: C, depth: number)}
-	{@const rows = sortedByGroup(group.id)}
-	{@const children = childrenOf.get(group.id) ?? []}
-	{@const count = countWithin(group.id)}
-	{@const active = dnd.dragOver?.columnId === group.id}
-	{@const open = !folded.has(group.id)}
-	{@const hue = group.hue ?? "var(--color-primary)"}
-	{@const context = { count, active, open, depth, hasChildren: children.length > 0 }}
+	{const rows = $derived(sortedByGroup(group.id))}
+	{const children = $derived(childrenOf.get(group.id) ?? [])}
+	{const count = $derived(countWithin(group.id))}
+	{const active = $derived(dnd.dragOver?.columnId === group.id)}
+	{const open = $derived(!folded.has(group.id))}
+	{const hue = $derived(group.hue ?? "var(--color-primary)")}
+	{const context = $derived({ count, active, open, depth, hasChildren: children.length > 0 })}
 	<Collapsible.Root bind:open={() => open, (next) => setOpen(group.id, next)}>
 		{#snippet child({ props })}
 			<section
 				{...props}
 				aria-label={group.ariaLabel ?? group.label}
-				class={cn(
-					"tl-group group/tl",
-					depth === 0 ? "border-b border-border last:border-b-0" : "border-t border-border/60",
-				)}
-				class:tl-group-active={active}
+				class={[
+					cn(
+						"tl-group group/tl",
+						// of-type, since the live region and the hint sit after the last group.
+						depth === 0
+							? "border-b border-border last-of-type:border-b-0"
+							: "border-t border-border/60",
+					),
+					{ "tl-group-active": active },
+				]}
 				style:--tl-hue={hue}
 				ondragover={children.length ? undefined : (e) => dnd.onColumnDragOver(e, group.id)}
 				ondragleave={children.length ? undefined : dnd.onDragLeave}
 				ondrop={children.length ? undefined : (e) => dnd.onDrop(e, group.id)}
 			>
+				<!-- Opaque, no backdrop blur: a blurred bar paints square over the panel's rounded corners. -->
 				<div
 					class={cn(
-						"hover-row sticky z-10 flex h-10 items-center gap-2 px-3 backdrop-blur-sm",
-						flat ? "bg-card/90" : "bg-card/90",
+						"hover-row sticky z-10 flex h-10 items-center gap-2 bg-card px-3",
 						depth === 0 && (head ? "top-9" : "top-0"),
 					)}
 					style:top={depth > 0 ? `${(head ? 2.25 : 0) + depth * 2.5}rem` : undefined}
@@ -293,8 +298,7 @@
 									class="-ml-1.5 text-muted-foreground"
 								>
 									<span
-										class="tl-chevron size-3.5 [&>svg]:size-full"
-										class:tl-chevron-open={open}
+										class={["tl-chevron size-3.5 [&>svg]:size-full", { "tl-chevron-open": open }]}
 										aria-hidden="true"
 									>
 										<CaretRight aria-hidden="true" weight="bold" />
@@ -324,18 +328,19 @@
 				<!-- inert: a folded group's rows leave the Tab order and the accessibility tree. -->
 				<Collapsible.Content forceMount>
 					{#snippet child({ props })}
-						<div {...props} class="tl-fold" class:tl-fold-open={open}>
+						<div {...props} class={["tl-fold", { "tl-fold-open": open }]}>
 							<!-- On the inner box: beside the spread Svelte writes inert as an attribute, and
 							     clearing it leaves the rows inert in the unit tests' DOM. -->
 							<div class="tl-fold-inner" inert={!open}>
 								<div role="list" aria-label={group.label} class="flex flex-col pb-1.5">
 									{#each rows as item, index (getId(item))}
-										{@const id = getId(item)}
-										{@const rowId = `${uid}-row-${encodeURIComponent(id)}`}
-										{@const dropBefore =
+										{const id = $derived(getId(item))}
+										{const rowId = $derived(`${uid}-row-${encodeURIComponent(id)}`)}
+										{const dropBefore = $derived(
 											dnd.showIndicatorBefore(group.id, id) &&
-											!dnd.isDragSource(id) &&
-											idAt(rows, index - 1) !== dnd.draggedId}
+												!dnd.isDragSource(id) &&
+												idAt(rows, index - 1) !== dnd.draggedId,
+										)}
 										<!-- WHY: a row is a list item that takes focus for the Alt+arrow move; making it a button would hide the list from screen readers. -->
 										<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 										<div
@@ -406,20 +411,18 @@
 	</Collapsible.Root>
 {/snippet}
 
+<!-- The panel ends where its rows end, and scrolls once its parent runs out of height. -->
 <div
 	bind:this={listEl}
 	class={cn(
-		"task-list flex min-h-0 flex-1 flex-col overflow-y-auto",
-		flat ? "bg-card" : workLooks.panel,
+		"task-list flex min-h-0 w-full flex-col overflow-y-auto",
+		flat ? "flex-1 bg-card" : cn("flex-initial", workLooks.panel),
 		className,
 	)}
 >
 	{#if head}
 		<div
-			class={cn(
-				"sticky top-0 z-20 flex h-9 shrink-0 items-center border-b border-border text-xs font-medium text-muted-foreground backdrop-blur-sm",
-				flat ? "bg-card/90" : "bg-card/90",
-			)}
+			class="sticky top-0 z-20 flex h-9 shrink-0 items-center border-b border-border bg-card text-xs font-medium text-muted-foreground"
 		>
 			{@render head()}
 		</div>

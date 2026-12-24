@@ -20,7 +20,7 @@
 </script>
 
 <!-- Months over days, pinned to the top. -->
-<div class="sticky top-0 z-30 flex border-b border-border bg-card/90 backdrop-blur-sm">
+<div class="sticky top-0 z-30 flex border-b border-border bg-card">
 	<div
 		bind:this={corner}
 		class="sticky left-0 z-10 flex w-(--g-label) shrink-0 items-end border-r border-border bg-card px-3 pb-2 text-xs font-medium text-muted-foreground"
@@ -45,8 +45,8 @@
 		</div>
 		<div class="flex h-8">
 			{#each days as d (d.day)}
-				{@const isToday = d.day === layout.todayDay}
-				{@const showNumber = layout.dayWidth >= 18 || d.wd === 1}
+				{const isToday = $derived(d.day === layout.todayDay)}
+				{const showNumber = $derived(layout.dayWidth >= 18 || d.wd === 1)}
 				<div
 					class={cn(
 						"relative flex shrink-0 flex-col items-center justify-center text-[10px] leading-none tabular-nums",

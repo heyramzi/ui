@@ -48,10 +48,15 @@ export function createKanbanRailState(config: KanbanRailConfig) {
   }
 
   function showAll(): void {
-    for (const id of hiddenIds) leaving.add(id);
+    const ids = [...hiddenIds];
+    for (const id of ids) leaving.add(id);
     setTimeout(() => {
       leaving.clear();
+      for (const id of ids) expanding.add(id);
       setHidden([]);
+      setTimeout(() => {
+        for (const id of ids) expanding.delete(id);
+      }, 350);
     }, 200);
   }
 
