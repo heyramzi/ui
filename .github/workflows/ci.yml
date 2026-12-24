@@ -124,6 +124,9 @@ jobs:
       # results/ and report/ are ignored, so this stages only baselines and the allowlist.
       - name: Commit what the run rewrote
         if: ${{ always() && (inputs.update_baselines || inputs.record_axe) }}
+        env:
+          # The hooks are the Mac's: their push gate needs an upsys checkout this runner lacks.
+          VITE_GIT_HOOKS: "0"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
