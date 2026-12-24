@@ -1,3 +1,5 @@
+import type { KanbanSortKey } from "#src/work/kanban-types.js";
+
 // Fractional indexing, so a move writes one row instead of renumbering a column; it's the
 // CC0 algorithm from https://observablehq.com/@dgreensp/implementing-fractional-indexing.
 const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -132,4 +134,31 @@ export function boardOrderAt<T>(
   }
 
   return keyBetween(lower, upper);
+}
+
+/** What decides the order of rows: the active sort, and what `"manual"` reads. */
+export type RowOrder<T> = {
+  sortKey: string;
+  sortKeys: readonly KanbanSortKey<T>[];
+  boardOrder?: (item: T) => string | null | undefined;
+  manualTiebreak?: (a: T, b: T) => number;
+};
+
+/**
+ * Compares two rows under the active sort, for the board and the list alike. Under `"manual"` a
+ * row with no order key goes last.
+ */
+export function compareRows<T>(a: T, b: T, order: RowOrder<T>): number {
+  const { sortKey, sortKeys, boardOrder, manualTiebreak } = order;
+  if (sortKey !== "manual") {
+    return sortKeys.find((entry) => entry.id === sortKey)?.compare(a, b) ?? 0;
+  }
+  const tie = manualTiebreak?.(a, b) ?? 0;
+  if (!boardOrder) return tie;
+  const ao = boardOrder(a);
+  const bo = boardOrder(b);
+  if (ao == null && bo == null) return tie;
+  if (ao == null) return 1;
+  if (bo == null) return -1;
+  return ao < bo ? -1 : ao > bo ? 1 : tie;
 }

@@ -53,7 +53,7 @@
 		>
 			<span class="dot" aria-hidden="true"></span><span class="num">{label}</span>
 		</button>
-		<div class="pop" data-open={open} role="dialog" aria-label="Pace" inert={!open}>
+		<div class="pop drop" data-open={open} role="dialog" aria-label="Pace" inert={!open}>
 			<ul>
 				{#each rows as row (row.id)}
 					{const layouts = $derived(rate(row.layouts, row.minutes))}
@@ -136,41 +136,14 @@
 		background: var(--tone);
 	}
 	.pop {
-		position: absolute;
-		z-index: 50;
-		top: calc(100% + 8px);
 		left: 0;
 		width: min(320px, calc(100vw - 2 * var(--gutter)));
 		max-height: min(70vh, 480px);
 		overflow-y: auto;
 		padding: 6px;
-		border-radius: var(--radius-lg);
-		background: var(--surface);
-		box-shadow: var(--shadow-pop);
 		transform-origin: top left;
-		opacity: 0;
-		visibility: hidden;
-		transform: scale(var(--scale-tiny));
-		transition:
-			opacity var(--dropdown-close-dur) var(--ease-smooth-out),
-			transform var(--dropdown-close-dur) var(--ease-smooth-out),
-			visibility 0s linear var(--dropdown-close-dur);
 	}
-	.pop[data-open="true"] {
-		opacity: 1;
-		visibility: visible;
-		transform: none;
-		transition:
-			opacity var(--dropdown-open-dur) var(--ease-smooth-out),
-			transform var(--dropdown-open-dur) var(--ease-smooth-out),
-			visibility 0s;
-	}
-	@starting-style {
-		.pop[data-open="true"] {
-			opacity: 0;
-			transform: scale(var(--dropdown-pre-scale));
-		}
-	}
+
 	li {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);

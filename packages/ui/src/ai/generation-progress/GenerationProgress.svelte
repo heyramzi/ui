@@ -20,6 +20,8 @@
 	// IMPORTS
 	// =========================
 	import { Progress as ProgressPrimitive } from "bits-ui";
+	import "#src/animations/digit-pop-in.css";
+	import "#src/animations/shimmer-text.css";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -268,54 +270,7 @@
 			animation: gen-step-in var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out) both;
 		}
 
-		/* ── transitions.dev: shimmer text ───────────────────── */
-		.t-shimmer {
-			position: relative;
-			display: inline-block;
-			color: var(--shimmer-base);
-		}
-		.t-shimmer::before {
-			content: attr(data-text);
-			/* Empty alt text, so the copy drawn for the shimmer isn't read a second time. */
-			content: attr(data-text) / "";
-			position: absolute;
-			inset: 0;
-			pointer-events: none;
-			background-image: linear-gradient(
-				90deg,
-				transparent 0%,
-				transparent 40%,
-				var(--shimmer-highlight) 50%,
-				transparent 60%,
-				transparent 100%
-			);
-			background-size: var(--shimmer-band) 100%;
-			background-repeat: no-repeat;
-			-webkit-background-clip: text;
-			background-clip: text;
-			color: transparent;
-			-webkit-text-fill-color: transparent;
-			animation: t-shimmer var(--shimmer-dur) var(--shimmer-ease) infinite;
-		}
-
-		/* ── transitions.dev: number pop-in ──────────────────── */
-		.t-digit-group {
-			display: inline-flex;
-			align-items: baseline;
-		}
-		.t-digit {
-			display: inline-block;
-			will-change: transform, opacity, filter;
-		}
-		.t-digit-group.is-animating .t-digit {
-			animation: t-digit-pop-in var(--digit-dur) var(--digit-ease) both;
-		}
-
 		@media (prefers-reduced-motion: reduce) {
-			.t-shimmer::before {
-				animation: none !important;
-			}
-			.t-digit-group.is-animating .t-digit,
 			.gen-dot,
 			.gen-step {
 				animation: none;
@@ -359,31 +314,6 @@
 		to {
 			opacity: 1;
 			transform: none;
-			filter: blur(0);
-		}
-	}
-
-	@keyframes t-shimmer {
-		0% {
-			background-position: 100% 0;
-		}
-		100% {
-			background-position: 0% 0;
-		}
-	}
-
-	@keyframes t-digit-pop-in {
-		0% {
-			transform: translate(
-				calc(var(--digit-distance) * var(--digit-dir-x)),
-				calc(var(--digit-distance) * var(--digit-dir-y))
-			);
-			opacity: 0;
-			filter: blur(var(--digit-blur));
-		}
-		100% {
-			transform: translate(0, 0);
-			opacity: 1;
 			filter: blur(0);
 		}
 	}

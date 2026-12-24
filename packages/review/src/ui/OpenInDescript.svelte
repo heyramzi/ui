@@ -96,7 +96,7 @@
 			<span class="chev"><Icon name="chevron" small /></span>
 		</button>
 	</div>
-	<div class="pop" data-open={open} role="menu" aria-label="Open in Descript" inert={!open}>
+	<div class="pop drop" data-open={open} role="menu" aria-label="Open in Descript" inert={!open}>
 		{#each visible as row (row.id)}
 			<a
 				class="item"
@@ -155,39 +155,11 @@
 		background: var(--press);
 	}
 	.pop {
-		position: absolute;
-		z-index: 50;
-		top: calc(100% + 8px);
 		right: 0;
 		width: min(264px, calc(100vw - 2 * var(--gutter)));
 		padding: 4px;
-		border-radius: var(--radius-lg);
-		background: var(--surface);
-		box-shadow: var(--shadow-pop);
-		transform-origin: top right;
-		opacity: 0;
-		visibility: hidden;
-		transform: scale(var(--scale-tiny));
-		transition:
-			opacity var(--dropdown-close-dur) var(--ease-smooth-out),
-			transform var(--dropdown-close-dur) var(--ease-smooth-out),
-			visibility 0s linear var(--dropdown-close-dur);
 	}
-	.pop[data-open="true"] {
-		opacity: 1;
-		visibility: visible;
-		transform: none;
-		transition:
-			opacity var(--dropdown-open-dur) var(--ease-smooth-out),
-			transform var(--dropdown-open-dur) var(--ease-smooth-out),
-			visibility 0s;
-	}
-	@starting-style {
-		.pop[data-open="true"] {
-			opacity: 0;
-			transform: scale(var(--dropdown-pre-scale));
-		}
-	}
+
 	.item {
 		display: flex;
 		align-items: center;
@@ -249,7 +221,6 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.pop,
 		.item {
 			transition: none;
 		}

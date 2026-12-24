@@ -3,6 +3,7 @@ import { SvelteSet } from "svelte/reactivity";
 import { prefersReducedMotion } from "svelte/motion";
 import { cubicOut } from "svelte/easing";
 import { durationMs } from "#src/lib/motion.js";
+import { compareRows } from "#src/work/board-order.js";
 import { createKanbanDnd } from "#src/work/use-kanban-dnd.svelte.js";
 import { createKanbanRailState } from "#src/work/kanban-rail-state.svelte.js";
 import { createCardKeyDown } from "#src/work/kanban-keyboard.js";
@@ -63,28 +64,11 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
   let internalExpanded = $state<string[]>([]);
   let expandedIds = $derived(input().expanded ?? internalExpanded);
 
-  function compare(a: T, b: T): number {
-    const { sortKey, manualTiebreak, boardOrder, sortKeys } = input();
-    if (sortKey === "manual") {
-      const tie = manualTiebreak?.(a, b) ?? 0;
-      if (!boardOrder) return tie;
-      const ao = boardOrder(a);
-      const bo = boardOrder(b);
-      if (ao == null && bo == null) return tie;
-      if (ao == null) return 1;
-      if (bo == null) return -1;
-      return ao < bo ? -1 : ao > bo ? 1 : tie;
-    }
-    const key = sortKeys.find((entry) => entry.id === sortKey);
-    return key ? key.compare(a, b) : 0;
-  }
-
   function sortedByColumn(columnId: string): T[] {
     const { items, getColumn } = input();
     return items
       .filter((item) => getColumn(item) === columnId)
-      .slice()
-      .sort(compare);
+      .sort((a, b) => compareRows(a, b, input()));
   }
 
   function idAt(list: T[], index: number): string | null {

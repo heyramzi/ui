@@ -51,7 +51,7 @@
 		<Icon name="keys" />
 	</button>
 	<div
-		class="pop"
+		class="pop drop"
 		data-open={app.keysOpen}
 		role="dialog"
 		aria-label="Keyboard shortcuts"
@@ -86,41 +86,13 @@
 		position: relative;
 	}
 	.pop {
-		position: absolute;
-		z-index: 50;
-		top: calc(100% + 8px);
 		right: 0;
 		width: min(340px, calc(100vw - 2 * var(--gutter)));
 		max-height: min(70vh, 560px);
 		overflow-y: auto;
 		padding: 6px 8px 10px;
-		border-radius: var(--radius-lg);
-		background: var(--surface);
-		box-shadow: var(--shadow-pop);
-		transform-origin: top right;
-		opacity: 0;
-		visibility: hidden;
-		transform: scale(var(--scale-tiny));
-		transition:
-			opacity var(--dropdown-close-dur) var(--ease-smooth-out),
-			transform var(--dropdown-close-dur) var(--ease-smooth-out),
-			visibility 0s linear var(--dropdown-close-dur);
 	}
-	.pop[data-open="true"] {
-		opacity: 1;
-		visibility: visible;
-		transform: none;
-		transition:
-			opacity var(--dropdown-open-dur) var(--ease-smooth-out),
-			transform var(--dropdown-open-dur) var(--ease-smooth-out),
-			visibility 0s;
-	}
-	@starting-style {
-		.pop[data-open="true"] {
-			opacity: 0;
-			transform: scale(var(--dropdown-pre-scale));
-		}
-	}
+
 	h2 {
 		margin: 10px 4px 4px;
 		color: var(--faint);
@@ -137,8 +109,10 @@
 		border-radius: var(--radius-sm);
 		font-size: var(--fs-xs);
 	}
-	li:hover {
-		background: var(--hover);
+	@media (hover: hover) and (pointer: fine) {
+		li:hover {
+			background: var(--hover);
+		}
 	}
 	.label {
 		color: var(--text);

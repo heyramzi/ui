@@ -6,7 +6,7 @@
 	import { cubicOut } from "svelte/easing";
 	import { durationMs } from "#src/lib/motion.js";
 	import { liftDragImage } from "#src/work/kanban-drag.js";
-	import { boardOrderAt } from "#src/work/board-order.js";
+	import { boardOrderAt, compareRows } from "#src/work/board-order.js";
 	import { cn } from "#src/lib/utils.js";
 	import { createKanbanDnd } from "#src/work/use-kanban-dnd.svelte.js";
 	import { CaretRight } from "phosphor-svelte";
@@ -117,23 +117,11 @@
 	let listEl: HTMLDivElement | undefined = $state();
 	let live: LiveRegion | undefined = $state();
 
-	function compare(a: T, b: T): number {
-		if (sortKey === "manual") {
-			const tie = manualTiebreak?.(a, b) ?? 0;
-			if (!boardOrder) return tie;
-			const ao = boardOrder(a);
-			const bo = boardOrder(b);
-			if (ao == null && bo == null) return tie;
-			if (ao == null) return 1;
-			if (bo == null) return -1;
-			return ao < bo ? -1 : ao > bo ? 1 : tie;
-		}
-		const key = sortKeys.find((entry) => entry.id === sortKey);
-		return key ? key.compare(a, b) : 0;
-	}
-
 	function sortedByGroup(groupId: string): T[] {
-		return items.filter((item) => getGroup(item) === groupId).sort(compare);
+		const order = { sortKey, sortKeys, boardOrder, manualTiebreak };
+		return items
+			.filter((item) => getGroup(item) === groupId)
+			.sort((a, b) => compareRows(a, b, order));
 	}
 
 	// A group nested under a missing parent is top-level, so no row is ever dropped from view.

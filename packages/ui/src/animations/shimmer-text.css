@@ -28,6 +28,8 @@
 
   .t-shimmer::before {
     content: attr(data-text);
+    /* Empty alt text, so the copy drawn for the shimmer isn't read a second time. */
+    content: attr(data-text) / "";
     position: absolute;
     inset: 0;
     pointer-events: none;
