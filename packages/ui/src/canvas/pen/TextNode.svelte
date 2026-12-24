@@ -70,8 +70,7 @@
 <Handle type="target" position={Position.Top} class="pen-handle" />
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="pen-text-box"
-	class:column={text.fixedWidth}
+	class={["pen-text-box", { column: text.fixedWidth }]}
 	bind:clientWidth={boxWidth}
 	ondblclick={(event) => field?.edit({ x: event.clientX, y: event.clientY })}
 >

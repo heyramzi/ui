@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	import type { BeatKind, BeatOption } from "#src/core/types.js";
 	import { clock } from "#src/core/format.js";
 	import Icon from "#src/components/icons/Icon.svelte";
@@ -61,11 +62,11 @@
 	});
 </script>
 
-<div class="preview" class:alpha={option?.alpha} data-kind={option?.kind ?? "none"}>
+<div class={["preview", { alpha: option?.alpha }]} data-kind={option?.kind ?? "none"}>
 	{#if !option}
 		<div class="hold">
 			<Icon name={kind?.icon ?? "video"} />
-			<span class:skel={!!pending}>{pending ?? "Nothing here yet"}</span>
+			<span class={{ skel: !!pending }}>{pending ?? "Nothing here yet"}</span>
 		</div>
 	{:else if option.kind === "layout" && option.preview}
 		<LayoutDiagram
@@ -106,8 +107,7 @@
 			{/if}
 		{/key}
 		<button
-			class="play"
-			class:on={playing}
+			class={["play", { on: playing }]}
 			aria-label={playing ? "Pause" : "Play"}
 			onclick={toggle}
 		>
@@ -131,8 +131,7 @@
 {#if canOpen && option}
 	<!-- WHY: the card preview is small on purpose, so the popover is where a clip gets a proper look. -->
 	<div
-		class="big"
-		class:alpha={option.alpha}
+		class={["big", { alpha: option.alpha }]}
 		popover="auto"
 		bind:this={big}
 		ontoggle={(e) => (bigOpen = e.newState === "open")}
@@ -141,10 +140,19 @@
 			{#if option.kind === "image"}
 				<img src={option.src} alt={option.name} />
 			{:else if option.kind === "video"}
-				<!-- svelte-ignore a11y_media_has_caption -->
-				<video src={option.src} controls autoplay loop playsinline use:claimOnMount></video>
+				<!-- Opened by a click, so sound is expected. -->
+				<!-- svelte-ignore a11y_media_has_caption, a11y_autoplay -->
+				<video
+					src={option.src}
+					controls
+					autoplay
+					loop
+					playsinline
+					{@attach fromAction(claimOnMount)}
+				></video>
 			{:else}
-				<audio src={option.src} controls autoplay use:claimOnMount></audio>
+				<!-- svelte-ignore a11y_autoplay -->
+				<audio src={option.src} controls autoplay {@attach fromAction(claimOnMount)}></audio>
 			{/if}
 			{#if option.alpha}<span class="tab">Transparent</span>{/if}
 		{/if}

@@ -112,11 +112,10 @@
 {:else}
 	<textarea
 		bind:this={textarea}
-		class="pen-field is-{variant}"
-		class:selected
-		class:hand={handDrawn()}
-		class:column
-		class:nodrag={variant === "label" || editing}
+		class={[
+			`pen-field is-${variant}`,
+			{ selected, hand: handDrawn(), column, nodrag: variant === "label" || editing },
+		]}
 		rows="1"
 		{value}
 		{style}

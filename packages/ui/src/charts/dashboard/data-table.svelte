@@ -241,14 +241,14 @@
 									{#if column.cell}
 										{@render column.cell(row)}
 									{:else if column.rating}
-										{@const rating = column.rating(row)}
+										{const rating = $derived(column.rating(row))}
 										{#if rating}
 											<RatingChip grade={rating.grade} hint={rating.hint} />
 										{:else}
 											<span class="text-muted-foreground">{emptyLabel}</span>
 										{/if}
 									{:else}
-										{@const value = column.value?.(row) ?? null}
+										{const value = $derived(column.value?.(row) ?? null)}
 										{#if value === null}
 											<span class="text-muted-foreground">{emptyLabel}</span>
 										{:else if column.bar}

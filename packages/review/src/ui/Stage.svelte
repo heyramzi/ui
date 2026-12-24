@@ -218,8 +218,7 @@
 	<div class="viewer">
 		<div class="fit">
 			<div
-				class="frame"
-				class:pinning={app.pinning}
+				class={["frame", { pinning: app.pinning }]}
 				style:--ratio={p.ratio}
 				bind:this={frameEl}
 				role="presentation"
@@ -238,9 +237,7 @@
 				></div>
 				{#each boxes as box (box.id)}
 					<i
-						class="mark"
-						class:area={box.frame.w !== undefined}
-						class:active={box.active}
+						class={["mark", { area: box.frame.w !== undefined, active: box.active }]}
 						style:left="{box.frame.x * 100}%"
 						style:top="{box.frame.y * 100}%"
 						style:width={box.frame.w !== undefined ? `${box.frame.w * 100}%` : undefined}
@@ -249,8 +246,7 @@
 				{/each}
 				{#if draft}
 					<i
-						class="mark active"
-						class:area={draft.w !== undefined}
+						class={["mark active", { area: draft.w !== undefined }]}
 						style:left="{draft.x * 100}%"
 						style:top="{draft.y * 100}%"
 						style:width={draft.w !== undefined ? `${draft.w * 100}%` : undefined}
@@ -259,8 +255,7 @@
 				{/if}
 				{#if app.pinning}<span class="hint">Click a spot or drag an area</span>{/if}
 				<div
-					class="rerender"
-					class:on={failure !== "" && !covered}
+					class={["rerender", { on: failure !== "" && !covered }]}
 					inert={failure === "" || covered}
 					role="status"
 				>
@@ -268,20 +263,19 @@
 						<p class="say">{failure}</p>
 					</div>
 				</div>
-				<div class="rerender" class:on={covered} inert={!covered} role="status">
+				<div class={["rerender", { on: covered }]} inert={!covered} role="status">
 					<div class="band">
 						<p class="say">{said.label}</p>
 						{#if said.queued && said.ahead > 0}
 							<!-- While waiting the bar is the line: one mark per video, the one rendering now pulses, yours is last. -->
 							<ol class="line-up" aria-hidden="true">
 								{#each { length: said.ahead + 1 }, i (i)}
-									<li class:now={i === 0} class:mine={i === said.ahead}></li>
+									<li class={{ now: i === 0, mine: i === said.ahead }}></li>
 								{/each}
 							</ol>
 						{:else}
 							<div
-								class="bar-est"
-								class:sweep={said.queued && !said.estimated}
+								class={["bar-est", { sweep: said.queued && !said.estimated }]}
 								role="progressbar"
 								aria-label={COPY.progress}
 								aria-valuemin="0"
@@ -585,9 +579,6 @@
 		top: auto;
 		bottom: calc(100% + 8px);
 		transform-origin: bottom center;
-	}
-	.bar [data-tip][data-tip-end]::after {
-		transform-origin: bottom right;
 	}
 	.clock {
 		color: var(--text);

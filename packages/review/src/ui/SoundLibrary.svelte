@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	import { onDestroy } from "svelte";
 	import type { SoundCard } from "#src/core/types.js";
 	import Icon from "#src/components/icons/Icon.svelte";
@@ -127,12 +128,11 @@
 	{#each groups as { group, cards } (group)}
 		<LibraryGroup title={group} count={cards.length}>
 			{#each cards as card (card.id)}
-				{@const lit = playing === card.id ? Math.round(progress * BARS) : 0}
+				{const lit = $derived(playing === card.id ? Math.round(progress * BARS) : 0)}
 				<li
-					class="has-spark"
-					class:playing={playing === card.id}
+					class={["has-spark", { playing: playing === card.id }]}
 					aria-current={playing === card.id ? "true" : undefined}
-					use:watch={card}
+					{@attach fromAction(watch, () => card)}
 				>
 					<figure>
 						<button
@@ -152,7 +152,7 @@
 						<div class="wave" aria-hidden="true">
 							{#each { length: BARS } as _, i (i)}
 								<span
-									class:on={i < lit}
+									class={{ on: i < lit }}
 									style:height="{Math.max(8, Math.round((peaks[card.id]?.[i] ?? 0.08) * 100))}%"
 								></span>
 							{/each}

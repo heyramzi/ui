@@ -270,11 +270,10 @@
 </script>
 
 <section
-	class="transcript"
+	class={["transcript", { seekable }]}
 	id="transcript-read"
 	data-view="transcript"
 	data-lens={lens}
-	class:seekable
 	bind:this={scroller}
 >
 	<PassHead {pass}>
@@ -328,9 +327,9 @@
 	{:else}
 		<div class="read">
 			{#each paragraphs as para, pi (pi)}
-				{@const open = para.lines
-					.flatMap((_, n) => pinsAt(pi, n))
-					.filter((beat) => expanded.includes(beat.id))}
+				{const open = $derived(
+					para.lines.flatMap((_, n) => pinsAt(pi, n)).filter((beat) => expanded.includes(beat.id)),
+				)}
 				<div class="para" data-chapter={para.chapter ? pi : undefined}>
 					{#if para.chapter}<h2 class="ch">{para.chapter}</h2>{/if}
 					{#each segments[pi] ?? [] as seg, si (si)}
@@ -341,14 +340,15 @@
 								<span class="at num">{si === 0 ? para.at : ""}</span>
 								<p class="text">
 									{#each seg.lines as { line, li } (li)}
-										{@const marks = marksOf(line)}
-										{@const note = noteAt(line)}
-										{#each piecesOf(line, pins.get(`${pi}:${li}`) ?? []) as piece, pc (pc)}{#each piece.pins as beat (beat.id)}{@const kind =
-													model ? kindOf(model, beat.kind) : undefined}<button
-													class="pin tone-{kind?.tone ?? 'neutral'} p-{beat.state}"
-													class:on={expanded.includes(beat.id)}
+										{const marks = $derived(marksOf(line))}
+										{const note = $derived(noteAt(line))}
+										{#each piecesOf(line, pins.get(`${pi}:${li}`) ?? []) as piece, pc (pc)}{#each piece.pins as beat (beat.id)}{const kind =
+													$derived(model ? kindOf(model, beat.kind) : undefined)}<button
+													class={[
+														`pin tone-${kind?.tone ?? "neutral"} p-${beat.state}`,
+														{ on: expanded.includes(beat.id), peeking: peekId === beat.id },
+													]}
 													aria-expanded={expanded.includes(beat.id)}
-													class:peeking={peekId === beat.id}
 													data-pin={beat.id}
 													aria-label="{kind?.label ?? beat.kind} at {beat.at}"
 													onpointerenter={(event) => peekSoon(beat.id, event.currentTarget)}
@@ -359,11 +359,15 @@
 												>
 													<Icon name={kind?.icon ?? "video"} small />
 												</button>{" "}{/each}{#if piece.text}<span
-													class="line"
-													class:m-cut={marks.includes("cut")}
-													class:m-moved={marks.includes("moved")}
-													class:m-pause={marks.includes("pause")}
-													class:noted={!!note}
+													class={[
+														"line",
+														{
+															"m-cut": marks.includes("cut"),
+															"m-moved": marks.includes("moved"),
+															"m-pause": marks.includes("pause"),
+															noted: !!note,
+														},
+													]}
 													data-line
 													data-at={line.at}
 													data-seconds={line.seconds}
@@ -375,8 +379,7 @@
 													}}
 												>
 													{#each piece.text.split(" ") as word, wi (wi)}{#if wi > 0}{" "}{/if}<span
-															class="w"
-															class:now={now === wordKey(pi, li, piece.from + wi)}
+															class={["w", { now: now === wordKey(pi, li, piece.from + wi) }]}
 															data-w={piece.from + wi}
 														>
 															{word}

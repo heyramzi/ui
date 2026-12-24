@@ -29,8 +29,7 @@
 
 <button
 	type="button"
-	class="spark"
-	class:done={phase === "copied"}
+	class={["spark", { done: phase === "copied" }]}
 	data-state={phase === "idle" ? undefined : phase}
 	title={phase === "copied"
 		? "Copied"

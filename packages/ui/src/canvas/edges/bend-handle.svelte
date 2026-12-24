@@ -43,8 +43,7 @@
 <!-- =========================== -->
 <button
 	type="button"
-	class="cv-bend-handle"
-	class:cv-bend-x={axis === "x"}
+	class={["cv-bend-handle", { "cv-bend-x": axis === "x" }]}
 	data-edge-bend
 	{title}
 	aria-label={title}

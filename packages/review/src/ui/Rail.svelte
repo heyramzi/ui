@@ -106,17 +106,13 @@
 </script>
 
 {#snippet meta(pass: Pass)}
-	{@const text = passMeta(pass)}
-	<span
-		class="meta"
-		class:warn={effectiveState(pass) === "blocked"}
-		class:left={(pass.open ?? 0) > 0}
-	>
+	{const text = $derived(passMeta(pass))}
+	<span class={["meta", { warn: effectiveState(pass) === "blocked", left: (pass.open ?? 0) > 0 }]}>
 		{#if text}<Swap value={text} />{/if}
 	</span>
 {/snippet}
 
-<nav class="rail" class:strip={app.panels.compact} aria-label="Steps">
+<nav class={["rail", { strip: app.panels.compact }]} aria-label="Steps">
 	{#if !rail}
 		<div class="skeleton">
 			{#each [0, 1, 2, 3, 4, 5] as i (i)}<span class="skel row-skel"></span>{/each}
@@ -129,14 +125,14 @@
 				{@render meta(pass)}
 			</div>
 		{/each}
-		<div class="list" bind:this={list} class:ready>
+		<div class={["list", { ready }]} bind:this={list}>
 			<span class="indicator" aria-hidden="true"></span>
 			{#each rail.groups as { group, passes } (group.id)}
 				<section class="group" aria-labelledby="rv-g-{group.id}">
 					<h2 id="rv-g-{group.id}">{group.label}</h2>
 					{#each passes as pass (pass.id)}
-						{@const selected = app.pass.selected?.id === pass.id}
-						{@const open = app.openNotes(pass.id)}
+						{const selected = $derived(app.pass.selected?.id === pass.id)}
+						{const open = $derived(app.openNotes(pass.id))}
 						{#if isClickable(pass)}
 							<button
 								class="row"

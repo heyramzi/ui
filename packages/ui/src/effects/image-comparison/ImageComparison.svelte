@@ -160,6 +160,8 @@
 	/>
 {/snippet}
 
+<!-- The range input inside takes the keyboard; these handlers only follow the pointer. -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
 	role="group"
 	aria-label={label}

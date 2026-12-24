@@ -232,11 +232,13 @@
 
 	<Popover.Root bind:open>
 		<div
-			class={cn(
-				"time-chip inline-flex items-stretch text-(length:--text-control) text-foreground",
-				workLooks.row,
-			)}
-			class:is-running={!!running}
+			class={[
+				cn(
+					"time-chip inline-flex items-stretch text-(length:--text-control) text-foreground",
+					workLooks.row,
+				),
+				{ "is-running": !!running },
+			]}
 		>
 			<Button
 				variant="ghost"
@@ -342,10 +344,11 @@
 						{/key}
 					</div>
 					{#if estimate}
-						{@const budget =
+						{const budget = $derived(
 							liveTotal > estimate
 								? labels.over(formatMinutes(liveTotal - estimate), formatMinutes(estimate))
-								: labels.remaining(formatMinutes(estimate - liveTotal), formatMinutes(estimate))}
+								: labels.remaining(formatMinutes(estimate - liveTotal), formatMinutes(estimate)),
+						)}
 						<div class="flex flex-col gap-1">
 							<!-- The meter speaks the budget line, so the line below stays out of the reading order. -->
 							<Meter.Root
@@ -406,15 +409,19 @@
 							</div>
 							<ul>
 								{#each group.items as entry (getId(entry))}
-									{@const name = getPerson(entry)}
-									{@const text = getNote?.(entry)}
+									{const name = $derived(getPerson(entry))}
+									{const text = $derived(getNote?.(entry))}
 									<li
-										class={cn(
-											"time-row group flex h-7 items-center gap-2 px-1 transition-colors duration-quick ease-smooth-out hover:bg-muted/50 focus-within:bg-muted/50",
-											workLooks.row,
-										)}
-										class:is-new={!firstIds.has(getId(entry))}
-										class:opacity-50={deleting === getId(entry)}
+										class={[
+											cn(
+												"time-row group flex h-7 items-center gap-2 px-1 transition-colors duration-quick ease-smooth-out hover:bg-muted/50 focus-within:bg-muted/50",
+												workLooks.row,
+											),
+											{
+												"is-new": !firstIds.has(getId(entry)),
+												"opacity-50": deleting === getId(entry),
+											},
+										]}
 									>
 										<Avatar.Root class="size-5" title={name} aria-hidden="true">
 											<Avatar.Fallback

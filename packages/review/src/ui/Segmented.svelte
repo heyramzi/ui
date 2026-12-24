@@ -70,8 +70,7 @@
 </script>
 
 <div
-	class="seg"
-	class:ready
+	class={["seg", { ready }]}
 	role="tablist"
 	aria-label={label}
 	bind:this={bar}

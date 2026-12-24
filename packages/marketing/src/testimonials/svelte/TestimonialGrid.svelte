@@ -68,14 +68,14 @@
 {#if testimonials.length > 0}
 	<div class="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
 		{#each visible as testimonial (testimonial.id)}
-			{@const isExpanded = expanded[testimonial.id] ?? false}
-			{@const needsClamp = shouldClamp(testimonial.content)}
-			{@const rendered = renderTestimonialContent(testimonial.content)}
+			{const isExpanded = $derived(expanded[testimonial.id] ?? false)}
+			{const needsClamp = $derived(shouldClamp(testimonial.content))}
+			{const rendered = $derived(renderTestimonialContent(testimonial.content))}
 			<article
 				class="break-inside-avoid overflow-hidden rounded-xl border border-border bg-card shadow-sm"
 			>
 				{#if testimonial.videoUrl}
-					{@const cap = getCaption ? getCaption(testimonial.videoUrl) : null}
+					{const cap = $derived(getCaption ? getCaption(testimonial.videoUrl) : null)}
 					<TestimonialVideoPlayer src={testimonial.videoUrl} caption={cap} rounded={false} />
 				{/if}
 

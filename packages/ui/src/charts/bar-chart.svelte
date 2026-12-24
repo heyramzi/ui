@@ -167,10 +167,14 @@
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="hr-bar-chart {className ?? ''}"
-	class:hr-bar-horizontal={horizontal}
-	class:hr-bar-fill={fill}
-	class:hr-bar-has-active={active !== null && !series}
+	class={[
+		`hr-bar-chart ${className ?? ""}`,
+		{
+			"hr-bar-horizontal": horizontal,
+			"hr-bar-fill": fill,
+			"hr-bar-has-active": active !== null && !series,
+		},
+	]}
 	onpointerleave={() => (active = null)}
 >
 	{#if showFigure}

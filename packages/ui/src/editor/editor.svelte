@@ -383,10 +383,10 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div
-	class="editor-wrapper"
-	class:focused={tick >= 0 && editor?.isFocused && !isPage}
-	class:page={isPage}
-	class:doc-surface={isPage}
+	class={[
+		"editor-wrapper",
+		{ focused: tick >= 0 && editor?.isFocused && !isPage, page: isPage, "doc-surface": isPage },
+	]}
 	style="--editor-min-height: {minHeight};"
 >
 	{#if !isPage}

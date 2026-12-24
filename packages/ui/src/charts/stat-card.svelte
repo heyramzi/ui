@@ -116,9 +116,10 @@
 <!-- STAT CARD -->
 <!-- =========================== -->
 <div
-	class="hr-stat-card {className ?? ''}"
-	class:hr-stat-figure-only={figureOnly}
-	class:hr-stat-has-gauge={variant === "gauge"}
+	class={[
+		`hr-stat-card ${className ?? ""}`,
+		{ "hr-stat-figure-only": figureOnly, "hr-stat-has-gauge": variant === "gauge" },
+	]}
 >
 	{#if variant === "gauge"}
 		<div class="hr-stat-gauge-row">

@@ -36,6 +36,7 @@
 </script>
 
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	// =========================
 	// IMPORTS
 	// =========================
@@ -353,5 +354,5 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div class={cn("hr-image-reveal", className)} style={userStyle}>
-	<canvas use:start aria-hidden="true"></canvas>
+	<canvas {@attach fromAction(start)} aria-hidden="true"></canvas>
 </div>

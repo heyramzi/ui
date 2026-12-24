@@ -88,8 +88,7 @@
 		<RenderFinal />
 		<SaveStatus status={app.review.save} onretry={() => app.review.retry()} />
 		<button
-			class="btn icon"
-			class:spinning={app.review.reloading}
+			class={["btn icon", { spinning: app.review.reloading }]}
 			aria-label="Reload"
 			data-tip="Reload (R)"
 			onclick={() => void app.review.refresh()}

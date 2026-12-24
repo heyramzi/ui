@@ -116,7 +116,7 @@
 	>
 		<ul class="flex flex-col py-2">
 			{#each items as item (item.id)}
-				{@const current = item.id === active}
+				{const current = $derived(item.id === active)}
 				<li>
 					<button
 						type="button"
@@ -142,7 +142,7 @@
 			class="otp-card thin-scrollbar absolute left-full top-1/2 z-30 max-h-[min(70svh,28rem)] w-max min-w-44 max-w-64 overflow-y-auto rounded-xl bg-popover p-1.5 shadow-raised ring-1 ring-foreground/10"
 		>
 			{#each items as item (item.id)}
-				{@const current = item.id === active}
+				{const current = $derived(item.id === active)}
 				<button
 					type="button"
 					tabindex="-1"
@@ -167,21 +167,22 @@
 		</p>
 		<div
 			bind:this={scrollBox}
-			class="thin-scrollbar -mr-2 min-h-0 overflow-y-auto pr-2"
-			class:otp-fade={overflowing}
+			class={["thin-scrollbar -mr-2 min-h-0 overflow-y-auto pr-2", { "otp-fade": overflowing }]}
 		>
 			<div bind:this={list} class="relative border-l border-border">
 				<!-- The marker sits on the track's own line, so the active row reads as
 				     the part of the line you're standing on. -->
 				<span
 					aria-hidden="true"
-					class="otp-marker absolute -left-px top-0 w-0.5 rounded-full bg-brand dark:bg-brand-light"
-					class:is-ready={marker.ready}
+					class={[
+						"otp-marker absolute -left-px top-0 w-0.5 rounded-full bg-brand dark:bg-brand-light",
+						{ "is-ready": marker.ready },
+					]}
 					style="transform: translateY({marker.y}px); height: {marker.h}px;"
 				></span>
 				<ul class="flex flex-col">
 					{#each items as item (item.id)}
-						{@const current = item.id === active}
+						{const current = $derived(item.id === active)}
 						<li>
 							<button
 								type="button"
@@ -239,7 +240,7 @@
 				<nav aria-label={label}>
 					<ul class="flex flex-col">
 						{#each items as item (item.id)}
-							{@const current = item.id === active}
+							{const current = $derived(item.id === active)}
 							<li>
 								<button
 									type="button"

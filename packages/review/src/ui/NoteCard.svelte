@@ -79,12 +79,16 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <article
-	class="note"
-	class:active
-	class:pending
-	class:deciding
-	class:orphaned={note.orphaned}
-	class:settled={note.status === "done" || note.status === "dismissed"}
+	class={[
+		"note",
+		{
+			active,
+			pending,
+			deciding,
+			orphaned: note.orphaned,
+			settled: note.status === "done" || note.status === "dismissed",
+		},
+	]}
 	data-note={note.id}
 	data-status={note.status}
 	tabindex="0"
@@ -164,7 +168,7 @@
 	{/if}
 
 	{#if note.reply && !thinking}
-		<div class="said" class:clamp={!active && !deciding}>
+		<div class={["said", { clamp: !active && !deciding }]}>
 			<span class="face"><AgentAvatar name="Agent" /></span>
 			<p><span><RichText text={note.reply} /></span></p>
 		</div>

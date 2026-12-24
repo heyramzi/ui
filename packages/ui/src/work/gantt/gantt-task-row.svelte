@@ -74,8 +74,7 @@
 
 <div
 	role="listitem"
-	class="g-row relative flex border-b border-border/40 last:border-b-0"
-	class:g-row-hot={hot}
+	class={["g-row relative flex border-b border-border/40 last:border-b-0", { "g-row-hot": hot }]}
 	style:height="{layout.rowHeight}px"
 >
 	<div
@@ -94,8 +93,7 @@
 					class="-ml-1.5 size-6 text-muted-foreground"
 				>
 					<span
-						class="g-chevron size-3.5 [&>svg]:size-full"
-						class:g-chevron-open={row.open}
+						class={["g-chevron size-3.5 [&>svg]:size-full", { "g-chevron-open": row.open }]}
 						aria-hidden="true"
 					>
 						<CaretRight aria-hidden="true" weight="bold" />

@@ -263,7 +263,7 @@
 						{#if i > 0 && !query}<CommandSeparator class="my-1.5" />{/if}
 						<CommandGroup class="p-0">
 							{#each items as item (item.id)}
-								{@const Icon = ICONS[item.id]}
+								{const Icon = $derived(ICONS[item.id])}
 								<CommandItem
 									value={item.id}
 									onSelect={() => fire(item.id)}

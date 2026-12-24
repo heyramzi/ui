@@ -12,7 +12,7 @@
 </script>
 
 {#each slides as slide (slide.id)}
-	{@const definition = registry[slide.type]}
+	{const definition = $derived(registry[slide.type])}
 	<Slide label={definition?.label} notes={slide.notes} hidden={slide.hidden} align="bare">
 		{#if definition}
 			<definition.layout content={slide.content} {slide} />

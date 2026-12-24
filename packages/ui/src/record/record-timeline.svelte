@@ -155,9 +155,9 @@
 					<h3 class="text-xs font-medium text-muted-foreground">{dayLabel(group.day)}</h3>
 					<ul class="flex flex-col">
 						{#each group.events as event (event.id)}
-							{@const kind = kindOf(event)}
-							{@const Icon = kind.icon ?? Circle}
-							{@const custom = entry?.[event.kind]}
+							{const kind = $derived(kindOf(event))}
+							{const Icon = $derived(kind.icon ?? Circle)}
+							{const custom = $derived(entry?.[event.kind])}
 							<li class="flex gap-3 border-b border-border/60 py-3 last:border-b-0">
 								<span
 									class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-muted"

@@ -25,7 +25,7 @@
 <!-- ps-1 centres each 16px icon in the 24px avatar column the comments use. -->
 <TraceUI.Trace class="gap-1 ps-1">
 	{#each events as event (event.id)}
-		{@const Icon = event.icon}
+		{const Icon = $derived(event.icon)}
 		<TraceUI.Line class="w-full items-start text-xs">
 			{#if Icon}
 				<TraceUI.Icon class="mt-px"><Icon size={14} /></TraceUI.Icon>
@@ -33,22 +33,22 @@
 			<!-- Wraps, not truncates: a status name can be a sentence, and a touch screen has no hover title. -->
 			<TraceUI.Title class="flex-1 whitespace-normal text-pretty [overflow-wrap:anywhere]">
 				{#if event.record}
-					{@const record = event.record}
-					{@const [before, after] = split(event)}
-					{@const recordHref = safeHref(record.href)}
+					{const record = $derived(event.record)}
+					{const [before, after] = $derived(split(event))}
+					{const recordHref = $derived(safeHref(record.href))}
 					{before}{#if recordHref}<a
 							href={recordHref}
 							class="rounded-sm align-middle outline-none focus-visible:shadow-[var(--ring-focus)]"
 						>
 							<TagChip>
-								{#snippet icon()}{#if record.icon}{@const RecordIcon = record.icon}<RecordIcon
-											aria-hidden="true"
-										/>{/if}{/snippet}{record.label}
+								{#snippet icon()}{#if record.icon}{const RecordIcon = $derived(
+											record.icon,
+										)}<RecordIcon aria-hidden="true" />{/if}{/snippet}{record.label}
 							</TagChip>
 						</a>{:else}<TagChip class="align-middle">
-							{#snippet icon()}{#if record.icon}{@const RecordIcon = record.icon}<RecordIcon
-										aria-hidden="true"
-									/>{/if}{/snippet}{record.label}
+							{#snippet icon()}{#if record.icon}{const RecordIcon = $derived(
+										record.icon,
+									)}<RecordIcon aria-hidden="true" />{/if}{/snippet}{record.label}
 						</TagChip>{/if}{after}
 				{:else}
 					{event.title}

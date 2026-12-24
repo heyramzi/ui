@@ -66,7 +66,7 @@
 			{#snippet child({ props: trigger })}
 				<Toolbar.Button {...trigger}>
 					{#snippet child({ props })}
-						<button {...props} class="image-toolbar-btn" class:destructive={t.destructive}>
+						<button {...props} class={["image-toolbar-btn", { destructive: t.destructive }]}>
 							<t.icon aria-hidden="true" size={14} />
 						</button>
 					{/snippet}

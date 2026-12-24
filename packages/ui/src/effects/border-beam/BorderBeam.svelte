@@ -4,6 +4,7 @@
 </script>
 
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	// IMPORTS
 	import { onDestroy, onMount } from "svelte";
 	import { generateCss } from "#src/effects/border-beam/css.js";
@@ -214,7 +215,7 @@
 	class={className}
 	style="--beam-strength: {clampedStrength};{userStyle ?? ''}"
 	onanimationend={handleAnimationEnd}
-	use:injectStyle={css}
+	{@attach fromAction(injectStyle, () => css)}
 >
 	{@render children()}
 	{#if bloom}

@@ -115,12 +115,12 @@
 					<Pie {innerRadius} {outerRadius} cornerRadius={3} padAngle={0.02} sort={null}>
 						{#snippet children({ arcs })}
 							{#each arcs as arc, i (i)}
-								{@const id = idAccessor(arc.data as TData)}
-								{@const isHovered = hovered === id}
-								{@const dimmed = hovered !== null && !isHovered}
-								{@const mid = (arc.startAngle + arc.endAngle) / 2}
-								{@const dx = isHovered ? Math.sin(mid) * HOVER_OFFSET : 0}
-								{@const dy = isHovered ? -Math.cos(mid) * HOVER_OFFSET : 0}
+								{const id = $derived(idAccessor(arc.data as TData))}
+								{const isHovered = $derived(hovered === id)}
+								{const dimmed = $derived(hovered !== null && !isHovered)}
+								{const mid = $derived((arc.startAngle + arc.endAngle) / 2)}
+								{const dx = $derived(isHovered ? Math.sin(mid) * HOVER_OFFSET : 0)}
+								{const dy = $derived(isHovered ? -Math.cos(mid) * HOVER_OFFSET : 0)}
 								<Arc
 									startAngle={arc.startAngle}
 									endAngle={arc.startAngle + (arc.endAngle - arc.startAngle) * sweep(i)}

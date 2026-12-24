@@ -56,9 +56,9 @@
 		<div class="pop" data-open={open} role="dialog" aria-label="Pace" inert={!open}>
 			<ul>
 				{#each rows as row (row.id)}
-					{@const layouts = rate(row.layouts, row.minutes)}
-					{@const inserts = rate(row.inserts, row.minutes)}
-					<li class:total={row.id === "all"}>
+					{const layouts = $derived(rate(row.layouts, row.minutes))}
+					{const inserts = $derived(rate(row.inserts, row.minutes))}
+					<li class={{ total: row.id === "all" }}>
 						<span class="name">{row.label}<span class="len num">{minutes(row.minutes)}</span></span>
 						<span
 							class="cell tone-{toneOf(layouts, TARGETS.layouts)}"

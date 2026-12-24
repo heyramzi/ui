@@ -87,7 +87,7 @@
 
 	<ol class="thread">
 		{#each messages as message, i (i)}
-			{@const phase = player.phase(i)}
+			{const phase = $derived(player.phase(i))}
 			<li class="turn {message.role}" data-phase={phase}>
 				{#if message.role === "user"}
 					<span class="vh">{text.userSaid}</span>

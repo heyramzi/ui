@@ -72,8 +72,7 @@
 
 <div class="dock">
 	<button
-		class="btn send solid"
-		class:primary={left === 0}
+		class={["btn send solid", { primary: left === 0 }]}
 		disabled={sent || session === "offline"}
 		data-tip={left > 0
 			? `${left} ${left === 1 ? "change" : "changes"} still to decide`
@@ -91,7 +90,7 @@
 		popovertarget="{id}-agent"
 		bind:this={trigger}
 	>
-		<span class="dot" class:live={session === "listening"}></span>
+		<span class={["dot", { live: session === "listening" }]}></span>
 		<span class="words"><Swap value={copy.text} /></span>
 		<Icon name="chevron" small />
 	</button>

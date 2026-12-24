@@ -299,8 +299,8 @@
 {/snippet}
 
 {#snippet dataRow(row: Row, triggerProps: Record<string, unknown>)}
-	{@const href = rowHref?.(row)}
-	{@const isSelected = selectable && selected.has(rowKey(row))}
+	{const href = $derived(rowHref?.(row))}
+	{const isSelected = $derived(selectable && selected.has(rowKey(row)))}
 	<Table.Row
 		{...triggerProps}
 		data-state={isSelected ? "selected" : undefined}
@@ -380,14 +380,16 @@
 					</Table.Head>
 				{/if}
 				{#each columns as column (column.key)}
-					{@const headClass = cn(
-						"whitespace-normal",
-						column.numeric && "text-end",
-						column.hideBelow && HIDE[column.hideBelow],
-						column.sticky && "bg-card sticky left-0 z-20",
-						column.headClass ?? column.class,
+					{const headClass = $derived(
+						cn(
+							"whitespace-normal",
+							column.numeric && "text-end",
+							column.hideBelow && HIDE[column.hideBelow],
+							column.sticky && "bg-card sticky left-0 z-20",
+							column.headClass ?? column.class,
+						),
 					)}
-					{@const headStyle = column.width ? `width: ${column.width}` : undefined}
+					{const headStyle = $derived(column.width ? `width: ${column.width}` : undefined)}
 					{#if column.sortable}
 						<!-- A sticky head keeps its card under the hover tint, or rows show through it. -->
 						<SortableHead
@@ -420,9 +422,9 @@
 		{:else}
 			{#if group}
 				{#each entries as entry, index (entry.id)}
-					{@const folded = entry.key !== null && collapsible && collapsed.has(entry.key)}
-					{@const tableGroup = { key: entry.key ?? "", rows: entry.rows }}
-					{@const bodyId = `${uid}-group-${index}`}
+					{const folded = $derived(entry.key !== null && collapsible && collapsed.has(entry.key))}
+					{const tableGroup = $derived({ key: entry.key ?? "", rows: entry.rows })}
+					{const bodyId = $derived(`${uid}-group-${index}`)}
 					<Table.Body id={bodyId}>
 						{#if entry.key !== null}
 							<Table.Row

@@ -39,7 +39,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 
-<div class={cn("waveform", className)} class:active aria-hidden="true" {...rest}>
+<div class={[cn("waveform", className), { active }]} aria-hidden="true" {...rest}>
 	{#each bars as height, index (index)}
 		<span style={`--bar-height: ${height}px; --delay: ${index * 70}ms`}></span>
 	{/each}

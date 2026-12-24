@@ -52,12 +52,13 @@
 		height={rowCount * layout.rowHeight}
 	>
 		{#each arrows as arrow (arrow.key)}
-			{@const lit =
+			{const lit = $derived(
 				hoveredId === arrow.from ||
-				hoveredId === arrow.to ||
-				draggingId === arrow.from ||
-				draggingId === arrow.to}
-			<g class="g-arrow" class:g-arrow-lit={lit}>
+					hoveredId === arrow.to ||
+					draggingId === arrow.from ||
+					draggingId === arrow.to,
+			)}
+			<g class={["g-arrow", { "g-arrow-lit": lit }]}>
 				<path d={arrow.d} pathLength="1" fill="none" stroke-width="1.5" class="g-arrow-line"></path>
 				<path
 					d={arrow.head}

@@ -54,7 +54,7 @@
 >
 	<SegmentedTrack fill={block}>
 		{#each items as item (item.href)}
-			{@const active = item.href.replace(/\/$/, "") === currentHref}
+			{const active = $derived(item.href.replace(/\/$/, "") === currentHref)}
 			<a
 				href={item.href}
 				aria-current={active ? "page" : undefined}

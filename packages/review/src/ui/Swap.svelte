@@ -10,7 +10,7 @@
 	});
 </script>
 
-{#key value}<span class="swap num {className}" class:go={gate.armed}>{value}</span>{/key}
+{#key value}<span class={[`swap num ${className}`, { go: gate.armed }]}>{value}</span>{/key}
 
 <style>
 	.swap {

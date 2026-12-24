@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	// The only file that knows Zag. Swap the machine and nothing else in the package changes.
 	import * as zag from "@zag-js/tour";
 	import { normalizeProps, portal, useMachine } from "@zag-js/svelte";
@@ -116,15 +117,23 @@
 
 {#if step}
 	<div
-		use:portal
+		{@attach fromAction(portal, () => undefined)}
 		{...api.getBackdropProps()}
 		class="tour-backdrop"
 		style:bottom={pageHeight ? "auto" : undefined}
 		style:height={pageHeight ? `${pageHeight}px` : undefined}
 		data-instant={instant || undefined}
 	></div>
-	<div use:portal {...api.getSpotlightProps()} class="tour-spotlight"></div>
-	<div use:portal {...api.getPositionerProps()} class="tour-positioner">
+	<div
+		{@attach fromAction(portal, () => undefined)}
+		{...api.getSpotlightProps()}
+		class="tour-spotlight"
+	></div>
+	<div
+		{@attach fromAction(portal, () => undefined)}
+		{...api.getPositionerProps()}
+		class="tour-positioner"
+	>
 		<div
 			{...api.getContentProps()}
 			bind:this={card}

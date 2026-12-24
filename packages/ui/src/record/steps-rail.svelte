@@ -364,11 +364,13 @@
 						</h3>
 					{/if}
 					{#each bucket.steps as step, index (step.id)}
-						{@const kind = markers.get(step.id) ?? "pending"}
-						{@const active = step.id === activeId}
-						{@const when = dateLabel(step)}
-						{@const renaming = renamingId === step.id}
-						{@const live = draggedId !== null && draggedId !== step.id && overId === step.id}
+						{const kind = $derived(markers.get(step.id) ?? "pending")}
+						{const active = $derived(step.id === activeId)}
+						{const when = $derived(dateLabel(step))}
+						{const renaming = $derived(renamingId === step.id)}
+						{const live = $derived(
+							draggedId !== null && draggedId !== step.id && overId === step.id,
+						)}
 						<ContextMenu.Root>
 							<ContextMenu.Trigger>
 								<div

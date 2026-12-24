@@ -19,8 +19,7 @@
 </script>
 
 <div
-	class="save"
-	class:open={status !== "idle"}
+	class={["save", { open: status !== "idle" }]}
 	data-state={status}
 	role="status"
 	aria-live="polite"

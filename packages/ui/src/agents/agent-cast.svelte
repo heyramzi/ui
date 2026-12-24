@@ -68,7 +68,7 @@
 			{/if}
 			<ul class="agent-cast__grid">
 				{#each section.items as agent (keyOf(agent))}
-					{@const id = keyOf(agent)}
+					{const id = $derived(keyOf(agent))}
 					<li>
 						<button
 							type="button"

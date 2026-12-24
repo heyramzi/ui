@@ -373,7 +373,7 @@
 				{#if item.type === "events"}
 					<li><ThreadEvents events={item.events} when={whenEvent} /></li>
 				{:else}
-					{@const node = item.node}
+					{const node = $derived(item.node)}
 					<li
 						class={cn("flex flex-col gap-3", node.comment.resolved && "opacity-60")}
 						data-resolved={node.comment.resolved || undefined}

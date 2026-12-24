@@ -194,13 +194,14 @@
 {/snippet}
 
 {#snippet card(column: C, item: T, index: number, list: T[])}
-	{@const id = getId(item)}
-	{@const cardId = `${uid}-card-${encodeURIComponent(id)}`}
-	{@const nextId = board.idAt(list, index + 1)}
-	{@const isSource = dnd.isDragSource(id)}
+	{const id = $derived(getId(item))}
+	{const cardId = $derived(`${uid}-card-${encodeURIComponent(id)}`)}
+	{const nextId = $derived(board.idAt(list, index + 1))}
+	{const isSource = $derived(dnd.isDragSource(id))}
 	<!-- The slot right after the held card is its own spot, so the card's place shows it instead. -->
-	{@const atOrigin =
-		!dnd.dragOver || (dnd.dragOver.columnId === column.id && dnd.dragOver.overId === nextId)}
+	{const atOrigin = $derived(
+		!dnd.dragOver || (dnd.dragOver.columnId === column.id && dnd.dragOver.overId === nextId),
+	)}
 	{#if dnd.showIndicatorBefore(column.id, id) && !isSource && board.idAt(list, index - 1) !== dnd.draggedId}
 		{@render dropSlot()}
 	{/if}
@@ -238,12 +239,12 @@
 {/snippet}
 
 {#snippet columnShell(entry: ColumnView, extra: Record<string, unknown>)}
-	{@const { column, all, head, tail, open, capped } = entry}
-	{@const active = dnd.dragOver?.columnId === column.id}
-	{@const context = board.contextOf(entry, active)}
-	{@const showTail = tail.length > 0}
-	{@const list = [...head, ...tail]}
-	{@const shown = capped ? head : list}
+	{const { column, all, head, tail, open, capped } = $derived(entry)}
+	{const active = $derived(dnd.dragOver?.columnId === column.id)}
+	{const context = $derived(board.contextOf(entry, active))}
+	{const showTail = $derived(tail.length > 0)}
+	{const list = $derived([...head, ...tail])}
+	{const shown = $derived(capped ? head : list)}
 	<KanbanColumn
 		{...extra}
 		hue={column.hue}
@@ -342,7 +343,7 @@
 	)}
 >
 	{#each board.view as entry (entry.column.id)}
-		{@const column = entry.column}
+		{const column = $derived(entry.column)}
 		{#if !rail.hiddenSet.has(column.id) || rail.collapsing.has(column.id)}
 			{#if wrapColumn}
 				{#snippet inner(props: Record<string, unknown>)}

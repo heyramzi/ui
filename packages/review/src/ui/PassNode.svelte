@@ -6,7 +6,7 @@
 	let { state, n, live = true }: { state: PassState; n?: number; live?: boolean } = $props();
 </script>
 
-<span class="node s-{state}" class:live>
+<span class={[`node s-${state}`, { live }]}>
 	{#key state}
 		<span class="face">
 			{#if state === "done"}<Icon name="check" small />

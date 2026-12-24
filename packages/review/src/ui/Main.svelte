@@ -24,7 +24,10 @@
 	{#if openScreen}
 		<OpenScreenBar id={model?.id ?? ""} onSync={() => app.review.reload()} />
 	{/if}
-	<div class="body" class:side={staged && app.player.portrait} style:--pane-w={app.panels.paneCss}>
+	<div
+		class={["body", { side: staged && app.player.portrait }]}
+		style:--pane-w={app.panels.paneCss}
+	>
 		{#if model?.player}<Stage player={model.player} />
 		{:else if waiting}<StageSkeleton ratio={app.player.ratio} />{/if}
 		{#if staged && app.player.portrait && !app.panels.narrow}<Resizer side="pane" />{/if}

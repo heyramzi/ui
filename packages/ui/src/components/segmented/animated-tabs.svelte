@@ -143,7 +143,7 @@
 				     overflow trigger isn't one. `contents` keeps segments as direct flex children. -->
 				<div class="contents" data-slot="tabs-list" role="tablist" aria-label={ariaLabel}>
 					{#each split.visible as tab, index (tab.value)}
-						{@const previous = split.visible[index - 1]}
+						{const previous = $derived(split.visible[index - 1])}
 						{#if (tab.group?.id ?? "") !== (previous?.group?.id ?? "") || (index === 0 && tab.group?.label)}
 							<!-- WHY presentational: a tablist owns only tabs, and a divider or a heading isn't one. -->
 							{#if index > 0}

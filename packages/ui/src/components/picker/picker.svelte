@@ -157,7 +157,7 @@
 				{#each resolved as group, i (group.heading ?? i)}
 					<Command.Group heading={group.heading}>
 						{#each group.options as option (option.value)}
-							{@const active = isChecked(option)}
+							{const active = $derived(isChecked(option))}
 							<Command.Item
 								value={option.value}
 								keywords={keywordsFor(option)}
@@ -166,7 +166,7 @@
 								onSelect={() => pick(option.value)}
 							>
 								{#if option.icon}
-									{@const Icon = option.icon}
+									{const Icon = $derived(option.icon)}
 									<Icon aria-hidden="true" class={cn("size-4", option.tone)} weight="bold" />
 								{:else if lead}
 									{@render lead(option)}

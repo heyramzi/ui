@@ -30,7 +30,7 @@
 
 <div class="ruler" aria-hidden="true">
 	{#each ticks as tick (tick.at)}
-		<i class="tick" class:major={tick.major} style:left="{pct(tick.at)}%">
+		<i class={["tick", { major: tick.major }]} style:left="{pct(tick.at)}%">
 			{#if tick.label}<span class="num">{tick.label}</span>{/if}
 		</i>
 	{/each}

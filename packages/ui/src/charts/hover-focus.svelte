@@ -68,7 +68,7 @@
 <!-- =========================== -->
 <!-- HOVER FOCUS -->
 <!-- =========================== -->
-<g class="hr-hover-dim" class:hr-hover-dimmed={band !== null}>
+<g class={["hr-hover-dim", { "hr-hover-dimmed": band !== null }]}>
 	{@render children()}
 </g>
 <!-- WHY outside the if: the segment fades out after hover ends, and without its

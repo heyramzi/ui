@@ -27,6 +27,6 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div class="cv-frame" class:is-selected={selected} style="width:{width ?? SCREEN_WIDTH}px">
+<div class={["cv-frame", { "is-selected": selected }]} style="width:{width ?? SCREEN_WIDTH}px">
 	<ScreenBody {id} {data} {labels} />
 </div>

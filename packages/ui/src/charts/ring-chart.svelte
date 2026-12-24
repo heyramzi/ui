@@ -107,8 +107,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div
-	class={cn("hr-ring", className)}
-	class:glow={showGlow}
+	class={[cn("hr-ring", className), { glow: showGlow }]}
 	style:width={size ? `${size}px` : "100%"}
 	style:min-width="{minWidth}px"
 	role="img"
@@ -128,11 +127,10 @@
 				/>
 			{/each}
 			{#each rings as ring (ring.index)}
-				{@const dimmed = hoveredIndex !== null && hoveredIndex !== ring.index}
+				{const dimmed = $derived(hoveredIndex !== null && hoveredIndex !== ring.index)}
 				<circle
-					class="fill"
+					class={["fill", { animate }]}
 					role="presentation"
-					class:animate
 					cx={center}
 					cy={center}
 					r={ring.radius}
@@ -152,7 +150,7 @@
 		</g>
 	</svg>
 
-	<div class="center" class:custom={children}>
+	<div class={["center", { custom: children }]}>
 		{#if children}
 			{@render children()}
 		{:else}

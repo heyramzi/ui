@@ -180,9 +180,9 @@
 				<section class="compare" aria-label="Compare two versions">
 					<div class="pair">
 						{#each [{ side: "a" as const, v: left }, { side: "b" as const, v: right }] as slot (slot.side)}
-							{@const at = versions.indexOf(slot.v)}
-							{@const older = versions[at + 1]}
-							{@const newer = versions[at - 1]}
+							{const at = $derived(versions.indexOf(slot.v))}
+							{const older = $derived(versions[at + 1])}
+							{const newer = $derived(versions[at - 1])}
 							<div class="slot">
 								<div class="pick">
 									<div
@@ -222,7 +222,7 @@
 									</button>
 								</div>
 								<div class="fit">
-									<div class="frame" class:heard={sound === slot.side}>
+									<div class={["frame", { heard: sound === slot.side }]}>
 										{#if slot.side === "a"}
 											<video
 												bind:this={a}
@@ -279,7 +279,7 @@
 
 				<ol class="list" aria-label="Every final, newest first">
 					{#each versions as v (v.n)}
-						<li class="row" class:shown={v.n === left.n || v.n === right.n}>
+						<li class={["row", { shown: v.n === left.n || v.n === right.n }]}>
 							<span class="n">v{v.n}</span>
 							<div class="what">
 								<p class="summary">{v.summary}</p>

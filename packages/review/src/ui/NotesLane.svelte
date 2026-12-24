@@ -21,11 +21,14 @@
 </script>
 
 {#each notes as note (note.id)}
-	{@const end = note.target.span ? pct(note.target.at + note.target.span) : pct(note.target.at)}
+	{const end = $derived(
+		note.target.span ? pct(note.target.at + note.target.span) : pct(note.target.at),
+	)}
 	<button
-		class="npin tone-{tone(note)}"
-		class:active={app.activeNote === note.id}
-		class:span={!!note.target.span}
+		class={[
+			`npin tone-${tone(note)}`,
+			{ active: app.activeNote === note.id, span: !!note.target.span },
+		]}
 		data-note-pin={note.id}
 		data-say="{clock(note.target.at)}  {note.text}"
 		style:left="{pct(note.target.at)}%"

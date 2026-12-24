@@ -289,7 +289,7 @@
 {/snippet}
 
 {#snippet threadAttachments(comment: ThreadComment)}
-	{@const entry = byId.get(comment.id)}
+	{const entry = $derived(byId.get(comment.id))}
 	{#if entry}{@render attachments?.(entry)}{/if}
 {/snippet}
 
@@ -396,7 +396,7 @@
 			<RailBody>
 				<ol aria-label={labels.title}>
 					{#each visible as thread (thread.key)}
-						{@const last = lastEntry(thread)}
+						{const last = $derived(lastEntry(thread))}
 						<li>
 							<RailRow
 								title={thread.subject.title}

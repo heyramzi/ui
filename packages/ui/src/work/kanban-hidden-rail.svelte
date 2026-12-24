@@ -47,9 +47,9 @@
 
 	<Collapsible.Content class="flex flex-col gap-0.5">
 		{#each columns as column (column.id)}
-			{@const count = countOf(column.id)}
-			{@const over = rail.dragOverHidden === column.id}
-			{@const hue = column.hue ?? "var(--color-primary)"}
+			{const count = $derived(countOf(column.id))}
+			{const over = $derived(rail.dragOverHidden === column.id)}
+			{const hue = $derived(column.hue ?? "var(--color-primary)")}
 			<div
 				role="region"
 				aria-label={column.ariaLabel ?? column.label}

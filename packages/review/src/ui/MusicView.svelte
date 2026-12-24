@@ -77,8 +77,8 @@
 	{:else}
 		<ul class="tracks">
 			{#each music.options as track (track.id)}
-				{@const kept = music.keep === track.id && music.decision === "kept"}
-				<li class="track" class:kept class:on={playing === track.id} data-track={track.id}>
+				{const kept = $derived(music.keep === track.id && music.decision === "kept")}
+				<li class={["track", { kept, on: playing === track.id }]} data-track={track.id}>
 					<button
 						class="btn icon solid"
 						aria-label="{playing === track.id ? 'Pause' : 'Play'} {track.title}"

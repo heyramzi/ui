@@ -28,12 +28,16 @@
 </script>
 
 <div
-	class="rv shell"
-	class:dragging={p.dragging}
-	class:no-rail={!p.railOpen}
-	class:no-panel={!p.panelShown}
-	class:narrow={p.narrow}
-	class:compact={p.compact}
+	class={[
+		"rv shell",
+		{
+			dragging: p.dragging,
+			"no-rail": !p.railOpen,
+			"no-panel": !p.panelShown,
+			narrow: p.narrow,
+			compact: p.compact,
+		},
+	]}
 	style:--rail-w="{p.railOpen ? (p.compact ? 56 : p.railW) : 0}px"
 	style:--panel-w={p.panelCss}
 	bind:this={root}
@@ -45,7 +49,7 @@
 		{#if !p.narrow && !p.compact}<Resizer side="rail" />{/if}
 	</div>
 	<Main />
-	<div class="panel-wrap" class:sheet={p.narrow} inert={!p.panelShown}>
+	<div class={["panel-wrap", { sheet: p.narrow }]} inert={!p.panelShown}>
 		<Feedback />
 		{#if !p.narrow}<Resizer side="panel" />{/if}
 	</div>

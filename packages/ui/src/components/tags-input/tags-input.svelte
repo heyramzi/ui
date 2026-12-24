@@ -328,7 +328,7 @@
 					<Combobox.Input onkeydown={onKey} onpaste={onPaste}>
 						{#snippet child({ props })}
 							<!-- The box shows the query, not the text Bits writes after a pick. -->
-							{@const { value: _shown, ...bits } = props}
+							{const { value: _shown, ...bits } = $derived(props)}
 							{@render box({ ...bits, "aria-controls": open ? listId : undefined })}
 						{/snippet}
 					</Combobox.Input>

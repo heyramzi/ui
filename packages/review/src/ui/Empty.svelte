@@ -18,7 +18,7 @@
 	} = $props();
 </script>
 
-<div class="empty" class:large>
+<div class={["empty", { large }]}>
 	<span class="badge"><Icon name={icon} /></span>
 	<p class="title">{title}</p>
 	{#if hint}<p class="hint">{hint}</p>{/if}

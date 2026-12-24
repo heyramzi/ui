@@ -70,17 +70,16 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div class={cn("hr-legend", className)} class:horizontal={layout === "horizontal"}>
+<div class={[cn("hr-legend", className), { horizontal: layout === "horizontal" }]}>
 	{#if title}
 		<p class="hr-legend-title">{title}</p>
 	{/if}
 	<ul class="hr-legend-items">
 		{#each items as item, i (item.label + i)}
-			{@const dimmed = hoveredIndex !== null && hoveredIndex !== i}
+			{const dimmed = $derived(hoveredIndex !== null && hoveredIndex !== i)}
 			<!-- A row, not a button: hover only highlights its series, so a Tab stop here did nothing. -->
 			<li
-				class="hr-legend-item"
-				class:dimmed
+				class={["hr-legend-item", { dimmed }]}
 				onmouseenter={() => setHover(i)}
 				onmouseleave={() => setHover(null)}
 			>

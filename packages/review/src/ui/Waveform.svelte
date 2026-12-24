@@ -81,8 +81,7 @@
 
 <canvas
 	bind:this={canvas}
-	class="wave"
-	class:ready={!!peaks}
+	class={["wave", { ready: !!peaks }]}
 	style:width="{zoom.width}px"
 	data-state={!loaded ? "loading" : peaks ? "ready" : "empty"}
 	aria-hidden="true"

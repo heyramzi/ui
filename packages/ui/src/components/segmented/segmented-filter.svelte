@@ -154,8 +154,8 @@
 	>
 		<SegmentedTrack fill={block}>
 			{#each split.visible as option (option.value)}
-				{@const active = value === option.value}
-				{@const markOnly = iconOnly && Boolean(option.image || option.icon)}
+				{const active = $derived(value === option.value)}
+				{const markOnly = $derived(iconOnly && Boolean(option.image || option.icon))}
 				<ToggleGroup.Item
 					value={option.value}
 					class={segmentedTriggerClass({ fill: block, active })}

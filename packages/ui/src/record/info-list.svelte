@@ -250,7 +250,7 @@
 							{@render row.term()}
 						{:else}
 							{#if row.icon}
-								{@const Icon = row.icon}
+								{const Icon = $derived(row.icon)}
 								<Icon class="size-3.5 shrink-0" aria-hidden="true" />
 							{/if}
 							{row.label}
@@ -287,8 +287,8 @@
 				{#if row.divider}
 					<div class="col-span-2 -my-0.5 border-t border-border/50"></div>
 				{:else}
-					{@const key = keyOf(row)}
-					{@const long = row.input === "longtext"}
+					{const key = $derived(keyOf(row))}
+					{const long = $derived(row.input === "longtext")}
 					<dt
 						class={cn(
 							"flex min-h-7 min-w-20 items-center gap-2 text-sm [overflow-wrap:anywhere] text-muted-foreground",
@@ -296,7 +296,7 @@
 						)}
 					>
 						{#if row.icon}
-							{@const Icon = row.icon}
+							{const Icon = $derived(row.icon)}
 							<Icon class="size-3.5 shrink-0" aria-hidden="true" />
 						{/if}
 						{row.label}

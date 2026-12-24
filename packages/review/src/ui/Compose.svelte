@@ -115,7 +115,7 @@
 	}
 </script>
 
-<div class="compose" class:open={c.open}>
+<div class={["compose", { open: c.open }]}>
 	{#if !c.open}
 		<button class="opener" onclick={open}><Icon name="note" />Note<Kbd combo="c" /></button>
 	{:else}

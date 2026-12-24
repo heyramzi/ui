@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from "svelte/attachments";
 	import type { LibraryCard } from "#src/core/types.js";
 	import LayoutDiagram from "#src/diagrams/LayoutDiagram.svelte";
 	import LibraryEmpty from "#src/ui/LibraryEmpty.svelte";
@@ -101,7 +102,7 @@
 								loop
 								preload="metadata"
 								playsinline
-								use:clip
+								{@attach fromAction(clip)}
 								onerror={() => (clipFailed[card.name] = true)}
 							></video>
 						{:else}

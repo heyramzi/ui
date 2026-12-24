@@ -73,7 +73,7 @@
 	});
 </script>
 
-<div class="wrap" class:solo={!canApp} bind:this={wrap} onkeydown={keys} role="presentation">
+<div class={["wrap", { solo: !canApp }]} bind:this={wrap} onkeydown={keys} role="presentation">
 	<div class="split">
 		<a
 			class="btn solid main"

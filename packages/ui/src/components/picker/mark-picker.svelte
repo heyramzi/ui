@@ -70,7 +70,7 @@
 		{#if selected?.image}
 			<Mark src={selected.image} label={selected.label} {shape} />
 		{:else if selected?.icon}
-			{@const Icon = selected.icon}
+			{const Icon = $derived(selected.icon)}
 			<Icon aria-hidden="true" class="text-muted-foreground size-4" />
 		{/if}
 		<span class="truncate">{selected?.label ?? placeholder}</span>

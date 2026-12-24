@@ -55,9 +55,9 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 {#snippet row(project: RecordSummary)}
-	{@const stage = stageByKey.get(project.stageKey)}
-	{@const next = project.next}
-	{@const late = Boolean(next?.date && (next.endDate ?? next.date).slice(0, 10) < today)}
+	{const stage = $derived(stageByKey.get(project.stageKey))}
+	{const next = $derived(project.next)}
+	{const late = $derived(Boolean(next?.date && (next.endDate ?? next.date).slice(0, 10) < today))}
 	<span class="flex items-start justify-between gap-3">
 		<span class="min-w-0 truncate text-sm font-medium">{project.name}</span>
 		{#if project.value != null}
@@ -115,8 +115,8 @@
 {:else}
 	<ul class={cn("flex flex-col gap-1", className)}>
 		{#each projects as project (project.id)}
-			{@const active = project.id === activeId}
-			{@const href = safeHref(project.href)}
+			{const active = $derived(project.id === activeId)}
+			{const href = $derived(safeHref(project.href))}
 			<li>
 				{#if href}
 					<a

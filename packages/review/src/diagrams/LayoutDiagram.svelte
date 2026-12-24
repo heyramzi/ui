@@ -62,9 +62,9 @@
 	<g clip-path="url(#{uid}-frame)">
 		<rect class="canvas" width={w} height={h} />
 		{#each boxes as box, i (i)}
-			{@const clip = `url(#${uid}-c${i})`}
+			{const clip = $derived(`url(#${uid}-c${i})`)}
 			{#if box.role === "cam" || box.role === "cutout"}
-				{@const p = figureOf(box)}
+				{const p = $derived(figureOf(box))}
 				<g clip-path={clip}>
 					{#if box.role === "cam"}
 						<rect x={box.x} y={box.y} width={box.w} height={box.h} fill="url(#{uid}-room)" />
@@ -86,9 +86,9 @@
 					{/if}
 				</g>
 			{:else if box.role === "screen"}
-				{@const bar = Math.min(box.h * 0.09, box.w * 0.07)}
-				{@const dot = bar * 0.18}
-				{@const pad = Math.min(box.w, box.h) * 0.08}
+				{const bar = $derived(Math.min(box.h * 0.09, box.w * 0.07))}
+				{const dot = $derived(bar * 0.18)}
+				{const pad = $derived(Math.min(box.w, box.h) * 0.08)}
 				<g clip-path={clip}>
 					<rect class="screen" x={box.x} y={box.y} width={box.w} height={box.h} />
 					<rect class="screen-bar" x={box.x} y={box.y} width={box.w} height={bar} />
@@ -116,9 +116,9 @@
 				</g>
 				<rect class="edge" x={box.x} y={box.y} width={box.w} height={box.h} rx={corner(box)} />
 			{:else if box.role === "media"}
-				{@const s = Math.min(box.w, box.h) * 0.3}
-				{@const mx = box.x + box.w / 2}
-				{@const my = box.y + box.h / 2}
+				{const s = $derived(Math.min(box.w, box.h) * 0.3)}
+				{const mx = $derived(box.x + box.w / 2)}
+				{const my = $derived(box.y + box.h / 2)}
 				<g clip-path={clip}>
 					<rect class="media" x={box.x} y={box.y} width={box.w} height={box.h} />
 					<polygon

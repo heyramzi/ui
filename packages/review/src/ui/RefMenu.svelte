@@ -57,10 +57,10 @@
 		{/if}
 		<div class="list" id={picker.id} role="listbox" aria-label="Library" bind:this={list}>
 			{#each picker.items as pick, i (pick.shelf.id + pick.item.id)}
-				{@const on = i === picker.index}
-				{@const src = pick.item.src}
-				{@const kind = src ? mediaKind(src) : undefined}
-				{@const preview = pick.item.preview}
+				{const on = $derived(i === picker.index)}
+				{const src = $derived(pick.item.src)}
+				{const kind = $derived(src ? mediaKind(src) : undefined)}
+				{const preview = $derived(pick.item.preview)}
 				{#if picker.tab === "all" && (i === 0 || picker.items[i - 1]?.shelf.id !== pick.shelf.id)}
 					<h6 class="head" role="presentation">{pick.shelf.label}</h6>
 				{/if}
@@ -77,8 +77,7 @@
 					onmousemove={() => picker.index !== i && (picker.index = i)}
 				>
 					<span
-						class="thumb"
-						class:diagram={!!preview}
+						class={["thumb", { diagram: !!preview }]}
 						style:aspect-ratio={preview ? `${preview.w} / ${preview.h}` : undefined}
 					>
 						{#if preview}
@@ -101,10 +100,9 @@
 		</div>
 	</div>
 	{#if peek?.preview && peekAt}
-		{@const preview = peek.preview}
+		{const preview = $derived(peek.preview)}
 		<figure
-			class="peek"
-			class:portrait={preview.h > preview.w}
+			class={["peek", { portrait: preview.h > preview.w }]}
 			style:aspect-ratio="{preview.w} / {preview.h}"
 			style:right="{peekAt.right}px"
 			style:bottom="{peekAt.bottom}px"

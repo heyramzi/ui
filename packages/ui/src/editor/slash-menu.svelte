@@ -40,8 +40,7 @@
 			id="{id}-{i}"
 			tabindex="-1"
 			type="button"
-			class="slash-item"
-			class:selected={i === selectedIndex}
+			class={["slash-item", { selected: i === selectedIndex }]}
 			onclick={() => onSelect(item)}
 			onpointerenter={() => (selectedIndex = i)}
 			role="option"

@@ -74,9 +74,7 @@
 </script>
 
 <article
-	class="beat tone-{kind?.tone ?? 'neutral'}"
-	class:compact
-	class:current
+	class={[`beat tone-${kind?.tone ?? "neutral"}`, { compact, current }]}
 	data-beat={beat.id}
 	data-state={shown}
 	tabindex="-1"
@@ -84,7 +82,7 @@
 	onfocusin={() => (app.beatId = beat.id)}
 	onpointerdown={() => (app.beatId = beat.id)}
 >
-	<div class="media" class:dim={shown === "skipped"}>
+	<div class={["media", { dim: shown === "skipped" }]}>
 		<Preview option={shownOption} pending={beat.pending} {kind} {autoplay} />
 	</div>
 	<div class="body">
@@ -127,16 +125,14 @@
 
 		<div class="acts">
 			{#if stagedOption}
-				<button class="btn" class:primary={current} class:solid={!current} onclick={confirm}>
+				<button class={["btn", { primary: current, solid: !current }]} onclick={confirm}>
 					Use {stagedOption.name}
 				</button>
 				<button class="btn solid" onclick={() => (staged = undefined)}>Cancel</button>
 			{:else if isOpenBeat(beat) || beat.orphaned}
 				{#if !beat.orphaned}
 					<button
-						class="btn"
-						class:primary={current}
-						class:solid={!current}
+						class={["btn", { primary: current, solid: !current }]}
 						onclick={() => decide("approved")}
 					>
 						Keep<Kbd combo="y" />

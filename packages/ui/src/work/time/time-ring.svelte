@@ -53,8 +53,7 @@
 			stroke-width={stroke}
 			stroke-linecap="round"
 			stroke-dasharray="{fraction * 100} 100"
-			class={cn("time-ring-arc", colorClass)}
-			class:is-empty={fraction === 0}
+			class={[cn("time-ring-arc", colorClass), { "is-empty": fraction === 0 }]}
 		/>
 	</svg>
 	{#if children}

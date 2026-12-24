@@ -141,7 +141,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 {#if summary}
-	{@const { values, controls } = summary}
+	{const { values, controls } = $derived(summary)}
 	<Panel
 		position="center-right"
 		class="cv-dock cv-style-dock {placed ? 'is-placed' : ''}"

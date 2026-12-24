@@ -190,11 +190,11 @@
 			>
 				<Ruler {duration} railW={zoom.railW} {hover} />
 				{#each lanes as lane (lane.id)}
-					{@const prefix = prefixOf(lane.spans.flatMap((x) => (x.label ? [x.label] : [])))}
+					{const prefix = $derived(prefixOf(lane.spans.flatMap((x) => (x.label ? [x.label] : []))))}
 					<div class="lane" data-lane={lane.id}>
 						{#each lane.spans as span, i (i)}
-							{@const text = shown(span.label, prefix)}
-							{@const hidden = !!text && !fits(span.from, span.to)}
+							{const text = $derived(shown(span.label, prefix))}
+							{const hidden = $derived(!!text && !fits(span.from, span.to))}
 							<!-- WHY: a chip with its label hidden is only reachable by keyboard this way. -->
 							<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 							<span

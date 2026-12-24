@@ -28,7 +28,7 @@
 
 {#snippet mark()}
 	{#if icon}
-		{@const Icon = icon}
+		{const Icon = $derived(icon)}
 		<Icon aria-hidden="true" {size} class={cn("shrink-0", TONE_ICON[tone], className)} />
 	{:else}
 		<StatusDot {statuses} {status} {size} {animate} class={className} />

@@ -103,27 +103,29 @@
 <!-- =========================== -->
 
 <div
-	class={cn(
-		"ai-response text-sm leading-5 [overflow-wrap:anywhere]",
-		"[&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-		"[&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0",
-		"[&_ul]:my-2 [&_ul]:ml-4 [&_ul]:list-disc",
-		"[&_ol]:my-2 [&_ol]:ml-4 [&_ol]:list-decimal",
-		"[&_li]:my-0.5",
-		"[&_strong]:font-semibold",
-		"[&_em]:italic",
-		"[&_code]:rounded [&_code]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.875em]",
-		"[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_pre]:p-3",
-		"[&_pre_code]:bg-transparent [&_pre_code]:p-0",
-		"[&_a]:underline [&_a]:underline-offset-2",
-		"[&_h1]:mt-3 [&_h1]:mb-1 [&_h1]:text-base [&_h1]:font-semibold",
-		"[&_h2]:mt-3 [&_h2]:mb-1 [&_h2]:text-sm [&_h2]:font-semibold",
-		"[&_h3]:mt-2 [&_h3]:mb-1 [&_h3]:text-sm [&_h3]:font-medium",
-		"[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-md",
-		"[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:border-[color:var(--border,rgba(0,0,0,0.1))] [&_blockquote]:pl-3 [&_blockquote]:text-[color:var(--muted-foreground,inherit)]",
-		className,
-	)}
-	class:is-streaming={streaming}
+	class={[
+		cn(
+			"ai-response text-sm leading-5 [overflow-wrap:anywhere]",
+			"[&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+			"[&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0",
+			"[&_ul]:my-2 [&_ul]:ml-4 [&_ul]:list-disc",
+			"[&_ol]:my-2 [&_ol]:ml-4 [&_ol]:list-decimal",
+			"[&_li]:my-0.5",
+			"[&_strong]:font-semibold",
+			"[&_em]:italic",
+			"[&_code]:rounded [&_code]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.875em]",
+			"[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_pre]:p-3",
+			"[&_pre_code]:bg-transparent [&_pre_code]:p-0",
+			"[&_a]:underline [&_a]:underline-offset-2",
+			"[&_h1]:mt-3 [&_h1]:mb-1 [&_h1]:text-base [&_h1]:font-semibold",
+			"[&_h2]:mt-3 [&_h2]:mb-1 [&_h2]:text-sm [&_h2]:font-semibold",
+			"[&_h3]:mt-2 [&_h3]:mb-1 [&_h3]:text-sm [&_h3]:font-medium",
+			"[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-md",
+			"[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:border-[color:var(--border,rgba(0,0,0,0.1))] [&_blockquote]:pl-3 [&_blockquote]:text-[color:var(--muted-foreground,inherit)]",
+			className,
+		),
+		{ "is-streaming": streaming },
+	]}
 	{...rest}
 >
 	{@html html}

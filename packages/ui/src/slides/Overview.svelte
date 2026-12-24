@@ -19,8 +19,8 @@
 
 <ol class="deck__tiles deck__chrome">
 	{#each deck.visible as slideIndex, n (slideIndex)}
-		{@const box = deck.grid.boxes[n]}
-		{@const label = deck.entries[slideIndex]?.label}
+		{const box = $derived(deck.grid.boxes[n])}
+		{const label = $derived(deck.entries[slideIndex]?.label)}
 		{#if box}
 			<li
 				class="deck__tile-cell"

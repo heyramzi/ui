@@ -33,9 +33,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <span
-	class="ref"
-	class:gone={!found}
-	class:live={!!src}
+	class={["ref", { gone: !found, live: !!src }]}
 	bind:this={chip}
 	role={src ? "button" : undefined}
 	tabindex={src ? 0 : undefined}
