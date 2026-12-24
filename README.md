@@ -38,4 +38,4 @@ pnpm add @heyramzi/ui
 
 Our own apps map the whole `@heyramzi` scope to GitHub Packages for private packages, so they keep installing these from there. Both registries carry the same versions.
 
-Cloudflare builds and ships ui.heyramzi.com on every push to main. `pnpm release` pushes, then waits until the site shows the new version. Don't deploy by hand right after a push: the two builds overlap and pages lose their scripts. It's public: the Worker only serves the built assets.
+Cloudflare builds and ships ui.heyramzi.com on every push to main. `pnpm release` pushes, then waits until the site shows the new version. For about a minute after a deploy some pages still ask for the old scripts and get a 404, so measure the live site after that, and don't deploy a second time by hand. It's public: the Worker only serves the built assets.

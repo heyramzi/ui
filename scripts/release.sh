@@ -286,7 +286,7 @@ printf '%s' "$plan" | while read -r component dir version next bump first_releas
 done
 
 rm -rf "$NOTES_DIR"
-# Cloudflare builds the site from the push above. A second deploy here raced it and served pages whose scripts 404ed.
+# Cloudflare deploys the site from the push above. Each deploy mixes old and new files for about a minute, so there is only one.
 version=$(node -p "require('./packages/ui/package.json').version")
 for try in $(seq 1 30); do
   curl -fsS https://ui.heyramzi.com/ | grep -qF "v$version" && break
