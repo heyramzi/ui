@@ -205,9 +205,19 @@
 		opacity: 0;
 		transition: opacity var(--duration-quick) var(--ease-smooth-out);
 	}
-	.preview:hover .expand,
 	.expand:focus-visible {
 		opacity: 1;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.preview:hover .expand {
+			opacity: 1;
+		}
+	}
+	/* Nothing hovers on touch, so the button is always there. */
+	@media (hover: none) {
+		.expand {
+			opacity: 1;
+		}
 	}
 	/* WHY: the card clips overflow, so the tip opens to the button's left, inside the card. */
 	.expand[data-tip]::after {
@@ -308,10 +318,12 @@
 			scale var(--duration-fast) var(--ease-out-quart),
 			background-color var(--duration-quick) var(--ease-smooth-out);
 	}
-	.play:hover .disc {
-		background: var(--accent);
-		color: var(--on-accent);
-		scale: 1.06;
+	@media (hover: hover) and (pointer: fine) {
+		.play:hover .disc {
+			background: var(--accent);
+			color: var(--on-accent);
+			scale: 1.06;
+		}
 	}
 	.play:active .disc {
 		scale: var(--scale-medium);
@@ -320,10 +332,15 @@
 		opacity: 0;
 		scale: var(--scale-medium);
 	}
-	.preview:hover .play.on .disc,
 	.play.on:focus-visible .disc {
 		opacity: 1;
 		scale: 1;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.preview:hover .play.on .disc {
+			opacity: 1;
+			scale: 1;
+		}
 	}
 	.bar {
 		position: absolute;

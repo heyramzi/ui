@@ -71,10 +71,15 @@
 		background: color-mix(in oklab, var(--tone) 70%, transparent);
 		box-shadow: inset 2px 0 0 var(--tone);
 	}
-	.npin:hover,
 	.npin.active {
 		scale: 1.2;
 		background: var(--accent);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.npin:hover {
+			scale: 1.2;
+			background: var(--accent);
+		}
 	}
 	.npin:active {
 		scale: var(--scale-large);

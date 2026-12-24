@@ -37,7 +37,7 @@
 		font-weight: 600;
 		font-family: ui-monospace, SFMono-Regular, monospace;
 		color: var(--td-text, var(--foreground));
-		font-feature-settings: "tnum";
+		font-variant-numeric: tabular-nums;
 		letter-spacing: -0.02em;
 	}
 </style>

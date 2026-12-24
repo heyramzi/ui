@@ -16,7 +16,7 @@
 	// =========================
 	interface Props {
 		// One row shape for every queue rail, in a fixed order: identity, preview,
-		// facts. Three pages used to draw three different rows.
+		// facts.
 		title: string;
 		selected?: boolean;
 		onclick: () => void;
