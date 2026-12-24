@@ -27,8 +27,9 @@ permissions:
   contents: read
   id-token: write
 
+# One group per tag: GitHub keeps a single waiting run per group, and a release tags 3 packages at once.
 concurrency:
-  group: publish-npmjs
+  group: publish-npmjs-${{ github.event.release.tag_name || inputs.tag }}
   cancel-in-progress: false
 
 jobs:
