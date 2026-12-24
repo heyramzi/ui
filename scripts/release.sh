@@ -286,7 +286,12 @@ printf '%s' "$plan" | while read -r component dir version next bump first_releas
 done
 
 rm -rf "$NOTES_DIR"
-# The site's nav shows the ui version, so every release ships it too.
-(cd site && pnpm run deploy)
+# Cloudflare builds the site from the push above. A second deploy here raced it and served pages whose scripts 404ed.
+version=$(node -p "require('./packages/ui/package.json').version")
+for try in $(seq 1 30); do
+  curl -fsS https://ui.heyramzi.com/ | grep -qF "v$version" && break
+  [ "$try" = 30 ] && { echo "release: packages are out, but ui.heyramzi.com doesn't show v$version after 5 minutes. Read the Workers Builds log for ui-heyramzi." >&2; exit 1; }
+  sleep 10
+done
 
 echo "release: done. npmjs gets each tarball from publish-npmjs.yml: gh run list -R heyramzi/ui -w publish-npmjs.yml"
