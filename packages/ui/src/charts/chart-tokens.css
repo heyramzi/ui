@@ -1,5 +1,7 @@
 @layer theme, base, components, utilities;
 
+@import "../tokens/chart-series.css";
+
 /* Each chart imports these beside its own stylesheet, so a deep import such as
    `@heyramzi/ui/charts/dashboard` keeps its card edge without the barrel. */
 
@@ -20,22 +22,6 @@
     .hr-gauge,
     .lc-tooltip-container
   ) {
-    /* Series palette: brand, then hues round the wheel, blue and orange first for colour
-       blindness. Each is pulled 15% toward the text, clearing 3:1 on the card in both themes. */
-    --chart-series-1: var(--color-brand, oklch(0.28 0 0));
-    --chart-series-2: color-mix(in oklab, var(--color-cat-blue) 85%, var(--color-foreground));
-    --chart-series-3: color-mix(in oklab, var(--color-cat-orange) 85%, var(--color-foreground));
-    --chart-series-4: color-mix(in oklab, var(--color-cat-green) 85%, var(--color-foreground));
-    --chart-series-5: color-mix(in oklab, var(--color-cat-pink) 85%, var(--color-foreground));
-    --chart-series-6: color-mix(in oklab, var(--color-cat-teal) 85%, var(--color-foreground));
-    /* The palette's `--chart-N` names point here inside a chart, so a series passed as
-       `var(--chart-3)` gets a hue, not the brand's grey highlight. */
-    --chart-1: var(--chart-series-1);
-    --chart-2: var(--chart-series-2);
-    --chart-3: var(--chart-series-3);
-    --chart-4: var(--chart-series-4);
-    --chart-5: var(--chart-series-5);
-    --chart-6: var(--chart-series-6);
     --chart-label: var(--muted-foreground, oklch(0.5 0.01 286));
     --chart-grid: color-mix(in srgb, var(--border, oklch(0.5 0.01 286)) 50%, transparent);
     --chart-ease-out: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));

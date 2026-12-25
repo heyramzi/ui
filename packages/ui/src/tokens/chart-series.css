@@ -1,0 +1,40 @@
+@layer theme, base, components, utilities;
+
+/* The one list of chart colours. The token sheet and `charts/chart-tokens.css` both import it,
+ * so `--chart-N` is the same colour on a page and inside a chart. */
+
+@layer components {
+  /* `:root` covers a page. The charts repeat it on themselves, so one in a `.dark` subtree or in
+     an app with its own shadcn `--chart-N` still draws these. */
+  :where(
+    :root,
+    .dark,
+    .hr-area-chart,
+    .hr-bar-chart,
+    .hr-line-chart,
+    .hr-sparkline,
+    .hr-number-chart,
+    .hr-stat-card,
+    .hr-legend,
+    .hr-ts-chart,
+    .hr-donut-chart,
+    .hr-ring,
+    .hr-gauge,
+    .lc-tooltip-container
+  ) {
+    /* Brand, then hues round the wheel, blue and orange first for colour blindness. Each is
+       pulled 15% toward the text, clearing 3:1 on the card in both themes. */
+    --chart-series-1: var(--color-brand, oklch(0.28 0 0));
+    --chart-series-2: color-mix(in oklab, var(--color-cat-blue) 85%, var(--color-foreground));
+    --chart-series-3: color-mix(in oklab, var(--color-cat-orange) 85%, var(--color-foreground));
+    --chart-series-4: color-mix(in oklab, var(--color-cat-green) 85%, var(--color-foreground));
+    --chart-series-5: color-mix(in oklab, var(--color-cat-pink) 85%, var(--color-foreground));
+    --chart-series-6: color-mix(in oklab, var(--color-cat-teal) 85%, var(--color-foreground));
+    --chart-1: var(--chart-series-1);
+    --chart-2: var(--chart-series-2);
+    --chart-3: var(--chart-series-3);
+    --chart-4: var(--chart-series-4);
+    --chart-5: var(--chart-series-5);
+    --chart-6: var(--chart-series-6);
+  }
+}

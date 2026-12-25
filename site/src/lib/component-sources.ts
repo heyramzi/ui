@@ -147,7 +147,7 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ai/chat-window/types.ts",
   ],
   "chat-typing": ["packages/ui/src/ai/typing-dots/TypingDots.svelte"],
-  colors: ["packages/ui/src/tokens/palette.css"],
+  colors: ["packages/ui/src/tokens/palette.css", "packages/ui/src/tokens/chart-series.css"],
   theming: ["packages/ui/src/brand/index.ts"],
   "sf-symbols": ["packages/ui/src/icons/sf-symbols.ts"],
   flag: [

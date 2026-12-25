@@ -7,21 +7,17 @@
 		{ title: "Text", tokens: ["foreground", "muted-foreground", "primary", "primary-foreground"] },
 		{ title: "Brand", tokens: ["brand", "brand-highlight", "brand-signal", "brand-ink"] },
 		{ title: "Status", tokens: ["success", "info", "destructive", "ring"] },
-		{ title: "Charts", tokens: ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] },
+		{ title: "Charts", tokens: ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6"] },
 		{
 			title: "Categories",
 			tokens: [
 				"cat-blue",
 				"cat-teal",
 				"cat-green",
-				"cat-yellow",
 				"cat-amber",
 				"cat-orange",
-				"cat-rose",
 				"cat-pink",
 				"cat-purple",
-				"cat-indigo",
-				"cat-cyan",
 			],
 		},
 	];

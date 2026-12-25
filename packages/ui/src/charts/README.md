@@ -14,7 +14,7 @@ pnpm add @heyramzi/ui
 
 ## Setup
 
-The charts read the shadcn token set (`--foreground`, `--border`, `--popover`, `--chart-1` to `--chart-5`) and a few motion tokens. The quickest way to get all of them is the token sheet from `@heyramzi/ui`:
+The charts read the shadcn token set (`--foreground`, `--border`, `--popover`, the `--cat-*` hues behind `--chart-1` to `--chart-6`) and a few motion tokens. The quickest way to get all of them is the token sheet from `@heyramzi/ui`:
 
 ```css
 @import "tailwindcss";

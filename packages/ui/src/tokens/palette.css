@@ -96,10 +96,6 @@
   --cat-pink: oklch(0.65 0.21 350);
   --cat-teal: oklch(0.68 0.12 195);
   --cat-orange: oklch(0.7 0.19 45);
-  --cat-rose: oklch(0.64 0.22 15);
-  --cat-cyan: oklch(0.7 0.12 220);
-  --cat-yellow: oklch(0.85 0.16 95);
-  --cat-indigo: oklch(0.58 0.2 272);
   --cat-purple: oklch(0.58 0.22 305);
 
   /* === Semantic Colors === */
@@ -199,18 +195,17 @@
   --color-cat-pink: var(--cat-pink);
   --color-cat-teal: var(--cat-teal);
   --color-cat-orange: var(--cat-orange);
-  --color-cat-rose: var(--cat-rose);
-  --color-cat-cyan: var(--cat-cyan);
-  --color-cat-yellow: var(--cat-yellow);
-  --color-cat-indigo: var(--cat-indigo);
   --color-cat-purple: var(--cat-purple);
 
   /* A hue as text on its own tint mixes 40% toward the foreground to clear AA in both themes,
      where plain destructive text on that tint is 3.6:1. */
-  --color-cat-cyan-ink: color-mix(in oklab, var(--color-cat-cyan) 60%, var(--color-foreground));
-  --color-cat-teal-ink: color-mix(in oklab, var(--color-cat-teal) 60%, var(--color-foreground));
-  --color-cat-purple-ink: color-mix(in oklab, var(--color-cat-purple) 60%, var(--color-foreground));
+  --color-cat-blue-ink: color-mix(in oklab, var(--color-cat-blue) 60%, var(--color-foreground));
+  --color-cat-green-ink: color-mix(in oklab, var(--color-cat-green) 60%, var(--color-foreground));
   --color-cat-amber-ink: color-mix(in oklab, var(--color-cat-amber) 60%, var(--color-foreground));
+  --color-cat-pink-ink: color-mix(in oklab, var(--color-cat-pink) 60%, var(--color-foreground));
+  --color-cat-teal-ink: color-mix(in oklab, var(--color-cat-teal) 60%, var(--color-foreground));
+  --color-cat-orange-ink: color-mix(in oklab, var(--color-cat-orange) 60%, var(--color-foreground));
+  --color-cat-purple-ink: color-mix(in oklab, var(--color-cat-purple) 60%, var(--color-foreground));
   --color-success-ink: color-mix(in oklab, var(--color-success) 60%, var(--color-foreground));
   --color-destructive-ink: color-mix(
     in oklab,
@@ -409,12 +404,4 @@
   --border: var(--color-border);
   --input: var(--color-input);
   --ring: var(--color-ring);
-
-  /* Chart series. The brand leads, green second. Signal sits at 4 since a rate gauge
-     reads as caution, not identity. Every value has a dark variant. */
-  --chart-1: var(--color-brand);
-  --chart-2: var(--cat-green);
-  --chart-3: var(--brand-highlight);
-  --chart-4: var(--brand-signal);
-  --chart-5: var(--cat-cyan);
 }
