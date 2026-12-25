@@ -29,6 +29,9 @@
 	data-size={size}
 	class={cn(
 		buttonVariants({ size, icon: true, variant: isActive ? "outline" : "ghost" }),
+		// The sliding mark draws the current page's surface, so the link gives up its own.
+		isActive &&
+			"group-data-[pill=on]/pagination:border-transparent! group-data-[pill=on]/pagination:bg-transparent! not-focus-visible:group-data-[pill=on]/pagination:shadow-none!",
 		className
 	)}
 	{...restProps}

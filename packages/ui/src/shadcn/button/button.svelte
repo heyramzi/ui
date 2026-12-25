@@ -13,11 +13,11 @@
 			// them.
 			variant: {
 				default:
-					"bg-primary text-primary-foreground shadow-key hover:bg-primary/90 active:shadow-none [a]:hover:bg-primary/80",
+					"bg-primary text-primary-foreground shadow-key hover:bg-primary/90 not-aria-disabled:active:shadow-none [a]:hover:bg-primary/80",
 				outline:
 					// `bg-card`, not `bg-background`: the background is the grey canvas now, so an
 					// outline button on a white panel read as a grey slab.
-					"border-border bg-card shadow-btn hover:bg-muted hover:border-foreground/15 hover:text-foreground active:shadow-none dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
+					"border-border bg-card shadow-btn hover:bg-muted hover:border-foreground/15 hover:text-foreground not-aria-disabled:active:shadow-none dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
 				// A foreground wash, not `bg-muted`: muted is L 0.94 and the canvas 0.945, so a
 				// ghost hover on the page drew nothing. The wash reads on canvas and card alike.
 				ghost:
@@ -91,10 +91,19 @@
 			variant?: ButtonVariant;
 			size?: ButtonSize;
 			icon?: boolean;
+			/**
+			 * Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the
+			 * same width. Pass `false` at rest.
+			 */
+			loading?: boolean;
 		};
 </script>
 
 <script lang="ts">
+	import { untrack } from "svelte";
+	import { FEEDBACK_MS } from "#src/lib/motion.js";
+	import { Spinner } from "#src/shadcn/spinner/index.js";
+
 	let {
 		class: className,
 		variant = "default",
@@ -104,33 +113,113 @@
 		href = undefined,
 		type = "button",
 		disabled,
+		loading,
 		children,
 		...restProps
 	}: ButtonProps = $props();
+
+	let spinning = $state(false);
+	let shownAt = 0;
+
+	// Busy lasts as long as the spinner does, so what the button shows and takes agree.
+	const busy = $derived(Boolean(loading) || spinning);
+	const animated = $derived(loading !== undefined || spinning);
+
+	$effect(() => {
+		const working = Boolean(loading);
+		if (working === untrack(() => spinning)) return;
+		const wait = working
+			? FEEDBACK_MS.delay
+			: Math.max(0, shownAt + FEEDBACK_MS.hold - performance.now());
+		const timer = setTimeout(() => {
+			spinning = working;
+			shownAt = performance.now();
+		}, wait);
+		return () => clearTimeout(timer);
+	});
+
+	// WHY not `disabled` or `pointer-events: none`: the first drops focus, the second clicks
+	// whatever sits behind. Captured, so it runs before the caller's `onclick` or a submit.
+	function ignore(event: MouseEvent) {
+		event.preventDefault();
+		event.stopImmediatePropagation();
+	}
+
+	const busyProps = $derived(
+		busy
+			? { "aria-busy": true, "aria-disabled": true, onclickcapture: ignore }
+			: {},
+	);
+
+	const classes = $derived(
+		cn(
+			buttonVariants({ variant, size, icon }),
+			animated && "relative",
+			busy && "cursor-progress",
+			className,
+		),
+	);
 </script>
+
+{#snippet content()}
+	{#if animated}
+		<!-- Hidden, the label keeps its place and still names the button, so the width holds. -->
+		<span
+			data-slot="button-label"
+			class={cn(
+				"inline-flex min-w-0 grow [align-items:inherit] [justify-content:inherit] gap-[inherit] transition-[opacity,scale] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]",
+				spinning && "scale-90 opacity-0 motion-reduce:scale-100",
+			)}
+		>
+			{@render children?.()}
+		</span>
+		<span
+			aria-hidden="true"
+			data-slot="button-spinner"
+			class={cn(
+				"pointer-events-none absolute inset-0 grid place-items-center transition-[opacity,scale] ease-[var(--ease-smooth-out)]",
+				spinning
+					? "duration-[var(--duration-quick)]"
+					: "scale-75 opacity-0 duration-[var(--duration-micro)] motion-reduce:scale-100",
+			)}
+		>
+			<Spinner
+				class={cn(
+					"motion-reduce:animate-pulse!",
+					size === "sm" && "size-3.5",
+					!spinning && "[animation-play-state:paused]!",
+				)}
+			/>
+		</span>
+	{:else}
+		{@render children?.()}
+	{/if}
+{/snippet}
 
 {#if href}
 	<a
 		bind:this={ref}
 		data-slot="button"
-		class={cn(buttonVariants({ variant, size, icon }), className)}
+		class={classes}
 		href={disabled ? undefined : href}
 		aria-disabled={disabled}
 		role={disabled ? "link" : undefined}
 		tabindex={disabled ? -1 : undefined}
 		{...restProps}
+		{...busyProps}
 	>
-		{@render children?.()}
+		{@render content()}
 	</a>
 {:else}
 	<button
 		bind:this={ref}
 		data-slot="button"
-		class={cn(buttonVariants({ variant, size, icon }), className)}
+		class={classes}
 		{type}
 		{disabled}
 		{...restProps}
+		{...busyProps}
 	>
-		{@render children?.()}
+		{@render content()}
 	</button>
 {/if}

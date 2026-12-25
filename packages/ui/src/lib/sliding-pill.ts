@@ -8,6 +8,8 @@ import type { Attachment } from "svelte/attachments";
 // WHY measure: the active item's width is its label. The selector covers the
 // ways a strip marks it: a tab, a nav link, a pressed button, a bits-ui toggle group item.
 
+// A strip whose items don't fill its height (a pager) reads `--pill-top` and `--pill-height`.
+
 // Per transitions.dev `tabs-sliding`: first paint and resizes write the
 // position with the transition off, so the pill snaps in instead of flying.
 const ACTIVE =
@@ -18,6 +20,7 @@ export const slidingPill: Attachment<HTMLElement> = (pill) => {
   if (!list) return;
 
   let settled = false;
+  let at = "";
 
   const move = (animate: boolean) => {
     const active = list.querySelector<HTMLElement>(ACTIVE);
@@ -26,6 +29,13 @@ export const slidingPill: Attachment<HTMLElement> = (pill) => {
       return;
     }
     pill.style.opacity = "1";
+    // A choice that also resizes the list fires both observers: the second finds the pill
+    // already on its way there, and a snap would cut the slide short.
+    const target = `${active.offsetLeft},${active.offsetTop},${active.offsetWidth},${active.offsetHeight}`;
+    if (target === at) return;
+    at = target;
+    pill.style.setProperty("--pill-top", `${active.offsetTop}px`);
+    pill.style.setProperty("--pill-height", `${active.offsetHeight}px`);
     if (animate) {
       pill.style.transform = `translateX(${active.offsetLeft}px)`;
       pill.style.width = `${active.offsetWidth}px`;

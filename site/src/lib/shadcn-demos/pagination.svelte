@@ -2,7 +2,7 @@
 	import * as Pagination from "@heyramzi/ui/shadcn/pagination";
 </script>
 
-<Pagination.Root count={30} perPage={10} page={2}>
+<Pagination.Root count={100} perPage={10} page={2}>
 	{#snippet children({ pages, currentPage })}
 		<Pagination.Content>
 			<Pagination.Item>
@@ -21,9 +21,6 @@
 					</Pagination.Item>
 				{/if}
 			{/each}
-			<Pagination.Item>
-				<Pagination.Ellipsis />
-			</Pagination.Item>
 			<Pagination.Item>
 				<Pagination.Next />
 			</Pagination.Item>

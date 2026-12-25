@@ -9,6 +9,15 @@ export const DURATION_MS = {
   slow: 300,
 } as const;
 
+/**
+ * When a wait gets an indicator: none before `delay`, so fast work stays quiet, and one that
+ * shows stays at least `hold`, so it never flashes.
+ */
+export const FEEDBACK_MS = {
+  delay: 300,
+  hold: 500,
+} as const;
+
 export type DurationToken = keyof typeof DURATION_MS;
 
 /** A duration token in ms, read off a mounted element; both `ms` and `s` parse. */

@@ -14,7 +14,7 @@ export default [
   {
     name: "loading",
     title: "Loading",
-    note: "A disabled button takes no clicks, and one waiting on a save adds a spinner where its icon goes.",
+    note: "Set loading while the work runs. After 300 ms a spinner takes the label's place, and clicks do nothing until it's gone.",
   },
   {
     name: "link",
