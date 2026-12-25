@@ -33,11 +33,10 @@
 				<div>
 					<button
 						type="button"
-						class="t-press flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-sm hover:bg-foreground/4"
-						aria-label={`Remove ${payout.client}`}
+						class="t-press relative flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-sm hover:bg-foreground/4"
 						onclick={() => (payouts = payouts.filter(({ id }) => id !== payout.id))}
 					>
-						<span>{payout.client}</span>
+						<span><span class="sr-only">Remove</span> {payout.client}</span>
 						<span class="text-muted-foreground tabular-nums">{payout.amount}</span>
 					</button>
 				</div>

@@ -14,9 +14,22 @@ const sources = import.meta.glob<string>("/src/routes/**/+page.svelte", {
 const noindex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
 const pages = Object.keys(sources).filter((file) => !noindex.test(sources[file]));
 // Whole modules, since most never export `prerender` and a named glob import fails the build.
-const pageModules = import.meta.glob<{ prerender?: boolean }>("/src/routes/**/+page.ts", {
-  eager: true,
-});
+const optionModules = import.meta.glob<{ prerender?: boolean }>(
+  ["/src/routes/**/+page.ts", "/src/routes/**/+layout.ts"],
+  { eager: true },
+);
+
+/** SvelteKit's own order: the page's setting, then the closest layout's that has one. */
+function isPrerendered(page: string): boolean {
+  const own = optionModules[page.replace(/\.svelte$/, ".ts")]?.prerender;
+  if (own !== undefined) return own;
+  for (let dir = page; dir.startsWith("/src/routes/");) {
+    dir = dir.slice(0, dir.lastIndexOf("/"));
+    const inherited = optionModules[`${dir}/+layout.ts`]?.prerender;
+    if (inherited !== undefined) return inherited;
+  }
+  return true;
+}
 
 /** The values a dynamic route is prerendered with, matching each route's own `entries()`. */
 const expansions: Record<string, () => string[]> = {
@@ -27,7 +40,7 @@ const expansions: Record<string, () => string[]> = {
 function paths(): string[] {
   const out: string[] = [];
   for (const file of pages) {
-    if (pageModules[file.replace(/\.svelte$/, ".ts")]?.prerender === false) continue;
+    if (!isPrerendered(file)) continue;
     const route = file.replace(/^\/src\/routes/, "").replace(/\/\+page\.svelte$/, "") || "/";
     const pattern = route.replace(/\/\([^)]+\)/g, "") || "/";
     if (!pattern.includes("[")) {
