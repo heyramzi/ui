@@ -106,7 +106,7 @@
 	<div
 		role="group"
 		aria-label="Map"
-		class="space-y-8 px-4 py-5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-6"
+		class="relative space-y-8 px-4 py-5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-6"
 		onpointerover={point}
 		onpointerleave={leave}
 		onfocusin={focus}

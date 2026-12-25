@@ -68,7 +68,10 @@
 	{/if}
 </div>
 
-<section class="px-2 pt-7 lg:min-h-0 lg:flex-1 lg:overflow-y-auto" aria-labelledby="breaks">
+<section
+	class="relative px-2 pt-7 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+	aria-labelledby="breaks"
+>
 	<div class="flex items-center justify-between px-2">
 		<h2 id="breaks" class="text-sm font-semibold tabular-nums">
 			{plural(findings.length, "rule break")}

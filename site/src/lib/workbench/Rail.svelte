@@ -98,9 +98,11 @@
 		</div>
 		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />
 	</div>
+	<!-- `relative` on every scroller here: it holds the absolute `sr-only` labels, which stretch the
+	     document past the window when nothing between them and the page is positioned. -->
 	<nav
 		aria-label="Components"
-		class="min-h-0 flex-1 overflow-y-auto px-3 py-3 mask-y-from-[calc(100%-0.75rem)] [scrollbar-width:thin]"
+		class="relative min-h-0 flex-1 overflow-y-auto px-3 py-3 mask-y-from-[calc(100%-0.75rem)] [scrollbar-width:thin]"
 	>
 		{#each groups as { layer, own } (layer)}
 			<section class="not-first:mt-5">

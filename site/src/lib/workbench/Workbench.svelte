@@ -213,7 +213,7 @@
 				<aside
 					aria-label="Inspector"
 					class={[
-						"border-border max-lg:border-t lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-l lg:[scrollbar-width:thin]",
+						"relative border-border max-lg:border-t lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-l lg:[scrollbar-width:thin]",
 						settings.wide && "lg:hidden",
 					]}
 				>
