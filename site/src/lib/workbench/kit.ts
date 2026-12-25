@@ -2,6 +2,7 @@ import { Flag } from "phosphor-svelte";
 import { defineStatuses } from "@heyramzi/ui/status";
 import type { Tone } from "@heyramzi/ui/lib/tone.js";
 import { cards } from "#lib/nav.js";
+import { originOf } from "#lib/origin.js";
 import json from "#lib/workbench/atlas.json";
 import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
 
@@ -14,6 +15,10 @@ export const items: AtlasItem[] = LAYERS.flatMap((layer) =>
 
 const bySlug = new Map(items.map((item) => [item.slug, item]));
 export const itemBySlug = (slug: string) => bySlug.get(slug);
+
+const origins = new Map(items.map((item) => [item.slug, originOf(item)]));
+/** Whether a component is shadcn's, shadcn's with our changes, or ours. */
+export const originFor = (item: AtlasItem) => origins.get(item.slug) ?? originOf(item);
 
 const titles = new Map(cards.map((card) => [card.slug, card.title]));
 export const titleOf = (slug: string) => titles.get(slug) ?? slug;

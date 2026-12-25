@@ -1,14 +1,19 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import * as Accordion from "@heyramzi/ui/shadcn/accordion";
+	import { ArrowUpRight } from "phosphor-svelte";
+	import { Badge, type BadgeVariant } from "@heyramzi/ui/shadcn/badge";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { StatusDot } from "@heyramzi/ui/status";
 	import { TONE_COLOR } from "@heyramzi/ui/lib/tone.js";
+	import { ORIGIN_LABEL, type Origin } from "#lib/origin.js";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
 		fileName,
 		itemBySlug,
+		originFor,
+		plural,
 		ruleTitle,
 		SEVERITIES,
 		SEVERITY,
@@ -37,6 +42,23 @@
 	const known = (slugs: string[]) => slugs.flatMap((slug) => itemBySlug(slug) ?? []);
 	const uses = $derived(known(item.uses));
 	const usedBy = $derived(known(item.usedBy));
+
+	const from = $derived(originFor(item));
+	const shadcnParts = $derived(uses.filter((one) => from.builtOn.includes(one.slug)));
+	const otherParts = $derived(uses.filter((one) => !from.builtOn.includes(one.slug)));
+	/** The more of it is ours, the heavier the badge. */
+	const WEIGHT: Record<Origin, BadgeVariant> = {
+		shadcn: "outline",
+		edited: "secondary",
+		ours: "default",
+	};
+	const story = $derived(
+		from.origin === "ours"
+			? !shadcnParts.length && "Uses no shadcn part"
+			: from.changed
+				? `${from.changed} of ${plural(from.files, "file")} changed`
+				: "As shipped",
+	);
 
 	// The same rule with the same fix says it once, over the lines that break it.
 	const rules = $derived.by(() => {
@@ -71,7 +93,38 @@
 <div class="space-y-7 p-4 pb-10">
 	{@render verdict()}
 
-	{@render relatives("Built from", uses)}
+	<section class="space-y-2">
+		<SectionHeader title="Origin">
+			{#snippet actions()}
+				{#if from.docs}
+					<Button
+						variant="ghost"
+						size="sm"
+						class="-my-1.5 -mr-2.5"
+						href={from.docs}
+						target="_blank"
+						rel="noreferrer"
+					>
+						shadcn-svelte docs
+						<ArrowUpRight aria-hidden="true" />
+					</Button>
+				{/if}
+			{/snippet}
+		</SectionHeader>
+		<div
+			class="flex items-center gap-2 text-(length:--text-control) text-muted-foreground tabular-nums"
+		>
+			<Badge variant={WEIGHT[from.origin]}>{ORIGIN_LABEL[from.origin]}</Badge>
+			{story || ""}
+		</div>
+	</section>
+
+	{#if from.origin === "ours"}
+		{@render relatives("Built on shadcn", shadcnParts)}
+		{@render relatives("Built on our own", otherParts)}
+	{:else}
+		{@render relatives("Built from", uses)}
+	{/if}
 	{@render relatives("Used by", usedBy)}
 
 	<section class="space-y-3">

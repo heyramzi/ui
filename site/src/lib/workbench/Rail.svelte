@@ -1,12 +1,19 @@
 <script lang="ts">
 	import { CheckCircle, Flag, MagnifyingGlass } from "phosphor-svelte";
-	import { EmptyState, ToolbarSearch } from "@heyramzi/ui/components/list-page";
+	import {
+		EmptyState,
+		FilterItem,
+		FilterPopover,
+		filterSectionClass,
+		ToolbarSearch,
+	} from "@heyramzi/ui/components/list-page";
 	import { SectionLabel } from "@heyramzi/ui/components/section-header";
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
+	import { ORIGIN_LABEL, ORIGINS } from "#lib/origin.js";
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
-	import { items, LAYER_TITLE } from "#lib/workbench/kit.js";
+	import { items, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import { LAYERS } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
@@ -34,30 +41,55 @@
 	);
 	const filters = $derived([
 		{ value: "all", label: "All" },
-		{ value: "left", label: "To review", count: queue.left.length },
-		{ value: "flagged", label: "Flagged", count: queue.flagged.length },
+		{ value: "left", label: "To review", count: queue.counts.left },
+		{ value: "flagged", label: "Flagged", count: queue.counts.flagged },
 	] as const);
+	const PICK = { ...ORIGIN_LABEL, all: "All", shadcn: "shadcn, as shipped" };
+	const origins = (["all", ...ORIGINS] as const).map((value) => ({
+		value,
+		label: PICK[value],
+		count: items.filter((item) => value === "all" || originFor(item).origin === value).length,
+	}));
 	const empty = $derived(
 		queue.query
 			? { icon: MagnifyingGlass, title: "No match", actionLabel: "Clear the search" }
 			: queue.filter === "flagged"
 				? { icon: Flag, title: "Nothing flagged", actionLabel: "Show all" }
-				: { icon: CheckCircle, title: `All ${items.length} reviewed`, actionLabel: "Show all" },
+				: { icon: CheckCircle, title: "All reviewed", actionLabel: "Show all" },
 	);
 	function reset() {
 		if (queue.query) queue.query = "";
-		else queue.filter = "all";
+		else {
+			queue.filter = "all";
+			queue.widen();
+		}
 	}
 </script>
 
 <div class="flex h-full min-h-0 flex-col">
 	<Brand />
 	<div class="space-y-2 px-3 pb-2">
-		<ToolbarSearch
-			bind:value={queue.query}
-			placeholder="Find a component"
-			label="Find a component"
-		/>
+		<div class="flex items-center gap-2">
+			<ToolbarSearch
+				bind:value={queue.query}
+				placeholder="Search"
+				label="Find a component"
+				class="min-w-0 flex-1"
+			/>
+			<FilterPopover label="Filter" count={queue.narrowed} onClear={queue.widen} align="end">
+				<p class={filterSectionClass()}>Origin</p>
+				{#each origins as { value, label, count } (value)}
+					<FilterItem
+						variant="radio"
+						checked={queue.origin === value}
+						onclick={() => (queue.origin = value)}
+					>
+						<span class="flex-1">{label}</span>
+						<span class="text-xs text-muted-foreground tabular-nums">{count}</span>
+					</FilterItem>
+				{/each}
+			</FilterPopover>
+		</div>
 		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />
 	</div>
 	<nav
@@ -78,6 +110,7 @@
 								state={verdicts.stateOf(item)}
 								current={item.slug === current}
 								animate={item.slug === judged}
+								origin={originFor(item).origin}
 								{onnavigate}
 							/>
 						</li>
