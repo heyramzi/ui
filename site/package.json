@@ -9,12 +9,12 @@
   },
   "scripts": {
     "dev": "vp dev --port 3101",
-    "build": "vp build",
+    "build": "node scripts/component-api.ts && node scripts/atlas.ts && vp build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vp test run",
-    "deploy": "vp build && wrangler deploy",
-    "test:gallery": "vp build && playwright test",
-    "test:gallery:record-axe": "vp build && GALLERY_AXE=record playwright test"
+    "deploy": "pnpm build && wrangler deploy",
+    "test:gallery": "pnpm build && playwright test",
+    "test:gallery:record-axe": "pnpm build && GALLERY_AXE=record playwright test"
   },
   "dependencies": {
     "@heyramzi/ui": "workspace:*",

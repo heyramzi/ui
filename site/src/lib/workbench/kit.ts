@@ -1,0 +1,70 @@
+import { Flag } from "phosphor-svelte";
+import { defineStatuses } from "@heyramzi/ui/status";
+import type { Tone } from "@heyramzi/ui/lib/tone.js";
+import { cards } from "#lib/nav.js";
+import json from "#lib/workbench/atlas.json";
+import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
+
+export const atlas = json as Atlas;
+
+/** Every component in the order it's reviewed: layer by layer, then the site's own order. */
+export const items: AtlasItem[] = LAYERS.flatMap((layer) =>
+  atlas.items.filter((item) => item.layer === layer),
+);
+
+const bySlug = new Map(items.map((item) => [item.slug, item]));
+export const itemBySlug = (slug: string) => bySlug.get(slug);
+
+const titles = new Map(cards.map((card) => [card.slug, card.title]));
+export const titleOf = (slug: string) => titles.get(slug) ?? slug;
+
+export const LAYER_TITLE = {
+  token: "Tokens",
+  atom: "Atoms",
+  molecule: "Molecules",
+  organism: "Organisms",
+} as const;
+
+export const plural = (count: number, one: string, many = `${one}s`) =>
+  `${count} ${count === 1 ? one : many}`;
+
+/** The ring stays faint: 133 of them in full grey drown the few states that say something. */
+export const states = defineStatuses({
+  unreviewed: {
+    label: "To review",
+    variant: "open",
+    color: "color-mix(in oklab, var(--color-muted-foreground) 55%, transparent)",
+  },
+  approved: { label: "Approved", tone: "success", variant: "completed" },
+  flagged: { label: "Flagged", tone: "destructive", icon: Flag },
+  changed: { label: "Changed", tone: "warning", variant: "progress", progress: 0.5 },
+});
+
+export const SEVERITIES = ["high", "medium", "low"] as const;
+export const SEVERITY: Record<Finding["severity"], { title: string; tone: Tone }> = {
+  high: { title: "High", tone: "destructive" },
+  medium: { title: "Medium", tone: "warning" },
+  low: { title: "Low", tone: "neutral" },
+};
+
+/** The worst severity among a component's findings. */
+export const worstOf = (findings: Finding[]) =>
+  SEVERITIES.find((severity) => findings.some((f) => f.severity === severity));
+
+const RULE_TITLE: Record<string, string> = {
+  "layer-up": "Imports a higher layer",
+  "skips-atom": "Skips an atom",
+  "organism-pill": "Pill in an organism",
+  "transition-all": "Transitions everything",
+};
+/** `raw-type-size` reads as "Raw type size". */
+export const ruleTitle = (rule: string) =>
+  RULE_TITLE[rule] ?? rule[0].toUpperCase() + rule.slice(1).replaceAll("-", " ");
+
+export const fileName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
+/** The source on GitHub, at a line if there is one. */
+export const sourceUrl = (file: string, line?: number) =>
+  `https://github.com/heyramzi/ui/blob/main/${file}${line ? `#L${line}` : ""}`;
+
+export const reviewUrl = (slug: string) => `/workbench?c=${slug}`;

@@ -9,7 +9,11 @@
 	import { mode, toggleMode } from "@heyramzi/ui/components/theme";
 	import SearchPalette from "#lib/SearchPalette.svelte";
 
-	const links = [["/docs", "Docs"], ...sections.map((s) => [`/${s.id}`, s.title])];
+	const links = [
+		["/docs", "Docs"],
+		...sections.map((s) => [`/${s.id}`, s.title]),
+		["/workbench", "Workbench"],
+	];
 
 	let menuOpen = $state(false);
 	// A demo page lives at /components/<slug> whatever its section, so it lights its section's tab.

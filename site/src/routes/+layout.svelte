@@ -7,6 +7,9 @@
 	import { ThemeProvider } from "@heyramzi/ui/components/theme";
 	let { children } = $props();
 
+	// The workbench is a tool that fills the window, and its frame holds one component alone.
+	const tool = $derived(page.url.pathname.startsWith("/workbench"));
+
 	// The home page and the full-screen slide presenter run without the docs tree.
 	const bare = $derived(
 		page.url.pathname === "/" || page.url.pathname.startsWith("/slides/presenter"),
@@ -38,8 +41,8 @@
 	{/await}
 {/if}
 <TooltipProvider>
-	<Nav />
-	{#if bare}
+	{#if !tool}<Nav />{/if}
+	{#if tool || bare}
 		<main id="content" tabindex="-1" class="outline-none">{@render children()}</main>
 	{:else}
 		<div class="mx-auto flex max-w-[88rem] gap-10 px-6">
@@ -54,15 +57,18 @@
 		</div>
 	{/if}
 </TooltipProvider>
-<footer
-	class="mx-auto mt-24 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-8 text-sm text-muted-foreground print:hidden"
->
-	<span>This MIT library runs on Bits UI and Tailwind.</span>
-	<nav aria-label="Footer" class="flex items-center gap-5">
-		<a class="transition-colors hover:text-foreground" href="/docs">Docs</a>
-		<a class="transition-colors hover:text-foreground" href="/changelog">Changelog</a>
-		<a class="transition-colors hover:text-foreground" href="https://github.com/heyramzi/ui">
-			GitHub
-		</a>
-	</nav>
-</footer>
+{#if !tool}
+	<footer
+		class="mx-auto mt-24 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-8 text-sm text-muted-foreground print:hidden"
+	>
+		<span>This MIT library runs on Bits UI and Tailwind.</span>
+		<nav aria-label="Footer" class="flex items-center gap-5">
+			<a class="transition-colors hover:text-foreground" href="/docs">Docs</a>
+			<a class="transition-colors hover:text-foreground" href="/workbench">Workbench</a>
+			<a class="transition-colors hover:text-foreground" href="/changelog">Changelog</a>
+			<a class="transition-colors hover:text-foreground" href="https://github.com/heyramzi/ui">
+				GitHub
+			</a>
+		</nav>
+	</footer>
+{/if}

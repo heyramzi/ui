@@ -11,9 +11,12 @@ layer only styles through the layer below it, so one token edit moves every scre
 | Layer | Lives in | Owns |
 | --- | --- | --- |
 | Tokens | `src/tokens` (`palette.css`, `craft.css`, `primitives.css`, `base.css`; `design.css` is craft and primitives alone), `src/animations` | every colour, radius, shadow, duration and easing |
-| Atoms | `src/shadcn` | one control: button, input, menu, dialog, tooltip, sheet |
-| Molecules | `src/components`, `src/status` | small patterns: chip, pill, property row, card, segmented, table |
-| Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel |
+| Atoms | `src/shadcn`, `src/effects`, `src/components/copy` | one control or one effect: button, input, menu, dialog, tooltip, sheet, copy button |
+| Molecules | `src/components`, `src/status`, `src/charts`, `src/ai`, `src/agents` | small patterns: chip, pill, property row, card, segmented, table |
+| Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel`, `src/editor`, `src/canvas`, `src/slides`, `src/onboarding`, `src/triage`, and `components/list-page`, `components/docs`, `charts/dashboard`, `ai/chat-window` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel, editor, list page, dashboard |
+
+`site/scripts/atlas.ts` holds this table as code. It fails on a component with no layer and lists every
+part that imports upward, types out a value or copies a look. `/workbench` on the site shows the result.
 
 The board with the evidence, quotes and session log is
 `~/Studio/upsys/playground/2026-10-23-design-language-principles.html`.
