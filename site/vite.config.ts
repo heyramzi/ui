@@ -6,11 +6,13 @@ import { devFavicon } from "@heyramzi/utils/vite";
 import { defineConfig } from "vite-plus";
 // The source file, since the package's dist only exists after a build.
 import { flagAssets } from "../packages/ui/src/vite/flags.ts";
+import { workbenchAtlas } from "./scripts/atlas/watch.ts";
 
 export default defineConfig({
   plugins: [
     devFavicon(),
     flagAssets(),
+    workbenchAtlas(),
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),

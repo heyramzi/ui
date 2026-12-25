@@ -16,7 +16,7 @@ layer only styles through the layer below it, so one token edit moves every scre
 | Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel`, `src/editor`, `src/canvas`, `src/slides`, `src/onboarding`, `src/triage`, and `components/list-page`, `components/docs`, `charts/dashboard`, `ai/chat-window` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel, editor, list page, dashboard |
 
 `site/scripts/atlas.ts` holds this table as code. It fails on a component with no layer and lists every
-part that imports upward, types out a value or copies a look. `/workbench` on the site shows the result.
+part that imports upward, types out a value or copies a look. `/workbench` shows the result, on the local dev server only.
 
 The board with the evidence, quotes and session log is
 `~/Studio/upsys/playground/2026-10-23-design-language-principles.html`.

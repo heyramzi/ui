@@ -64,7 +64,6 @@
 		<span>This MIT library runs on Bits UI and Tailwind.</span>
 		<nav aria-label="Footer" class="flex items-center gap-5">
 			<a class="transition-colors hover:text-foreground" href="/docs">Docs</a>
-			<a class="transition-colors hover:text-foreground" href="/workbench">Workbench</a>
 			<a class="transition-colors hover:text-foreground" href="/changelog">Changelog</a>
 			<a class="transition-colors hover:text-foreground" href="https://github.com/heyramzi/ui">
 				GitHub

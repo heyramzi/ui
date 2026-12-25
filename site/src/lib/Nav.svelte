@@ -12,7 +12,7 @@
 	const links = [
 		["/docs", "Docs"],
 		...sections.map((s) => [`/${s.id}`, s.title]),
-		["/workbench", "Workbench"],
+		...(import.meta.env.DEV ? [["/workbench", "Workbench"]] : []),
 	];
 
 	let menuOpen = $state(false);
