@@ -55,7 +55,6 @@ const RULE_TITLE: Record<string, string> = {
   "layer-up": "Imports a higher layer",
   "skips-atom": "Skips an atom",
   "organism-pill": "Pill in an organism",
-  "transition-all": "Transitions everything",
 };
 /** `raw-type-size` reads as "Raw type size". */
 export const ruleTitle = (rule: string) =>

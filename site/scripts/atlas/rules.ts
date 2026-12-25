@@ -19,11 +19,11 @@ const ALL: Layer[] = ["atom", "molecule", "organism"];
 /** DESIGN.md's rules a line of source can break. */
 const RULES: Rule[] = [
   {
-    id: "transition-all",
+    id: "animates-everything",
     severity: "high",
     layers: ALL,
     where: "both",
-    test: /\btransition-all\b|transition(?:-property)?:\s*all\b/,
+    test: /\btransition(?:-|(?:-property)?:\s*)all\b/,
     fix: "Name the properties that move.",
   },
   {
