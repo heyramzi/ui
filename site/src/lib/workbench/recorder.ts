@@ -60,6 +60,29 @@ function tokensOf(win: Window): Map<number, string> {
   );
 }
 
+/**
+ * The duration the stylesheet asked for. A transition reversed half-way runs shorter than that
+ * (a button let go mid-press plays 55 of its 80 ms), and the short one isn't a value anyone wrote.
+ */
+function declaredMs(animation: Animation, target: Element, pseudo: string | null): number | null {
+  if (!("transitionProperty" in animation)) return null;
+  const property = String(animation.transitionProperty);
+  const style = target.ownerDocument.defaultView?.getComputedStyle(target, pseudo);
+  if (!style) return null;
+  const names = style.transitionProperty.split(",").map((n) => n.trim());
+  const times = style.transitionDuration.split(",").map((t) => parseFloat(t) * 1000);
+  // The last match wins in CSS, and a shorthand like `border-color` covers its four sides.
+  const at = names.findLastIndex(
+    (n) =>
+      n === property ||
+      n === "all" ||
+      property.replace(/-(?:top|right|bottom|left)(?=-|$)/, "") === n ||
+      property.startsWith(`${n}-`),
+  );
+  const ms = times[at % times.length];
+  return at >= 0 && ms > 0 ? ms : null;
+}
+
 function read(animation: Animation, tokens: Map<number, string>): Played | null {
   const effect = animation.effect;
   if (!(effect && "getKeyframes" in effect)) return null;
@@ -73,7 +96,10 @@ function read(animation: Animation, tokens: Map<number, string>): Played | null 
   const properties = [
     ...new Set(frames.flatMap((f) => Object.keys(f)).filter((k) => !KEYFRAME_FIELDS.has(k))),
   ].map(kebab);
-  const duration = Math.round(Number(timing.duration) || 0);
+  const ran = Math.round(Number(timing.duration) || 0);
+  // Only ever longer: a style that changed since the start says nothing about this run.
+  const declared = declaredMs(animation, target, pseudoElement);
+  const duration = declared && declared > ran ? Math.round(declared) : ran;
   if (!duration || !properties.length) return null;
   const loop = timing.iterations === Infinity;
   const easing =
