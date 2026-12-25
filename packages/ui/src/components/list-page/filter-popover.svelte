@@ -9,7 +9,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/shadcn/button/index.js";
 	import { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
-	import { getToolbarDensity } from "#src/components/list-page/toolbar-density.js";
+	import { getToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 	import CountChip from "#src/components/chip/count-chip.svelte";
 	import type { PhosphorIcon } from "#src/lib/icon-types.js";
 

@@ -44,8 +44,8 @@
     color: var(--foreground);
     text-align: left;
     transition:
-      background 160ms ease,
-      opacity 160ms ease;
+      background var(--chart-motion-fast) ease,
+      opacity var(--chart-motion-fast) ease;
   }
 
   .hr-legend.horizontal .hr-legend-item {

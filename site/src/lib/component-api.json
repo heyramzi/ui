@@ -4095,6 +4095,33 @@
       ]
     },
     {
+      "name": "Command.Item",
+      "file": "packages/ui/src/shadcn/command/command-item.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Item",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "Command.Group",
       "file": "packages/ui/src/shadcn/command/command-group.svelte",
       "props": [
@@ -4124,33 +4151,6 @@
         {
           "kind": "package",
           "label": "Command.Group",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Item",
-      "file": "packages/ui/src/shadcn/command/command-item.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Item",
           "from": "bits-ui"
         }
       ]
@@ -7361,7 +7361,7 @@
         },
         {
           "name": "errors",
-          "type": "{ message?: string }[]"
+          "type": "Array<{ message?: string } | undefined>"
         },
         {
           "name": "ref",

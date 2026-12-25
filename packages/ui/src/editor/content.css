@@ -372,8 +372,8 @@
     border-radius: 999px;
     background: color-mix(in srgb, black 55%, transparent);
     transition:
-      background-color 0.15s ease,
-      transform 0.15s ease;
+      background-color var(--duration-quick, 150ms) var(--ease-smooth-out, ease-out),
+      transform var(--duration-quick, 150ms) var(--ease-smooth-out, ease-out);
   }
 
   .tiptap-content .tiptap-youtube-play::before {

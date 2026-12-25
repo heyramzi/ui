@@ -77,7 +77,7 @@
 			color: var(--deck-fg);
 			background: transparent;
 			border: 0;
-			border-radius: 10px;
+			border-radius: var(--radius-lg, 10px);
 			cursor: pointer;
 			outline: 2px solid transparent;
 			outline-offset: 3px;
@@ -113,7 +113,7 @@
 			color: var(--deck-fg);
 			background: var(--deck-bg);
 			box-shadow: 0 0 0 1px var(--deck-line);
-			border-radius: 6px;
+			border-radius: var(--radius-sm, 6px);
 		}
 		.deck__tile[aria-current="step"] .deck__tile-n {
 			color: var(--deck-on-accent);

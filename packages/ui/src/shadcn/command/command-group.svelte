@@ -21,9 +21,9 @@
 		"text-foreground overflow-hidden px-1 py-1",
 		// WHY only titled groups: a heading is what makes a group a section, and a section needs a rule above it.
 
-		// Untitled groups inside a combobox stay seamless, and the ones that want a divider still ask for a Separator.
+		// One that follows a Separator already has its line. Untitled groups inside a combobox stay seamless, and the ones that want a divider still ask for a Separator.
 		heading &&
-			"[&:not(:first-child)]:border-border/50 [&:not(:first-child)]:mt-1 [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-1",
+			"[&:not(:first-child,[data-slot=command-separator]+*)]:border-border/50 [&:not(:first-child,[data-slot=command-separator]+*)]:mt-1 [&:not(:first-child,[data-slot=command-separator]+*)]:border-t [&:not(:first-child,[data-slot=command-separator]+*)]:pt-1",
 		className,
 	)}
 	value={value ?? heading ?? `----${useId()}`}

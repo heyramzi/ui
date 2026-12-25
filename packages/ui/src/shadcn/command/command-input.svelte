@@ -48,8 +48,9 @@
 			"focus-visible:shadow-none",
 			"caret-brand placeholder:text-muted-foreground w-full bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
 			// A combobox popover's search line is 36px, measured; `lg` is the
-			// standalone palette header and keeps its own larger rhythm.
-			size === "lg" ? "py-3.5 text-[15px]" : "py-2 text-(length:--text-control)",
+			// palette header, on the dialog title's step. Under 16px, iOS zooms the
+			// page on focus.
+			size === "lg" ? "py-3.5 text-base" : "py-2 text-(length:--text-control)",
 			className,
 		)}
 		bind:ref

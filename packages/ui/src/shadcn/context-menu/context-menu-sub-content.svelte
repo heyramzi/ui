@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ContextMenu as ContextMenuPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import { menuPanelClass } from "#src/shadcn/dropdown-menu/menu-item.js";
 	import ContextMenuPortal from "#src/shadcn/context-menu/context-menu-portal.svelte";
 	import type { ComponentProps } from "svelte";
 
@@ -20,10 +21,7 @@
 	<ContextMenuPrimitive.SubContent
 		bind:ref
 		data-slot="context-menu-sub-content"
-		class={cn(
-			"t-dropdown ring-foreground/10 bg-popover text-popover-foreground min-w-32 rounded-xl p-1 shadow-raised ring-1 z-50",
-			className,
-		)}
+		class={cn(menuPanelClass, "min-w-32", className)}
 		{...restProps}
 	/>
 </ContextMenuPortal>

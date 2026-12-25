@@ -44,19 +44,19 @@
     font-size: 16px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    transition: opacity 180ms ease;
+    transition: opacity var(--chart-motion-fast) ease;
   }
 
   .hr-donut-chart .hr-donut-center-label {
     fill: var(--chart-label, oklch(0.5 0.01 286));
     font-size: 11px;
-    transition: opacity 180ms ease;
+    transition: opacity var(--chart-motion-fast) ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hr-donut-chart .hr-donut-arc,
     .hr-donut-chart .hr-donut-arc[data-hovered] {
-      transition: opacity 120ms ease;
+      transition: opacity var(--chart-motion-fast) ease;
     }
   }
 }

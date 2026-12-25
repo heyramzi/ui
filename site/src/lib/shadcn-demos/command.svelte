@@ -3,7 +3,22 @@
 	import * as Command from "@heyramzi/ui/shadcn/command";
 </script>
 
-<Command.Root class="rounded-lg border shadow-md md:min-w-[450px]">
+<div class="grid w-full max-w-md gap-6">
+<Command.Root class="rounded-xl shadow-edge-raised">
+	<Command.Input size="lg" placeholder="Search pages" />
+	<Command.List>
+		<Command.Empty>No results found.</Command.Empty>
+		<Command.Item>
+			<CalendarBlank aria-hidden="true" />
+			<span>Calendar</span>
+		</Command.Item>
+		<Command.Item>
+			<Gear aria-hidden="true" />
+			<span>Settings</span>
+		</Command.Item>
+	</Command.List>
+</Command.Root>
+<Command.Root class="rounded-xl shadow-edge-raised">
 	<Command.Input placeholder="Type a command or search..." />
 	<Command.List>
 		<Command.Empty>No results found.</Command.Empty>
@@ -41,3 +56,4 @@
 		</Command.Group>
 	</Command.List>
 </Command.Root>
+</div>

@@ -8,7 +8,7 @@
 	import { pageGutterClass } from "#src/lib/layout.js";
 	import { getSectionHost } from "#src/components/list-page/section-host.js";
 	import SectionRuns from "#src/components/segmented/section-runs.svelte";
-	import ToolbarRow from "#src/components/list-page/toolbar-row.svelte";
+	import ToolbarRow from "#src/components/toolbar/toolbar-row.svelte";
 	import type { PhosphorIcon, IconWeight } from "#src/lib/icon-types.js";
 
 	// =========================

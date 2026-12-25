@@ -59,7 +59,7 @@
 	<span
 		aria-hidden="true"
 		class={cn(
-			"bg-muted text-muted-foreground flex size-4 shrink-0 items-center justify-center text-[10px] leading-none font-bold",
+			"bg-muted text-muted-foreground flex size-4 shrink-0 items-center justify-center text-2xs leading-none font-bold",
 			round ? "rounded-full" : "rounded-xs",
 			className,
 		)}

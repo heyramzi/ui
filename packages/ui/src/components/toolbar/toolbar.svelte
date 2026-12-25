@@ -12,7 +12,7 @@
 	import { SegmentedFilter } from "#src/components/segmented/index.js";
 	import type { TabDef } from "#src/components/segmented/animated-tabs.svelte";
 	import ToolbarSearch from "#src/components/toolbar/toolbar-search.svelte";
-	import ToolbarRow from "#src/components/list-page/toolbar-row.svelte";
+	import ToolbarRow from "#src/components/toolbar/toolbar-row.svelte";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================

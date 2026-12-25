@@ -12,7 +12,7 @@
 	import { MagnifyingGlass, X } from "phosphor-svelte";
 	import { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
 	import { cn } from "#src/lib/utils.js";
-	import { naturalRowWidth, setToolbarDensity } from "#src/components/list-page/toolbar-density.js";
+	import { naturalRowWidth, setToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 
 	// =========================
 	// TYPES

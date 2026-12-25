@@ -11,7 +11,7 @@ export type MagneticOptions = {
   duration?: number;
 };
 
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE = "var(--ease-smooth-out, ease-out)";
 
 /**
  * Pulls an element toward the pointer while it is inside `range`.

@@ -15,8 +15,8 @@
     background: currentColor;
     opacity: 0.45;
     transition:
-      height 180ms cubic-bezier(0.25, 1, 0.5, 1),
-      opacity 180ms cubic-bezier(0.25, 1, 0.5, 1);
+      height var(--duration-quick, 150ms) var(--ease-smooth-out, ease-out),
+      opacity var(--duration-quick, 150ms) var(--ease-smooth-out, ease-out);
   }
 
   .waveform.active span {

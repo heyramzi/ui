@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import { menuPanelClass } from "#src/shadcn/dropdown-menu/menu-item.js";
 	import DropdownMenuPortal from "#src/shadcn/dropdown-menu/dropdown-menu-portal.svelte";
 	import type { ComponentProps } from "svelte";
 
@@ -22,10 +23,7 @@
 		bind:ref
 		data-slot="dropdown-menu-sub-content"
 		{collisionPadding}
-		class={cn(
-			"t-dropdown bg-popover text-popover-foreground min-w-[96px] rounded-xl p-1 shadow-edge-raised z-50 w-auto max-h-[var(--bits-floating-available-height,100svh)] overflow-x-hidden overflow-y-auto overscroll-contain outline-none data-closed:overflow-hidden",
-			className,
-		)}
+		class={cn(menuPanelClass, "w-auto min-w-24", className)}
 		{...restProps}
 	/>
 </DropdownMenuPortal>

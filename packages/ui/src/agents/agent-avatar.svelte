@@ -562,7 +562,7 @@
 			`display:inline-block;vertical-align:middle;width:${dim};height:${dim};` +
 			`margin-left:${pull(side)};margin-right:${pull(side)};` +
 			`margin-top:${pull(side + RISE)};margin-bottom:${pull(side - RISE)};` +
-			`flex:none;opacity:${shown ? 1 : 0};transition:opacity 0.3s ease-out`
+			`flex:none;opacity:${shown ? 1 : 0};transition:opacity var(--duration-slow, 300ms) var(--ease-smooth-out, ease-out)`
 		);
 	});
 

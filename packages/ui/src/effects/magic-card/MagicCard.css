@@ -5,8 +5,8 @@
      brand colour with a class: `[--magic-card-glow:var(--brand-accent)]`. */
   .magic-card {
     transition:
-      border-color 300ms ease,
-      box-shadow 300ms ease;
+      border-color var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out),
+      box-shadow var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -36,7 +36,7 @@
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 300ms ease;
+    transition: opacity var(--duration-slow, 300ms) var(--ease-smooth-out, ease-out);
     background: radial-gradient(
       var(--magic-card-radius, 500px) circle at var(--magic-card-x, 50%) var(--magic-card-y, 50%),
       color-mix(

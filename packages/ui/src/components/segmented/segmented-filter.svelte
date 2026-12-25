@@ -18,7 +18,7 @@
 	import { CaretDown } from "phosphor-svelte";
 	import { Picker } from "#src/components/picker/index.js";
 	import { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
-	import { getToolbarDensity } from "#src/components/list-page/toolbar-density.js";
+	import { getToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 
 	// =========================
 	// TYPES
@@ -139,7 +139,7 @@
 			<Segment label={current.label} count={current.count} icon={current.icon} active />
 			<CaretDown
 				aria-hidden="true"
-				class="size-3 shrink-0 opacity-60 transition-transform duration-150 group-data-[state=open]/segment:rotate-180"
+				class="size-3 shrink-0 opacity-60 transition-transform duration-quick ease-smooth-out group-data-[state=open]/segment:rotate-180"
 			/>
 		{/snippet}
 	</Picker>

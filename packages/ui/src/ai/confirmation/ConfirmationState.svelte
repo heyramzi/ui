@@ -21,7 +21,7 @@
 	<!-- WHY: the wrapper mirrors the parent section's stack so the state swap can
        animate as one block without changing the children's layout. -->
 	<div
-		class="flex flex-col gap-2 animate-in fade-in slide-in-from-top-1 duration-300 motion-reduce:animate-none"
+		class="flex flex-col gap-2 animate-in fade-in slide-in-from-top-1 duration-fast ease-smooth-out motion-reduce:animate-none"
 	>
 		{@render children?.()}
 	</div>

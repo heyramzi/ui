@@ -8,8 +8,10 @@
 	import { initial } from "#src/lib/initials.js";
 	import { AgentAvatar } from "#src/agents/index.js";
 	import RichRenderer from "#src/editor/renderer.svelte";
+	import * as Avatar from "#src/shadcn/avatar/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
 	import { Button } from "#src/shadcn/button/index.js";
+	import { Textarea } from "#src/shadcn/textarea/index.js";
 	import { TagChip } from "#src/components/chip/index.js";
 	import ThreadBody from "#src/thread/thread-body.svelte";
 	import ThreadEvents from "#src/thread/thread-events.svelte";
@@ -209,15 +211,11 @@
 				{@render avatar(comment)}
 			{:else if comment.author.kind === "agent"}
 				<AgentAvatar name={comment.author.name} size={24} paused interactive={false} />
-			{:else if comment.author.avatar}
-				<img src={comment.author.avatar} alt="" class="size-6 rounded-full object-cover" />
 			{:else}
-				<span
-					class="grid size-6 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground"
-					aria-hidden="true"
-				>
-					{initial(comment.author.name)}
-				</span>
+				<Avatar.Root size="sm" aria-hidden="true">
+					<Avatar.Image src={comment.author.avatar} alt="" />
+					<Avatar.Fallback>{initial(comment.author.name)}</Avatar.Fallback>
+				</Avatar.Root>
 			{/if}
 		</span>
 
@@ -294,7 +292,7 @@
 			</div>
 
 			{#if editingId === comment.id}
-				<textarea
+				<Textarea
 					bind:value={editDraft}
 					rows={3}
 					aria-label={labels.edit}
@@ -304,8 +302,8 @@
 						event.preventDefault();
 						closeEdit(comment.id);
 					}}
-					class="mt-1 w-full resize-y rounded-md border border-input bg-transparent px-2.5 py-2 text-sm leading-relaxed outline-none focus-visible:border-ring focus-visible:shadow-(--ring-focus)"
-				></textarea>
+					class="mt-1 resize-y leading-relaxed"
+				/>
 				<div class="mt-2 flex justify-end gap-1.5">
 					<Button variant="ghost" size="sm" onclick={() => closeEdit(comment.id)}>
 						{labels.cancel}

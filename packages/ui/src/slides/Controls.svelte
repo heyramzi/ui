@@ -84,7 +84,7 @@
 			color: var(--deck-fg);
 			background: color-mix(in srgb, var(--deck-bg) 72%, transparent);
 			border: 1px solid var(--deck-line);
-			border-radius: 12px;
+			border-radius: var(--radius-xl, 14px);
 			backdrop-filter: blur(var(--blur-large, 8px));
 			/* At rest the counter still reads 4.5:1 on a light or dark deck; 0.55 was 3.1:1. */
 			opacity: 0.7;
@@ -107,7 +107,7 @@
 			color: inherit;
 			background: transparent;
 			border: 0;
-			border-radius: 8px;
+			border-radius: var(--radius-lg, 10px);
 			cursor: pointer;
 			transition:
 				background-color var(--deck-t-quick) var(--deck-ease),

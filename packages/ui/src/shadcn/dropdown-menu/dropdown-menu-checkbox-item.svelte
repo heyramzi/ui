@@ -2,6 +2,7 @@
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
 	import { Check, Minus } from "phosphor-svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import { menuItemClass, menuMarkClass } from "#src/shadcn/dropdown-menu/menu-item.js";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -21,15 +22,12 @@
 	bind:checked
 	bind:indeterminate
 	data-slot="dropdown-menu-checkbox-item"
-	class={cn(
-		"focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-		className,
-	)}
+	class={cn(menuItemClass({ check: true }), className)}
 	{...restProps}
 >
 	{#snippet children({ checked, indeterminate })}
 		<span
-			class="absolute right-2 flex items-center justify-center pointer-events-none"
+			class={menuMarkClass}
 			data-slot="dropdown-menu-checkbox-item-indicator"
 		>
 			{#if indeterminate}

@@ -54,7 +54,8 @@
   .hr-gauge .fill {
     /* WHY: active notches fade up in arc order, so the gauge reads as filling
   	   instead of every notch popping in at once. */
-    animation: hr-gauge-notch-in 0.3s var(--chart-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    animation: hr-gauge-notch-in var(--chart-motion, 250ms)
+      var(--chart-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
   .hr-gauge .ring-track,

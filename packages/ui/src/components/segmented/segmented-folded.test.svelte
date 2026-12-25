@@ -1,6 +1,6 @@
 <script lang="ts">
 	// A SegmentedFilter inside a toolbar that has run out of room, for the folded-trigger test.
-	import { setToolbarDensity } from "#src/components/list-page/toolbar-density.js";
+	import { setToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 	import SegmentedFilter from "#src/components/segmented/segmented-filter.svelte";
 
 	let {
