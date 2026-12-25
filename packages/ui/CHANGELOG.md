@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.16.0](https://github.com/heyramzi/ui/compare/ui-v3.15.0...ui-v3.16.0) (2026-12-25)
+
+### Breaking changes
+
+* The category palette goes from 11 colors to 7. These 4 are gone, as `--cat-X`, `--color-cat-X` and every utility built on them (`bg-cat-X`, `text-cat-X`), and so is `--color-cat-cyan-ink`. Each was a near copy of the color that replaces it:
+  * `cyan` becomes `teal`
+  * `indigo` becomes `blue`
+  * `rose` becomes `pink`
+  * `yellow` becomes `amber`
+* `--chart-2` to `--chart-5` are now the same colors on a page as inside a chart: blue, orange, green, pink. Outside a chart they were green, highlight, signal and cyan. `--chart-6` (teal) is new there.
+
+### Features
+
+* feat(ui): 7 category colors, an ink for each, and one meaning for --chart-N (TSK-5132)
+* feat(site): the workbench runs on the dev server only (TSK-5119)
+* feat(site): a workbench to review every component (TSK-5119)
+
+### Bug Fixes
+
+* fix(site): the theming demo colours its buttons, switch and badge (TSK-5132)
+* fix(ui): one focus ring per control, on the control's own corners (TSK-5128)
+* fix(ui): one row for every menu, and tokens where values were typed (TSK-5119)
+
+
 ## [3.15.0](https://github.com/heyramzi/ui/compare/ui-v3.14.0...ui-v3.15.0) (2026-12-24)
 
 ### Breaking changes
