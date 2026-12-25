@@ -68,8 +68,8 @@
   }
 
   .theme-toggle-slide:focus-visible {
-    outline: 2px solid var(--color-ring, var(--color-primary));
-    outline-offset: 2px;
+    outline: none;
+    box-shadow: var(--ring-focus, 0 0 0 2px var(--color-ring, var(--color-primary)));
   }
 
   .theme-toggle-slide__glow {

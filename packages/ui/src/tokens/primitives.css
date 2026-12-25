@@ -103,6 +103,48 @@
   }
 }
 
+/* ── A box that focuses for the field inside it ──────────────
+   A bare field in a bordered box (a reply box, a prompt, a tag field) has no edge of its own,
+   so the box draws the ring and the field draws none. Mark the box `focus-box` and the field
+   `focus-bare`; a button in the same box keeps its own ring and leaves the box alone.
+   In `utilities`, since a resting `shadow-*` or `ring-*` on either one would win from there. */
+@layer utilities {
+  .focus-box:has(.focus-bare:focus-visible),
+  [data-slot="attachment"]:has([data-slot="attachment-trigger"]:focus-visible) {
+    border-color: var(--ring-color);
+    box-shadow: var(--ring-focus);
+  }
+
+  .focus-box .focus-bare:focus-visible,
+  [data-slot="attachment"] [data-slot="attachment-trigger"]:focus-visible,
+  [data-slot="input-group"] [data-slot="input-group-control"]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* shadcn parts whose own classes draw another ring, or whose resting shadow hides ours. The
+     files stay as shadcn ships them, and the second attribute is there to outrank a utility. */
+  [data-slot="attachment"]:focus-within:not(:has([data-slot="attachment-trigger"]:focus-visible)) {
+    --tw-ring-shadow: 0 0 #0000;
+  }
+
+  /* The scroller clipped the first card's ring; the margin gives the padding back. */
+  [data-slot="attachment-group"] {
+    margin-inline: calc(var(--spacing) * -1);
+    padding-inline: var(--spacing);
+  }
+
+  [data-slot="toggle-group-item"][data-slot]:focus-visible,
+  [data-slot="item"][data-slot]:focus-visible,
+  [data-slot="input-otp-slot"][data-slot][data-active="true"]:not([aria-invalid="true"]) {
+    box-shadow: var(--ring-focus);
+  }
+
+  [data-slot="table-container"][data-slot]:focus-visible {
+    box-shadow: var(--ring-focus-inset);
+  }
+}
+
 @layer components {
   /* Classes, not tokens, so a component takes one name and the reduced-motion guard lives in
      one place; the `t-` prefix matches the transitions-dev snippets. */

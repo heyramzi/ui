@@ -5,8 +5,8 @@
 	let step = $state(0);
 </script>
 
-<div class="aspect-video w-full max-w-xl overflow-hidden rounded-xl">
-	<Deck bind:index bind:step theme="ink" title="Deck demo">
+<div class="aspect-video w-full max-w-xl">
+	<Deck bind:index bind:step theme="ink" title="Deck demo" class="rounded-xl">
 		<Slide align="start" notes="Open on the headline number.">
 			<p class="deck-label">Quarterly review</p>
 			<h1 class="deck-title mt-4">Numbers are up and to the right</h1>

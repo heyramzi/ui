@@ -267,7 +267,7 @@
 			content: content ?? { type: "doc", content: [{ type: "paragraph" }] },
 			editorProps: {
 				// A function, so ProseMirror reads the current label on every update.
-				attributes: () => ({ "aria-label": label }),
+				attributes: () => ({ "aria-label": label, class: isPage ? "" : "focus-bare" }),
 				handleKeyDown: (_view, event) => {
 					const mod = event.metaKey || event.ctrlKey;
 					if (
@@ -383,10 +383,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div
-	class={[
-		"editor-wrapper",
-		{ focused: tick >= 0 && editor?.isFocused && !isPage, page: isPage, "doc-surface": isPage },
-	]}
+	class={["editor-wrapper", { "focus-box": !isPage, page: isPage, "doc-surface": isPage }]}
 	style="--editor-min-height: {minHeight};"
 >
 	{#if !isPage}
@@ -462,14 +459,6 @@
 			border-radius: var(--radius-xl);
 			background: var(--color-card);
 			border: 1px solid var(--color-border);
-			transition:
-				border-color var(--duration-quick) var(--ease-smooth-out),
-				box-shadow var(--duration-quick) var(--ease-smooth-out);
-		}
-
-		.editor-wrapper.focused {
-			border-color: oklch(from var(--color-brand) l c h / 0.25);
-			box-shadow: 0 0 0 3px oklch(from var(--color-brand) l c h / 0.06);
 		}
 
 		/* A document page owns its frame, so the editor draws none. */

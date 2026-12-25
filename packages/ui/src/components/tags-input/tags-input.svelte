@@ -296,7 +296,7 @@
 		spellcheck="false"
 		enterkeyhint="done"
 		placeholder={tags.length === 0 ? text.add : ""}
-		class="h-5 min-w-16 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground sm:text-xs"
+		class="focus-bare h-5 min-w-16 flex-1 bg-transparent px-1 text-base placeholder:text-muted-foreground sm:text-xs"
 	/>
 {/snippet}
 
@@ -308,7 +308,7 @@
 >
 	{#if editing}
 		<div
-			class="-ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg bg-card p-1 ring-1 ring-ring/60 focus-within:ring-2 focus-within:ring-ring"
+			class="focus-box -ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg bg-card p-1 ring-1 ring-input"
 		>
 			{#each tags as tag (tag.toLowerCase())}
 				{@render chip(tag, true)}

@@ -250,8 +250,8 @@
 			}
 		}
 		.presenter__button:focus-visible {
-			outline: 2px solid var(--deck-accent);
-			outline-offset: 2px;
+			outline: none;
+			box-shadow: var(--ring-focus);
 		}
 
 		.presenter__main {

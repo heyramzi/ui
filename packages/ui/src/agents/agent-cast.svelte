@@ -164,13 +164,14 @@
 		.agent-cast__card:active {
 			transform: scale(0.985);
 		}
-		.agent-cast__card:focus-visible {
-			outline: 2px solid var(--color-ring, #6366f1);
-			outline-offset: 2px;
-		}
 		.agent-cast__card[aria-pressed="true"] {
 			border-color: var(--color-accent, #6366f1);
 			box-shadow: 0 0 0 1px var(--color-accent, #6366f1);
+		}
+		/* After the pressed state, whose edge is a shadow too. */
+		.agent-cast__card:focus-visible {
+			outline: none;
+			box-shadow: var(--ring-focus, 0 0 0 2px var(--color-ring, #6366f1));
 		}
 		/* Room above the head, so a hop or a hat never meets the card's edge. */
 		.agent-cast__slot {

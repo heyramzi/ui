@@ -224,11 +224,9 @@
 			transform: none;
 		}
 
-		/* The CTA shipped with no focus ring. This is shadcn's ring-3 ring-ring/50,
-		   written as a box-shadow because this component is plain CSS. */
 		.cta-hover:focus-visible {
 			outline: none;
-			box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-ring) 50%, transparent);
+			box-shadow: var(--ring-focus);
 		}
 
 		.cta-hover__resting {

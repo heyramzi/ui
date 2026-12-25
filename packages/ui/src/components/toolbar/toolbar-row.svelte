@@ -204,11 +204,12 @@
 	{#if filters}
 		<!-- Tight, the strip stops shrinking: squeezed under its icon
 		     trigger, the trigger slid beneath the tabs (420px). Its
-		     chips scroll inside a capped width instead. -->
+		     chips scroll inside a capped width instead. The 4px of padding, given
+		     back as margin, keeps the scroller from clipping a focus ring. -->
 		<div
 			class={cn(
-				"no-scrollbar flex min-w-0 items-center gap-2 overflow-x-auto",
-				level >= 2 ? "max-w-40 shrink-0" : "shrink",
+				"no-scrollbar -m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1",
+				level >= 2 ? "max-w-42 shrink-0" : "shrink",
 			)}
 		>
 			{@render filters()}

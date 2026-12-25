@@ -348,9 +348,14 @@
     cursor: pointer;
   }
 
+  /* The poster covers the button and the frame clips it, so the frame draws the ring. */
+  .tiptap-content .tiptap-youtube:has(.tiptap-youtube-trigger:focus-visible) {
+    box-shadow: var(--ring-focus);
+  }
+
   .tiptap-content .tiptap-youtube-trigger:focus-visible {
-    outline: 3px solid var(--color-ring);
-    outline-offset: -3px;
+    outline: none;
+    box-shadow: none;
   }
 
   .tiptap-content .tiptap-youtube-poster {

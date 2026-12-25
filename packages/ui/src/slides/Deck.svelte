@@ -246,9 +246,19 @@
 			-webkit-tap-highlight-color: transparent;
 		}
 
+		/* The slide covers the deck's own box, so the ring sits on a layer above it. 3px in, since a
+		   light ring on the very edge of a dark deck is lost against a light page. */
 		.deck:focus-visible {
-			outline: 2px solid var(--deck-accent);
-			outline-offset: -2px;
+			box-shadow: none;
+		}
+		.deck:focus-visible::after {
+			position: absolute;
+			inset: 3px;
+			z-index: 6;
+			border-radius: inherit;
+			box-shadow: var(--ring-focus);
+			content: "";
+			pointer-events: none;
 		}
 
 		.deck:fullscreen {

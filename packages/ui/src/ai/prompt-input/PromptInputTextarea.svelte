@@ -65,9 +65,8 @@
 
 <textarea
 	class={cn(
-		"field-sizing-content max-h-48 min-h-10 w-full resize-none border-0 bg-transparent p-3 text-sm outline-none",
+		"focus-bare field-sizing-content max-h-48 min-h-10 w-full resize-none border-0 bg-transparent p-3 text-sm",
 		"placeholder:text-[color:var(--muted-foreground,inherit)]",
-		"focus-visible:ring-0",
 		className,
 	)}
 	{name}

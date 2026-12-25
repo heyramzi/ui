@@ -129,8 +129,8 @@
 
   .cv-btn:focus-visible,
   .cv-swatch:focus-visible {
-    outline: 2px solid var(--cv-selection);
-    outline-offset: 1px;
+    outline: none;
+    box-shadow: var(--ring-focus, 0 0 0 2px var(--cv-selection));
   }
 
   /* A readout between two buttons, like the zoom percentage. */

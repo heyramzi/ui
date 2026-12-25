@@ -120,7 +120,7 @@
 
 	// The ::after covers the whole row, so any cell opens it and the lead stays the one tab stop.
 	const stretch =
-		"text-left outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring";
+		"text-left outline-none after:absolute after:inset-0 after:content-[''] focus-visible:shadow-none focus-visible:after:shadow-(--ring-focus-inset)";
 
 	const sorted = $derived.by(() => {
 		const by = columns.find((column) => column.key === sort?.key)?.sort;

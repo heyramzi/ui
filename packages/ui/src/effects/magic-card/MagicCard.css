@@ -25,11 +25,6 @@
     }
   }
 
-  .magic-card:focus-within {
-    outline: 2px solid var(--magic-card-glow, var(--color-primary));
-    outline-offset: 2px;
-  }
-
   .magic-card__glow {
     position: absolute;
     inset: 0;

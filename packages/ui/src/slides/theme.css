@@ -37,6 +37,11 @@
         100%,
       #000
     );
+    /* The kit's focus ring in the deck's own scheme: a dark deck on a light page needs a light one. */
+    --ring-color: var(--deck-accent);
+    --ring-halo: color-mix(in srgb, var(--ring-color) 10%, transparent);
+    --ring-focus: 0 0 0 1px var(--ring-color), 0 0 0 3px var(--ring-halo);
+    --ring-focus-inset: inset 0 0 0 1px var(--ring-color), inset 0 0 0 3px var(--ring-halo);
     --deck-muted: color-mix(in srgb, var(--deck-fg) 66%, transparent);
     --deck-line: color-mix(in srgb, var(--deck-fg) 14%, transparent);
     --deck-surface: color-mix(in srgb, var(--deck-fg) 6%, transparent);

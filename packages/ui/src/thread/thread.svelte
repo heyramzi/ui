@@ -179,7 +179,7 @@
 	set: (next: string) => void,
 	isReply: boolean,
 )}
-	<div class="rounded-lg border border-input focus-within:ring-3 focus-within:ring-ring/50">
+	<div class="focus-box rounded-lg border border-input">
 		<!-- svelte-ignore a11y_autofocus -->
 		<textarea
 			{value}
@@ -190,7 +190,7 @@
 			aria-label={placeholder}
 			autofocus={isReply}
 			data-thread-composer={isReply ? undefined : ""}
-			class="block max-h-60 min-h-16 w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-relaxed outline-none [field-sizing:content] placeholder:text-muted-foreground"
+			class="focus-bare block max-h-60 min-h-16 w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-relaxed [field-sizing:content] placeholder:text-muted-foreground"
 		></textarea>
 		<div class="flex justify-end px-2 pb-2">
 			<Button size="sm" onclick={onSend} disabled={!value.trim() || sending}>

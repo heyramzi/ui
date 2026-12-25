@@ -130,8 +130,8 @@
 			cursor: default;
 		}
 		.deck__button:focus-visible {
-			outline: 2px solid var(--deck-accent);
-			outline-offset: 1px;
+			outline: none;
+			box-shadow: var(--ring-focus);
 		}
 		.deck__counter {
 			min-width: 52px;

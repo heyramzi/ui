@@ -7,7 +7,7 @@
 <HoverCard.Root>
 	<HoverCard.Trigger
 		href="/components/avatar"
-		class="rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-black"
+		class="rounded-sm underline-offset-4 hover:underline"
 	>
 		Ada Okafor
 	</HoverCard.Trigger>

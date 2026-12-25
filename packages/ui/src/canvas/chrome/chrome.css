@@ -195,6 +195,12 @@
   transition: box-shadow var(--duration-quick, 120ms) var(--ease-out, ease-out);
 }
 
+/* The card's focus ring goes the moment a field inside it takes focus, or both show while it fades.
+   The property, since reduced motion gives every transition a duration back. */
+.svelte-flow__node:has(:focus-visible) {
+  transition-property: none;
+}
+
 /* ── Resize handles ────────────────────────────────────── */
 
 /* The edge lines are hit areas only; the corner handles exist only while the card is selected. */

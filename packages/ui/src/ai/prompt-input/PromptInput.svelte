@@ -7,7 +7,7 @@
 		class?: string;
 		/** A line under the input, for a send that failed. Cleared by passing null. */
 		error?: string | null;
-		/** Colour of the focus ring. Falls back to `--ring`. */
+		/** Colour of the focus ring. Falls back to `--ring-color`. */
 		accent?: string;
 		children?: Snippet;
 	}
@@ -26,6 +26,11 @@
 		...rest
 	}: PromptInputProps = $props();
 
+	// The shared ring is resolved on `:root`, so a colour set here has to write the ring again.
+	const accentRing = $derived(
+		accent && `0 0 0 1px ${accent}, 0 0 0 3px color-mix(in oklab, ${accent} 10%, transparent)`,
+	);
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		if (!onSubmit) return;
@@ -38,12 +43,12 @@
 
 <form
 	class={cn(
-		"w-full overflow-hidden rounded-lg border bg-[color:var(--card,white)]",
+		"focus-box w-full overflow-hidden rounded-lg border bg-[color:var(--card,white)]",
 		"border-[color:var(--border,rgba(0,0,0,0.1))]",
-		"focus-within:ring-1 focus-within:ring-[color:var(--ring,currentColor)]",
 		className,
 	)}
-	style:--ring={accent}
+	style:--ring-color={accent}
+	style:--ring-focus={accentRing}
 	onsubmit={handleSubmit}
 	{...rest}
 >

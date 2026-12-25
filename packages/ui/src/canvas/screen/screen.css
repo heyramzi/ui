@@ -92,8 +92,8 @@
   .cv-tool:focus-visible,
   .cv-mini:focus-visible,
   .cv-add-item:focus-visible {
-    outline: 2px solid var(--sc-accent);
-    outline-offset: 1px;
+    outline: none;
+    box-shadow: var(--ring-focus, 0 0 0 2px var(--sc-accent));
   }
 
   /* ── Stage: the parts, stacked ── */
@@ -127,7 +127,7 @@
 
   .cv-field:focus-visible {
     border-radius: 3px;
-    box-shadow: 0 0 0 2px color-mix(in oklch, var(--sc-accent) 35%, transparent);
+    box-shadow: var(--ring-focus, 0 0 0 2px var(--sc-accent));
   }
 
   .cv-field:read-only {

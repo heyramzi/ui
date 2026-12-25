@@ -166,11 +166,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.4 5 8.8l4.5-5'/%3E%3C/svg%3E");
   }
 
-  .doc-surface .tiptap ul[data-type="taskList"] > li input[type="checkbox"]:focus-visible {
-    outline: 2px solid color-mix(in oklab, var(--color-brand) 55%, transparent);
-    outline-offset: 2px;
-  }
-
   .doc-surface .tiptap ul[data-type="taskList"] > li[data-checked="true"] > div {
     color: var(--color-muted-foreground);
   }
@@ -366,7 +361,6 @@
 
   .doc-surface .tiptap .heading-anchor:focus-visible {
     opacity: 1;
-    outline: 2px solid color-mix(in oklab, var(--color-brand) 55%, transparent);
   }
 
   @media (hover: hover) and (pointer: fine) {

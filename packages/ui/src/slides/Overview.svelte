@@ -92,7 +92,9 @@
 			outline-color: var(--deck-accent);
 		}
 		.deck__tile:focus-visible {
-			outline-color: var(--deck-fg);
+			outline-color: transparent;
+			transition: none;
+			box-shadow: var(--ring-focus);
 		}
 		/*
 		 * The number sits in the gap under its thumbnail, never on it: straddling the edge put

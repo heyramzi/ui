@@ -183,7 +183,7 @@
 
 		.rating :global(.stars-input:focus-visible) {
 			outline: none;
-			box-shadow: 0 0 0 2px var(--color-ring);
+			box-shadow: var(--ring-focus);
 		}
 
 		@media (hover: hover) and (pointer: fine) {
