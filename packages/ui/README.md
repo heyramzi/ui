@@ -61,6 +61,9 @@ in the browser, or `brandCss(brand)` in a stylesheet. A brand names only the rol
 and dark both follow from the tokens, and the tint scales (`brand-100` to `brand-800`) derive
 from the three hues.
 
+`brand` colours links, focus and active states. Buttons, switches and badges follow `primary`,
+which stays near-black until you set it: add `primary` and `primaryOnDark` to colour them too.
+
 ## Subpaths
 
 One package, six larger parts, each imported from its own subpath:
