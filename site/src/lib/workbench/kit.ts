@@ -5,6 +5,7 @@ import { cards } from "#lib/nav.js";
 import { originOf } from "#lib/origin.js";
 import json from "#lib/workbench/atlas.json";
 import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
+import usage from "#lib/workbench/usage.json";
 
 export const atlas = json as Atlas;
 
@@ -32,6 +33,11 @@ export const LAYER_TITLE = {
 
 export const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`;
+
+const appCounts: Record<string, number | undefined> = usage;
+/** How many apps use a component. A token page has no count. */
+export const appsOf = (item: AtlasItem) => appCounts[item.slug];
+export const isUnused = (item: AtlasItem) => appsOf(item) === 0;
 
 /** The ring stays faint: 133 of them in full grey drown the few states that say something. */
 export const states = defineStatuses({

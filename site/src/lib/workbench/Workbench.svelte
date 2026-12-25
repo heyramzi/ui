@@ -30,7 +30,9 @@
 
 	const verdicts = new Verdicts();
 	onMount(() => verdicts.load());
-	const queue = new Queue(verdicts, () => slug);
+	// `&usage=unused` in a link opens the list on what no app uses.
+	const unused = browser && page.url.searchParams.get("usage") === "unused";
+	const queue = new Queue(verdicts, () => slug, unused);
 	const settings = new StageSettings();
 
 	// The map: a rule held lit, and the one under the pointer, which wins.

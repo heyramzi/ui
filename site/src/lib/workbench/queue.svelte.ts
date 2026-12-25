@@ -1,5 +1,5 @@
 import type { Origin } from "#lib/origin.js";
-import { items, originFor, titleOf } from "#lib/workbench/kit.js";
+import { isUnused, items, originFor, titleOf } from "#lib/workbench/kit.js";
 import type { AtlasItem } from "#lib/workbench/types.js";
 import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
@@ -10,12 +10,15 @@ export class Queue {
   query = $state("");
   filter = $state<Filter>("all");
   origin = $state<Origin | "all">("all");
+  /** Keeps only what no app uses. */
+  unused = $state(false);
   readonly #verdicts: Verdicts;
   readonly #current: () => string | undefined;
 
-  constructor(verdicts: Verdicts, current: () => string | undefined) {
+  constructor(verdicts: Verdicts, current: () => string | undefined, unused = false) {
     this.#verdicts = verdicts;
     this.#current = current;
+    this.unused = unused;
   }
 
   /** A verdict given to older code is to give again. */
@@ -25,12 +28,15 @@ export class Queue {
   flagged = $derived.by(() => items.filter((item) => this.#verdicts.stateOf(item) === "flagged"));
 
   /** How many of the Filter menu's sections are set, and the way back to none. */
-  narrowed = $derived(this.origin === "all" ? 0 : 1);
+  narrowed = $derived(Number(this.origin !== "all") + Number(this.unused));
   widen = () => {
     this.origin = "all";
+    this.unused = false;
   };
 
-  #picked = (item: AtlasItem) => this.origin === "all" || originFor(item).origin === this.origin;
+  #picked = (item: AtlasItem) =>
+    (this.origin === "all" || originFor(item).origin === this.origin) &&
+    (!this.unused || isUnused(item));
 
   /** What each filter holds among what the Filter menu keeps. */
   counts = $derived.by(() => ({

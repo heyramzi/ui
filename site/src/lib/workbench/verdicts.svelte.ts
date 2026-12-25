@@ -1,3 +1,4 @@
+import { appsOf, plural } from "#lib/workbench/kit.js";
 import type { AtlasItem } from "#lib/workbench/types.js";
 
 export type Verdict = {
@@ -13,6 +14,13 @@ export type Verdict = {
 export type State = "unreviewed" | "approved" | "flagged" | "changed";
 
 const KEY = "ui-workbench";
+
+/** What a session has to know before it drops the component. */
+function appsLine(item: AtlasItem): string[] {
+  const apps = appsOf(item);
+  if (apps === undefined) return [];
+  return [`Apps: ${apps ? `used by ${plural(apps, "app")}` : "no app uses this"}`];
+}
 
 /** One person's verdicts, kept in this browser. */
 export class Verdicts {
@@ -68,12 +76,14 @@ export class Verdicts {
         `Layer: ${item.layer}`,
         `File: ${item.files[0]}`,
         `Used by: ${item.usedBy.join(", ") || "no other component"}`,
+        ...appsLine(item),
         ...(breaks.length ? ["Rules it breaks:", ...breaks] : []),
       ].join("\n");
     });
     return [
       `# UI workbench notes, @heyramzi/ui ${version}`,
       "Fix each one with the ui-design skill, in `references/kit-audit.md`.",
+      "A note that says to drop a component means delete it: its files, its exports and its demo page. Keep any file another component uses. Run `node site/scripts/usage.ts --list` first, and keep the component if an app uses it by now.",
       ...blocks,
     ].join("\n\n");
   }

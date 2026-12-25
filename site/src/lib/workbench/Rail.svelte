@@ -13,7 +13,7 @@
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
-	import { items, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
+	import { isUnused, items, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import { LAYERS } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
@@ -50,6 +50,7 @@
 		label: PICK[value],
 		count: items.filter((item) => value === "all" || originFor(item).origin === value).length,
 	}));
+	const unused = items.filter(isUnused).length;
 	const empty = $derived(
 		queue.query
 			? { icon: MagnifyingGlass, title: "No match", actionLabel: "Clear the search" }
@@ -88,6 +89,11 @@
 						<span class="text-xs text-muted-foreground tabular-nums">{count}</span>
 					</FilterItem>
 				{/each}
+				<p class={filterSectionClass()}>Usage</p>
+				<FilterItem checked={queue.unused} onclick={() => (queue.unused = !queue.unused)}>
+					<span class="flex-1">Unused</span>
+					<span class="text-xs text-muted-foreground tabular-nums">{unused}</span>
+				</FilterItem>
 			</FilterPopover>
 		</div>
 		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />

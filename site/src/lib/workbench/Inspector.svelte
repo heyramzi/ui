@@ -10,6 +10,7 @@
 	import { ORIGIN_LABEL, type Origin } from "#lib/origin.js";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
+		appsOf,
 		fileName,
 		itemBySlug,
 		originFor,
@@ -43,6 +44,7 @@
 	const uses = $derived(known(item.uses));
 	const usedBy = $derived(known(item.usedBy));
 
+	const apps = $derived(appsOf(item));
 	const from = $derived(originFor(item));
 	const shadcnParts = $derived(uses.filter((one) => from.builtOn.includes(one.slug)));
 	const otherParts = $derived(uses.filter((one) => !from.builtOn.includes(one.slug)));
@@ -117,6 +119,16 @@
 			<Badge variant={WEIGHT[from.origin]}>{ORIGIN_LABEL[from.origin]}</Badge>
 			{story || ""}
 		</div>
+		{#if apps !== undefined}
+			<p
+				class={[
+					"text-(length:--text-control) tabular-nums",
+					apps ? "text-muted-foreground" : "font-medium",
+				]}
+			>
+				{apps ? `Used by ${plural(apps, "app")}` : "No app uses this"}
+			</p>
+		{/if}
 	</section>
 
 	{#if from.origin === "ours"}
