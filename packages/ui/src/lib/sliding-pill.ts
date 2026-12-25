@@ -29,8 +29,8 @@ export const slidingPill: Attachment<HTMLElement> = (pill) => {
       return;
     }
     pill.style.opacity = "1";
-    // A choice that also resizes the list fires both observers: the second finds the pill
-    // already on its way there, and a snap would cut the slide short.
+    // A choice that also resizes the list fires both observers, and the second would snap
+    // the pill mid-slide.
     const target = `${active.offsetLeft},${active.offsetTop},${active.offsetWidth},${active.offsetHeight}`;
     if (target === at) return;
     at = target;

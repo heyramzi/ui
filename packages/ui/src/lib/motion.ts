@@ -10,8 +10,7 @@ export const DURATION_MS = {
 } as const;
 
 /**
- * When a wait gets an indicator: none before `delay`, so fast work stays quiet, and one that
- * shows stays at least `hold`, so it never flashes.
+ * When a wait gets an indicator: none before `delay`, then at least `hold`, so it never flashes.
  */
 export const FEEDBACK_MS = {
   delay: 300,
