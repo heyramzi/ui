@@ -4,6 +4,7 @@
 		RowArrow,
 		SortableHead,
 		TableSkeleton,
+		glideRows,
 		formatCount,
 		normalizeQuery,
 		anyContainsQuery,
@@ -68,7 +69,7 @@
 		{#if loading}
 			<TableSkeleton rows={pageSize} columns={[{}, {}, { align: "right" }, { align: "right" }]} />
 		{:else}
-			<Table.Root>
+			<Table.Root {@attach glideRows}>
 				<Table.Header>
 					<Table.Row>
 						<SortableHead key="name" {sort} onSort={(k) => (sort = toggleSort(sort, k))}>

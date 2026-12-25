@@ -8,7 +8,9 @@
 	import InputShake from "#lib/demos/motion/input-shake.svelte";
 	import LearnMoreHover from "#lib/demos/motion/learn-more-hover.svelte";
 	import LikeButton from "#lib/demos/motion/like-button.svelte";
+	import ListRow from "#lib/demos/motion/list-row.svelte";
 	import Modal from "#lib/demos/motion/modal.svelte";
+	import NumberSubtleChange from "#lib/demos/motion/number-subtle-change.svelte";
 	import PageSideBySide from "#lib/demos/motion/page-side-by-side.svelte";
 	import PlusMenuMorph from "#lib/demos/motion/plus-menu-morph.svelte";
 	import Resize from "#lib/demos/motion/resize.svelte";
@@ -21,7 +23,9 @@
 
 <div class="grid">
 	<TextSwap />
+	<NumberSubtleChange />
 	<DigitPopIn />
+	<ListRow />
 	<Resize />
 	<Modal />
 	<Dropdown />

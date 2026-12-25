@@ -1,0 +1,60 @@
+@layer theme, base, components, utilities;
+
+/* A number that updates quietly: only the digits that changed cross-fade, up on a rise and down
+   on a fall. `number-subtle-change.ts` draws the digits. */
+
+@layer components {
+  :root {
+    --number-in: var(--duration-fast, 250ms);
+    --number-out: var(--duration-quick, 150ms);
+    /* In em, so the shift stays quiet on a 12px cell and still reads on a 36px stat. */
+    --number-distance: 0.16em;
+    --number-ease: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .t-number {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-number-slot {
+    position: relative;
+    display: inline-block;
+  }
+
+  .t-number-new {
+    display: inline-block;
+    transition:
+      opacity var(--number-in) var(--number-ease),
+      translate var(--number-in) var(--number-ease);
+  }
+
+  .t-number-new.is-entering {
+    opacity: 0;
+    translate: 0 calc(var(--number-distance) * var(--number-dir, 1));
+    transition: none;
+  }
+
+  /* Out of the flow, so the number takes its new width at once and nothing beside it waits. */
+  .t-number-old {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--number-out) var(--number-ease),
+      translate var(--number-out) var(--number-ease);
+  }
+
+  .t-number-old.is-leaving {
+    opacity: 0;
+    translate: 0 calc(var(--number-distance) * var(--number-dir, 1) * -1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --number-distance: 0em;
+    }
+  }
+}

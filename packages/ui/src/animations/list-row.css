@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+
+/* A row that joins or leaves a live list. It opens from the top; leaving, it fades, then folds.
+   `list-row.ts` holds the Svelte half and the markup. */
+
+@layer components {
+  :root {
+    --row-open: var(--duration-fast, 250ms);
+    --row-fade: var(--duration-micro, 80ms);
+    --row-fold: var(--duration-quick, 150ms);
+    --row-distance: var(--distance-micro, 4px);
+    --row-ease: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  /* A 1fr to 0fr track folds to any height. The child has no padding of its own, which couldn't
+     fold: the gap between rows is a margin inside it. */
+  .t-row {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    transition: grid-template-rows var(--row-open) var(--row-ease);
+  }
+
+  .t-row > * {
+    min-height: 0;
+    transition:
+      opacity var(--row-open) var(--row-ease),
+      translate var(--row-open) var(--row-ease);
+  }
+
+  .t-row[data-row="closed"],
+  .t-row[inert] {
+    grid-template-rows: 0fr;
+  }
+
+  .t-row[data-row="closed"] > *,
+  .t-row[inert] > * {
+    opacity: 0;
+    translate: 0 calc(var(--row-distance) * -1);
+  }
+
+  /* Clipped only while it moves, so a focus ring shows whole at rest. */
+  .t-row[data-row] > *,
+  .t-row[inert] > * {
+    overflow: hidden;
+  }
+
+  .t-row[data-row="closed"],
+  .t-row[data-row="closed"] > * {
+    transition: none;
+  }
+
+  /* Svelte marks a leaving element inert, and clears it if the row comes back half-way. */
+  .t-row[inert] {
+    transition: grid-template-rows var(--row-fold) var(--row-ease) var(--row-fade);
+  }
+
+  .t-row[inert] > * {
+    transition:
+      opacity var(--row-fade) var(--row-ease),
+      translate var(--row-fade) var(--row-ease);
+  }
+
+  /* The row still fades; its place opens and closes at once. tokens/base.css sets the timing. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --row-fold: 0ms;
+      --row-distance: 0px;
+    }
+
+    .t-row,
+    .t-row[data-row="closed"],
+    .t-row[inert] {
+      grid-template-rows: 1fr;
+      transition: none;
+    }
+  }
+}

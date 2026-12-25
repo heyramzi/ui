@@ -17,3 +17,13 @@ export async function focusAfterRender(
   }
   return undefined;
 }
+
+/**
+ * Moves focus off a control that is about to leave its list: to the next of `controls`, else the
+ * one before, else `fallback`. Does nothing when focus is elsewhere.
+ */
+export function focusNeighbour(controls: HTMLElement[], fallback?: HTMLElement | null): void {
+  const at = controls.findIndex((el) => el === document.activeElement);
+  if (at < 0) return;
+  (controls[at + 1] ?? controls[at - 1] ?? fallback)?.focus();
+}

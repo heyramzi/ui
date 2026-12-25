@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { TableView, type TableColumn } from "@heyramzi/ui/components/table-view";
+	import { sortRows, type SortState } from "@heyramzi/ui/components/data-table";
 	import { SectionCard } from "@heyramzi/ui/components/section-card";
 	import * as ContextMenu from "@heyramzi/ui/shadcn/context-menu";
 
@@ -11,16 +12,18 @@
 		{ id: "handover", item: "Handover and training", hours: 8, total: 1200 },
 	]);
 	const columns: TableColumn<Line>[] = [
-		{ key: "item", label: "Item" },
-		{ key: "hours", label: "Hours", numeric: true, width: "6rem" },
+		{ key: "item", label: "Item", sortable: true },
+		{ key: "hours", label: "Hours", numeric: true, width: "6rem", sortable: true },
 		{
 			key: "total",
 			label: "Total",
 			numeric: true,
 			width: "8rem",
+			sortable: true,
 			format: (v) => `$${Number(v).toLocaleString("en-US")}`,
 		},
 	];
+	let sort = $state<SortState<Line>>(null);
 	let footer = $derived<Line>({
 		id: "sum",
 		item: "Total",
@@ -30,7 +33,14 @@
 </script>
 
 <SectionCard title="Quote lines" flush class="w-full max-w-2xl">
-	<TableView {columns} rows={lines} rowKey={(row) => row.id} label="Quote lines" {footer}>
+	<TableView
+		{columns}
+		rows={sortRows(lines, sort)}
+		rowKey={(row) => row.id}
+		label="Quote lines"
+		{footer}
+		bind:sort
+	>
 		{#snippet rowMenu(row)}
 			<ContextMenu.Item onclick={() => (lines = lines.filter((line) => line.id !== row.id))}>
 				Remove line

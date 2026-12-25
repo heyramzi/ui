@@ -49,6 +49,7 @@
 		Pagination,
 		SortableHead,
 		TableSkeleton,
+		glideRows,
 		paginateRows,
 		totalPages,
 		type SortState,
@@ -171,7 +172,7 @@
 	}
 </script>
 
-<table class={cn(dataTableClass, minWidth, "table-fixed")}>
+<table {@attach glideRows} class={cn(dataTableClass, minWidth, "table-fixed")}>
 	<colgroup>
 		<col class={leadWidth} />
 		{#each columns as column (column.key)}

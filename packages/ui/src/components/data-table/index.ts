@@ -1,3 +1,4 @@
+export { glideRows } from "#src/components/data-table/glide-rows.js";
 export { default as InfiniteScroll } from "#src/components/data-table/infinite-scroll.svelte";
 export { default as Pagination } from "#src/components/data-table/pagination.svelte";
 export { default as RowArrow } from "#src/components/data-table/row-arrow.svelte";

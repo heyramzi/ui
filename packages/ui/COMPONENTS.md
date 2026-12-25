@@ -110,7 +110,9 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 - `input-shake` — keyframe utilities
 - `learn-more-hover` — keyframe utilities
 - `like-button` — keyframe utilities
+- `list-row` — rowIn, rowOut: Svelte `in:` and `out:` for a `.t-row` that joins or leaves a live list. Leave them off a list that filters, pages or is virtualized
 - `modal` — keyframe utilities
+- `number-subtle-change` — changeNumber, the default for a number that updates on its own: `<span {@attach (el) => changeNumber(el, total)}>`
 - `page-side-by-side` — keyframe utilities
 - `plus-menu-morph` — keyframe utilities
 - `resize` — keyframe utilities

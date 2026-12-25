@@ -13,6 +13,8 @@
 		X,
 	} from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { focusNeighbour } from "#src/lib/focus.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import * as Attachment from "#src/shadcn/attachment/index.js";
 	import {
 		checkFiles,
@@ -95,6 +97,7 @@
 	// =========================
 	const uid = $props.id();
 	let input = $state<HTMLInputElement | null>(null);
+	let list = $state<HTMLUListElement | null>(null);
 	// dragenter and dragleave fire for every child the pointer crosses, so the zone counts them.
 	let depth = $state(0);
 	let rejected = $state<Rejection[]>([]);
@@ -170,6 +173,8 @@
 	}
 
 	function remove(file: File) {
+		const buttons = list?.querySelectorAll<HTMLElement>("li:not([inert]) button") ?? [];
+		focusNeighbour([...buttons], input);
 		files = removeFile(files, file);
 		rejected = [];
 		if (files.length === 0 && !multiple) queueMicrotask(() => input?.focus());
@@ -306,11 +311,13 @@
 		</label>
 	{/if}
 
-	{#if files.length > 0}
-		<ul class="flex flex-col gap-1.5" data-slot="file-drop-zone-list">
-			{#each files as file (file)}
-				<li class="min-w-0">
-					<Attachment.Root class="w-full" data-file-name={file.name}>
+	<!-- Always here, so the first file in and the last one out move too. Each row holds its gap, so
+	     -mt-2 takes back the column's. -->
+	<ul bind:this={list} class="-mt-2 flex flex-col" data-slot="file-drop-zone-list">
+		{#each files as file (file)}
+			<li class="t-row" in:rowIn={{ live: multiple }} out:rowOut={{ live: multiple }}>
+				<div>
+					<Attachment.Root class="mt-2 w-full" data-file-name={file.name}>
 						{#if canPreview && fileKind(file) === "image"}
 							<Attachment.Media variant="image">
 								<img alt="" src={thumb(file)} />
@@ -335,10 +342,10 @@
 							</Attachment.Action>
 						</Attachment.Actions>
 					</Attachment.Root>
-				</li>
-			{/each}
-		</ul>
-	{/if}
+				</div>
+			</li>
+		{/each}
+	</ul>
 
 	<div id="{uid}-errors" aria-live="polite" class="empty:hidden">
 		{#each messages as message (message)}

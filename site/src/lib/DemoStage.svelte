@@ -27,7 +27,7 @@
 			{#if onaction}
 				<button
 					type="button"
-					class="t-press h-7 rounded-(--radius-lg) border border-border bg-card px-2.5 text-xs font-medium"
+					class="t-press h-7 shrink-0 rounded-(--radius-lg) border border-border bg-card px-2.5 text-xs font-medium whitespace-nowrap"
 					onclick={onaction}
 				>
 					{actionLabel}

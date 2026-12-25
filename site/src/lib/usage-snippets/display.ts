@@ -53,7 +53,7 @@ export const display: Record<string, string> = {
 />`,
 
   "data-table": `
-<table>
+<table {@attach glideRows}>
   <thead>
     <tr>
       <SortableHead key="name" {sort} onSort={(key) => (sort = toggleSort(sort, key))}>Client</SortableHead>

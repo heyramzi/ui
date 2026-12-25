@@ -144,7 +144,8 @@
 	}
 
 	const chipButtons = () => [
-		...(root?.querySelectorAll<HTMLButtonElement>("[data-slot=tag-chip] button") ?? []),
+		...(root?.querySelectorAll<HTMLButtonElement>("[data-slot=tag-chip]:not([inert]) button") ??
+			[]),
 	];
 
 	// Arrows walk the chips and the box, Backspace or Delete removes the focused chip, Esc goes back to the box.

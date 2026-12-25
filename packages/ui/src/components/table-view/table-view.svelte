@@ -16,7 +16,7 @@
 	import * as Table from "#src/shadcn/table/index.js";
 	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
 	import { Checkbox } from "#src/shadcn/checkbox/index.js";
-	import { SortableHead, TableSkeleton } from "#src/components/data-table/index.js";
+	import { SortableHead, TableSkeleton, glideRows } from "#src/components/data-table/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { toggleSort, type SortState } from "#src/components/data-table/data-table.js";
 	import { MENU_KEYS, openMenuFromKey } from "#src/components/data-table/menu-key.js";
@@ -361,6 +361,7 @@
 <!-- WHY no frame: the surface under a table is its frame, the white panel or a section card (DESIGN.md, Patterns: tables). -->
 <div class={cn("min-w-0", className)}>
 	<Table.Root
+		{@attach glideRows}
 		aria-label={label}
 		aria-busy={loading || undefined}
 		style={`min-width: ${minWidth ?? floor}`}
