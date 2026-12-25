@@ -2,38 +2,67 @@
 
 /*
   Usage:
-    <div class="t-reel"></div>  <!-- reels built in JS -->
+    <div class="t-reel"></div>  <!-- drums built in JS -->
 
-  Build one .t-reel-col per digit, each clipping a strip
-  (.t-reel-strip) of 0-9 cells; translate the strip up by
-  (spins*10 + digit) cells to spin then land. A directional
-  (vertical-only) SVG feGaussianBlur stdDeviation="0 Y" gives
-  the motion streak (CSS blur() would smear sideways); decay it
-  to 0 per column as each reel settles.
+  One .t-reel-col per digit: a hidden sizer for the width, plus ten
+  stacked .t-reel-digit cells. JS places each cell per frame from its
+  distance to the middle of the drum. Digits only roll through the
+  numbers on the way to their target; a digit that does not change
+  stays still. The target lands while still travelling in, with a
+  spring past 100%.
+
+  Sizes: lengths are in em and --reel-side-blur is a curve on the font
+  size; the script measures them on the drum, so any size works.
+
+  The script that drives the drums is in the React tab and the skill recipe.
 */
 
 :root {
-  --reel-dur: 1400ms;
-  --reel-cell: 30px;
-  --reel-spin-blur: 3px;
+  --reel-step-dur: 130ms;
   --reel-stagger: 90ms;
-  --reel-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reel-ease: cubic-bezier(0.35, -0.02, 0.43, 1);
+  --reel-cell: 1.2em;
+  --reel-side-scale: 0.7;
+  --reel-side-offset: 0.52em;
+  --reel-side-blur: max(0.067em, 0.171em - 2.1px);
+  --reel-side-opacity: 0.17;
+  --reel-center-scale: 0.9;
+  --reel-center-blur: 0.042em;
+  --reel-antic-dur: 100ms;
+  --reel-antic-scale: 0.94;
+  --reel-antic-lift: 0.125em;
+  --reel-land-dur: 740ms;
+  --reel-land-peak: 1.03;
 }
 
-.t-reel { display: inline-flex; align-items: center; height: var(--reel-cell); font-variant-numeric: tabular-nums; }
-.t-reel-col {
-  position: relative; height: var(--reel-cell); overflow: hidden;
-  /* Soft-fade the window edges instead of hard-cropping. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+.t-reel {
+  display: inline-flex;
+  align-items: center;
+  height: var(--reel-cell);
+  font-variant-numeric: tabular-nums;
 }
-.t-reel-strip { display: flex; flex-direction: column; will-change: transform, filter; }
-.t-reel-digit { height: var(--reel-cell); display: flex; align-items: center; justify-content: center; }
-/* JS drives the tween: strip.style.transition =
-     'transform var(--reel-dur) var(--reel-ease) ' + (col*var(--reel-stagger)) + 'ms';
-   and decays each column's feGaussianBlur stdDeviation from
-   var(--reel-spin-blur) to 0 over its own window. */
+.t-reel-col {
+  position: relative;
+  display: inline-block;
+  height: var(--reel-cell);
+  line-height: var(--reel-cell);
+}
+.t-reel-sizer { visibility: hidden; }
+.t-reel-digit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, filter, opacity;
+}
+.t-reel-sep {
+  display: inline-block;
+  height: var(--reel-cell);
+  line-height: var(--reel-cell);
+}
+/* JS drives every digit per frame from the tokens above. */
 
 @media (prefers-reduced-motion: reduce) {
-  .t-reel-strip { transition: none !important; filter: none !important; }
+  .t-reel-digit { filter: none !important; }
 }

@@ -1,10 +1,10 @@
 {
 	"source": "https://github.com/Jakubantalik/transitions.dev",
 	"data": "https://raw.githubusercontent.com/Jakubantalik/transitions.dev/main/scripts/transitions-data.json",
-	"ref": "859ef7a820aae7559fb74a034d8a517287eb6c96",
-	"fetchedAt": "2026-10-09",
-	"free": 32,
-	"skippedPro": 11,
+	"ref": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+	"fetchedAt": "2026-12-25",
+	"free": 51,
+	"skippedPro": 15,
 	"entries": {
 		"card-resize": {
 			"name": "Card resize",
@@ -13,7 +13,7 @@
 		},
 		"number-pop-in": {
 			"name": "Number pop-in",
-			"sha256": "f77ac869d00d8e4e",
+			"sha256": "c7596e7a559de815",
 			"local": "animations/digit-pop-in.css"
 		},
 		"notification-badge": {
@@ -133,8 +133,13 @@
 		},
 		"spinning-counter": {
 			"name": "Spinning counter",
-			"sha256": "9816b67aa70976f1",
+			"sha256": "5893f811af7b3827",
 			"local": "animations/spinning-counter.css"
+		},
+		"number-subtle-change": {
+			"name": "Number subtle change",
+			"sha256": "6198c077a3c30a60",
+			"local": "animations/number-subtle-change.css"
 		},
 		"toggle": {
 			"name": "Toggle",
@@ -165,6 +170,98 @@
 			"name": "Banner stacking",
 			"sha256": "811d7e86bc8b0808",
 			"local": "shadcn/sonner/sonner.svelte"
+		},
+		"to-do-reorder": {
+			"name": "To-do reorder",
+			"sha256": "1edd1ed00a2f21d2",
+			"local": "work/task-list.svelte"
+		},
+		"magnetic-slider": {
+			"name": "Magnetic slider",
+			"sha256": "22fd02caeeafdaf7",
+			"local": "shadcn/slider/slider.svelte"
+		},
+		"button-press-and-hover": {
+			"name": "Button press and hover",
+			"sha256": "057e69afc173a101",
+			"local": "tokens/primitives.css"
+		},
+		"button-loading": {
+			"name": "Button loading",
+			"sha256": "7daffc9ad860f586",
+			"local": "shadcn/button/button.svelte"
+		},
+		"focus-ring": {
+			"name": "Focus ring",
+			"sha256": "da30713065045a0d",
+			"local": "tokens/base.css"
+		},
+		"floating-label": {
+			"name": "Floating label",
+			"sha256": "d22a01e1381624c0",
+			"local": null,
+			"declined": "Our fields keep their label above the box, where it stays readable."
+		},
+		"radio": {
+			"name": "Radio",
+			"sha256": "1a38a64bc25d3dd0",
+			"local": "shadcn/radio-group/radio-group-item.svelte"
+		},
+		"drawer-sheet": {
+			"name": "Drawer / sheet",
+			"sha256": "7390b6fe0a5622ad",
+			"local": "animations/drawer.css"
+		},
+		"progress-bar": {
+			"name": "Progress bar",
+			"sha256": "51592424c73dcfe9",
+			"local": "shadcn/progress/progress.svelte"
+		},
+		"spinner": {
+			"name": "Spinner",
+			"sha256": "812698933ffba5e3",
+			"local": "shadcn/spinner/spinner.svelte"
+		},
+		"chip-add-and-remove": {
+			"name": "Chip add and remove",
+			"sha256": "ab8df20f9f9cabcd",
+			"local": "components/chip/tag-chip.svelte"
+		},
+		"list-row-enter-and-exit": {
+			"name": "List row enter and exit",
+			"sha256": "8bdda0c4d5dcb914",
+			"local": "animations/list-row.css"
+		},
+		"carousel": {
+			"name": "Carousel",
+			"sha256": "c44f688b31d27ab3",
+			"local": null,
+			"declined": "The kit has no carousel component."
+		},
+		"pagination": {
+			"name": "Pagination",
+			"sha256": "270ebb0f56826905",
+			"local": "shadcn/pagination/pagination-content.svelte"
+		},
+		"file-dropzone": {
+			"name": "File dropzone",
+			"sha256": "3902ca7870d0352c",
+			"local": "components/file-drop-zone/file-drop-zone.svelte"
+		},
+		"rating-stars": {
+			"name": "Rating stars",
+			"sha256": "3c30a0549aa3a818",
+			"local": "components/star-rating-input/star-rating-input.svelte"
+		},
+		"copy-to-clipboard": {
+			"name": "Copy to clipboard",
+			"sha256": "57a9066927afc202",
+			"local": "components/copy/copy-button.svelte"
+		},
+		"table-sort-reorder": {
+			"name": "Table sort reorder",
+			"sha256": "b39fe8c11e0a5b70",
+			"local": "components/data-table/glide-rows.ts"
 		}
 	}
 }

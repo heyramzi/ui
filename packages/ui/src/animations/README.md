@@ -2,7 +2,7 @@
 
 Production-ready CSS transitions adapted from **[transitions.dev](https://transitions.dev)** by [Jakub Antalík](https://github.com/Jakubantalik) ([source](https://github.com/Jakubantalik/transitions.dev)).
 
-The whole free catalogue is here. The paid ones are not, and are never vendored — Ramzi, 14 Sep 2026: "the pro effects we don't need them".
+Every one of the 51 free transitions has a home in the kit or a written reason it has none. The paid ones are not, and are never vendored — Ramzi, 14 Sep 2026: "the pro effects we don't need them".
 
 ## Staying in sync
 
@@ -11,7 +11,9 @@ pnpm sync:transitions          # fetch upstream, vendor it, report what moved
 pnpm sync:transitions --check  # fail if upstream moved (CI / pre-release)
 ```
 
-The script writes pristine upstream copies to `.upstream/transitions/` and hashes them in `.upstream/transitions.lock.json`. It never touches these files: `git diff .upstream/` is the upstream changelog, and porting a change is a decision. `PORTED` in `scripts/sync-transitions.mjs` maps each upstream slug to its home here, and the script reports any slug that has none.
+The script hashes every free transition in `.upstream/transitions.lock.json` and never touches these files, because porting a change is a decision. `PORTED` in `scripts/sync-transitions.mjs` maps each upstream slug to its home, `DECLINED` holds the ones we don't want and why, and the script reports any slug in neither.
+
+The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don't: this repo is public, and upstream's [licence](https://transitions.dev/terms.html) bars republishing the collection. Read a new recipe upstream and write our own.
 
 ## What's here
 
@@ -26,7 +28,9 @@ The script writes pristine upstream copies to `.upstream/transitions/` and hashe
 | `learn-more-hover.css` | `.t-learn`, `.t-learn-chevron` | standalone |
 | `leaving.css` | `[data-state="closed"]` on the surfaces above | dialogs, sheets, drawers, popups: a closing one lets clicks through to the page |
 | `like-button.css` | `.t-like`, `.t-like-particles` | standalone |
+| `list-row.css` + `list-row.ts` | `.t-row`, with `rowIn` and `rowOut` | `components/file-drop-zone` |
 | `modal.css` | `.t-modal`, `.t-modal-backdrop` | `shadcn/dialog`, `shadcn/alert-dialog` |
+| `number-subtle-change.css` + `.ts` | `.t-number`, through `changeNumber` | standalone |
 | `page-side-by-side.css` | `.t-page` | standalone |
 | `plus-menu-morph.css` | `.t-morph`, `.t-morph-plus`, `.t-morph-menu` | standalone |
 | `resize.css` | `.t-resize` | standalone |
@@ -38,7 +42,7 @@ The script writes pristine upstream copies to `.upstream/transitions/` and hashe
 
 `index.css` is the barrel — imports all of the above.
 
-## Fifteen upstream transitions that are not files here
+## Upstream transitions that are not files here
 
 One behaviour, one implementation. Where a component already did the job, the upstream recipe was merged into it or dropped, rather than shipped as a second way to do the same thing.
 
@@ -59,8 +63,25 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `texts-reveal` | `effects/reveal/TextEffect.svelte` — the staggered rise. |
 | `panel-reveal` | `shadcn/sheet/sheet.css` — the sheet slide, imported by the sheet itself. |
 | `icon-swap` | `effects/theme-toggle/ThemeToggle.svelte` — the sun, moon and monitor icons cross-fade. |
+| `chip-add-and-remove` | `components/chip/tag-chip.svelte`: a chip with `onRemove` fades in, and its gap folds when it goes. |
+| `table-sort-reorder` | `components/data-table/glide-rows.ts`: sorted rows glide, up to 50 of them. |
+| `to-do-reorder` | `work/task-list.svelte`: dragged rows open a slot with `animate:flip`. |
+| `button-press-and-hover` | `tokens/primitives.css`: `.t-press` moves a button 1px down. |
+| `button-loading` | `shadcn/button`: the `loading` prop. |
+| `focus-ring` | `tokens/base.css`: `--ring-focus`, instant. |
+| `radio` | `shadcn/radio-group`: the circle fills, then the dot scales in. |
+| `magnetic-slider` | `shadcn/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |
+| `drawer-sheet` | `animations/drawer.css` on `shadcn/drawer`. |
+| `progress-bar` | `shadcn/progress`: `value={null}` runs the sweep. |
+| `spinner` | `shadcn/spinner`: the ring. `button` owns its delay and its fade. |
+| `pagination` | `shadcn/pagination` with `lib/sliding-pill.ts`. |
+| `file-dropzone` | `components/file-drop-zone`: drag-over, and rows on `list-row.css`. |
+| `rating-stars` | `components/star-rating-input`. |
+| `copy-to-clipboard` | `components/copy`. |
 
-One more pair looks like a duplicate and is not: `spinning-counter` rolls a number between values, `digit-pop-in` updates one in place.
+Two have no home on purpose. `carousel`: the kit has no carousel. `floating-label`: our fields keep their label above the box, where it stays readable.
+
+Three files move a number, and each has its own job. `number-subtle-change` is the quiet default, `digit-pop-in` answers a change the user made, and `spinning-counter` rolls a number as an event. Upstream rebuilt the last two on a bouncing 3D drum in December 2026. Ours keep the flat version, since the kit has no bounce.
 
 ## How to consume
 

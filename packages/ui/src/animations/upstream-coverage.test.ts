@@ -11,7 +11,7 @@
  */
 
 /*
- * The homes are not all in this folder: fifteen live on the component that already did the job. See README.md.
+ * The homes are not all in this folder: most live on the component that already did the job. See README.md.
  */
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -33,7 +33,10 @@ function packageRoot(): string {
 
 type Lock = {
   free: number;
-  entries: Record<string, { name: string; sha256: string; local: string | null }>;
+  entries: Record<
+    string,
+    { name: string; sha256: string; local: string | null; declined?: string }
+  >;
 };
 
 const PKG = packageRoot();
@@ -43,13 +46,15 @@ const lock: Lock = JSON.parse(
 );
 
 describe("transitions.dev coverage", () => {
-  it("vendors every free transition", () => {
+  it("tracks every free transition", () => {
     expect(Object.keys(lock.entries)).toHaveLength(lock.free);
   });
 
-  it("gives every free transition an owner that exists", () => {
+  it("gives every free transition an owner that exists, or a reason it has none", () => {
     const orphans = Object.entries(lock.entries)
-      .filter(([, entry]) => !entry.local || !existsSync(resolve(SRC, entry.local)))
+      .filter(([, entry]) =>
+        entry.local ? !existsSync(resolve(SRC, entry.local)) : !entry.declined,
+      )
       .map(([slug, entry]) => `${slug} -> ${entry.local ?? "(nothing)"}`);
     expect(orphans).toEqual([]);
   });

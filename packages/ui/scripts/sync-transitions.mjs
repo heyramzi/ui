@@ -16,7 +16,7 @@
  */
 
 /*
- * Everything free lands in `.upstream/transitions/` as the pristine copy; our adapted, token-fed version lives in `src/animations/`. PORTED maps one to the other. See ../src/animations/README.md.
+ * Every free one is hashed in the lockfile, and the first 32 also keep a pristine copy in `.upstream/transitions/`. PORTED maps each to the file under src/ that does the job. See ../src/animations/README.md.
  */
 
 import { existsSync } from "node:fs";
@@ -46,7 +46,7 @@ const SRC = `${PKG}/src`;
  */
 
 /*
- * Fourteen of these name the component that owns the motion instead of a file in src/animations.
+ * Many of these name the component that owns the motion instead of a file in src/animations.
  */
 
 /*
@@ -85,6 +85,29 @@ const PORTED = {
   "toast-open-close": "shadcn/sonner/sonner.svelte",
   "banner-stacking": "shadcn/sonner/sonner.svelte",
   "matrix-dot-loader": "ai/loading-state/PixelLoader.svelte",
+  "number-subtle-change": "animations/number-subtle-change.css",
+  "list-row-enter-and-exit": "animations/list-row.css",
+  "chip-add-and-remove": "components/chip/tag-chip.svelte",
+  "table-sort-reorder": "components/data-table/glide-rows.ts",
+  "to-do-reorder": "work/task-list.svelte",
+  "button-press-and-hover": "tokens/primitives.css",
+  "button-loading": "shadcn/button/button.svelte",
+  "focus-ring": "tokens/base.css",
+  radio: "shadcn/radio-group/radio-group-item.svelte",
+  "magnetic-slider": "shadcn/slider/slider.svelte",
+  "drawer-sheet": "animations/drawer.css",
+  "progress-bar": "shadcn/progress/progress.svelte",
+  spinner: "shadcn/spinner/spinner.svelte",
+  pagination: "shadcn/pagination/pagination-content.svelte",
+  "file-dropzone": "components/file-drop-zone/file-drop-zone.svelte",
+  "rating-stars": "components/star-rating-input/star-rating-input.svelte",
+  "copy-to-clipboard": "components/copy/copy-button.svelte",
+};
+
+/** Free upstream, and not ours on purpose. The reason lands in the lockfile. */
+const DECLINED = {
+  carousel: "The kit has no carousel component.",
+  "floating-label": "Our fields keep their label above the box, where it stays readable.",
 };
 
 const catalogue = await fetchJson(DATA);
@@ -99,16 +122,22 @@ let unchanged = 0;
 for (const { slug, name, css } of free) {
   const hash = sha256(css);
   entries[slug] = { name, sha256: hash, local: PORTED[slug] ?? null };
+  if (DECLINED[slug]) entries[slug].declined = DECLINED[slug];
 
   if (!previous[slug]) buckets.added.push(`${slug}: ${name}`);
   else if (previous[slug].sha256 !== hash) buckets.changed.push(`${slug}: ${name}`);
   else unchanged++;
 
-  if (!PORTED[slug]) buckets.unported.push(`${slug}: nothing under src/ owns it`);
+  if (DECLINED[slug]) {
+    // Nothing owns it, and the lockfile says why.
+  } else if (!PORTED[slug]) buckets.unported.push(`${slug}: nothing under src/ owns it`);
   else if (!existsSync(`${SRC}/${PORTED[slug]}`))
     buckets.unported.push(`${slug}: PORTED says ${PORTED[slug]}, which is missing`);
 
-  if (!CHECK) await writeFileDeep(`${VENDOR}/${slug}.css`, css);
+  // Only the copies already here are refreshed. This repo is public and upstream's licence bars
+  // republishing the collection, so a new transition is tracked by its hash alone.
+  if (!CHECK && existsSync(`${VENDOR}/${slug}.css`))
+    await writeFileDeep(`${VENDOR}/${slug}.css`, css);
 }
 
 for (const slug of Object.keys(previous)) {
