@@ -119,6 +119,19 @@
 			<Badge variant={WEIGHT[from.origin]}>{ORIGIN_LABEL[from.origin]}</Badge>
 			{story || ""}
 		</div>
+		{#if from.original}
+			<p class="text-(length:--text-control) text-muted-foreground">
+				{from.changed ? "We edit a copy." : "We use it as it is."}
+				<a
+					class="rounded-sm text-foreground underline underline-offset-2 outline-none focus-visible:shadow-(--ring-focus)"
+					href={from.original}
+					target="_blank"
+					rel="noreferrer"
+				>
+					See the raw original
+				</a>
+			</p>
+		{/if}
 		{#if apps !== undefined}
 			<p
 				class={[

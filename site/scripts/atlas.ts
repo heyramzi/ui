@@ -284,4 +284,6 @@ if (arg === "--check") {
   writeFileSync(OUT, json);
   const count = atlas.items.reduce((n, i) => n + i.findings.length, 0);
   console.log(`wrote ${rel(OUT)}: ${atlas.items.length} components, ${count} findings`);
+  // The same edit can turn a shadcn part from as shipped to edited, so origin.json follows.
+  await import("./origin.ts");
 }

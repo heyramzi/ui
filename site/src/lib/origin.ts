@@ -26,6 +26,8 @@ export type OriginInfo = {
   changed: number;
   /** Its page on shadcn-svelte.com. */
   docs?: string;
+  /** Its untouched original, which the repo keeps beside our version. */
+  original?: string;
   /** The shadcn parts it imports, by slug. */
   builtOn: string[];
 };
@@ -60,6 +62,7 @@ export function originOf(component: {
     files: total,
     changed,
     docs: `https://shadcn-svelte.com/docs/components/${slug}`,
+    original: `https://github.com/heyramzi/ui/tree/main/packages/ui/.upstream/shadcn/${folder}`,
     builtOn,
   };
 }
