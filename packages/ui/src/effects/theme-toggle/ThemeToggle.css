@@ -1,24 +1,6 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .theme-toggle:active {
-    transform: scale(0.97);
-  }
-
-  .theme-toggle--inverted {
-    border: 1px solid color-mix(in oklch, var(--color-background) 30%, transparent);
-    background: color-mix(in oklch, var(--color-background) 8%, transparent);
-    color: color-mix(in oklch, var(--color-background) 70%, transparent);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .theme-toggle--inverted:hover {
-      border-color: color-mix(in oklch, var(--color-background) 40%, transparent);
-      background: color-mix(in oklch, var(--color-background) 12%, transparent);
-      color: var(--color-background);
-    }
-  }
-
   /* The slide variant, a pill track with a moving thumb; a caller sets brand
      colours through the `--theme-toggle-*` custom properties on this class. */
   .theme-toggle-slide {

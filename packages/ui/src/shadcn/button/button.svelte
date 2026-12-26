@@ -3,37 +3,41 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 	import { type VariantProps, tv } from "tailwind-variants";
 
+	// A foreground wash, not `bg-muted`: muted is L 0.94 and the canvas 0.945, so a
+	// ghost hover on the page drew nothing. The wash reads on canvas and card alike.
+	const wash =
+		"hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground";
+
 	export const buttonVariants = tv({
 		// Focus is the kit's one ring, `--ring-focus`, written as a utility because the
 		// variant shadows (`shadow-key`, `shadow-btn`) would otherwise cover the base-layer rule.
-		base: "t-press focus-visible:shadow-(--ring-focus) aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium aria-invalid:ring-3 [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		base: "t-press focus-visible:shadow-(--ring-focus) aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent text-sm font-medium aria-invalid:ring-3 [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 		variants: {
-			// Five roles: fill, outline, ghost, destructive, and dashed for an empty
-			// slot. `secondary` and `link` went on 4 Sep 2026, one real caller between
+			// Six roles: fill, outline, ghost, destructive, text for a label that wraps, and
+			// dashed for an empty slot. `secondary` and `link` went on 4 Sep 2026, one real caller between
 			// them.
 			variant: {
+				// No border above or below: an inset shadow starts inside the border, so `shadow-key`'s
+				// lit edge drew a pixel under the top. The sides stay, so swapping variants keeps the width.
 				default:
-					"bg-primary text-primary-foreground shadow-key hover:bg-primary/90 not-aria-disabled:active:shadow-none [a]:hover:bg-primary/80",
+					"border-y-0 bg-primary text-primary-foreground shadow-key hover:bg-primary/90 not-aria-disabled:active:shadow-none [a]:hover:bg-primary/80",
 				outline:
 					// `bg-card`, not `bg-background`: the background is the grey canvas now, so an
 					// outline button on a white panel read as a grey slab.
-					"border-border bg-card shadow-btn hover:bg-muted hover:border-foreground/15 hover:text-foreground not-aria-disabled:active:shadow-none dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
-				// A foreground wash, not `bg-muted`: muted is L 0.94 and the canvas 0.945, so a
-				// ghost hover on the page drew nothing. The wash reads on canvas and card alike.
-				ghost:
-					"hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground",
+					"border-border bg-card bg-clip-padding shadow-btn hover:bg-muted hover:border-foreground/15 hover:text-foreground not-aria-disabled:active:shadow-none dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
+				ghost: wash,
 				destructive:
 					"bg-destructive/10 hover:bg-destructive/20 dark:bg-destructive/20 text-destructive-ink focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
 				// Quiet text that opens an editor or a menu: a ghost that wraps to as many lines as its
 				// label needs, aligned left, never a fixed-height square.
-				text: "hover:bg-foreground/6 hover:text-foreground aria-expanded:bg-foreground/6 aria-expanded:text-foreground",
+				text: wash,
 				// WHY a variant and not a class every call site writes: "add another
 
 				// row", "add a step", "attach a call" is one affordance, and it was hand-drawn eleven times across the app with four radii, three text sizes and three different hover hues.
 
 				// A dashed edge says the slot is empty and the click fills it; nothing else in the set says that.
 				dashed:
-					"border-dashed border-border text-muted-foreground hover:border-muted-foreground/40 hover:bg-muted/40 hover:text-foreground",
+					"border-dashed border-border bg-clip-padding text-muted-foreground hover:border-muted-foreground/40 hover:bg-muted/40 hover:text-foreground",
 			},
 			// Three heights; a square button is one of them with `icon` set. Eight
 			// until 4 Sep 2026: `icon-lg` had no caller, `xs` drew 24px into a 28px
@@ -48,7 +52,7 @@
 				sm: "relative after:absolute after:top-1/2 after:left-1/2 after:h-[max(100%,2rem)] after:w-[max(100%,2rem)] after:-translate-x-1/2 after:-translate-y-1/2 any-pointer-coarse:after:h-[max(100%,2.75rem)] any-pointer-coarse:after:w-[max(100%,2.75rem)] h-7 gap-1 px-2.5 text-(length:--text-control) has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5 any-pointer-coarse:h-10 any-pointer-coarse:px-3",
 				default:
 					"h-(--control-height) gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 any-pointer-coarse:px-3.5",
-				lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 any-pointer-coarse:h-11 any-pointer-coarse:px-3.5",
+				lg: "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 any-pointer-coarse:h-11 any-pointer-coarse:px-3.5",
 			},
 			/** A glyph with no label: square at the height its size already sets. */
 			icon: { true: "", false: "" },
@@ -58,8 +62,9 @@
 			{
 				variant: "text",
 				class:
-					"h-auto min-h-7 justify-start py-1 text-left whitespace-normal any-pointer-coarse:h-auto any-pointer-coarse:min-h-11",
+					"h-auto min-h-(--control-height) min-w-0 shrink justify-start py-1 text-left whitespace-normal any-pointer-coarse:h-auto any-pointer-coarse:min-h-11",
 			},
+			{ variant: "text", size: "sm", class: "min-h-7" },
 			{
 				size: "sm",
 				icon: true,

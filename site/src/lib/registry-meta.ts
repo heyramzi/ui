@@ -25,8 +25,8 @@ export const meta: Record<string, Meta> = {
   "sf-symbols": {
     title: "SF Symbols",
     icon: "sparkles",
-    description: "Real Apple SF Symbols, drawn from the shared path set.",
-    height: 360,
+    description: "Apple's real symbols by name, beside text, and at their own size.",
+    height: 1400,
   },
   flag: {
     title: "Flag",
@@ -187,7 +187,7 @@ export const meta: Record<string, Meta> = {
     title: "Button",
     icon: "click",
     description: "The button comes in 6 variants and 3 sizes. Each size has an icon-only form.",
-    height: 220,
+    height: 1120,
   },
   badge: {
     title: "Badge",

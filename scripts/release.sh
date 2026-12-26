@@ -136,6 +136,11 @@ while read -r component dir version next bump first_release; do
   if [ -z "$base" ] || git merge-base --is-ancestor "$tagged" "$base"; then base="$tagged"; fi
 done <<< "$plan"
 
+# A warning only: shadcn-svelte moving on is no reason to hold a fix back.
+if ! pnpm --filter @heyramzi/ui sync:check; then
+  echo "release: an upstream copy has moved or didn't answer. See CODING_STANDARDS.md, Upstream copies." >&2
+fi
+
 # Gate before the bump: a failure after it leaves a local release commit, and a rerun then reads
 # the new version as never tagged. SKIP_VERIFY=1 is for a rerun that already passed.
 if [ "${SKIP_VERIFY:-0}" = "1" ]; then

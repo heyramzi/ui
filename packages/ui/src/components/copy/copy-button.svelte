@@ -120,15 +120,15 @@
 		"group/copy t-press shrink-0 outline-none focus-visible:shadow-(--ring-focus)",
 		text === undefined
 			? size === "sm"
-				? "grid size-5 place-items-center rounded-sm transition-colors duration-quick ease-smooth-out hover:bg-foreground/6 motion-reduce:transition-none"
+				? "grid size-5 place-items-center rounded-sm hover:bg-foreground/6"
 				: buttonVariants({
 						variant: variant === "outline" ? "outline" : "ghost",
 						size: size === "md" ? "sm" : "default",
 						icon: true,
 					})
 			: inline
-				? "inline-flex cursor-copy items-baseline gap-1.5 transition-colors duration-quick ease-smooth-out hover:text-foreground motion-reduce:transition-none"
-				: "flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground transition-colors duration-quick ease-smooth-out hover:bg-foreground/6 hover:text-foreground motion-reduce:transition-none",
+				? "inline-flex cursor-copy items-baseline gap-1.5 hover:text-foreground"
+				: "flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
 		className,
 	)}
 >
@@ -137,7 +137,7 @@
 	<span
 		class={cn(
 			"relative grid place-items-center",
-			text === undefined && size !== "sm" ? "size-4" : "size-3",
+			text !== undefined || size === "sm" ? "size-3" : size === "md" ? "size-3.5" : "size-4",
 			inline &&
 				"order-last self-center opacity-60 transition-opacity duration-quick ease-smooth-out group-hover/copy:opacity-100",
 		)}

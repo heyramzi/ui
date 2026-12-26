@@ -16139,7 +16139,7 @@
           "name": "size",
           "type": "\"default\" | \"sm\"",
           "default": "\"sm\"",
-          "description": "`sm` is 32px tall, `default` is 40px, in every variant."
+          "description": "A button is 32px at `sm` and 36px at `default`, like Button. The slide is 32px and 40px."
         },
         {
           "name": "label",

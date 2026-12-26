@@ -15,6 +15,7 @@ export default defineConfig({
       "packages/ui/src/shadcn/**",
       "packages/ui/src/agents/vendor/**",
       "site/src/lib/shadcn-demos/**",
+      "site/src/lib/workbench/atlas.json",
       ".claude/**",
       ".agents/**",
       ".impeccable/**",

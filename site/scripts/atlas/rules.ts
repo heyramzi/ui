@@ -153,7 +153,11 @@ const cut = (text: string) => text.trim().replace(/\s+/g, " ").slice(0, 160);
 
 export function findingsOf(file: string, path: string, layer: Layer): Finding[] {
   if (OWN_TOKENS.test(path)) return [];
-  const rules = RULES.filter((rule) => rule.layers.includes(layer));
+  // shadcn's own markup draws its raw buttons on purpose, whatever layer the part sits in.
+  const rules = RULES.filter(
+    (rule) =>
+      rule.layers.includes(layer) && !(rule.id === "skips-atom" && path.includes("src/shadcn/")),
+  );
   const lines = linesOf(file);
   /** The whole opening tag when one starts here and runs over several lines, else the line. */
   const tagAt = (i: number) => {

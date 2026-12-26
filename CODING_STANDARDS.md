@@ -34,3 +34,12 @@ pnpm release                    # runs FULL_CHECK=1 pnpm verify and the gallery 
 
 - The push runs the same gate over the pushed files. A changed `pnpm-lock.yaml`, `tsconfig.json`, `svelte.config.js` or `.d.ts` runs that package's whole `check` inside it, because no import reaches the files it affects.
 - `verify` is for a dependency upgrade, an export renamed across packages, or a gate scope in doubt. CI and the release run it, so a publish never ships on a scoped check.
+
+## Upstream copies
+
+`packages/ui/.upstream/` holds the untouched originals of shadcn-svelte (the vega style) and transitions.dev. Never edit it: only the sync writes there.
+
+- `pnpm sync:check` in `packages/ui` compares the originals with what upstream ships today and changes nothing. `pnpm sync` updates them.
+- A component we never edited updates by itself in the same run.
+- A component we edited keeps our version, and the sync lists each file upstream changed under `port`. Read `git diff packages/ui/.upstream/`, then bring the change over by hand.
+- So an edit in `src/shadcn/` costs a hand port later. Change a token first, then a class, and rewrite markup last.

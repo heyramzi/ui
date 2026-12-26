@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Sync shadcn-svelte into src/shadcn and its demos into the site, three-way
- * per file against `.upstream/`. The rules and why: ../docs/decisions.md. */
+ * per file against `.upstream/`. The rules: CODING_STANDARDS.md, Upstream copies. */
 
 //   pnpm sync:shadcn          fetch, vendor, apply, report
 //   pnpm sync:shadcn --check  fail if upstream moved (CI / pre-release)

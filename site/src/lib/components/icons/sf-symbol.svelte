@@ -1,13 +1,37 @@
 <script lang="ts">
-	import { CANVAS, sfSymbols } from "@heyramzi/ui/icons/sf-symbols";
+	import { CANVAS, sfSymbolExports, sfSymbols } from "@heyramzi/ui/icons/sf-symbols";
 
-	let { name, class: className }: { name: keyof typeof sfSymbols; class?: string } = $props();
+	interface Props {
+		name: string;
+		/** Draws the `sfSymbolExports` shape at this point size, in its own box and opacity. Without it, the symbol sits on the shared canvas and `class` sizes it. */
+		pt?: number;
+		class?: string;
+	}
 
-	let s = $derived(sfSymbols[name]);
+	let { name, pt, class: className }: Props = $props();
+
+	let onCanvas = $derived(sfSymbols[name]);
+	let ownSize = $derived(sfSymbolExports[name]);
 </script>
 
-<svg viewBox="0 0 {CANVAS} {CANVAS}" class={className} fill="currentColor" aria-hidden="true">
-	<g transform="translate({(CANVAS - s.w) / 2} {(CANVAS - s.h) / 2})">
-		{#each s.paths as d (d)}<path {d} />{/each}
-	</g>
-</svg>
+{#if pt !== undefined}
+	{#if ownSize}
+		<svg
+			viewBox="0 0 {ownSize.w} {ownSize.h}"
+			width={(ownSize.w * pt) / ownSize.units}
+			height={(ownSize.h * pt) / ownSize.units}
+			class={className}
+			fill="currentColor"
+			fill-opacity={ownSize.opacity}
+			aria-hidden="true"
+		>
+			{#each ownSize.paths as d (d)}<path {d} />{/each}
+		</svg>
+	{/if}
+{:else if onCanvas}
+	<svg viewBox="0 0 {CANVAS} {CANVAS}" class={className} fill="currentColor" aria-hidden="true">
+		<g transform="translate({(CANVAS - onCanvas.w) / 2} {(CANVAS - onCanvas.h) / 2})">
+			{#each onCanvas.paths as d (d)}<path {d} />{/each}
+		</g>
+	</svg>
+{/if}

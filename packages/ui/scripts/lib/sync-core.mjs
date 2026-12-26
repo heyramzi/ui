@@ -1,5 +1,5 @@
 /* Shared plumbing for the two upstream sync scripts. `.upstream/` holds the
- * pristine copy each one diffs against. See ../../docs/decisions.md. */
+ * pristine copy each one diffs against. See CODING_STANDARDS.md, Upstream copies. */
 
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";

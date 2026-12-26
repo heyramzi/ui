@@ -57,13 +57,38 @@ const SHOWN_ON: [string, string][] = [
 ];
 /** One control that lives in a molecule folder. */
 const CONTROLS = ["components/copy"];
-/** A whole surface that lives in a molecule folder. */
-const SURFACES = ["ai/chat-window", "charts/dashboard", "components/list-page", "components/docs"];
+/** shadcn parts that arrange several controls or a block of content, so they're molecules. */
+const GROUPS = [
+  "alert",
+  "attachment",
+  "breadcrumb",
+  "button-group",
+  "card",
+  "code-block",
+  "empty",
+  "field",
+  "input-group",
+  "item",
+  "message",
+  "message-scroller",
+  "pagination",
+  "table",
+  "trace",
+].map((name) => `shadcn/${name}`);
+/** A whole surface that lives in a lower folder. */
+const SURFACES = [
+  "ai/chat-window",
+  "charts/dashboard",
+  "components/list-page",
+  "components/docs",
+  "shadcn/sidebar",
+];
 
 function layerOfFile(file: string): Layer | null {
   const path = relative(UI_SRC, file);
   if (SURFACES.some((folder) => path.startsWith(`${folder}/`))) return "organism";
   if (CONTROLS.some((folder) => path.startsWith(`${folder}/`))) return "atom";
+  if (GROUPS.some((folder) => path.startsWith(`${folder}/`))) return "molecule";
   return FOLDER_LAYER[path.split("/")[0]] ?? null;
 }
 

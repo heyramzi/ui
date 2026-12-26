@@ -6,6 +6,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Switch } from "bits-ui";
 	import { Monitor, Moon, Sun } from "phosphor-svelte";
+	import { buttonVariants } from "#src/shadcn/button/index.js";
 	import { revealTheme } from "#src/lib/theme-transition.js";
 
 	// =========================
@@ -22,7 +23,7 @@
 		variant?: "outline" | "ghost" | "inverted" | "slide";
 		/** Alias for `variant="inverted"`. */
 		inverted?: boolean;
-		/** `sm` is 32px tall, `default` is 40px, in every variant. */
+		/** A button is 32px at `sm` and 36px at `default`, like Button. The slide is 32px and 40px. */
 		size?: "default" | "sm";
 		/** Overrides the aria-label and the screen-reader text. */
 		label?: string;
@@ -122,16 +123,19 @@
 	</Switch.Root>
 {:else}
 	<button
+		type="button"
 		onclick={handleClick}
 		aria-label={text}
 		{title}
 		class={cn(
-			"theme-toggle relative flex cursor-pointer items-center justify-center rounded-lg transition-[background-color,border-color,color] duration-quick ease-smooth-out",
-			size === "sm" ? "size-8" : "size-10",
-			style === "inverted" && "theme-toggle--inverted",
-			style === "ghost" && "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
-			style === "outline" &&
-				"border border-border/60 bg-muted/30 text-muted-foreground hover:border-border hover:text-foreground",
+			buttonVariants({
+				variant: style === "outline" ? "outline" : "ghost",
+				size: size === "sm" ? "default" : "lg",
+				icon: true,
+			}),
+			"relative flex text-muted-foreground",
+			style === "inverted" &&
+				"border-background/30 bg-background/8 text-background/70 hover:border-background/40 hover:bg-background/12 hover:text-background",
 			className,
 		)}
 	>
