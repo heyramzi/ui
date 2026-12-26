@@ -119,10 +119,9 @@
 					<CaretDown
 						aria-hidden="true"
 						class={cn(
-							"size-3 shrink-0 text-muted-foreground transition-transform duration-fast ease-smooth-out motion-reduce:transition-none",
+							"size-3.5 shrink-0 text-muted-foreground transition-transform duration-fast ease-smooth-out motion-reduce:transition-none",
 							isCollapsed && "-rotate-90",
 						)}
-						weight="bold"
 					/>
 					<!-- h-auto: the band sets the height, so a tall header still grows it. -->
 					<GroupHead count={getCount?.(group)} class="h-auto">

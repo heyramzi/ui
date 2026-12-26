@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CalendarBlank, CheckCircle, WarningCircle } from "phosphor-svelte";
+	import { CalendarBlank, CheckCircle, XCircle } from "phosphor-svelte";
 	import * as Alert from "@heyramzi/ui/shadcn/alert";
 </script>
 
@@ -14,7 +14,7 @@
 		<Alert.Title>The kickoff call moved to Thursday</Alert.Title>
 	</Alert.Root>
 	<Alert.Root variant="destructive">
-		<WarningCircle aria-hidden="true" />
+		<XCircle aria-hidden="true" />
 		<Alert.Title>The bank declined your card</Alert.Title>
 		<Alert.Description>
 			<p>Check these 3 things before you pay again.</p>

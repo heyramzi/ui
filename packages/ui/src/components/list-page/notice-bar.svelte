@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
-	import { Warning, Info, CheckCircle, WarningCircle } from "phosphor-svelte";
+	import { Warning, Info, CheckCircle, XCircle } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Alert } from "#src/shadcn/alert/index.js";
 	import { TONE_CLASS, type Tone as SeverityTone } from "#src/lib/tone.js";
@@ -27,8 +27,8 @@
 	}
 
 	const TONE_ICON: Record<Tone, PhosphorIcon> = {
-		destructive: Warning,
-		warning: WarningCircle,
+		destructive: XCircle,
+		warning: Warning,
 		info: Info,
 		success: CheckCircle,
 	};

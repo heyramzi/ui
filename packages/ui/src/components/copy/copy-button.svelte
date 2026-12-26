@@ -49,7 +49,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Check, Copy, StarFour } from "phosphor-svelte";
+	import { Check, Copy, Sparkle } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { buttonVariants } from "#src/shadcn/button/index.js";
@@ -152,7 +152,7 @@
 			aria-hidden="true"
 		/>
 		{#if agent}
-			<StarFour
+			<Sparkle
 				class={cn(
 					"col-start-1 row-start-1 size-full text-brand/70 transition-[opacity,color] duration-fast ease-smooth-out motion-reduce:transition-opacity group-hover/copy:text-brand",
 					copied ? "opacity-0" : "opacity-100",
@@ -167,6 +167,7 @@
 					inline ? "text-current" : "text-muted-foreground group-hover/copy:text-foreground",
 					copied ? "opacity-0" : "opacity-100",
 				)}
+				weight={text === undefined && size !== "sm" ? "regular" : "bold"}
 				aria-hidden="true"
 			/>
 		{/if}

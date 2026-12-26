@@ -49,7 +49,7 @@
 			{:else if estimate}
 				<TimeRing value={minutes} max={estimate} size={12} stroke={6} />
 			{:else}
-				<Clock aria-hidden="true" />
+				<Clock aria-hidden="true" weight="bold" />
 			{/if}
 		{/snippet}
 		<span aria-hidden="true">

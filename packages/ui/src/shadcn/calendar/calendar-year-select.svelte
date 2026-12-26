@@ -36,7 +36,7 @@
 				aria-hidden="true"
 			>
 				{yearItems.find((item) => item.value === value)?.label || selectedYearItem?.label || value}
-				<CaretDown aria-hidden="true" class="size-4" />
+				<CaretDown aria-hidden="true" class="size-3.5" />
 			</span>
 		{/snippet}
 	</CalendarPrimitive.YearSelect>

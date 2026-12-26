@@ -50,6 +50,7 @@
 			"pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground",
 			size === "sm" ? "left-2 size-3" : "left-2 size-3",
 		)}
+		weight="bold"
 		aria-hidden="true"
 	/>
 	<!-- Keyed to the pointer, not the viewport. On an iPad, 12px text makes

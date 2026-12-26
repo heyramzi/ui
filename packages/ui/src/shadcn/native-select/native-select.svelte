@@ -37,7 +37,7 @@
 		{@render children?.()}
 	</select>
 	<CaretDown
-		size={16}
+		size={14}
 		aria-hidden="true"
 		data-slot="native-select-icon"
 		class="text-muted-foreground pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 select-none"

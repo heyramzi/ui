@@ -1,6 +1,6 @@
 <!-- Ours, not upstream's: theirs streams through @ai-sdk/svelte and docs-only helpers this package doesn't ship. -->
 <script lang="ts">
-	import { CheckCircle, CircleNotch, WarningCircle } from "phosphor-svelte";
+	import { CheckCircle, CircleNotch, XCircle } from "phosphor-svelte";
 	import * as CodeBlock from "@heyramzi/ui/shadcn/code-block";
 	import * as Trace from "@heyramzi/ui/shadcn/trace";
 
@@ -28,7 +28,7 @@
 				<Trace.CollapsibleTrigger>
 					<Trace.Line status={step.error ? "error" : undefined}>
 						<Trace.Icon>
-							{#if step.error}<WarningCircle aria-hidden="true" />{:else}<CheckCircle aria-hidden="true" />{/if}
+							{#if step.error}<XCircle aria-hidden="true" />{:else}<CheckCircle aria-hidden="true" />{/if}
 						</Trace.Icon>
 						<Trace.Title>{step.error ? "Failed to run" : "Ran"} {step.command}</Trace.Title>
 					</Trace.Line>

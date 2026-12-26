@@ -11,7 +11,7 @@ import {
   Quotes,
   CodeBlock,
   Minus,
-  ImageSquare,
+  Image,
   Paragraph,
   VideoCamera,
   ListChecks,
@@ -105,7 +105,7 @@ export function buildSlashItems(editor: Editor, query: string, options: SlashOpt
           {
             label: "Image",
             description: "Insert from URL",
-            icon: ImageSquare,
+            icon: Image,
             command: options.insertImage,
           },
         ]

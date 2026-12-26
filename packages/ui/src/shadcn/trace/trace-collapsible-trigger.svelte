@@ -24,6 +24,6 @@
 >
 	{@render children?.()}
 	<TraceIcon class="transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90">
-		<CaretRight aria-hidden="true" />
+		<CaretRight aria-hidden="true" class="size-3.5" />
 	</TraceIcon>
 </Collapsible.Trigger>

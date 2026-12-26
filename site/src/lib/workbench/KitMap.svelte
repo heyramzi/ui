@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUpRight } from "phosphor-svelte";
+	import { ArrowRight } from "phosphor-svelte";
 	import { StatusIcon } from "@heyramzi/ui/status";
 	import { cn } from "@heyramzi/ui/lib/utils.js";
 	import ItemLink, { type Relation } from "#lib/workbench/ItemLink.svelte";
@@ -165,7 +165,7 @@
 								)}
 							>
 								<span class="min-w-0 flex-1 truncate">{nameOf(file)}</span>
-								<ArrowUpRight aria-hidden="true" class="size-3 shrink-0" />
+								<ArrowRight aria-hidden="true" class="size-3 shrink-0" weight="bold" />
 							</a>
 						{:else}
 							<span data-slug={file} title={file} class={look}>

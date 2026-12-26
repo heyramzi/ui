@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CalendarDots } from "phosphor-svelte";
+	import { CalendarBlank } from "phosphor-svelte";
 	import * as Avatar from "@heyramzi/ui/shadcn/avatar";
 	import * as HoverCard from "@heyramzi/ui/shadcn/hover-card";
 </script>
@@ -21,7 +21,7 @@
 				<h4 class="text-sm font-semibold">Ada Okafor</h4>
 				<p class="text-sm">Ada runs the Atelier Morel project at Brightwell Studio.</p>
 				<div class="flex items-center pt-2">
-					<CalendarDots aria-hidden="true" class="me-2 size-4 opacity-70" />
+					<CalendarBlank aria-hidden="true" class="me-2 size-4 opacity-70" />
 					<span class="text-xs text-muted-foreground"> Member since September 2022 </span>
 				</div>
 			</div>

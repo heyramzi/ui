@@ -23,7 +23,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/shadcn/button/index.js";
 	import { Spinner } from "#src/shadcn/spinner/index.js";
-	import SendIcon from "phosphor-svelte/lib/PaperPlaneRight";
+	import SendIcon from "phosphor-svelte/lib/PaperPlaneTilt";
 	import SquareIcon from "phosphor-svelte/lib/Square";
 	import XIcon from "phosphor-svelte/lib/X";
 

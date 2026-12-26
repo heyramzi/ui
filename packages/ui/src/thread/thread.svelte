@@ -239,12 +239,15 @@
 							onclick={() => onAnchor(comment)}
 						>
 							<TagChip>
-								{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}
+								{#snippet icon()}<MapPin
+										aria-hidden="true"
+										weight="bold"
+									/>{/snippet}{labels.pinned}
 							</TagChip>
 						</button>
 					{:else}
 						<TagChip>
-							{#snippet icon()}<MapPin aria-hidden="true" />{/snippet}{labels.pinned}
+							{#snippet icon()}<MapPin aria-hidden="true" weight="bold" />{/snippet}{labels.pinned}
 						</TagChip>
 					{/if}
 				{/if}

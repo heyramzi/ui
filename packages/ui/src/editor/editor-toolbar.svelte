@@ -16,7 +16,7 @@
 		TextItalic,
 		TextStrikethrough,
 		LinkSimple,
-		LinkBreak,
+		LinkSimpleBreak,
 		ListBullets,
 		ListNumbers,
 		Quotes,
@@ -132,7 +132,7 @@
 				<Toolbar.Button {...trigger}>
 					{#snippet child({ props })}
 						<Button {...props} variant="ghost" size="sm" icon class={TOOL}>
-							<t.icon aria-hidden="true" size={15} weight={t.bold ? "bold" : undefined} />
+							<t.icon aria-hidden="true" class="size-4" weight={t.bold ? "bold" : undefined} />
 						</Button>
 					{/snippet}
 				</Toolbar.Button>
@@ -219,9 +219,9 @@
 									{#snippet child({ props })}
 										<Button {...props} variant="ghost" size="sm" icon class={TOOL}>
 											{#if linkActive}
-												<LinkBreak aria-hidden="true" size={15} />
+												<LinkSimpleBreak aria-hidden="true" class="size-4" />
 											{:else}
-												<LinkSimple aria-hidden="true" size={15} />
+												<LinkSimple aria-hidden="true" class="size-4" />
 											{/if}
 										</Button>
 									{/snippet}

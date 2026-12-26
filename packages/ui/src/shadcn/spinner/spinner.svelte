@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
 	import { CircleNotch as SpinnerIcon } from "phosphor-svelte";
+	import type { IconWeight } from "#src/lib/icon-types.js";
 	import type { SVGAttributes } from "svelte/elements";
 
 	let {
@@ -12,7 +13,7 @@
 		stroke,
 		"aria-label": ariaLabel = "Loading",
 		...restProps
-	}: SVGAttributes<SVGSVGElement> = $props();
+	}: SVGAttributes<SVGSVGElement> & { weight?: IconWeight } = $props();
 </script>
 
 <SpinnerIcon

@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { HTMLInputAttributes } from "svelte/elements";
-	import { LockKey, LockKeyOpen } from "phosphor-svelte";
+	import { Lock, LockOpen } from "phosphor-svelte";
 	import Input from "#src/shadcn/input/input.svelte";
 	import { cn } from "#src/lib/utils.js";
 
@@ -62,7 +62,7 @@
 		)}
 		aria-label={maskedLabel}
 	>
-		<LockKey aria-hidden="true" class="text-muted-foreground/70 size-3.5 shrink-0" />
+		<Lock aria-hidden="true" class="text-muted-foreground/70 size-3.5 shrink-0" />
 		<span class="truncate">{masked || "••••••••"}</span>
 	</div>
 {:else}
@@ -80,9 +80,9 @@
 			onclick={() => (revealed = !revealed)}
 		>
 			{#if revealed}
-				<LockKeyOpen aria-hidden="true" class="size-4" />
+				<LockOpen aria-hidden="true" class="size-4" />
 			{:else}
-				<LockKey aria-hidden="true" class="size-4" />
+				<Lock aria-hidden="true" class="size-4" />
 			{/if}
 		</button>
 	</div>

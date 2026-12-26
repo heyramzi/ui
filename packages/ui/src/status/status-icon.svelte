@@ -20,7 +20,12 @@
 	// An icon in the map wins; otherwise the status falls back to its dot.
 	let icon = $derived(
 		statuses.icon(status) as
-			| Component<{ size?: number; class?: string; "aria-hidden"?: boolean | "true" | "false" }>
+			| Component<{
+					size?: number;
+					weight?: "regular" | "bold";
+					class?: string;
+					"aria-hidden"?: boolean | "true" | "false";
+			  }>
 			| undefined,
 	);
 	let tone = $derived(statuses.tone(status));
@@ -29,7 +34,12 @@
 {#snippet mark()}
 	{#if icon}
 		{const Icon = $derived(icon)}
-		<Icon aria-hidden="true" {size} class={cn("shrink-0", TONE_ICON[tone], className)} />
+		<Icon
+			aria-hidden="true"
+			{size}
+			weight={size <= 12 ? "bold" : undefined}
+			class={cn("shrink-0", TONE_ICON[tone], className)}
+		/>
 	{:else}
 		<StatusDot {statuses} {status} {size} {animate} class={className} />
 	{/if}

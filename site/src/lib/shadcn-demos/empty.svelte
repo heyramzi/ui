@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUpRight, FolderOpen } from "phosphor-svelte";
+	import { ArrowRight, FolderOpen } from "phosphor-svelte";
 	import * as Empty from "@heyramzi/ui/shadcn/empty";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 </script>
@@ -21,6 +21,6 @@
 		</div>
 	</Empty.Content>
 	<Button variant="ghost" class="text-muted-foreground" size="sm" href="#/">
-		How projects work <ArrowUpRight class="inline" aria-hidden="true" />
+		How projects work <ArrowRight class="inline" aria-hidden="true" />
 	</Button>
 </Empty.Root>

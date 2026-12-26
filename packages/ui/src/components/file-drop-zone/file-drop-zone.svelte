@@ -9,7 +9,7 @@
 		FilePdf,
 		FileXls,
 		UploadSimple,
-		WarningCircle,
+		XCircle,
 		X,
 	} from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
@@ -350,7 +350,7 @@
 	<div id="{uid}-errors" aria-live="polite" class="empty:hidden">
 		{#each messages as message (message)}
 			<p class="flex items-start gap-1.5 text-sm text-destructive">
-				<WarningCircle class="mt-0.5 size-4 shrink-0" weight="regular" aria-hidden="true" />
+				<XCircle class="mt-0.5 size-4 shrink-0" weight="regular" aria-hidden="true" />
 				<span class="min-w-0 break-words">{message}</span>
 			</p>
 		{/each}

@@ -155,7 +155,7 @@
 				<div
 					class="mb-4 flex size-12 items-center justify-center {docLooks.tile} border border-border bg-muted/40 text-muted-foreground"
 				>
-					{#if icon}{@render icon()}{:else}<FileText size={22} aria-hidden="true" />{/if}
+					{#if icon}{@render icon()}{:else}<FileText size={20} aria-hidden="true" />{/if}
 				</div>
 
 				<textarea

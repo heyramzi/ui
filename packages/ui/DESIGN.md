@@ -128,9 +128,11 @@ same pattern.
     timers use `tabular-nums`. Krehel: "Use font-variant-numeric: tabular-nums for any
     dynamically updating numbers to prevent layout shift." Headings wrap with
     `text-wrap: balance`, paragraphs with `pretty`.
-17. **Icons stay quieter than text.** Phosphor at 16px, `regular` beside regular text and
-    `bold` beside semibold, recoloured through `currentColor`, filled only for the active
-    state. Linear's refresh "reduces icon usage, scales their sizes down, and removes
+17. **Icons stay quieter than text.** Phosphor only, at 12, 14, 16, 20 or 24px, with 16 the
+    default. `regular` beside regular text, `bold` beside semibold and always at 12px,
+    `fill` only for an on state, and `currentColor` for the colour. Each meaning has one
+    glyph: `src/icons/icon-system.ts` holds the list and `icon-system.test.ts` refuses its
+    look-alikes. Linear's refresh "reduces icon usage, scales their sizes down, and removes
     unnecessary visual treatments like colored team icon backgrounds"
     ([Behind the latest design refresh](https://linear.app/now/behind-the-latest-design-refresh)).
     Krehel matches stroke to text weight.

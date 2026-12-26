@@ -44,7 +44,7 @@
 			)}
 		>
 			{#if checked}
-				<Check aria-hidden="true" class="size-2.5" weight="bold" />
+				<Check aria-hidden="true" class="size-3" weight="bold" />
 			{/if}
 		</span>
 	{:else}

@@ -9,11 +9,11 @@
 		CaretRight,
 		ClockCounterClockwise,
 		Alarm,
-		Clipboard,
-		CopySimple,
+		Copy,
 		DotsThree,
 		FileDashed,
 		PencilSimple,
+		StackPlus,
 		Star,
 		Trash,
 	} from "phosphor-svelte";
@@ -156,11 +156,11 @@
 		Component<{ class?: string; "aria-hidden"?: boolean | "true" | "false" }>
 	> = {
 		move: ArrowsOutCardinal,
-		duplicate: CopySimple,
+		duplicate: StackPlus,
 		rename: PencilSimple,
 		template: FileDashed,
 		favorite: Star,
-		copy: Clipboard,
+		copy: Copy,
 		remind: Alarm,
 		history: ClockCounterClockwise,
 		delete: Trash,
@@ -245,7 +245,7 @@
 					type="button"
 					class="t-press inline-flex size-7 items-center justify-center {docLooks.control} text-muted-foreground transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] outline-none hover:bg-foreground/6 hover:text-foreground focus-visible:shadow-(--ring-focus) aria-expanded:bg-foreground/6 aria-expanded:text-foreground any-pointer-coarse:size-10"
 				>
-					<DotsThree size={18} weight="bold" aria-hidden="true" />
+					<DotsThree size={16} weight="bold" aria-hidden="true" />
 				</button>
 			{/if}
 		{/snippet}
@@ -285,7 +285,7 @@
 											{shortcutLabel(item.shortcut)}
 										</CommandShortcut>
 									{:else if item.submenu}
-										<CaretRight size={12} class="text-muted-foreground" aria-hidden="true" />
+										<CaretRight class="size-3.5 text-muted-foreground" aria-hidden="true" />
 									{/if}
 								</CommandItem>
 							{/each}
@@ -302,7 +302,7 @@
 					<CommandGroup class="p-0">
 						{#if !query}
 							<CommandItem value="__back" onSelect={reset} class="text-muted-foreground">
-								<CaretLeft size={14} aria-hidden="true" />
+								<CaretLeft size={16} aria-hidden="true" />
 								<span>{t.back}</span>
 							</CommandItem>
 							<CommandSeparator class="my-1.5" />

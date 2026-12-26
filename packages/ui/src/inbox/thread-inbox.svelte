@@ -8,8 +8,8 @@
 		Check,
 		Checks,
 		Circle,
-		Envelope,
-		EnvelopeOpen,
+		EnvelopeSimple,
+		EnvelopeSimpleOpen,
 		EyeSlash,
 		Sparkle,
 		UserPlus,
@@ -375,7 +375,7 @@
 							title={labels.markAllRead}
 							aria-keyshortcuts="Alt+U"
 						>
-							<EnvelopeOpen aria-hidden="true" />
+							<EnvelopeSimpleOpen aria-hidden="true" />
 						</Button>
 					{/if}
 					{#if onClearRead && readThreads.length > 0}
@@ -463,9 +463,9 @@
 					{#snippet actions()}
 						<Button size="sm" variant="ghost" onclick={toggleRead} aria-keyshortcuts="u">
 							{#if current.unread > 0}
-								<EnvelopeOpen aria-hidden="true" />{labels.markRead}
+								<EnvelopeSimpleOpen aria-hidden="true" />{labels.markRead}
 							{:else}
-								<Envelope aria-hidden="true" />{labels.markUnread}
+								<EnvelopeSimple aria-hidden="true" />{labels.markUnread}
 							{/if}
 						</Button>
 						{#if current.subject.snoozedUntil && onUnsnooze}

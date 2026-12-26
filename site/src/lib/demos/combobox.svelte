@@ -39,7 +39,7 @@
 				aria-expanded={open}
 			>
 				<span class={[!picked && "text-muted-foreground"]}>{picked ?? "Pick a time zone"}</span>
-				<CaretUpDown aria-hidden="true" class="opacity-50" />
+				<CaretUpDown aria-hidden="true" class="size-3.5 opacity-50" />
 			</Button>
 		{/snippet}
 	</Popover.Trigger>

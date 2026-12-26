@@ -120,6 +120,12 @@
       "node": "./dist/vite/flags.js",
       "default": "./src/vite/flags.ts"
     },
+    "./icons": {
+      "svelte": "./src/icons/icon-system.ts",
+      "types": "./src/icons/icon-system.ts",
+      "node": "./dist/icons/icon-system.js",
+      "default": "./src/icons/icon-system.ts"
+    },
     "./icons/sf-symbols": {
       "svelte": "./src/icons/sf-symbols.ts",
       "types": "./src/icons/sf-symbols.ts",

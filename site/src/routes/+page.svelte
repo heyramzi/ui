@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CopyButton } from "@heyramzi/ui/components/copy";
-	import { ArrowRight, ArrowUpRight } from "phosphor-svelte";
+	import { ArrowRight } from "phosphor-svelte";
 	import HeroScreen from "#lib/home/HeroScreen.svelte";
 	import LazyDemo from "#lib/home/LazyDemo.svelte";
 	import { picks, sectionIndex } from "#lib/home/picks.js";
@@ -72,7 +72,7 @@
 					class="group absolute left-4 top-3.5 z-10 inline-flex min-h-8 items-center gap-1 text-sm font-medium text-muted-foreground transition-colors duration-(--duration-quick) hover:text-foreground"
 				>
 					{pick.title}
-					<ArrowUpRight
+					<ArrowRight
 						class="size-3.5 opacity-0 transition-opacity duration-(--duration-quick) group-hover:opacity-100 group-focus-visible:opacity-100"
 						aria-hidden="true"
 					/>

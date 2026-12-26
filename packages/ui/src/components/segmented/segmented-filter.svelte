@@ -139,7 +139,7 @@
 			<Segment label={current.label} count={current.count} icon={current.icon} active />
 			<CaretDown
 				aria-hidden="true"
-				class="size-3 shrink-0 opacity-60 transition-transform duration-quick ease-smooth-out group-data-[state=open]/segment:rotate-180"
+				class="size-3.5 shrink-0 opacity-60 transition-transform duration-quick ease-smooth-out group-data-[state=open]/segment:rotate-180"
 			/>
 		{/snippet}
 	</Picker>

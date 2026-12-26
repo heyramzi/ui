@@ -289,7 +289,7 @@
 										class={["tl-chevron size-3.5 [&>svg]:size-full", { "tl-chevron-open": open }]}
 										aria-hidden="true"
 									>
-										<CaretRight aria-hidden="true" weight="bold" />
+										<CaretRight aria-hidden="true" />
 									</span>
 								</Button>
 							{/snippet}

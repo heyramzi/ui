@@ -153,7 +153,7 @@
 					class={cn("-mx-1 mb-2 self-start px-1 text-muted-foreground", stackedOnly)}
 					onclick={back}
 				>
-					<CaretLeft aria-hidden="true" size={16} weight="bold" />
+					<CaretLeft aria-hidden="true" class="size-4" />
 					{backLabel}
 				</Button>
 			{/if}

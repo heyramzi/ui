@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Archive, ArrowLeft, CalendarPlus, Clock, DotsThree, EnvelopeSimpleOpen, FunnelSimple, Tag, Trash } from "phosphor-svelte";
+	import { Archive, ArrowLeft, CalendarPlus, Clock, DotsThree, EnvelopeSimpleOpen, ListPlus, Tag, Trash } from "phosphor-svelte";
 	import * as ButtonGroup from "@heyramzi/ui/shadcn/button-group";
 	import * as DropdownMenu from "@heyramzi/ui/shadcn/dropdown-menu";
 	import { Button } from "@heyramzi/ui/shadcn/button";
@@ -49,7 +49,7 @@
 						Add to calendar
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
-						<FunnelSimple aria-hidden="true" />
+						<ListPlus aria-hidden="true" />
 						Add to list
 					</DropdownMenu.Item>
 					<DropdownMenu.Sub>

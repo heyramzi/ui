@@ -4,7 +4,7 @@
 	// =========================
 	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
 	import { HoldToConfirm } from "#src/components/hold-to-confirm/index.js";
-	import { ArrowUpRight, Copy, LinkSimple, Trash } from "phosphor-svelte";
+	import { ArrowRight, Copy, LinkSimple, Trash } from "phosphor-svelte";
 	import { copyText } from "#src/components/copy/clipboard.js";
 	import { safeHref } from "#src/lib/safe-href.js";
 	import type { Snippet } from "svelte";
@@ -72,7 +72,7 @@
 	<ContextMenu.Content class="w-48">
 		{#if safeHref(href)}
 			<ContextMenu.Item onclick={handleOpen}>
-				<ArrowUpRight aria-hidden="true" size={14} />
+				<ArrowRight aria-hidden="true" size={14} />
 				Open
 			</ContextMenu.Item>
 		{/if}

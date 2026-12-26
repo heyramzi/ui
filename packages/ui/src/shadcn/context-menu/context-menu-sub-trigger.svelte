@@ -23,5 +23,5 @@
 	{...restProps}
 >
 	{@render children?.()}
-	<CaretRightIcon aria-hidden="true" class="ml-auto" />
+	<CaretRightIcon aria-hidden="true" class="ml-auto size-3.5" />
 </ContextMenuPrimitive.SubTrigger>

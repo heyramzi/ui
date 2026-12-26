@@ -3,7 +3,7 @@
 	import { Button } from "#src/shadcn/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
-	import { CaretRight, FlagPennant } from "phosphor-svelte";
+	import { CaretRight, Flag } from "phosphor-svelte";
 	import type { GanttChange, GanttLabelContext } from "#src/work/task-types.js";
 	import GanttBar from "#src/work/gantt/gantt-bar.svelte";
 	import {
@@ -96,7 +96,7 @@
 						class={["g-chevron size-3.5 [&>svg]:size-full", { "g-chevron-open": row.open }]}
 						aria-hidden="true"
 					>
-						<CaretRight aria-hidden="true" weight="bold" />
+						<CaretRight aria-hidden="true" />
 					</span>
 				</Button>
 			{:else}
@@ -133,7 +133,7 @@
 				onpointerleave={() => onHover(row.id, false)}
 			>
 				<span class="size-5 [&>svg]:size-full" aria-hidden="true">
-					<FlagPennant aria-hidden="true" weight="fill" />
+					<Flag aria-hidden="true" weight="fill" />
 				</span>
 			</button>
 		{:else if !row.own}

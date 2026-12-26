@@ -1,11 +1,11 @@
 <script lang="ts">
 	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
-	import { ChartBar, Gear, House, Tray, Users } from "phosphor-svelte";
+	import { ChartBar, GearSix, House, Tray, UsersThree } from "phosphor-svelte";
 
 	const rows = [
 		{ title: "Home", icon: House },
 		{ title: "Inbox", icon: Tray, badge: "4" },
-		{ title: "Clients", icon: Users },
+		{ title: "Clients", icon: UsersThree },
 		{ title: "Reports", icon: ChartBar },
 	];
 	let active = $state("Home");
@@ -48,7 +48,7 @@
 						isActive={active === "Settings"}
 						onclick={() => (active = "Settings")}
 					>
-						<Gear aria-hidden="true" />
+						<GearSix aria-hidden="true" />
 						<span>Settings</span>
 					</Sidebar.MenuButton>
 				</Sidebar.MenuItem>

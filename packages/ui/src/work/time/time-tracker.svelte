@@ -278,7 +278,7 @@
 				{:else}
 					<span class="text-muted-foreground">{labels.timer}</span>
 				{/if}
-				<CaretDown class="size-3 text-muted-foreground" aria-hidden="true" />
+				<CaretDown class="size-3.5 text-muted-foreground" aria-hidden="true" />
 			</Popover.Trigger>
 		</div>
 

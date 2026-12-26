@@ -33,12 +33,12 @@
 			>
 				<span
 					class={cn(
-						"size-2.5 transition-transform duration-fast ease-smooth-out motion-reduce:transition-none [&>svg]:size-full",
+						"size-3.5 transition-transform duration-fast ease-smooth-out motion-reduce:transition-none [&>svg]:size-full",
 						!rail.railOpen && "-rotate-90",
 					)}
 					aria-hidden="true"
 				>
-					<CaretDown aria-hidden="true" weight="bold" />
+					<CaretDown aria-hidden="true" />
 				</span>
 				{hiddenLabel}
 			</Button>

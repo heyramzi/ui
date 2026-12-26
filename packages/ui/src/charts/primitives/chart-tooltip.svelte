@@ -107,7 +107,7 @@
 				{const indicatorColor = $derived(color || item.color)}
 				<div
 					class={cn(
-						"[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-2.5",
+						"[&>svg]:text-muted-foreground flex w-full flex-wrap items-stretch gap-2 [&>svg]:size-3",
 						indicator === "dot" && "items-center",
 					)}
 				>
@@ -121,7 +121,7 @@
 						})}
 					{:else}
 						{#if itemConfig?.icon}
-							<itemConfig.icon aria-hidden="true" />
+							<itemConfig.icon aria-hidden="true" weight="bold" />
 						{:else if !hideIndicator}
 							<div
 								style="--color-bg: {indicatorColor}; --color-border: {indicatorColor};"

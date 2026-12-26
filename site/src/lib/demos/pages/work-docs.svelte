@@ -179,7 +179,7 @@
 						>
 							<Star
 								aria-hidden="true"
-								size={15}
+								size={16}
 								weight={favorited ? "fill" : "regular"}
 								class={favorited ? "text-brand" : ""}
 							/>
@@ -224,7 +224,7 @@
 					class="{button} @max-xl/doc:hidden"
 					onclick={() => said("Copied URL")}
 				>
-					<LinkSimple aria-hidden="true" size={15} />
+					<LinkSimple aria-hidden="true" size={16} />
 				</button>
 				<button
 					type="button"
@@ -232,7 +232,7 @@
 					class={button}
 					onclick={() => said("Subscribed")}
 				>
-					<Bell aria-hidden="true" size={15} />
+					<Bell aria-hidden="true" size={16} />
 				</button>
 			{/snippet}
 		</DocEditorPage>

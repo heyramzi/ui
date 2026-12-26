@@ -29,7 +29,7 @@
 	import { TagChip } from "#src/components/chip/index.js";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import { measureClamp } from "#src/record/measure-clamp.js";
-	import { ArrowUpRight, FolderSimple } from "phosphor-svelte";
+	import { ArrowSquareOut, FolderSimple } from "phosphor-svelte";
 	import { Copied } from "#src/components/copy/copied.svelte.js";
 	import type { InboxDraftEdits, InboxItem, InboxVerdict } from "#src/work/inbox/inbox-types.js";
 	import { safeHref } from "#src/lib/safe-href.js";
@@ -234,7 +234,7 @@
 									class="hover:text-foreground ms-auto inline-flex items-center gap-0.5 rounded-sm underline-offset-2 outline-none hover:underline focus-visible:shadow-(--ring-focus)"
 								>
 									{replyingTo.hrefLabel ?? "Open"}
-									<ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+									<ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
 								</a>
 							{/if}
 						</p>
@@ -358,13 +358,13 @@
 									aria-label="Project: {projectName}"
 								>
 									<TagChip class="hover:bg-muted">
-										{#snippet icon()}<FolderSimple aria-hidden="true" />{/snippet}
+										{#snippet icon()}<FolderSimple aria-hidden="true" weight="bold" />{/snippet}
 										{projectName}
 									</TagChip>
 								</a>
 							{:else}
 								<TagChip>
-									{#snippet icon()}<FolderSimple aria-hidden="true" />{/snippet}
+									{#snippet icon()}<FolderSimple aria-hidden="true" weight="bold" />{/snippet}
 									{projectName}
 								</TagChip>
 							{/if}

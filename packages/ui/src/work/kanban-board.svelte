@@ -313,7 +313,7 @@
 								size="sm"
 								class="shrink-0 justify-start gap-1.5 px-2 text-xs font-normal text-muted-foreground"
 							>
-								<KanbanFoldChevron {open} class="size-2.5" />
+								<KanbanFoldChevron {open} class="size-3.5" />
 								<span class="tabular-nums">{open ? lessLabel : moreLabel(tail.length)}</span>
 							</Button>
 						{/snippet}

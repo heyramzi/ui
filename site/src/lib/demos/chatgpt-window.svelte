@@ -14,7 +14,7 @@
 
 {#snippet tally()}
 	<span class="grid size-5 place-items-center rounded-md bg-teal-700 text-white">
-		<Timer size={13} weight="bold" aria-hidden="true" />
+		<Timer size={14} weight="bold" aria-hidden="true" />
 	</span>
 {/snippet}
 

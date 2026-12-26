@@ -4,10 +4,9 @@
 		CircleDashed,
 		CircleHalf,
 		Flag,
-		Folder,
+		FolderSimple,
 		Timer,
 		User,
-		UserCircle,
 	} from "phosphor-svelte";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { Card } from "@heyramzi/ui/shadcn/card";
@@ -235,11 +234,13 @@
 						<Flag weight="fill" class="text-destructive" aria-hidden="true" />High
 					</TaskChip>
 				</PropertyRow>
-				<PropertyRow label="Assignee" icon={UserCircle} layout="responsive">
+				<PropertyRow label="Assignee" icon={User} layout="responsive">
 					{#if assignee}
 						<TaskChip>
 							<Avatar.Root class="size-4" aria-hidden="true">
-								<Avatar.Fallback><User aria-hidden="true" class="size-3" /></Avatar.Fallback>
+								<Avatar.Fallback>
+									<User aria-hidden="true" class="size-3" weight="bold" />
+								</Avatar.Fallback>
 							</Avatar.Root>
 							{assignee}
 						</TaskChip>
@@ -250,8 +251,8 @@
 				<PropertyRow label="Due date" icon={CalendarBlank} layout="responsive">
 					<TaskChip><CalendarBlank aria-hidden="true" />Oct 9, 2026</TaskChip>
 				</PropertyRow>
-				<PropertyRow label="Project" icon={Folder} layout="responsive">
-					<TaskChip><Folder aria-hidden="true" />Agency OS</TaskChip>
+				<PropertyRow label="Project" icon={FolderSimple} layout="responsive">
+					<TaskChip><FolderSimple aria-hidden="true" />Agency OS</TaskChip>
 				</PropertyRow>
 				<PropertyRow label="Time" icon={Timer} layout="responsive">
 					<TimeTracker

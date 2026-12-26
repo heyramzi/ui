@@ -32,7 +32,7 @@
 		wrapperClass,
 	)}
 >
-	<MagnifyingGlass aria-hidden="true" size={size === "lg" ? 18 : 16} class="text-muted-foreground shrink-0" />
+	<MagnifyingGlass aria-hidden="true" size={16} class="text-muted-foreground shrink-0" />
 	<CommandPrimitive.Input
 		data-slot="command-input"
 		class={cn(

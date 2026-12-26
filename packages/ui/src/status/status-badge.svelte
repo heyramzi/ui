@@ -56,7 +56,7 @@
      so the state reads without its colour. -->
 {#snippet lead()}
 	{#if busy}
-		<Spinner class="size-3" aria-hidden="true" />
+		<Spinner class="size-3" weight="bold" aria-hidden="true" />
 	{:else if hasIcon && statuses && status}
 		<StatusIcon {statuses} {status} size={12} animate={false} />
 	{:else if dot}

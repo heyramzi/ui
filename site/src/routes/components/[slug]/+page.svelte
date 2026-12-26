@@ -13,7 +13,7 @@
 	import Viewer from "#lib/Viewer.svelte";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import * as Table from "@heyramzi/ui/shadcn/table";
-	import { ArrowLeft, ArrowRight, ArrowUpRight, GithubLogo, MarkdownLogo } from "phosphor-svelte";
+	import { ArrowLeft, ArrowRight, ArrowSquareOut, GithubLogo, MarkdownLogo } from "phosphor-svelte";
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
@@ -48,7 +48,7 @@
 			bits && {
 				href: `https://bits-ui.com/docs/components/${bits}`,
 				label: "Bits UI",
-				icon: ArrowUpRight,
+				icon: ArrowSquareOut,
 			},
 			{ href: `/components/${entry.slug}.md`, label: "Markdown", icon: MarkdownLogo },
 		].filter((link) => !!link),

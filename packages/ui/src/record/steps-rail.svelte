@@ -7,7 +7,7 @@
 		ArrowDown,
 		ArrowUp,
 		Check,
-		DotsThreeVertical,
+		DotsThree,
 		Eye,
 		EyeSlash,
 		PencilSimple,
@@ -244,7 +244,7 @@
 {#snippet marker(kind: StepMarker)}
 	{#if kind === "complete"}
 		<span class="flex size-4 items-center justify-center rounded-full bg-success text-white">
-			<Check aria-hidden="true" class="size-2.5" weight="bold" />
+			<Check aria-hidden="true" class="size-3" weight="bold" />
 		</span>
 	{:else if kind === "current"}
 		<span class="rounded-full bg-card p-0.75">
@@ -279,13 +279,13 @@
 							class="relative ml-auto text-muted-foreground"
 							aria-label={hiddenCount > 0 ? `${t.editSteps}: ${hiddenCount}` : t.editSteps}
 						>
-							<DotsThreeVertical aria-hidden="true" class="size-4" weight="bold" />
+							<DotsThree aria-hidden="true" class="size-4" weight="bold" />
 							{#if hiddenCount > 0}
-								<!-- Opaque, since it sits over the icon's corner. -->
+								<!-- High enough to clear the dots, and opaque over the button's hover fill. -->
 								<CountChip
 									count={hiddenCount}
 									size="sm"
-									class="absolute -top-0.5 -right-0.5 bg-muted"
+									class="absolute -top-1.5 -right-1.5 bg-muted"
 								/>
 							{/if}
 						</Button>

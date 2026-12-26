@@ -19,8 +19,8 @@ export const meta: Record<string, Meta> = {
   icon: {
     title: "Icon",
     icon: "sparkles",
-    description: "A Phosphor icon is its own component. A raw SVG file draws inline.",
-    height: 260,
+    description: "Five sizes, three weights and one glyph for each meaning.",
+    height: 900,
   },
   "sf-symbols": {
     title: "SF Symbols",

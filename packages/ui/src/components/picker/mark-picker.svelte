@@ -74,7 +74,7 @@
 			<Icon aria-hidden="true" class="text-muted-foreground size-4" />
 		{/if}
 		<span class="truncate">{selected?.label ?? placeholder}</span>
-		<CaretDown aria-hidden="true" class="text-muted-foreground size-3" />
+		<CaretDown aria-hidden="true" class="text-muted-foreground size-3.5" />
 	{/snippet}
 	<!-- A row with an icon of its own is drawn by `Picker`; this is every other
 	     row, the ones that carry a mark. -->

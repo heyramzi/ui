@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import * as Accordion from "@heyramzi/ui/shadcn/accordion";
-	import { ArrowUpRight } from "phosphor-svelte";
+	import { ArrowSquareOut } from "phosphor-svelte";
 	import { Badge, type BadgeVariant } from "@heyramzi/ui/shadcn/badge";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
@@ -108,7 +108,7 @@
 						rel="noreferrer"
 					>
 						shadcn-svelte docs
-						<ArrowUpRight aria-hidden="true" />
+						<ArrowSquareOut aria-hidden="true" />
 					</Button>
 				{/if}
 			{/snippet}

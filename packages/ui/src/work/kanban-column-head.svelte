@@ -60,6 +60,6 @@
 		onclick={onToggle}
 		class="-me-1 ms-auto size-6 shrink-0 text-muted-foreground/60 opacity-0 transition-opacity duration-(--duration-quick) hover:text-foreground focus-visible:opacity-100 [.kanban-column:hover_&]:opacity-100 [@media(hover:none)]:opacity-100"
 	>
-		<KanbanFoldChevron open={columnOpen} class="size-3" />
+		<KanbanFoldChevron open={columnOpen} class="size-3.5" />
 	</Button>
 {/if}

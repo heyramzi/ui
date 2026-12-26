@@ -60,6 +60,7 @@
 					<ArrowRight
 						aria-hidden="true"
 						size={12}
+						weight="bold"
 						class="shrink-0 transition-transform duration-[var(--duration-quick)] ease-out group-hover:translate-x-0.5"
 					/>
 				</a>

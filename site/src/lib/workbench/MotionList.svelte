@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { WarningCircle } from "phosphor-svelte";
+	import { Warning } from "phosphor-svelte";
 	import EasingCurve from "#lib/components/icons/EasingCurve.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
 
@@ -47,7 +47,7 @@
 				</div>
 				{#each motion.issues as issue (issue)}
 					<p class="mt-0.5 flex gap-1 text-warning-800 dark:text-warning-400">
-						<WarningCircle aria-hidden="true" class="mt-0.5 size-3 shrink-0" weight="bold" />
+						<Warning aria-hidden="true" class="mt-0.5 size-3 shrink-0" weight="bold" />
 						{issue}
 					</p>
 				{/each}
