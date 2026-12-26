@@ -46,7 +46,7 @@ describe("a wrapper", () => {
     ];
     for (const look of looks) {
       expect(look).toContain("focus-visible:shadow-(--ring-focus)");
-      expect(look).not.toMatch(/(?<!\S)(?:transition-all|(?:dark:)?focus-visible:ring-\S+)/);
+      expect(look).not.toMatch(/(?<!\S)(?:transition-\ball|(?:dark:)?focus-visible:ring-\S+)/);
       expect(look).not.toContain("drop:");
     }
   });
