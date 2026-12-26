@@ -225,6 +225,24 @@ export const meta: Record<string, Meta> = {
     description: "A key cap for a shortcut, in 2 sizes, alone or as a group of keys.",
     height: 1200,
   },
+  "scroll-area": {
+    title: "Scroll area",
+    icon: "square",
+    description: "A box that scrolls with our own thin bar, down, across or both ways.",
+    height: 1600,
+  },
+  label: {
+    title: "Label",
+    icon: "form",
+    description: "The name of a field or a switch. Click it and the control takes the focus.",
+    height: 1300,
+  },
+  input: {
+    title: "Input",
+    icon: "form",
+    description: "A one-line field for text, numbers, a search, a password or a file.",
+    height: 2000,
+  },
   sidebar: {
     title: "Sidebar",
     icon: "sidepanel",
@@ -319,8 +337,20 @@ export const meta: Record<string, Meta> = {
   accordion: {
     title: "Accordion",
     icon: "accordion",
-    description: "Stacked sections that open one at a time.",
-    height: 320,
+    description: "A list of questions or settings that open in place, one at a time or several.",
+    height: 1500,
+  },
+  collapsible: {
+    title: "Collapsible",
+    icon: "accordion",
+    description: "One part of a page that hides until you ask for it.",
+    height: 1300,
+  },
+  separator: {
+    title: "Separator",
+    icon: "square",
+    description: "A thin line between two things, across or upright.",
+    height: 1100,
   },
   avatar: {
     title: "Avatar",
