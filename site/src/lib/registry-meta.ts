@@ -207,6 +207,12 @@ export const meta: Record<string, Meta> = {
     description: "A turning ring for a short wait, at the 5 icon sizes.",
     height: 1200,
   },
+  sonner: {
+    title: "Sonner",
+    icon: "square",
+    description: "A toast that says what a click just did, in 6 types.",
+    height: 1500,
+  },
   skeleton: {
     title: "Skeleton",
     icon: "square",
@@ -216,8 +222,8 @@ export const meta: Record<string, Meta> = {
   kbd: {
     title: "Kbd",
     icon: "type",
-    description: "A key cap for a shortcut, alone or as a group of keys.",
-    height: 200,
+    description: "A key cap for a shortcut, in 2 sizes, alone or as a group of keys.",
+    height: 1200,
   },
   sidebar: {
     title: "Sidebar",
@@ -319,8 +325,8 @@ export const meta: Record<string, Meta> = {
   avatar: {
     title: "Avatar",
     icon: "avataricon",
-    description: "Initials that stand in for photos.",
-    height: 200,
+    description: "A person's photo or initials, at 4 sizes, alone or in a group.",
+    height: 1200,
   },
   marquee: {
     title: "Marquee",

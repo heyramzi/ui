@@ -1617,8 +1617,10 @@
       "props": [
         {
           "name": "size",
-          "type": "\"default\" | \"sm\" | \"lg\"",
-          "default": "\"default\""
+          "type": "AvatarSize",
+          "values": ["\"xs\"", "\"sm\"", "\"default\"", "\"lg\""],
+          "default": "\"default\"",
+          "description": "`xs` is 20px, `sm` 24px, `default` 32px, `lg` 40px. A `size-*` class sets any other size, and the initials follow it."
         },
         {
           "name": "ref",
@@ -1692,33 +1694,6 @@
       ]
     },
     {
-      "name": "Avatar.Badge",
-      "file": "packages/ui/src/shadcn/avatar/avatar-badge.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Avatar.Group",
       "file": "packages/ui/src/shadcn/avatar/avatar-group.svelte",
       "props": [
@@ -1768,6 +1743,33 @@
         {
           "kind": "package",
           "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Avatar.Badge",
+      "file": "packages/ui/src/shadcn/avatar/avatar-badge.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLSpanElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLSpanElement>",
           "from": "svelte/elements"
         }
       ]
@@ -9158,6 +9160,13 @@
       "file": "packages/ui/src/shadcn/kbd/kbd.svelte",
       "props": [
         {
+          "name": "size",
+          "type": "KbdSize",
+          "values": ["\"default\"", "\"sm\""],
+          "default": "\"default\"",
+          "description": "`sm` is 16px, for a button, a dense row or small text; `default` is 20px."
+        },
+        {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
@@ -14422,7 +14431,12 @@
     {
       "name": "Toaster",
       "file": "packages/ui/src/shadcn/sonner/sonner.svelte",
-      "props": [],
+      "props": [
+        {
+          "name": "style",
+          "type": "string"
+        }
+      ],
       "bases": [
         {
           "kind": "package",
