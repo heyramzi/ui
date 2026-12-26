@@ -1,12 +1,10 @@
-import Root, { type KbdSize } from "#src/shadcn/kbd/kbd.svelte";
-import Group from "#src/shadcn/kbd/kbd-group.svelte";
-
-export type { KbdSize };
+import Group from "./kbd-group.svelte";
+import Root from "./kbd.svelte";
 
 export {
-  Root,
-  Group,
-  //
-  Root as Kbd,
-  Group as KbdGroup,
+	Root,
+	Group,
+	//
+	Root as Kbd,
+	Group as KbdGroup,
 };

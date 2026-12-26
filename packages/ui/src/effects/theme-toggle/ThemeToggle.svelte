@@ -6,7 +6,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Switch } from "bits-ui";
 	import { Monitor, Moon, Sun } from "phosphor-svelte";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 	import { revealTheme } from "#src/lib/theme-transition.js";
 
 	// =========================

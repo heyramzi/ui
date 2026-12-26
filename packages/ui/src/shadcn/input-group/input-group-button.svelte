@@ -20,7 +20,7 @@
 </script>
 
 <script lang="ts">
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

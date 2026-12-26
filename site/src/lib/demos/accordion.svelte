@@ -125,8 +125,9 @@
      the icon the caret's size, colour and place. -->
 {#snippet plusIcon()}
 	<span data-slot="accordion-trigger-icon" class="grid shrink-0" aria-hidden="true">
-		<Minus class="col-start-1 row-start-1 size-full" />
+		<Minus aria-hidden="true" class="col-start-1 row-start-1 size-full" />
 		<Minus
+			aria-hidden="true"
 			class="col-start-1 row-start-1 size-full rotate-90 transition-transform duration-(--duration-fast) ease-(--ease-smooth-out) group-aria-expanded/accordion-trigger:rotate-0 motion-reduce:transition-none"
 		/>
 	</span>

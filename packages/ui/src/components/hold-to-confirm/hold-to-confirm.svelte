@@ -2,7 +2,7 @@
 	// ========================= IMPORTS
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
-	import { buttonVariants, type ButtonSize, type ButtonVariant } from "#src/shadcn/button/index.js";
+	import { buttonVariants, type ButtonSize, type ButtonVariant } from "#src/ui/button/index.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 

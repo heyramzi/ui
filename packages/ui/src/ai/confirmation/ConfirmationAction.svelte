@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ButtonProps } from "#src/shadcn/button/index.js";
+	import type { ButtonProps } from "#src/ui/button/index.js";
 
 	export interface ConfirmationActionProps extends ButtonProps {
 		busyLabel?: string;
@@ -9,7 +9,7 @@
 
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { getConfirmationContext } from "#src/ai/confirmation/confirmation-context.svelte.js";
 
 	let {

@@ -2,7 +2,7 @@
 	"source": "https://github.com/Jakubantalik/transitions.dev",
 	"data": "https://raw.githubusercontent.com/Jakubantalik/transitions.dev/main/scripts/transitions-data.json",
 	"ref": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
-	"fetchedAt": "2026-12-25",
+	"fetchedAt": "2026-12-26",
 	"free": 51,
 	"skippedPro": 15,
 	"entries": {
@@ -19,7 +19,7 @@
 		"notification-badge": {
 			"name": "Notification badge",
 			"sha256": "89a20d17b1bf2037",
-			"local": "shadcn/badge/badge.svelte"
+			"local": "ui/badge/badge.svelte"
 		},
 		"text-states-swap": {
 			"name": "Text states swap",
@@ -189,7 +189,7 @@
 		"button-loading": {
 			"name": "Button loading",
 			"sha256": "7daffc9ad860f586",
-			"local": "shadcn/button/button.svelte"
+			"local": "ui/button/button.svelte"
 		},
 		"focus-ring": {
 			"name": "Focus ring",

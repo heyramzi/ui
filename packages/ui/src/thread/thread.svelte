@@ -10,7 +10,7 @@
 	import RichRenderer from "#src/editor/renderer.svelte";
 	import * as Avatar from "#src/shadcn/avatar/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { Textarea } from "#src/shadcn/textarea/index.js";
 	import { TagChip } from "#src/components/chip/index.js";
 	import ThreadBody from "#src/thread/thread-body.svelte";

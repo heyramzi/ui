@@ -6,6 +6,8 @@ export type ShadcnPart = {
   files: number;
   /** How many of those we changed or dropped. */
   changed: number;
+  /** We wrap it in `src/ui`, so `src/shadcn` holds the untouched original. */
+  wrapped?: boolean;
   /** Components in the folder that upstream doesn't have, relative to `src/shadcn`. */
   added?: string[];
 };
@@ -28,12 +30,15 @@ export type OriginInfo = {
   docs?: string;
   /** Its untouched original, which the repo keeps beside our version. */
   original?: string;
+  /** Ours wraps the original and never edits it. */
+  wrapped?: boolean;
   /** The shadcn parts it imports, by slug. */
   builtOn: string[];
 };
 
 const parts = json as Record<string, ShadcnPart | undefined>;
-const FOLDER = "packages/ui/src/shadcn/";
+/** A shadcn part, or our wrapper of one. */
+const FOLDER = /^packages\/ui\/src\/(?:shadcn|ui)\//;
 
 /** Where a component comes from, read off its source files (repo-relative, the main one first)
  * and the components it imports. */
@@ -44,8 +49,8 @@ export function originOf(component: {
 }): OriginInfo {
   const { slug, files, uses } = component;
   const builtOn = uses.filter((name) => parts[name]);
-  const own = files.filter((file) => file.startsWith(FOLDER)).map((f) => f.slice(FOLDER.length));
-  const main = files[0]?.startsWith(FOLDER) ? own[0] : undefined;
+  const own = files.filter((file) => FOLDER.test(file)).map((f) => f.replace(FOLDER, ""));
+  const main = FOLDER.test(files[0] ?? "") ? own[0] : undefined;
   const folder = main?.split("/")[0];
   if (!main || !folder || parts[folder]?.added?.includes(main))
     return { origin: "ours", files: 0, changed: 0, builtOn };
@@ -57,12 +62,15 @@ export function originOf(component: {
     total += parts[name]?.files ?? 0;
     changed += parts[name]?.changed ?? 0;
   }
+  const wrapped = parts[folder]?.wrapped;
+  const home = wrapped ? "src/shadcn" : ".upstream/shadcn";
   return {
     origin: changed ? "edited" : "shadcn",
     files: total,
     changed,
     docs: `https://shadcn-svelte.com/docs/components/${slug}`,
-    original: `https://github.com/heyramzi/ui/tree/main/packages/ui/.upstream/shadcn/${folder}`,
+    original: `https://github.com/heyramzi/ui/tree/main/packages/ui/${home}/${folder}`,
+    wrapped,
     builtOn,
   };
 }

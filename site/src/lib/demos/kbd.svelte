@@ -84,7 +84,7 @@
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
 				<Button {...props} variant="outline" icon aria-label="Search">
-					<MagnifyingGlass />
+					<MagnifyingGlass aria-hidden="true" />
 				</Button>
 			{/snippet}
 		</Tooltip.Trigger>

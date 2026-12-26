@@ -1,6 +1,6 @@
 <script lang="ts" generics="T">
 	import { ganttLooks } from "#src/components/work-parts/looks.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
 	import { CaretRight, Flag } from "phosphor-svelte";

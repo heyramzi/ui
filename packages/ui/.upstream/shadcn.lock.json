@@ -1,7 +1,7 @@
 {
 	"source": "https://github.com/huntabyte/shadcn-svelte",
 	"registry": "https://shadcn-svelte.com/registry/styles/vega/index.json",
-	"fetchedAt": "2026-12-24",
+	"fetchedAt": "2026-12-26",
 	"components": 57,
 	"localOnly": [
 		"hooks"
@@ -70,6 +70,7 @@
 			"sha256": "62ba9c2d81d6a0a0",
 			"adapted": [
 				"avatar/avatar-badge.svelte",
+				"avatar/avatar-fallback.svelte",
 				"avatar/avatar-group-count.svelte",
 				"avatar/avatar-group.svelte",
 				"avatar/avatar.svelte",
@@ -80,10 +81,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "5f4d306cd4aad100",
-			"adapted": [
-				"badge/badge.svelte",
-				"badge/index.ts"
-			]
+			"raw": {
+				"badge/badge.svelte": "135216557dd83297",
+				"badge/index.ts": "66a0e1579b898839"
+			}
 		},
 		"breadcrumb": {
 			"type": "registry:ui",
@@ -116,17 +117,19 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "b66ae9f1b449cad9",
-			"adapted": [
-				"button/button.svelte",
-				"button/index.ts"
-			]
+			"raw": {
+				"button/button.svelte": "c7817d78eeaf6f5c",
+				"button/index.ts": "48fdf0d234424432"
+			}
 		},
 		"button-group": {
 			"type": "registry:ui",
 			"files": 4,
 			"sha256": "f48c94b5abf10866",
 			"adapted": [
-				"button-group/button-group-separator.svelte"
+				"button-group/button-group-separator.svelte",
+				"button-group/button-group-text.svelte",
+				"button-group/button-group.svelte"
 			]
 		},
 		"calendar": {
@@ -342,17 +345,20 @@
 		"item": {
 			"type": "registry:ui",
 			"files": 11,
-			"sha256": "74074bb57a3156e3"
+			"sha256": "74074bb57a3156e3",
+			"adapted": [
+				"item/item.svelte"
+			]
 		},
 		"kbd": {
 			"type": "registry:ui",
 			"files": 3,
 			"sha256": "f099fa051c4e2756",
-			"adapted": [
-				"kbd/index.ts",
-				"kbd/kbd-group.svelte",
-				"kbd/kbd.svelte"
-			]
+			"raw": {
+				"kbd/index.ts": "52d265b154fb1e66",
+				"kbd/kbd-group.svelte": "f24be6f4db3cfc3a",
+				"kbd/kbd.svelte": "e68be353a6bc2756"
+			}
 		},
 		"label": {
 			"type": "registry:ui",
@@ -409,6 +415,7 @@
 			"files": 10,
 			"sha256": "004d3f3083594150",
 			"adapted": [
+				"pagination/pagination-content.svelte",
 				"pagination/pagination-ellipsis.svelte",
 				"pagination/pagination-link.svelte",
 				"pagination/pagination-next-button.svelte",
@@ -639,6 +646,7 @@
 			"files": 9,
 			"sha256": "02b08bd48b6dd88e",
 			"adapted": [
+				"trace/trace-collapsible-content.svelte",
 				"trace/trace-collapsible-trigger.svelte",
 				"trace/trace-description.svelte",
 				"trace/trace-line.svelte",

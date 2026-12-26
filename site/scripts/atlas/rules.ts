@@ -129,7 +129,9 @@ function linesOf(file: string): Line[] {
   const source = readFileSync(file, "utf8")
     .replace(/<!--[\s\S]*?-->/g, blank)
     .replace(/\/\*[\s\S]*?\*\//g, blank)
-    .replace(/(^|\s)\/\/.*$/gm, blank);
+    .replace(/(^|\s)\/\/.*$/gm, blank)
+    // `drop:x` takes shadcn's `x` out, so the part doesn't draw it.
+    .replace(/\bdrop:[^\s"'`]+/g, blank);
   let css = file.endsWith(".css");
   const lines: Line[] = [];
   let open: Line | null = null;

@@ -1,3 +1,4 @@
+import { basename, dirname, join } from "node:path";
 import { literalValues, propOf, variantConfig, variantValues } from "./literals.ts";
 import {
   entityName,
@@ -9,6 +10,7 @@ import {
   text,
   typeArgs,
   typeDecl,
+  UI_SRC,
 } from "./source.ts";
 import {
   isNode,
@@ -90,6 +92,27 @@ export const WITHOUT: Record<string, string[]> = {
   WithoutChildrenOrChild: ["children", "child"],
 };
 
+const isWrapper = (rec: Rec) => rec.file.startsWith(join(UI_SRC, "ui/"));
+
+/** The shadcn component a name in one of our `src/ui` wrappers stands for. */
+function rawPart(rec: Rec, name: string): Rec | null {
+  if (!isWrapper(rec)) return null;
+  const found = lookup(rec, name);
+  if (found?.binding.kind !== "import" || found.binding.imported !== "default") return null;
+  const file = resolveImport(found.rec.file, found.binding.source);
+  return file?.startsWith(join(UI_SRC, "shadcn/")) ? read(file) : null;
+}
+
+/** The raw component a wrapper draws, so its page lists what that one takes too. */
+function rawBehind(rec: Rec): Rec | null {
+  const part = basename(dirname(rec.file));
+  for (const name of scopeOf(rec).keys()) {
+    const raw = rawPart(rec, name);
+    if (raw && basename(dirname(raw.file)) === part) return raw;
+  }
+  return null;
+}
+
 /** Walks a props type into the members the repo declares and the bases it can't see into. */
 export function collect(
   rec: Rec,
@@ -101,7 +124,7 @@ export function collect(
   if (!node || depth > 12) return;
   const recurse = (r: Rec, n: Node | undefined, o = omit): void => collect(r, n, acc, o, depth + 1);
   const addBase = (base: Base) => {
-    const omitted = [...omit].sort();
+    const omitted = [...omit].filter((name) => !acc.retyped.has(name)).sort();
     if (!acc.bases.some((b) => b.label === base.label)) {
       acc.bases.push(omitted.length ? { ...base, omit: omitted } : base);
     }
@@ -113,7 +136,7 @@ export function collect(
   };
   /** Members only, collected apart: a union's branches, a `Partial`, a mapped alias. */
   const membersOf = (r: Rec, n: Node | undefined, bases = acc.bases) => {
-    const inner: Acc = { members: new Map(), bases };
+    const inner: Acc = { members: new Map(), bases, retyped: acc.retyped };
     collect(r, n, inner, omit, depth + 1);
     return inner.members;
   };
@@ -156,6 +179,7 @@ export function collect(
   if (WITHOUT[name]) return recurse(rec, args[0], new Set([...omit, ...WITHOUT[name]]));
   if (name === "Omit" && args[1]) {
     const keys = (literalValues(rec, args[1]) ?? []).map((v) => String(JSON.parse(v)));
+    if (isWrapper(rec)) for (const key of keys) acc.retyped.add(key);
     return recurse(rec, args[0], new Set([...omit, ...keys]));
   }
   if (name === "Partial") {
@@ -185,6 +209,8 @@ export function collect(
   }
   if (name === "ComponentProps" && args[0]?.type === "TSTypeQuery") {
     const expr = args[0].exprName;
+    const raw = rawPart(rec, entityName(expr));
+    if (raw) return recurse(raw, propsDeclarator(raw)?.id?.typeAnnotation?.typeAnnotation);
     return addBase(baseOf(rec, expr, entityName(expr), "component"));
   }
 
@@ -268,7 +294,7 @@ export function partOf(file: string): Omit<Part, "name" | "file"> {
   const decl = propsDeclarator(rec);
   if (!decl?.id) return { props: [], bases: [] };
 
-  const acc: Acc = { members: new Map(), bases: [] };
+  const acc: Acc = { members: new Map(), bases: [], retyped: new Set() };
   const annotation = decl.id.typeAnnotation?.typeAnnotation;
   if (annotation) collect(rec, annotation, acc);
 
@@ -276,8 +302,14 @@ export function partOf(file: string): Omit<Part, "name" | "file"> {
     string,
     { bindable: boolean; fallback: Node | null; default?: string }
   >();
-  if (decl.id.type === "ObjectPattern") {
-    for (const p of decl.id.properties ?? []) {
+  const raw = rawBehind(rec);
+  // The raw part's own first, so what the wrapper destructures again wins.
+  for (const [from, id] of [
+    raw && ([raw, propsDeclarator(raw)?.id] as const),
+    [rec, decl.id] as const,
+  ].filter((one) => one !== null)) {
+    if (id?.type !== "ObjectPattern") continue;
+    for (const p of id.properties ?? []) {
       if (p.type !== "Property" || !isNode(p.value)) continue;
       let fallback = p.value.type === "AssignmentPattern" ? (p.value.right ?? null) : null;
       let bindable = false;
@@ -288,7 +320,7 @@ export function partOf(file: string): Omit<Part, "name" | "file"> {
       destructured.set(keyName(p.key), {
         bindable,
         fallback,
-        default: fallback ? shorten(text(rec, fallback)) : undefined,
+        default: fallback ? shorten(text(from, fallback)) : undefined,
       });
     }
   }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 

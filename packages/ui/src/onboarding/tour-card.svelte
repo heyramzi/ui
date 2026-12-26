@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { X } from "phosphor-svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { Strings } from "#src/onboarding/types.js";

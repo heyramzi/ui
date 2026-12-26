@@ -26,7 +26,7 @@
 	import { ArrowSquareOut } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { safeHref } from "#src/lib/safe-href.js";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 
 	// =========================
 	// TYPES

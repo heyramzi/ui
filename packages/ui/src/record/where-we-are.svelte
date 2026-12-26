@@ -4,7 +4,7 @@
 	// =========================
 	import { NavigationArrow } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import StatusBadge from "#src/status/status-badge.svelte";
 	import type { Tone } from "#src/lib/tone.js";
 	import { gutterClass } from "#src/record/gutter.js";

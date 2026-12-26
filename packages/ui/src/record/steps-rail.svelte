@@ -13,7 +13,7 @@
 		PencilSimple,
 	} from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import CountChip from "#src/components/chip/count-chip.svelte";
 	import { Input } from "#src/shadcn/input/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";

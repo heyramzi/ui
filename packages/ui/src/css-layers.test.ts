@@ -72,13 +72,20 @@ function rules(node: Node): AST.CSS.Rule[] {
   );
 }
 
-/** xyflow's `@layer xyflow` can rank above every kit layer, so a canvas rule on its parts stays unlayered to keep winning. */
-function overridesXyflow(file: string, css: string, node: Node): boolean {
-  if (!file.startsWith("canvas/")) return false;
+/** Folders that restyle a library's own parts, and what every such selector names. A rule there stays
+ * unlayered to keep winning: xyflow's layer can rank above ours, and sonner's CSS has no layer. */
+const LIBRARY_PARTS: Record<string, string> = {
+  "canvas/": "svelte-flow",
+  "shadcn/sonner/": "data-sonner-toaster",
+};
+
+function overridesLibrary(file: string, css: string, node: Node): boolean {
+  const part = Object.entries(LIBRARY_PARTS).find(([folder]) => file.startsWith(folder))?.[1];
+  if (!part) return false;
   const all = rules(node);
   return (
     all.length > 0 &&
-    all.every((rule) => css.slice(rule.prelude.start, rule.prelude.end).includes("svelte-flow"))
+    all.every((rule) => css.slice(rule.prelude.start, rule.prelude.end).includes(part))
   );
 }
 
@@ -89,7 +96,7 @@ function violations(file: string, css: string): string[] {
   const line = (node: Node) => `${file}:${css.slice(0, node.start).split("\n").length}`;
 
   for (const node of nodes) {
-    if (overridesXyflow(file, css, node) || keptUnlayered(file, css, node)) continue;
+    if (overridesLibrary(file, css, node) || keptUnlayered(file, css, node)) continue;
     if (node.type === "Rule") {
       found.push(`${line(node)} rule outside a layer`);
     } else if (!TOP_LEVEL_AT_RULES.has(node.name)) {

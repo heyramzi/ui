@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { Button, type ButtonProps } from "#src/shadcn/button/index.js";
+	import { Button, type ButtonProps } from "#src/ui/button/index.js";
 
 	export interface SuggestionProps extends Omit<ButtonProps, "onclick" | "children"> {
 		suggestion: string;

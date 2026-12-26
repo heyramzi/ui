@@ -37,9 +37,9 @@ pnpm release                    # runs FULL_CHECK=1 pnpm verify and the gallery 
 
 ## Upstream copies
 
-`packages/ui/.upstream/` holds the untouched originals of shadcn-svelte (the vega style) and transitions.dev. Never edit it: only the sync writes there.
+`packages/ui/.upstream/` holds the untouched originals of shadcn-svelte (the vega style) and transitions.dev. Never edit it: only the sync writes there. A wrapped part (it has a folder in `packages/ui/src/ui/`) has no copy there: `packages/ui/src/shadcn/<part>` is the original, and `shadcn.lock.json` holds a hash of each file the sync wrote.
 
 - `pnpm sync:check` in `packages/ui` compares the originals with what upstream ships today and changes nothing. `pnpm sync` updates them.
-- A component we never edited updates by itself in the same run.
+- A component we never edited updates by itself in the same run, and so does a wrapped one. A hand edit in a wrapped part's `src/shadcn` folder fails `sync:check` as `edited`: restore the file and change the wrapper.
 - A component we edited keeps our version, and the sync lists each file upstream changed under `port`. Read `git diff packages/ui/.upstream/`, then bring the change over by hand.
-- shadcn-svelte is the source of truth (Ramzi, 26 Dec 2026). Never add a new edit in `packages/ui/src/shadcn/`. Change a token first. Otherwise wrap the raw part in `packages/ui/src/ui/<part>` and pass it classes or props. The parts edited before that date move to wrappers under TSK-5159.
+- shadcn-svelte is the source of truth (Ramzi, 26 Dec 2026). Never add a new edit in `packages/ui/src/shadcn/`. Change a token first. Otherwise wrap the raw part in `packages/ui/src/ui/<part>` and pass it classes or props, and add its `./shadcn/<part>` export. `drop:x` in a wrapper's classes takes out a class shadcn sets that nothing of ours replaces (`cn` in `packages/ui/src/lib/utils.ts`). The parts edited before that date move to wrappers under TSK-5159.

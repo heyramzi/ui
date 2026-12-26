@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 	import { CaretRight } from "phosphor-svelte";
-	import { buttonVariants, type ButtonVariant } from "#src/shadcn/button/index.js";
+	import { buttonVariants, type ButtonVariant } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	let {

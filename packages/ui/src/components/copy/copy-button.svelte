@@ -52,7 +52,7 @@
 	import { Check, Copy, Sparkle } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 	import { copyText } from "#src/components/copy/clipboard.js";
 
 	// =========================

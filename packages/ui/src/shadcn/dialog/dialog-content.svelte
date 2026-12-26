@@ -5,7 +5,7 @@
 	import type { Snippet } from "svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { X } from "phosphor-svelte";
 
 	let {

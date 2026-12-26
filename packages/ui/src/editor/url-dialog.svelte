@@ -2,7 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import * as Dialog from "#src/shadcn/dialog/index.js";
 	import { SimpleField } from "#src/shadcn/field/index.js";
 	import { Input } from "#src/shadcn/input/index.js";

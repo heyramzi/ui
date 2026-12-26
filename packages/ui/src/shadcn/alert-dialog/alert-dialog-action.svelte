@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { AlertDialog as AlertDialogPrimitive } from "bits-ui";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	let {

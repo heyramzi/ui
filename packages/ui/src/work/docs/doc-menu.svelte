@@ -28,7 +28,7 @@
 		AlertDialogHeader,
 		AlertDialogTitle,
 	} from "#src/shadcn/alert-dialog/index.js";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 	import { copyText } from "#src/components/copy/clipboard.js";
 	import {
 		Command,

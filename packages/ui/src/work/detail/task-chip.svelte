@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 	import { cn } from "#src/lib/utils.js";
-	import { buttonVariants } from "#src/shadcn/button/index.js";
+	import { buttonVariants } from "#src/ui/button/index.js";
 
 	interface Props extends Omit<HTMLButtonAttributes, "children"> {
 		/** No value yet: the label is a prompt and recedes until hovered. */

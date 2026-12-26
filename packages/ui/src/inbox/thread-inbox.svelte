@@ -26,8 +26,8 @@
 	import { filterSectionClass } from "#src/components/list-page/filter-section.js";
 	import { queueRailClass, queueRailWidth } from "#src/components/list-page/queue-rail.js";
 	import SegmentedFilter from "#src/components/segmented/segmented-filter.svelte";
-	import { Button } from "#src/shadcn/button/index.js";
-	import { Kbd, KbdGroup } from "#src/shadcn/kbd/index.js";
+	import { Button } from "#src/ui/button/index.js";
+	import { Kbd, KbdGroup } from "#src/ui/kbd/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import StatusPill from "#src/status/status-pill.svelte";
 	import {

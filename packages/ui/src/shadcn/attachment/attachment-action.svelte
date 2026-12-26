@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, type ButtonProps } from "#src/shadcn/button/index.js";
+	import { Button, type ButtonProps } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import { getAttachmentTitleId } from "#src/shadcn/attachment/context.js";
 

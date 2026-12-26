@@ -10,7 +10,8 @@ only a convenience.
 
 ## What is inside
 
-- `src/shadcn` shadcn-svelte primitives, generalized.
+- `src/shadcn` shadcn-svelte primitives.
+- `src/ui` ours, wrapped around a primitive: `@heyramzi/ui/shadcn/button` is this one, and `@heyramzi/ui/raw/button` is shadcn's own.
 - `src/components` generic pieces on the primitives: segmented control, picker, copy button, data table, list page, hold to confirm and more.
 - `src/effects` animated borders, beams, marquee, spotlight, image reveal,
   image comparison, shimmer gradients and a theme toggle.

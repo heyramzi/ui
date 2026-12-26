@@ -6,7 +6,7 @@
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import * as Collapsible from "@heyramzi/ui/shadcn/collapsible";
 	import * as Tabs from "@heyramzi/ui/shadcn/tabs";
-	import { CaretDown, CaretRight, File, Folder } from "phosphor-svelte";
+	import { CaretDown, CaretRight, File, FolderSimple } from "phosphor-svelte";
 
 	const people = ["Lena Fischer", "Tom Okafor", "Camille Morel"];
 	const morePeople = ["Priya Nair", "Jonas Berg", "Sofia Reyes", "Marc Petit"];
@@ -106,7 +106,7 @@
 
 {#snippet folder(name: string)}
 	<CaretRight aria-hidden="true" class={[turn, "group-data-[state=open]:rotate-90"]} />
-	<Folder aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" />{name}
+	<FolderSimple aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" />{name}
 {/snippet}
 
 {#snippet file(name: string)}

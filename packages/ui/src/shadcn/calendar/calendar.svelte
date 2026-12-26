@@ -15,7 +15,7 @@
 	import CalendarNextButton from "#src/shadcn/calendar/calendar-next-button.svelte";
 	import CalendarPrevButton from "#src/shadcn/calendar/calendar-prev-button.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import type { ButtonVariant } from "#src/shadcn/button/button.svelte";
+	import type { ButtonVariant } from "#src/ui/button/index.js";
 	import { isEqualMonth, type DateValue } from "@internationalized/date";
 	import type { Snippet } from "svelte";
 

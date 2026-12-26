@@ -19,9 +19,9 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/lib/panel.svelte",
     "packages/ui/src/charts/dashboard/period-filter.svelte",
   ],
-  button: ["packages/ui/src/shadcn/button/button.svelte"],
-  badge: ["packages/ui/src/shadcn/badge/badge.svelte"],
-  kbd: ["packages/ui/src/shadcn/kbd/kbd.svelte", "packages/ui/src/shadcn/kbd/kbd-group.svelte"],
+  button: ["packages/ui/src/ui/button/button.svelte"],
+  badge: ["packages/ui/src/ui/badge/badge.svelte"],
+  kbd: ["packages/ui/src/ui/kbd/kbd.svelte", "packages/ui/src/ui/kbd/kbd-group.svelte"],
   sidebar: [
     "packages/ui/src/shadcn/sidebar/sidebar-provider.svelte",
     "packages/ui/src/shadcn/sidebar/sidebar.svelte",

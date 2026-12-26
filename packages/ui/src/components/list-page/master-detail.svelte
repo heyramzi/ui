@@ -7,7 +7,7 @@
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import { CaretLeft } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import {
 		MASTER_DETAIL_PANE,
 		type MasterDetailPane,

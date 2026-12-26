@@ -29,9 +29,9 @@ import {
   readLock,
   removeDeep,
   report,
-  sha256,
   writeFileDeep,
 } from "#scripts/lib/sync-core.mjs";
+import { sha256 } from "#scripts/lib/fingerprint.mjs";
 
 const REPO = "Jakubantalik/transitions.dev";
 const DATA = `https://raw.githubusercontent.com/${REPO}/main/scripts/transitions-data.json`;
@@ -55,7 +55,7 @@ const SRC = `${PKG}/src`;
 const PORTED = {
   "card-resize": "animations/resize.css",
   "number-pop-in": "animations/digit-pop-in.css",
-  "notification-badge": "shadcn/badge/badge.svelte",
+  "notification-badge": "ui/badge/badge.svelte",
   "text-states-swap": "animations/text-swap.css",
   "menu-dropdown": "animations/dropdown.css",
   "modal-open-close": "animations/modal.css",
@@ -91,7 +91,7 @@ const PORTED = {
   "table-sort-reorder": "components/data-table/glide-rows.ts",
   "to-do-reorder": "work/task-list.svelte",
   "button-press-and-hover": "tokens/primitives.css",
-  "button-loading": "shadcn/button/button.svelte",
+  "button-loading": "ui/button/button.svelte",
   "focus-ring": "tokens/base.css",
   radio: "shadcn/radio-group/radio-group-item.svelte",
   "magnetic-slider": "shadcn/slider/slider.svelte",

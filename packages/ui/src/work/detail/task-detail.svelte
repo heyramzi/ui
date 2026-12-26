@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import { Circle, CheckCircle, PencilSimple } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { Textarea } from "#src/shadcn/textarea/index.js";
 	import Thread from "#src/thread/thread.svelte";
 	import type { ThreadComment, ThreadLabels, ThreadPost } from "#src/thread/types.js";

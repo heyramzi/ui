@@ -57,7 +57,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
 | `accordion` | `shadcn/accordion/accordion-content.svelte` with `shadcn/collapsible/fold.css` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `shadcn/skeleton/skeleton.svelte` — the pulse. |
-| `notification-badge` | `shadcn/badge/badge.svelte` — the badge. |
+| `notification-badge` | `ui/badge/badge.svelte` — the badge. |
 | `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |
 | `streaming-text` | `effects/reveal/TextEffect.svelte` — word by word with a blur. |
 | `texts-reveal` | `effects/reveal/TextEffect.svelte` — the staggered rise. |
@@ -67,7 +67,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `table-sort-reorder` | `components/data-table/glide-rows.ts`: sorted rows glide, up to 50 of them. |
 | `to-do-reorder` | `work/task-list.svelte`: dragged rows open a slot with `animate:flip`. |
 | `button-press-and-hover` | `tokens/primitives.css`: `.t-press` moves a button 1px down. |
-| `button-loading` | `shadcn/button`: the `loading` prop. |
+| `button-loading` | `ui/button`: the `loading` prop. |
 | `focus-ring` | `tokens/base.css`: `--ring-focus`, instant. |
 | `radio` | `shadcn/radio-group`: the circle fills, then the dot scales in. |
 | `magnetic-slider` | `shadcn/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |

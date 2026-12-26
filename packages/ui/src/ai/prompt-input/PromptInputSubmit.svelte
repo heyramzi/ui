@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
-	import type { ButtonProps, ButtonSize, ButtonVariant } from "#src/shadcn/button/index.js";
+	import type { ButtonProps, ButtonSize, ButtonVariant } from "#src/ui/button/index.js";
 
 	export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
 
@@ -21,7 +21,7 @@
 
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { Spinner } from "#src/shadcn/spinner/index.js";
 	import SendIcon from "phosphor-svelte/lib/PaperPlaneTilt";
 	import SquareIcon from "phosphor-svelte/lib/Square";

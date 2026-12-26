@@ -10,7 +10,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { createKanbanDnd } from "#src/work/use-kanban-dnd.svelte.js";
 	import { CaretRight } from "phosphor-svelte";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import * as Collapsible from "#src/shadcn/collapsible/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";

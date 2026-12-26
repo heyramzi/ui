@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import * as Empty from "#src/shadcn/empty/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { PhosphorIcon, IconWeight } from "#src/lib/icon-types.js";

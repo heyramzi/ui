@@ -1,6 +1,6 @@
 <script lang="ts" generics="C extends KanbanColumnDef">
 	import type { Snippet } from "svelte";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import KanbanFoldChevron from "#src/work/kanban-fold-chevron.svelte";
 	import type {

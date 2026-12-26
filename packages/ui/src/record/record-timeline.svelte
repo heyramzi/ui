@@ -6,8 +6,8 @@
 	import { Circle } from "phosphor-svelte";
 	import { SvelteSet } from "svelte/reactivity";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
-	import { Badge } from "#src/shadcn/badge/index.js";
+	import { Button } from "#src/ui/button/index.js";
+	import { Badge } from "#src/ui/badge/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
 	import { SegmentedFilter } from "#src/components/segmented/index.js";
 	import { TONE_ICON } from "#src/lib/tone.js";

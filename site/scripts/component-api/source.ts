@@ -73,6 +73,14 @@ export function scopeOf(rec: Rec): Map<string, Binding> {
         }
         continue;
       }
+      if (stmt.type === "ExportNamedDeclaration" && !stmt.declaration) {
+        // `export { Root as Kbd }`: a second name for what the file already holds.
+        for (const s of stmt.specifiers ?? []) {
+          const held = scope.get(keyName(s.local));
+          if (held && !scope.has(keyName(s.exported))) scope.set(keyName(s.exported), held);
+        }
+        continue;
+      }
       const node =
         stmt.type === "ExportNamedDeclaration" && stmt.declaration ? stmt.declaration : stmt;
       if (node.type === "TSTypeAliasDeclaration" || node.type === "TSInterfaceDeclaration") {

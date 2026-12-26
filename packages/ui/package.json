@@ -173,6 +173,30 @@
       "node": "./dist/shadcn/hooks/*.js",
       "default": "./src/shadcn/hooks/*.ts"
     },
+    "./shadcn/badge": {
+      "svelte": "./src/ui/badge/index.ts",
+      "types": "./src/ui/badge/index.ts",
+      "node": "./dist/ui/badge/index.js",
+      "default": "./src/ui/badge/index.ts"
+    },
+    "./shadcn/button": {
+      "svelte": "./src/ui/button/index.ts",
+      "types": "./src/ui/button/index.ts",
+      "node": "./dist/ui/button/index.js",
+      "default": "./src/ui/button/index.ts"
+    },
+    "./shadcn/kbd": {
+      "svelte": "./src/ui/kbd/index.ts",
+      "types": "./src/ui/kbd/index.ts",
+      "node": "./dist/ui/kbd/index.js",
+      "default": "./src/ui/kbd/index.ts"
+    },
+    "./raw/*": {
+      "svelte": "./src/shadcn/*/index.ts",
+      "types": "./src/shadcn/*/index.ts",
+      "node": "./dist/shadcn/*/index.js",
+      "default": "./src/shadcn/*/index.ts"
+    },
     "./shadcn/*": {
       "svelte": "./src/shadcn/*/index.ts",
       "types": "./src/shadcn/*/index.ts",

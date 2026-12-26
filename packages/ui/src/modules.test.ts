@@ -74,12 +74,12 @@ function exportsOf(file: string): Map<string, Origin> {
   return out;
 }
 
-/** Every public module path and its file, wildcards expanded. The `./canvas/*` deep paths stay beside the barrel in 3.0. */
+/** Every public module path and its file, wildcards expanded. `./canvas/*` and `./raw/*` are second paths on purpose. */
 function publicModules(): Map<string, string> {
   const modules = new Map<string, string>();
   for (const [key, value] of Object.entries(pkg.exports)) {
     const target = targetOf(value);
-    if (!/\.(ts|svelte)$/.test(target) || key.startsWith("./canvas/")) continue;
+    if (!/\.(ts|svelte)$/.test(target) || /^\.\/(?:canvas|raw)\//.test(key)) continue;
     if (!key.includes("*")) {
       modules.set(key, join(root, target));
       continue;
@@ -90,7 +90,10 @@ function publicModules(): Map<string, string> {
       const stem = entry.isDirectory() ? name : name.endsWith(tail) && name.slice(0, -tail.length);
       if (!stem) continue;
       const file = join(root, head + stem + tail);
-      if (existsSync(file) && !file.endsWith(".test.ts")) modules.set(key.replace("*", stem), file);
+      const path = key.replace("*", stem);
+      // An exact export beats a pattern, as it does in Node.
+      if (existsSync(file) && !file.endsWith(".test.ts") && !(path in pkg.exports))
+        modules.set(path, file);
     }
   }
   return modules;
@@ -165,5 +168,6 @@ describe("module split", () => {
     );
     expect(twice.map(([name]) => name)).toEqual(["DetailPanel"]);
     expect(publicModules().get("./lib/tone.js")).toBe(join(root, "src/lib/tone.ts"));
+    expect(publicModules().get("./shadcn/button")).toBe(join(root, "src/ui/button/index.ts"));
   });
 });

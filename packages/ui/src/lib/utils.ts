@@ -3,8 +3,22 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+const DROP = "drop:";
+
+/**
+ * Merges classes, the last one winning. `drop:x` takes out an `x` written before it, so a
+ * wrapper in `src/ui` can remove a class shadcn sets and nothing of ours replaces.
+ */
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+  const classes = clsx(inputs);
+  if (!classes.includes(DROP)) return twMerge(classes);
+  const dropped = new Set<string>();
+  const kept: string[] = [];
+  for (const name of classes.split(/\s+/).toReversed()) {
+    if (name.startsWith(DROP)) dropped.add(name.slice(DROP.length));
+    else if (!dropped.has(name)) kept.push(name);
+  }
+  return twMerge(kept.toReversed().join(" "));
 }
 
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {

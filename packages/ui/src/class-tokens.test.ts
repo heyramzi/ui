@@ -2,7 +2,7 @@
  * A missing space glues two classes into one Tailwind never matches: trace-line's pending state never dimmed (10 Nov 2026).
  */
 
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
@@ -42,8 +42,14 @@ describe("class strings", () => {
     expect(found.map((file) => relative(src, file))).toEqual([]);
   });
 
+  // shadcn's own file under a wrapper still fades its ring; ui/wrappers.test.ts holds what we draw.
+  const isRaw = (file: string) =>
+    /^shadcn\/[^/]+\//.test(relative(src, file)) &&
+    existsSync(join(src, "ui", relative(src, file).split("/")[1]));
+
   it("never fade a focus ring in", () => {
-    const strings = sourceFiles(src, /(?<!\.test)\.(?:svelte|ts)$/).flatMap((file) =>
+    const files = sourceFiles(src, /(?<!\.test)\.(?:svelte|ts)$/).filter((file) => !isRaw(file));
+    const strings = files.flatMap((file) =>
       [...readFileSync(file, "utf8").matchAll(/"[^"]*"/g)].map((m) => [relative(src, file), m[0]]),
     );
     const found = strings.filter(

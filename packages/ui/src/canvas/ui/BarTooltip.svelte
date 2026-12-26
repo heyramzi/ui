@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
-	import { Kbd } from "#src/shadcn/kbd/index.js";
+	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Tooltip from "#src/shadcn/tooltip/index.js";
 
 	// =========================

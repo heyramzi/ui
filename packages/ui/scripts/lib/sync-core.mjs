@@ -1,15 +1,11 @@
 /* Shared plumbing for the two upstream sync scripts. `.upstream/` holds the
  * pristine copy each one diffs against. See CODING_STANDARDS.md, Upstream copies. */
 
-import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
+import { fingerprint } from "#scripts/lib/fingerprint.mjs";
 
 export const CHECK = process.argv.includes("--check");
-
-export function sha256(text) {
-  return createHash("sha256").update(text).digest("hex").slice(0, 16);
-}
 
 // One stalled HTTP/2 stream holds a run for undici's 5 minute header timeout, so each try gets 20s.
 async function get(url, tries = 3) {
@@ -48,24 +44,15 @@ export async function githubHeadSha(repo, branch = "main") {
   return res.ok ? (await res.text()).trim() : null;
 }
 
-/* Formatting is not divergence: oxfmt reflows prettier wraps and adds
- * its missing trailing comma, so norm strips both before comparing. */
-const norm = (text) =>
-  text
-    .replace(/,(\s*[)\]}>])/g, "$1")
-    .replace(/\s+(\/?>)/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-
 /**
- * Where our copy stands against `base`, the content the last sync vendored, and
- * `next`, what upstream ships now. Both already adapted to this package.
+ * Where our copy stands against `base`, the fingerprint of what the last sync wrote, and
+ * `next`, what upstream ships now, already adapted to this package.
  */
 export function classify(local, base, next) {
   if (local === null) return base === null ? "new" : "dropped";
-  if (norm(local) === norm(next)) return "current";
-  if (base !== null && norm(local) === norm(base)) return "stale";
-  return "diverged";
+  const print = fingerprint(local);
+  if (print === fingerprint(next)) return "current";
+  return print === base ? "stale" : "diverged";
 }
 
 export async function readLock(path) {
@@ -100,7 +87,15 @@ export async function mapLimit(items, limit, fn) {
   return out;
 }
 
-const BULLET = { added: "+", changed: "~", removed: "-", unported: "!", synced: "*", port: "!" };
+const BULLET = {
+  added: "+",
+  changed: "~",
+  removed: "-",
+  unported: "!",
+  synced: "*",
+  port: "!",
+  edited: "!",
+};
 
 /** Print the buckets and exit non-zero under --check when any is non-empty. */
 export function report({ title, buckets, unchanged, footer, trailer }) {
@@ -114,7 +109,9 @@ export function report({ title, buckets, unchanged, footer, trailer }) {
 
   if (!lines.length) return 0;
   if (CHECK) {
-    console.error("\n  --check: upstream moved. Run the sync without --check and port the diff.");
+    console.error(
+      "\n  --check: not in sync. Run the sync without --check, port what it lists, and restore an edited raw file.",
+    );
     return 1;
   }
   console.log(

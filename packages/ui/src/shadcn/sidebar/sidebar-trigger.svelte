@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { SidebarSimple } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";

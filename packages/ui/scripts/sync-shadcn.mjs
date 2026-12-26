@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Sync shadcn-svelte into src/shadcn and its demos into the site, three-way
- * per file against `.upstream/`. The rules: CODING_STANDARDS.md, Upstream copies. */
+/* Sync shadcn-svelte into src/shadcn and its demos into the site, three-way per file against what
+ * the last sync wrote. The rules: CODING_STANDARDS.md, Upstream copies. */
 
 //   pnpm sync:shadcn          fetch, vendor, apply, report
 //   pnpm sync:shadcn --check  fail if upstream moved (CI / pre-release)
@@ -18,9 +18,9 @@ import {
   readLock,
   removeDeep,
   report,
-  sha256,
   writeFileDeep,
 } from "#scripts/lib/sync-core.mjs";
+import { fingerprint, sha256 } from "#scripts/lib/fingerprint.mjs";
 
 /* The vega style's registry. The bare /registry lacks the chat parts (bubble,
  * message, marker, attachment); same item and file shape otherwise. */
@@ -32,6 +32,9 @@ const ROOT = resolve(PKG, "../..");
 const VENDOR = `${PKG}/.upstream/shadcn`;
 const LOCK = `${PKG}/.upstream/shadcn.lock.json`;
 const LOCAL = `${PKG}/src/shadcn`;
+
+/** A part with a folder in src/ui is wrapped there, so its src/shadcn files are upstream's own. */
+const isWrapped = (name) => existsSync(`${PKG}/src/ui/${name}`);
 
 /** Ours by choice, not upstream's: don't report them as drift. */
 const LOCAL_ONLY = new Set(["hooks"]);
@@ -109,7 +112,15 @@ const NO_DEMO = new Set([
   "message",
 ]);
 
-const adapt = (text) => ALIASES.reduce((acc, [from, to]) => acc.replaceAll(from, to), text);
+/** A part we still edit draws our Button, never the raw one, or its look would change. */
+const adapt = (text, name) => {
+  const local = ALIASES.reduce((acc, [from, to]) => acc.replaceAll(from, to), text);
+  return isWrapped(name)
+    ? local
+    : local.replace(/#src\/shadcn\/([a-z-]+)\//g, (path, part) =>
+        isWrapped(part) ? `#src/ui/${part}/` : path,
+      );
+};
 /* The site imports the kit the way a consumer does, so the exports map names a
  * primitive without its `/index.js` and a hook without its `.js`. */
 const adaptDemo = (text) =>
@@ -191,7 +202,16 @@ const fetched = await mapLimit(items, 8, async (item) => ({
 
 const previous = (await readLock(LOCK))?.entries ?? {};
 const entries = {};
-const buckets = { synced: [], added: [], port: [], removed: [], unported: [] };
+const buckets = { synced: [], added: [], port: [], edited: [], removed: [], unported: [] };
+/** What the last sync wrote for a part: each target's fingerprint. */
+const printsOf = (name) =>
+  previous[name]?.raw ??
+  Object.fromEntries(
+    walk(`${VENDOR}/${name}`).map((target) => [
+      target,
+      fingerprint(adapt(readIf(`${VENDOR}/${name}/${target}`), name)),
+    ]),
+  );
 const written = [];
 let unchanged = 0;
 
@@ -203,24 +223,56 @@ for (const { item, payload } of fetched) {
   // One hash per component, so the lock diff reads as a list of what moved.
   const hash = sha256(files.map((f) => `${f.target}:${f.content}`).join("|"));
 
+  const wrapped = isWrapped(item.name);
+  const prints = printsOf(item.name);
+
   const states = files.map((f) => {
-    const base = readIf(`${VENDOR}/${item.name}/${f.target}`);
-    const next = adapt(f.content);
+    const base = prints[f.target] ?? null;
+    const next = adapt(f.content, item.name);
+    const print = fingerprint(next);
     const path = route(item.name, f.target);
-    const state = classify(readIf(path), base === null ? null : adapt(base), next);
-    return { ...f, path, next, state, moved: base !== f.content };
+    return {
+      ...f,
+      path,
+      next,
+      print,
+      state: classify(readIf(path), base, next),
+      moved: base !== print,
+    };
   });
 
   /* Upstream deleted these since the last sync. Ours goes only when it was
    * still the pristine copy of what upstream deleted. */
-  const gone = walk(`${VENDOR}/${item.name}`)
+  const gone = Object.keys(prints)
     .filter((target) => !files.some((f) => f.target === target))
     .map((target) => {
       const path = route(item.name, target);
-      const base = adapt(readIf(`${VENDOR}/${item.name}/${target}`));
+      const local = readIf(path);
       // Ours the moment it is not the pristine copy of what upstream deleted.
-      return { target, path, ours: classify(readIf(path), base, base) === "diverged" };
+      return { target, path, ours: local !== null && fingerprint(local) !== prints[target] };
     });
+
+  /* A wrapped part's folder holds upstream's files and nothing else. Any change there stops the
+   * part until it's restored: the lock keeps the old hashes, so the next run can still tell. */
+  if (wrapped) {
+    const known = new Set([...files.map((f) => f.target), ...Object.keys(prints)]);
+    const edited = [
+      ...states.filter((s) => s.state === "diverged").map((s) => `${label(s.path)}: edited`),
+      ...states.filter((s) => s.state === "dropped").map((s) => `${label(s.path)}: deleted`),
+      ...gone.filter((g) => g.ours).map((g) => `${label(g.path)}: edited, gone upstream`),
+      ...walk(`${LOCAL}/${item.name}`)
+        .map((file) => `${item.name}/${file}`)
+        .filter((target) => !known.has(target))
+        .map((target) => `src/shadcn/${target}: added`),
+    ];
+    if (edited.length) {
+      const also = states.some((s) => s.moved) ? ", and upstream moved" : "";
+      for (const line of edited)
+        buckets.edited.push(`${line}${also}. Restore it and change src/ui/${item.name}`);
+      entries[item.name] = previous[item.name];
+      continue;
+    }
+  }
 
   const moved = states.filter((s) => s.moved);
   const fresh = !existsSync(`${LOCAL}/${item.name}`) && states.every((s) => s.state === "new");
@@ -237,6 +289,7 @@ for (const { item, payload } of fetched) {
     files: files.length,
     sha256: hash,
     ...(adapted.length ? { adapted: adapted.map((s) => s.target) } : {}),
+    ...(wrapped ? { raw: Object.fromEntries(states.map((s) => [s.target, s.print])) } : {}),
   };
 
   if (!moved.length && !gone.length) unchanged++;
@@ -258,6 +311,7 @@ for (const { item, payload } of fetched) {
   for (const g of drop) await removeDeep(g.path);
 
   await removeDeep(`${VENDOR}/${item.name}`);
+  if (wrapped) continue;
   for (const f of files) await writeFileDeep(`${VENDOR}/${item.name}/${f.target}`, f.content);
 }
 
@@ -294,7 +348,7 @@ for (const name of demoNames) {
   const base = readIf(`${DEMO_VENDOR}/${name}.svelte`);
   const next = adaptDemo(raw);
   const local = readIf(path);
-  const state = classify(local, base === null ? null : adaptDemo(base), next);
+  const state = classify(local, base === null ? null : fingerprint(adaptDemo(base)), next);
   // The imports of the demo that renders: ours when kept, upstream's when written.
   const shown = state === "diverged" ? local : next;
 

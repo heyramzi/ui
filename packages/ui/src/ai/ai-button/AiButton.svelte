@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ButtonProps } from "#src/shadcn/button/index.js";
+	import type { ButtonProps } from "#src/ui/button/index.js";
 
 	export type AiStatus = "idle" | "processing" | "done";
 
@@ -23,7 +23,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Sparkle } from "phosphor-svelte";
 	import { Spinner } from "#src/shadcn/spinner/index.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 
 	// =========================
 	// PROPS

@@ -62,11 +62,13 @@ export function filesOf(slug: string): string[] {
   return files;
 }
 
-/** The folders named after the slug, or the slug's own shadcn or components folder. */
+/** The folders named after the slug, or the slug's own shadcn or components folder. Our wrapper
+ *  stands for the shadcn part it wraps. */
 export function dirsOf(slug: string): string[] {
   const listed = (componentSources[slug] ?? []).map((p) => join(ROOT, p));
   const dirs = new Set(listed.map((p) => dirname(p)).filter((d) => basename(d) === slug));
-  for (const group of ["shadcn", "components"]) {
+  const primitive = existsSync(join(UI_SRC, "ui", slug)) ? "ui" : "shadcn";
+  for (const group of [primitive, "components"]) {
     const dir = join(UI_SRC, group, slug);
     if (!listed.length && existsSync(dir)) dirs.add(dir);
   }

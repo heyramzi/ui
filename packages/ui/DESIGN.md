@@ -11,7 +11,7 @@ layer only styles through the layer below it, so one token edit moves every scre
 | Layer | Lives in | Owns |
 | --- | --- | --- |
 | Tokens | `src/tokens` (`palette.css`, `craft.css`, `primitives.css`, `base.css`; `design.css` is craft and primitives alone), `src/animations` | every colour, radius, shadow, duration and easing |
-| Atoms | `src/shadcn`, `src/effects`, `src/components/copy` | one control or one effect: button, input, menu, dialog, tooltip, sheet, copy button |
+| Atoms | `src/shadcn`, `src/ui` (ours, each around the `src/shadcn` part of its name), `src/effects`, `src/components/copy` | one control or one effect: button, input, menu, dialog, tooltip, sheet, copy button |
 | Molecules | `src/components`, `src/status`, `src/charts`, `src/ai`, `src/agents`, and the `src/shadcn` parts that arrange several controls or a block of content (`GROUPS` in `atlas.ts`) | small patterns: chip, pill, property row, card, segmented, table, button group, field |
 | Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel`, `src/editor`, `src/canvas`, `src/slides`, `src/onboarding`, `src/triage`, and `components/list-page`, `components/docs`, `charts/dashboard`, `ai/chat-window`, `shadcn/sidebar` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel, editor, list page, dashboard |
 

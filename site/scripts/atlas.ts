@@ -30,6 +30,7 @@ const FOLDER_LAYER: Record<string, Layer> = {
   icons: "token",
   brand: "token",
   shadcn: "atom",
+  ui: "atom",
   effects: "atom",
   components: "molecule",
   status: "molecule",
@@ -83,6 +84,12 @@ const SURFACES = [
   "components/docs",
   "shadcn/sidebar",
 ];
+
+const WRAPPED = readdirSync(join(UI_SRC, "ui"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => join(UI_SRC, "shadcn", entry.name, "/"));
+/** shadcn's own file behind a part we wrap. It has no page: the wrapper's page stands for it. */
+const isRaw = (file: string) => WRAPPED.some((folder) => file.startsWith(folder));
 
 function layerOfFile(file: string): Layer | null {
   const path = relative(UI_SRC, file);
@@ -193,6 +200,14 @@ function build(): Atlas {
     const mine = own.filter((f) => owner.get(f) === slug);
     const layer = layers.get(slug) ?? "atom";
     const text = own.map((f) => readFileSync(f, "utf8"));
+    // A sync that moves the raw part moves what the page draws, so it asks for a new review.
+    const raw = new Set(
+      own
+        .flatMap(importsOf)
+        .flatMap((f) => reach(f))
+        .filter(isRaw),
+    );
+    const drawn = [...text, ...[...raw].toSorted().map((f) => readFileSync(f, "utf8"))];
     const upward = mine.flatMap((file): Finding[] =>
       importsOf(file)
         .filter((target) => {
@@ -221,7 +236,7 @@ function build(): Atlas {
     return {
       slug,
       layer,
-      hash: createHash("sha1").update(text.join("\0")).digest("hex").slice(0, 10),
+      hash: createHash("sha1").update(drawn.join("\0")).digest("hex").slice(0, 10),
       files: own.map(rel),
       lines: text.reduce((n, t) => n + t.split("\n").length, 0),
       uses: [...(uses.get(slug) ?? [])].sort(),
@@ -252,7 +267,7 @@ function build(): Atlas {
     ].sort();
   const exported = new Set(all.filter((f) => f.endsWith("/index.ts")).flatMap((f) => importsOf(f)));
   const unlisted = all
-    .filter((f) => f.endsWith(".svelte") && exported.has(f) && !covered.has(f))
+    .filter((f) => f.endsWith(".svelte") && exported.has(f) && !covered.has(f) && !isRaw(f))
     .map((f) => ({
       file: rel(f),
       usedBy: importers(f),

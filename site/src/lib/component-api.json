@@ -1778,7 +1778,7 @@
   "badge": [
     {
       "name": "Badge",
-      "file": "packages/ui/src/shadcn/badge/badge.svelte",
+      "file": "packages/ui/src/ui/badge/badge.svelte",
       "props": [
         {
           "name": "variant",
@@ -2245,7 +2245,7 @@
   "button": [
     {
       "name": "Button",
-      "file": "packages/ui/src/shadcn/button/button.svelte",
+      "file": "packages/ui/src/ui/button/button.svelte",
       "props": [
         {
           "name": "variant",
@@ -9157,7 +9157,7 @@
   "kbd": [
     {
       "name": "Kbd.Root",
-      "file": "packages/ui/src/shadcn/kbd/kbd.svelte",
+      "file": "packages/ui/src/ui/kbd/kbd.svelte",
       "props": [
         {
           "name": "size",
@@ -9191,7 +9191,7 @@
     },
     {
       "name": "Kbd.Group",
-      "file": "packages/ui/src/shadcn/kbd/kbd-group.svelte",
+      "file": "packages/ui/src/ui/kbd/kbd-group.svelte",
       "props": [
         {
           "name": "ref",

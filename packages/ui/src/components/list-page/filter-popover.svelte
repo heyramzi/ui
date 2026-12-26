@@ -7,7 +7,7 @@
 	import * as DropdownMenu from "#src/shadcn/dropdown-menu/index.js";
 	import { Funnel as FunnelIcon } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
 	import { getToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 	import CountChip from "#src/components/chip/count-chip.svelte";

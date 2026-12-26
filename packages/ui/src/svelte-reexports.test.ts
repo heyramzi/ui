@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -15,13 +15,19 @@ function tsFiles(dir: string): string[] {
   });
 }
 
+/** shadcn's own index under a wrapper. The tarball's `.svelte.d.ts` files type what it exports. */
+const isRaw = (file: string) => {
+  const [top, part] = relative(root, file).split("/");
+  return top === "shadcn" && existsSync(join(root, "ui", part));
+};
+
 const reexport =
   /export\s+(type\s+)?(\*|\{[^}]*\})\s*(?:as\s+\w+\s*)?from\s*["']([^"']+\.svelte)["']/g;
 
 describe("re-exports from .svelte modules", () => {
   it("carry only the default export or types", () => {
     const offenders: string[] = [];
-    for (const file of tsFiles(root)) {
+    for (const file of tsFiles(root).filter((path) => !isRaw(path))) {
       for (const [, typeOnly, list, from] of readFileSync(file, "utf8").matchAll(reexport)) {
         if (typeOnly) continue;
         const names =

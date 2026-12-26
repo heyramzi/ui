@@ -1,10 +1,16 @@
 import { createRawSnippet, flushSync, mount, unmount } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import Button from "#src/shadcn/button/button.svelte";
+import Button from "#src/ui/button/button.svelte";
 
 const children = createRawSnippet(() => ({ render: () => `<b>Save</b>` }));
 
 let done: () => void = () => {};
+
+function find(root: Element, selector: string): HTMLElement {
+  const found = root.querySelector<HTMLElement>(selector);
+  if (!found) throw new Error(`no ${selector}`);
+  return found;
+}
 
 function render(loading: boolean | undefined) {
   const onclick = vi.fn();
@@ -17,7 +23,7 @@ function render(loading: boolean | undefined) {
     void unmount(app);
     target.remove();
   };
-  const button = target.querySelector("button")!;
+  const button = find(target, "button");
   return {
     button,
     onclick,
@@ -30,8 +36,7 @@ function render(loading: boolean | undefined) {
       flushSync();
     },
     // The label goes as the spinner comes, so its class is the one thing both turn on.
-    spins: () =>
-      button.querySelector("[data-slot=button-label]")!.classList.contains("opacity-0"),
+    spins: () => find(button, "[data-slot=button-label]").classList.contains("opacity-0"),
   };
 }
 

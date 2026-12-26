@@ -2,7 +2,7 @@
 	import { untrack, type Snippet } from "svelte";
 	import { AgentAvatar } from "#src/agents/index.js";
 	import { PixelLoader } from "#src/ai/loading-state/index.js";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { Textarea } from "#src/shadcn/textarea/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import StatusBadge from "#src/status/status-badge.svelte";

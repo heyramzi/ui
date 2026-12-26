@@ -51,7 +51,9 @@ const nameOf = (node: unknown) =>
 function sourceOf(file: string, spec: string): string {
   if (spec.startsWith(".")) return `#src/shadcn/${posix.join(posix.dirname(file), spec)}`;
   const alias = ALIASES.find(([from]) => spec.startsWith(from));
-  return alias ? alias[1] + spec.slice(alias[0].length) : spec;
+  const path = alias ? alias[1] + spec.slice(alias[0].length) : spec;
+  // The sync points a part we still edit at our wrapper of the part it draws.
+  return path.replace("#src/ui/", "#src/shadcn/");
 }
 
 export function canonical(file: string, source: string): Data {

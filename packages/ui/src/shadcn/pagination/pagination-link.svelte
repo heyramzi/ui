@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import { buttonVariants, type ButtonSize } from "#src/shadcn/button/index.js";
+	import { buttonVariants, type ButtonSize } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	let {
 		ref = $bindable(null),

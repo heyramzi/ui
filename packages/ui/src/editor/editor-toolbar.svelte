@@ -6,9 +6,9 @@
 	// The preset type also loads the extensions, whose commands extend `editor.chain()`.
 	import type { EditorPreset } from "#src/editor/extensions.js";
 	import { Toolbar } from "bits-ui";
-	import { Button } from "#src/shadcn/button/index.js";
+	import { Button } from "#src/ui/button/index.js";
 	import { Input } from "#src/shadcn/input/index.js";
-	import { Kbd } from "#src/shadcn/kbd/index.js";
+	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Popover from "#src/shadcn/popover/index.js";
 	import * as Tooltip from "#src/shadcn/tooltip/index.js";
 	import {

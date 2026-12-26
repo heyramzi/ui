@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { buttonVariants } from "#src/shadcn/button/button.svelte";
+import { buttonVariants } from "#src/ui/button/index.js";
 
 describe("buttonVariants text", () => {
   for (const size of ["sm", "default", "lg"] as const) {

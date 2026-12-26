@@ -8,6 +8,7 @@
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, posix } from "node:path";
+import { fingerprint } from "../../packages/ui/scripts/lib/fingerprint.mjs";
 import type { ShadcnPart } from "../src/lib/origin.ts";
 import { ROOT, SITE, UI_SRC } from "./component-api/source.ts";
 import { canonical, firstDifference } from "./origin/canonical.ts";
@@ -17,7 +18,9 @@ const LOCAL = join(UI_SRC, "shadcn");
 const UPSTREAM = join(ROOT, "packages/ui/.upstream/shadcn");
 const LOCK = join(ROOT, "packages/ui/.upstream/shadcn.lock.json");
 
-const lock = JSON.parse(readFileSync(LOCK, "utf8")) as { entries: Record<string, unknown> };
+const lock = JSON.parse(readFileSync(LOCK, "utf8")) as {
+  entries: Record<string, { raw?: Record<string, string> }>;
+};
 
 /** Every file under a folder, as paths relative to it. */
 const walk = (dir: string, base = ""): string[] =>
@@ -48,12 +51,13 @@ function partOf(folder: string): ShadcnPart {
 }
 
 const known = new Set<string>();
-for (const name of Object.keys(lock.entries)) {
-  const targets = walk(join(UPSTREAM, name));
+for (const [name, { raw }] of Object.entries(lock.entries)) {
+  const targets = raw ? Object.keys(raw) : walk(join(UPSTREAM, name));
   const homes = new Set(targets.flatMap((target) => localOf(target)?.split("/")[0] ?? []));
   const folder = homes.has(name) ? name : [...homes][0];
   if (!folder) throw new Error(`origin: "${name}" is in the lock and not in src/shadcn.`);
   const part = partOf(folder);
+  if (raw) part.wrapped = true;
 
   for (const target of targets) {
     const file = localOf(target);
@@ -66,10 +70,14 @@ for (const name of Object.keys(lock.entries)) {
       continue;
     }
     known.add(file);
-    const difference = firstDifference(
-      canonical(target, readFileSync(join(UPSTREAM, name, target), "utf8")),
-      canonical(file, readFileSync(join(LOCAL, file), "utf8")),
-    );
+    const local = readFileSync(join(LOCAL, file), "utf8");
+    // A part wrapped in src/ui has no upstream copy, only the hashes the sync wrote.
+    const difference = raw
+      ? fingerprint(local) !== raw[target] && "edited since the last sync"
+      : firstDifference(
+          canonical(target, readFileSync(join(UPSTREAM, name, target), "utf8")),
+          canonical(file, local),
+        );
     if (!difference) continue;
     part.changed++;
     note(folder, `~ ${file}  ${difference}`);

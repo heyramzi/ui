@@ -64,7 +64,12 @@ export type Member = {
   inherited?: boolean;
 };
 export type Base = { kind: string; label: string; from?: string; omit?: string[] };
-export type Acc = { members: Map<string, Member>; bases: Base[] };
+export type Acc = {
+  members: Map<string, Member>;
+  bases: Base[];
+  /** Props a wrapper in `src/ui` omits to type again, so no base is missing them. */
+  retyped: Set<string>;
+};
 export type Row = {
   name: string;
   type?: string;

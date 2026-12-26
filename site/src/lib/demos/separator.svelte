@@ -4,7 +4,7 @@
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { Separator } from "@heyramzi/ui/shadcn/separator";
-	import { Link, ListBullets, ListNumbers, TextB, TextItalic } from "phosphor-svelte";
+	import { LinkSimple, ListBullets, ListNumbers, TextB, TextItalic } from "phosphor-svelte";
 
 	const invoices = [
 		{ client: "Atelier Morel", amount: "€2,400" },
@@ -59,13 +59,17 @@
 <!-- The height goes behind the same variant as the part's own, or the part's full height wins. -->
 {#snippet tools()}
 	<div role="group" aria-label="Text style" class="flex items-center gap-1">
-		<Button variant="ghost" icon aria-label="Bold"><TextB /></Button>
-		<Button variant="ghost" icon aria-label="Italic"><TextItalic /></Button>
+		<Button variant="ghost" icon aria-label="Bold"><TextB aria-hidden="true" /></Button>
+		<Button variant="ghost" icon aria-label="Italic"><TextItalic aria-hidden="true" /></Button>
 		<Separator orientation="vertical" class="mx-1 data-[orientation=vertical]:h-4" />
-		<Button variant="ghost" icon aria-label="Bulleted list"><ListBullets /></Button>
-		<Button variant="ghost" icon aria-label="Numbered list"><ListNumbers /></Button>
+		<Button variant="ghost" icon aria-label="Bulleted list">
+			<ListBullets aria-hidden="true" />
+		</Button>
+		<Button variant="ghost" icon aria-label="Numbered list">
+			<ListNumbers aria-hidden="true" />
+		</Button>
 		<Separator orientation="vertical" class="mx-1 data-[orientation=vertical]:h-4" />
-		<Button variant="ghost" icon aria-label="Add a link"><Link /></Button>
+		<Button variant="ghost" icon aria-label="Add a link"><LinkSimple aria-hidden="true" /></Button>
 	</div>
 {/snippet}
 
