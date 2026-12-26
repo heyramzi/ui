@@ -42,4 +42,4 @@ pnpm release                    # runs FULL_CHECK=1 pnpm verify and the gallery 
 - `pnpm sync:check` in `packages/ui` compares the originals with what upstream ships today and changes nothing. `pnpm sync` updates them.
 - A component we never edited updates by itself in the same run.
 - A component we edited keeps our version, and the sync lists each file upstream changed under `port`. Read `git diff packages/ui/.upstream/`, then bring the change over by hand.
-- So an edit in `packages/ui/src/shadcn/` costs a hand port later. Change a token first, then a class, and rewrite markup last.
+- shadcn-svelte is the source of truth (Ramzi, 26 Dec 2026). Never add a new edit in `packages/ui/src/shadcn/`. Change a token first. Otherwise wrap the raw part in `packages/ui/src/ui/<part>` and pass it classes or props. The parts edited before that date move to wrappers under TSK-5159.
