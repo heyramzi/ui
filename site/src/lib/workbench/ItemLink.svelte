@@ -8,7 +8,6 @@
 	import { TONE_TEXT } from "@heyramzi/ui/lib/tone.js";
 	import { cn } from "@heyramzi/ui/lib/utils.js";
 	import { revealInScroller } from "@heyramzi/ui/lib/reveal-in-scroller.js";
-	import { ORIGIN_LABEL, type Origin } from "#lib/origin.js";
 	import { reviewUrl, SEVERITY, states, titleOf, worstOf } from "#lib/workbench/kit.js";
 	import type { AtlasItem } from "#lib/workbench/types.js";
 	import type { State } from "#lib/workbench/verdicts.svelte.js";
@@ -22,7 +21,7 @@
 		relation,
 		dim = false,
 		animate = false,
-		origin,
+		edited = false,
 		onnavigate,
 	}: {
 		item: AtlasItem;
@@ -34,8 +33,8 @@
 		dim?: boolean;
 		/** Draws the state's mark in, for the component that was just judged. */
 		animate?: boolean;
-		/** Says where the component comes from, at the row's end. */
-		origin?: Origin;
+		/** Says at the row's end that we changed shadcn's copy. */
+		edited?: boolean;
 		onnavigate?: () => void;
 	} = $props();
 
@@ -80,9 +79,9 @@
 	<StatusIcon statuses={states} status={state} size={12} {animate} />
 	<span class="min-w-0 flex-1 truncate">{titleOf(item.slug)}</span>
 	<span class="sr-only">, {states.label(state)}</span>
-	{#if origin}
+	{#if edited}
 		<span class="shrink-0 text-2xs font-normal text-muted-foreground">
-			<span class="sr-only">, </span>{ORIGIN_LABEL[origin]}
+			<span class="sr-only">, </span>edited
 		</span>
 	{/if}
 	{#if breaks && worst}

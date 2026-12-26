@@ -6,6 +6,7 @@
 	import {
 		atlas,
 		fileName,
+		HALVES,
 		itemBySlug,
 		items,
 		LAYER_TITLE,
@@ -118,19 +119,32 @@
 					`${reviewed(own)} of ${own.length} reviewed`,
 					...(breaks ? [plural(breaks, "break")] : []),
 				])}
-				<ul class={GRID}>
-					{#each own as item (item.slug)}
-						<li class="min-w-0">
-							<ItemLink
-								{item}
-								state={verdicts.stateOf(item)}
-								tile
-								relation={lit.get(item.slug)}
-								dim={lit.size > 0 && !lit.has(item.slug)}
-							/>
-						</li>
+				<div class="space-y-3">
+					{#each HALVES as { key, title, holds } (key)}
+						{const half = own.filter(holds)}
+						{#if half.length}
+							<div>
+								<h3 class="pb-1.5 text-xs text-muted-foreground tabular-nums">
+									{title}
+									{half.length}
+								</h3>
+								<ul class={GRID}>
+									{#each half as item (item.slug)}
+										<li class="min-w-0">
+											<ItemLink
+												{item}
+												state={verdicts.stateOf(item)}
+												tile
+												relation={lit.get(item.slug)}
+												dim={lit.size > 0 && !lit.has(item.slug)}
+											/>
+										</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
 					{/each}
-				</ul>
+				</div>
 			</section>
 		{/each}
 

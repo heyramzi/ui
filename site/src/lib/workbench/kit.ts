@@ -9,10 +9,19 @@ import usage from "#lib/workbench/usage.json";
 
 export const atlas = json as Atlas;
 
-/** Every component in the order it's reviewed: layer by layer, then the site's own order. */
-export const items: AtlasItem[] = LAYERS.flatMap((layer) =>
-  atlas.items.filter((item) => item.layer === layer),
-);
+export const isOurs = (item: AtlasItem) => originOf(item).origin === "ours";
+
+/** The two halves of a layer. A shadcn part has an upstream to follow, and ours has none. */
+export const HALVES = [
+  { key: "shadcn", title: "From shadcn", holds: (item: AtlasItem) => !isOurs(item) },
+  { key: "ours", title: "Made by us", holds: isOurs },
+] as const;
+
+/** Every component in the order it's reviewed: by layer, shadcn's parts then ours, in the site's order. */
+export const items: AtlasItem[] = LAYERS.flatMap((layer) => {
+  const own = atlas.items.filter((item) => item.layer === layer);
+  return HALVES.flatMap((half) => own.filter(half.holds));
+});
 
 const bySlug = new Map(items.map((item) => [item.slug, item]));
 export const itemBySlug = (slug: string) => bySlug.get(slug);
@@ -35,7 +44,7 @@ export const LAYER_TITLE = {
 export const LAYER_MEANS = {
   token: "the shared values",
   atom: "one control, one job",
-  molecule: "several parts arranged together",
+  molecule: "several parts together",
   organism: "a whole surface",
 } as const;
 

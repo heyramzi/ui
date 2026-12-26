@@ -13,7 +13,14 @@
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
-	import { isUnused, items, LAYER_MEANS, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
+	import {
+		HALVES,
+		isUnused,
+		items,
+		LAYER_MEANS,
+		LAYER_TITLE,
+		originFor,
+	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import { LAYERS } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
@@ -111,20 +118,32 @@
 					<span class="text-muted-foreground">{own.length}</span>
 					<span class="ml-auto truncate text-muted-foreground">{LAYER_MEANS[layer]}</span>
 				</h2>
-				<ul>
-					{#each own as item (item.slug)}
-						<li>
-							<ItemLink
-								{item}
-								state={verdicts.stateOf(item)}
-								current={item.slug === current}
-								animate={item.slug === judged}
-								origin={originFor(item).origin}
-								{onnavigate}
-							/>
-						</li>
-					{/each}
-				</ul>
+				{#each HALVES as { key, title, holds } (key)}
+					{const half = $derived(own.filter(holds))}
+					{#if half.length}
+						<h3
+							class="flex items-center gap-2 px-2 pt-2 pb-1 text-2xs text-muted-foreground tabular-nums"
+						>
+							{title}
+							<span>{half.length}</span>
+							<span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+						</h3>
+						<ul>
+							{#each half as item (item.slug)}
+								<li>
+									<ItemLink
+										{item}
+										state={verdicts.stateOf(item)}
+										current={item.slug === current}
+										animate={item.slug === judged}
+										edited={originFor(item).origin === "edited"}
+										{onnavigate}
+									/>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				{/each}
 			</section>
 		{:else}
 			<EmptyState size="sm" {...empty} onAction={reset} />
