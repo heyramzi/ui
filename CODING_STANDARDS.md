@@ -42,4 +42,4 @@ pnpm release                    # runs FULL_CHECK=1 pnpm verify and the gallery 
 - `pnpm sync:check` in `packages/ui` compares the originals with what upstream ships today and changes nothing. `pnpm sync` updates them.
 - A component we never edited updates by itself in the same run.
 - A component we edited keeps our version, and the sync lists each file upstream changed under `port`. Read `git diff packages/ui/.upstream/`, then bring the change over by hand.
-- So an edit in `src/shadcn/` costs a hand port later. Change a token first, then a class, and rewrite markup last.
+- So an edit in `packages/ui/src/shadcn/` costs a hand port later. Change a token first, then a class, and rewrite markup last.
