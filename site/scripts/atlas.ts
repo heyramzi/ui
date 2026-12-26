@@ -92,7 +92,8 @@ const WRAPPED = readdirSync(join(UI_SRC, "ui"), { withFileTypes: true })
 const isRaw = (file: string) => WRAPPED.some((folder) => file.startsWith(folder));
 
 function layerOfFile(file: string): Layer | null {
-  const path = relative(UI_SRC, file);
+  // A wrapper keeps the layer its shadcn part had.
+  const path = relative(UI_SRC, file).replace(/^ui\//, "shadcn/");
   if (SURFACES.some((folder) => path.startsWith(`${folder}/`))) return "organism";
   if (CONTROLS.some((folder) => path.startsWith(`${folder}/`))) return "atom";
   if (GROUPS.some((folder) => path.startsWith(`${folder}/`))) return "molecule";

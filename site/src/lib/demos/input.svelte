@@ -51,8 +51,7 @@
 	</SimpleField>
 {/snippet}
 
-<!-- Text with a number keyboard: type="number" keeps room for its arrows, so figures stop short
-     of the edge, and it drops the trailing zeros that line the decimals up. -->
+<!-- Text with a number keyboard: type="number" drops the trailing zeros that line the decimals up. -->
 {#snippet amounts()}
 	<div class="flex flex-col gap-2">
 		{#each lines as line, index (line.name)}
@@ -157,6 +156,22 @@
 	</SimpleField>
 {/snippet}
 
+{#snippet errorFocused()}
+	<SimpleField
+		label="Billing email"
+		for="{uid}-error-focused"
+		error="Add the end of the address, like .com."
+	>
+		<Input
+			id="{uid}-error-focused"
+			type="email"
+			autocomplete="email"
+			class="shadow-(--ring-focus-error)!"
+			value="accounts@northwind"
+		/>
+	</SimpleField>
+{/snippet}
+
 {#snippet error()}
 	<SimpleField
 		label="Billing email"
@@ -179,6 +194,14 @@
 	<SimpleField label="Invoice number" for="{uid}-readonly">
 		<Input id="{uid}-readonly" autocomplete="off" readonly value="2027-014" />
 	</SimpleField>
+{/snippet}
+
+{#snippet defaultSize()}
+	<Input autocomplete="off" aria-label="Project name" value="Harbour rebrand" />
+{/snippet}
+
+{#snippet smallSize()}
+	<Input size="sm" autocomplete="off" aria-label="Task name" value="Send the moodboard" />
 {/snippet}
 
 {#snippet besideButton()}
@@ -240,6 +263,14 @@
 	</section>
 
 	<section class="flex flex-col gap-5">
+		<SectionHeader title="Sizes" />
+		<ul class="flex flex-col gap-8">
+			{@render row(defaultSize, "Default, 32px", "In a form. A finger gets 44px.")}
+			{@render row(smallSize, "Small, 28px", "In a toolbar or a dense row. A finger gets 40px.")}
+		</ul>
+	</section>
+
+	<section class="flex flex-col gap-5">
 		<SectionHeader title="States" />
 		<ul class="flex flex-col gap-8">
 			{@render row(
@@ -250,6 +281,7 @@
 			{@render row(filled, "Filled", "The text is stronger than a placeholder.")}
 			{@render row(focused, "Focused", "The ring shows where you're typing.")}
 			{@render row(error, "Error", "The message says how to fix it. Fix it here and it goes away.")}
+			{@render row(errorFocused, "Error, focused", "The same ring, in red.")}
 			{@render row(disabled, "Disabled", "It can't be used right now. A form doesn't send it.")}
 			{@render row(readOnly, "Read-only", "You can select and copy it. A form still sends it.")}
 		</ul>

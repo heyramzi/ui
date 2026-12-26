@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
-	import { Input } from "#src/shadcn/input/index.js";
+	import { Input } from "#src/ui/input/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	let {

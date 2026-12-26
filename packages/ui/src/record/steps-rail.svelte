@@ -15,7 +15,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";
 	import CountChip from "#src/components/chip/count-chip.svelte";
-	import { Input } from "#src/shadcn/input/index.js";
+	import { Input } from "#src/ui/input/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
 	import { DropdownMenu as MenuPrimitive } from "bits-ui";
 	import * as DropdownMenu from "#src/shadcn/dropdown-menu/index.js";

@@ -46,6 +46,7 @@ const ALIASES = [
   ["$UI$/", "#src/shadcn/"],
   ["$HOOKS$/", "#src/shadcn/hooks/"],
   ["$LIB$/", "#src/shadcn/hooks/"],
+  ["$lib/components/icon-placeholder/", "#src/lib/"],
 ];
 
 /* Upstream target path -> ours, where the two differ. Everything else lands at

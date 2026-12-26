@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Input } from "#src/shadcn/input/index.js";
-	import { Textarea } from "#src/shadcn/textarea/index.js";
+	import { Input } from "#src/ui/input/index.js";
+	import { Textarea } from "#src/ui/textarea/index.js";
 	import { ToggleGroup, ToggleGroupItem } from "#src/shadcn/toggle-group/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import { insetWellClass } from "#src/lib/panel.js";

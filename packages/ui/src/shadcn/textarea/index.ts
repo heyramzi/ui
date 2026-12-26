@@ -1,7 +1,7 @@
-import Root from "#src/shadcn/textarea/textarea.svelte";
+import Root from "./textarea.svelte";
 
 export {
-  Root,
-  //
-  Root as Textarea,
+	Root,
+	//
+	Root as Textarea,
 };

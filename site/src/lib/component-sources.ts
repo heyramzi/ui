@@ -83,7 +83,7 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/shadcn/calendar/calendar.svelte",
   ],
   "button-group": ["packages/ui/src/shadcn/button-group/button-group.svelte"],
-  "input-group": ["packages/ui/src/shadcn/input-group/input-group.svelte"],
+  "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],
   item: ["packages/ui/src/shadcn/item/item.svelte"],
   pagination: ["packages/ui/src/shadcn/pagination/pagination.svelte"],
   accordion: ["packages/ui/src/shadcn/accordion/accordion.svelte"],

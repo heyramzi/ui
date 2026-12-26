@@ -317,30 +317,36 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "c2b21d11b8724141",
-			"adapted": [
-				"input/index.ts",
-				"input/input.svelte"
-			]
+			"raw": {
+				"input/index.ts": "7be91b6c311b1f85",
+				"input/input.svelte": "69792f2756b12559"
+			}
 		},
 		"input-group": {
 			"type": "registry:ui",
 			"files": 7,
 			"sha256": "547272e1f003b0c7",
-			"adapted": [
-				"input-group/input-group.svelte"
-			]
+			"raw": {
+				"input-group/index.ts": "f6f39a4329f927ff",
+				"input-group/input-group-addon.svelte": "bc30ae8e0d03c0ca",
+				"input-group/input-group-button.svelte": "a66c2e62472d7299",
+				"input-group/input-group-input.svelte": "1c53c69c60c1e3c0",
+				"input-group/input-group-text.svelte": "7167cfaae33a42b5",
+				"input-group/input-group-textarea.svelte": "e3f0b1bb6ac0995a",
+				"input-group/input-group.svelte": "c1c3a568a0ddaf0a"
+			}
 		},
 		"input-otp": {
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "87eaede2c59ddc5d",
-			"adapted": [
-				"input-otp/index.ts",
-				"input-otp/input-otp-group.svelte",
-				"input-otp/input-otp-separator.svelte",
-				"input-otp/input-otp-slot.svelte",
-				"input-otp/input-otp.svelte"
-			]
+			"raw": {
+				"input-otp/index.ts": "4855de36091055bd",
+				"input-otp/input-otp-group.svelte": "4ec37c7beb7b0693",
+				"input-otp/input-otp-separator.svelte": "1dccf3aa042b2b92",
+				"input-otp/input-otp-slot.svelte": "f07a191dcbbe1f59",
+				"input-otp/input-otp.svelte": "fe2d04af7bad7d13"
+			}
 		},
 		"item": {
 			"type": "registry:ui",
@@ -605,10 +611,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "36fb3baf408b84e9",
-			"adapted": [
-				"textarea/index.ts",
-				"textarea/textarea.svelte"
-			]
+			"raw": {
+				"textarea/index.ts": "12c1fd8c463f60aa",
+				"textarea/textarea.svelte": "ba521c340674604b"
+			}
 		},
 		"toggle": {
 			"type": "registry:ui",

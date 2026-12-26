@@ -185,11 +185,35 @@
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
     },
+    "./shadcn/input": {
+      "svelte": "./src/ui/input/index.ts",
+      "types": "./src/ui/input/index.ts",
+      "node": "./dist/ui/input/index.js",
+      "default": "./src/ui/input/index.ts"
+    },
+    "./shadcn/input-group": {
+      "svelte": "./src/ui/input-group/index.ts",
+      "types": "./src/ui/input-group/index.ts",
+      "node": "./dist/ui/input-group/index.js",
+      "default": "./src/ui/input-group/index.ts"
+    },
+    "./shadcn/input-otp": {
+      "svelte": "./src/ui/input-otp/index.ts",
+      "types": "./src/ui/input-otp/index.ts",
+      "node": "./dist/ui/input-otp/index.js",
+      "default": "./src/ui/input-otp/index.ts"
+    },
     "./shadcn/kbd": {
       "svelte": "./src/ui/kbd/index.ts",
       "types": "./src/ui/kbd/index.ts",
       "node": "./dist/ui/kbd/index.js",
       "default": "./src/ui/kbd/index.ts"
+    },
+    "./shadcn/textarea": {
+      "svelte": "./src/ui/textarea/index.ts",
+      "types": "./src/ui/textarea/index.ts",
+      "node": "./dist/ui/textarea/index.js",
+      "default": "./src/ui/textarea/index.ts"
     },
     "./raw/*": {
       "svelte": "./src/shadcn/*/index.ts",

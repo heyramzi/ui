@@ -6,8 +6,8 @@
 	import { CaretUpDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Button, buttonVariants } from "#src/ui/button/index.js";
-	import { Input } from "#src/shadcn/input/index.js";
-	import { Textarea } from "#src/shadcn/textarea/index.js";
+	import { Input } from "#src/ui/input/index.js";
+	import { Textarea } from "#src/ui/textarea/index.js";
 	import { Spinner } from "#src/shadcn/spinner/index.js";
 	import * as Select from "#src/shadcn/select/index.js";
 	import { Picker } from "#src/components/picker/index.js";

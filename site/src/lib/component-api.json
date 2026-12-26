@@ -8237,7 +8237,7 @@
   "input": [
     {
       "name": "Input.Root",
-      "file": "packages/ui/src/shadcn/input/input.svelte",
+      "file": "packages/ui/src/ui/input/input.svelte",
       "props": [
         {
           "name": "type",
@@ -8247,6 +8247,12 @@
           "name": "files",
           "type": "undefined",
           "bindable": true
+        },
+        {
+          "name": "size",
+          "type": "InputSize | number | null",
+          "default": "\"default\"",
+          "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px. A number is HTML's own `size`, a width in characters."
         },
         {
           "name": "ref",
@@ -8279,7 +8285,7 @@
     },
     {
       "name": "Input.SecretInput",
-      "file": "packages/ui/src/shadcn/input/secret-input.svelte",
+      "file": "packages/ui/src/ui/input/secret-input.svelte",
       "props": [
         {
           "name": "variant",
@@ -8295,6 +8301,13 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "InputSize",
+          "values": ["\"default\"", "\"sm\""],
+          "default": "\"default\"",
+          "description": "`sm` is 28px; `default` is 32px."
         },
         {
           "name": "revealLabel",
@@ -8319,8 +8332,7 @@
         {
           "kind": "package",
           "label": "HTMLInputAttributes",
-          "from": "svelte/elements",
-          "omit": ["class", "files", "type", "value"]
+          "from": "svelte/elements"
         }
       ]
     }
@@ -8328,7 +8340,7 @@
   "input-group": [
     {
       "name": "InputGroup.Root",
-      "file": "packages/ui/src/shadcn/input-group/input-group.svelte",
+      "file": "packages/ui/src/ui/input-group/input-group.svelte",
       "props": [
         {
           "name": "ref",
@@ -8354,33 +8366,8 @@
       ]
     },
     {
-      "name": "InputGroup.Input",
-      "file": "packages/ui/src/shadcn/input-group/input-group-input.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "value",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "component",
-          "label": "Input"
-        }
-      ]
-    },
-    {
       "name": "InputGroup.Addon",
-      "file": "packages/ui/src/shadcn/input-group/input-group-addon.svelte",
+      "file": "packages/ui/src/ui/input-group/input-group-addon.svelte",
       "props": [
         {
           "name": "align",
@@ -8412,50 +8399,33 @@
       ]
     },
     {
-      "name": "InputGroup.Button",
-      "file": "packages/ui/src/shadcn/input-group/input-group-button.svelte",
+      "name": "InputGroup.Input",
+      "file": "packages/ui/src/ui/input-group/input-group-input.svelte",
       "props": [
-        {
-          "name": "size",
-          "type": "InputGroupButtonSize",
-          "values": ["\"xs\"", "\"sm\"", "\"icon-xs\"", "\"icon-sm\""],
-          "default": "\"xs\""
-        },
         {
           "name": "ref",
           "default": "null",
           "bindable": true
         },
         {
+          "name": "value",
+          "bindable": true
+        },
+        {
           "name": "class",
           "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "type",
-          "type": "\"button\" | \"submit\" | \"reset\"",
-          "default": "\"button\""
-        },
-        {
-          "name": "variant",
-          "type": "string",
-          "default": "\"ghost\""
         }
       ],
       "bases": [
         {
           "kind": "component",
-          "label": "Button",
-          "omit": ["href", "size"]
+          "label": "Input"
         }
       ]
     },
     {
       "name": "InputGroup.Text",
-      "file": "packages/ui/src/shadcn/input-group/input-group-text.svelte",
+      "file": "packages/ui/src/ui/input-group/input-group-text.svelte",
       "props": [
         {
           "name": "ref",
@@ -8481,8 +8451,46 @@
       ]
     },
     {
+      "name": "InputGroup.Button",
+      "file": "packages/ui/src/ui/input-group/input-group-button.svelte",
+      "props": [
+        {
+          "name": "size",
+          "type": "InputGroupButtonSize",
+          "values": ["\"xs\"", "\"sm\"", "\"icon-xs\"", "\"icon-sm\""],
+          "default": "\"xs\"",
+          "description": "`xs` is 24px, inside a one-line field; `sm` is 32px, under a textarea."
+        },
+        {
+          "name": "ref",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"ghost\""
+        }
+      ],
+      "bases": [
+        {
+          "kind": "component",
+          "label": "Button"
+        }
+      ]
+    },
+    {
       "name": "InputGroup.Textarea",
-      "file": "packages/ui/src/shadcn/input-group/input-group-textarea.svelte",
+      "file": "packages/ui/src/ui/input-group/input-group-textarea.svelte",
       "props": [
         {
           "name": "ref",
@@ -8509,7 +8517,7 @@
   "input-otp": [
     {
       "name": "InputOTP.Root",
-      "file": "packages/ui/src/shadcn/input-otp/input-otp.svelte",
+      "file": "packages/ui/src/ui/input-otp/input-otp.svelte",
       "props": [
         {
           "name": "ref",
@@ -8543,7 +8551,7 @@
     },
     {
       "name": "InputOTP.Group",
-      "file": "packages/ui/src/shadcn/input-otp/input-otp-group.svelte",
+      "file": "packages/ui/src/ui/input-otp/input-otp-group.svelte",
       "props": [
         {
           "name": "ref",
@@ -8570,7 +8578,7 @@
     },
     {
       "name": "InputOTP.Slot",
-      "file": "packages/ui/src/shadcn/input-otp/input-otp-slot.svelte",
+      "file": "packages/ui/src/ui/input-otp/input-otp-slot.svelte",
       "props": [
         {
           "name": "ref",
@@ -8596,13 +8604,17 @@
     },
     {
       "name": "InputOTP.Separator",
-      "file": "packages/ui/src/shadcn/input-otp/input-otp-separator.svelte",
+      "file": "packages/ui/src/ui/input-otp/input-otp-separator.svelte",
       "props": [
         {
           "name": "ref",
           "type": "HTMLDivElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
         },
         {
           "name": "children",
@@ -16098,7 +16110,7 @@
   "textarea": [
     {
       "name": "Textarea",
-      "file": "packages/ui/src/shadcn/textarea/textarea.svelte",
+      "file": "packages/ui/src/ui/textarea/textarea.svelte",
       "props": [
         {
           "name": "ref",

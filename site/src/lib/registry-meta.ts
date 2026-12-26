@@ -241,7 +241,25 @@ export const meta: Record<string, Meta> = {
     title: "Input",
     icon: "form",
     description: "A one-line field for text, numbers, a search, a password or a file.",
-    height: 2000,
+    height: 2300,
+  },
+  textarea: {
+    title: "Textarea",
+    icon: "form",
+    description: "A field for a sentence or more, which grows as you type.",
+    height: 1600,
+  },
+  "input-group": {
+    title: "Input group",
+    icon: "form",
+    description: "A field with an icon, a unit or a button inside its edge.",
+    height: 1500,
+  },
+  "input-otp": {
+    title: "Input OTP",
+    icon: "form",
+    description: "One box for each character of a code, over one real field.",
+    height: 1300,
   },
   sidebar: {
     title: "Sidebar",

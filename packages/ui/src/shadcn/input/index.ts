@@ -1,9 +1,7 @@
-import Root from "#src/shadcn/input/input.svelte";
-import SecretInput from "#src/shadcn/input/secret-input.svelte";
+import Root from "./input.svelte";
 
 export {
-  Root,
-  //
-  Root as Input,
-  SecretInput,
+	Root,
+	//
+	Root as Input,
 };

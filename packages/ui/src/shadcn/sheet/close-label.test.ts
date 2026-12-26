@@ -1,7 +1,7 @@
 import { flushSync, mount, unmount } from "svelte";
 import { describe, expect, it } from "vite-plus/test";
 import Overlays from "#src/shadcn/sheet/close-label.test.svelte";
-import SecretInput from "#src/shadcn/input/secret-input.svelte";
+import SecretInput from "#src/ui/input/secret-input.svelte";
 
 // A French app's Assistant panel announced "Close" (TSK-2735): each built-in label takes a prop.
 function closeNames(closeLabel?: string): string[] {

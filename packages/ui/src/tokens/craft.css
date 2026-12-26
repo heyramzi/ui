@@ -127,6 +127,10 @@
   /* The 1px edge carries the 3:1 contrast alone; a 5px 16% halo read as a thick grey band
      (Ramzi, 24 Oct 2026), so it's 2px at 10%. */
   --ring-focus: 0 0 0 1px var(--ring-color), 0 0 0 3px var(--ring-halo);
+  /* The same ring in red, for a field that's wrong and has the focus. */
+  --ring-error: var(--color-destructive, var(--destructive));
+  --ring-focus-error:
+    0 0 0 1px var(--ring-error), 0 0 0 3px color-mix(in oklab, var(--ring-error) 16%, transparent);
   /* Rows inside a clipped list focus inward, where an outer ring would be cut off. */
   --ring-focus-inset: inset 0 0 0 1px var(--ring-color), inset 0 0 0 3px var(--ring-halo);
 }
@@ -163,6 +167,24 @@
   --blur-small: 2px;
   --blur-medium: 3px;
   --blur-large: 8px;
+}
+
+/* The cursor in a code's empty cell. The browser's own can't show there, since the real field lies
+   over all the cells. It ends visible, so reduced motion keeps a still one. */
+@theme {
+  --animate-caret-blink: caret-blink 1.25s var(--ease-out) infinite;
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 /* Tailwind utility aliases, so `shadow-card`, `duration-fast` and

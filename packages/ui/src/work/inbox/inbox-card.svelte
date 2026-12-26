@@ -3,7 +3,7 @@
 	import { AgentAvatar } from "#src/agents/index.js";
 	import { PixelLoader } from "#src/ai/loading-state/index.js";
 	import { Button } from "#src/ui/button/index.js";
-	import { Textarea } from "#src/shadcn/textarea/index.js";
+	import { Textarea } from "#src/ui/textarea/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import StatusBadge from "#src/status/status-badge.svelte";
 	import StatusDot from "#src/status/status-dot.svelte";

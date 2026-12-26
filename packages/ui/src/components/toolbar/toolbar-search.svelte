@@ -2,7 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Input } from "#src/shadcn/input/index.js";
+	import { Input } from "#src/ui/input/index.js";
 	import { MagnifyingGlass } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 
