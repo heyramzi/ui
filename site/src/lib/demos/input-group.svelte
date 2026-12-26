@@ -200,7 +200,7 @@
 {#snippet disabled()}
 	<Field class="gap-2" data-disabled="true">
 		<FieldLabel for="{uid}-disabled">Hourly rate</FieldLabel>
-		<InputGroup.Root>
+		<InputGroup.Root aria-disabled="true">
 			<InputGroup.Input
 				id="{uid}-disabled"
 				autocomplete="off"
