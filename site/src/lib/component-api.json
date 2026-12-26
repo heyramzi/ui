@@ -654,7 +654,7 @@
         {
           "name": "accent",
           "type": "string",
-          "description": "Colour of the focus ring. Falls back to `--ring`."
+          "description": "Colour of the focus ring. Falls back to `--ring-color`."
         },
         {
           "name": "children",
@@ -1578,6 +1578,11 @@
           "default": "true"
         },
         {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the same width. Pass `false` at rest."
+        },
+        {
           "name": "ref",
           "type": "HTMLButtonElement | HTMLAnchorElement | null",
           "default": "null",
@@ -2256,6 +2261,11 @@
           "name": "icon",
           "type": "boolean",
           "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the same width. Pass `false` at rest."
         },
         {
           "name": "ref",
@@ -4447,6 +4457,11 @@
         {
           "name": "icon",
           "type": "boolean"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the same width. Pass `false` at rest."
         },
         {
           "name": "ref",
@@ -11643,6 +11658,11 @@
       "file": "packages/ui/src/shadcn/progress/progress.svelte",
       "props": [
         {
+          "name": "value",
+          "type": "number | null",
+          "description": "How much is done. `null` is work with no known end: the bar sweeps."
+        },
+        {
           "name": "tone",
           "type": "Tone",
           "values": [
@@ -11669,9 +11689,6 @@
           "name": "max",
           "type": "number",
           "default": "100"
-        },
-        {
-          "name": "value"
         }
       ],
       "bases": [
@@ -14492,6 +14509,11 @@
       "file": "packages/ui/src/shadcn/spinner/spinner.svelte",
       "props": [
         {
+          "name": "weight",
+          "type": "IconWeight",
+          "values": ["\"bold\"", "\"duotone\"", "\"fill\"", "\"light\"", "\"thin\"", "\"regular\""]
+        },
+        {
           "name": "class",
           "type": "string"
         },
@@ -14940,6 +14962,11 @@
         {
           "name": "icon",
           "type": "boolean"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the same width. Pass `false` at rest."
         },
         {
           "name": "ref",
