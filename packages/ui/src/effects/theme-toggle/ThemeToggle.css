@@ -51,7 +51,7 @@
 
   .theme-toggle-slide:focus-visible {
     outline: none;
-    box-shadow: var(--ring-focus, 0 0 0 2px var(--color-ring, var(--color-primary)));
+    box-shadow: var(--ring-focus);
   }
 
   .theme-toggle-slide__glow {
@@ -98,14 +98,6 @@
     transform: scale(1);
   }
 
-  .theme-toggle-slide[data-mode="light"] .theme-toggle-slide__icon--sun {
-    animation: theme-toggle-spin 8s linear infinite;
-  }
-
-  .theme-toggle-slide[data-mode="dark"] .theme-toggle-slide__icon--moon {
-    animation: theme-toggle-wiggle 2s ease-in-out infinite;
-  }
-
   .theme-toggle-slide__thumb {
     --tt-thumb-color: var(--theme-toggle-thumb-light, var(--color-primary));
     position: relative;
@@ -126,15 +118,6 @@
   .theme-toggle-slide[data-mode="dark"] .theme-toggle-slide__thumb {
     --tt-thumb-color: var(--theme-toggle-thumb-dark, var(--color-primary));
     transform: translateX(var(--tt-thumb));
-  }
-
-  .theme-toggle-slide__ring {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: color-mix(in oklch, var(--tt-thumb-color) 50%, transparent);
-    animation: theme-toggle-pulse 2s ease-in-out infinite;
-    pointer-events: none;
   }
 
   .theme-toggle-slide__mark {
@@ -170,33 +153,5 @@
       animation: none !important;
       transition: none !important;
     }
-  }
-}
-
-@keyframes theme-toggle-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes theme-toggle-wiggle {
-  0%,
-  100% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes theme-toggle-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.5);
-    opacity: 0.4;
   }
 }

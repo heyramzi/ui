@@ -13,7 +13,7 @@
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
-	import { isUnused, items, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
+	import { isUnused, items, LAYER_MEANS, LAYER_TITLE, originFor } from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import { LAYERS } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
@@ -109,6 +109,7 @@
 				<h2 class="flex items-baseline gap-1.5 px-2 pb-1 text-xs tabular-nums">
 					<SectionLabel>{LAYER_TITLE[layer]}</SectionLabel>
 					<span class="text-muted-foreground">{own.length}</span>
+					<span class="ml-auto truncate text-muted-foreground">{LAYER_MEANS[layer]}</span>
 				</h2>
 				<ul>
 					{#each own as item (item.slug)}

@@ -11,7 +11,14 @@
 	import Brand from "#lib/workbench/Brand.svelte";
 	import Inspector from "#lib/workbench/Inspector.svelte";
 	import { shortcutOf } from "#lib/workbench/keys.js";
-	import { itemBySlug, items, LAYER_TITLE, reviewUrl, titleOf } from "#lib/workbench/kit.js";
+	import {
+		itemBySlug,
+		items,
+		LAYER_MEANS,
+		LAYER_TITLE,
+		reviewUrl,
+		titleOf,
+	} from "#lib/workbench/kit.js";
 	import KitMap from "#lib/workbench/KitMap.svelte";
 	import Overview from "#lib/workbench/Overview.svelte";
 	import { Queue } from "#lib/workbench/queue.svelte.js";
@@ -187,7 +194,9 @@
 			<div class="flex min-w-0 flex-1 items-baseline gap-2 py-2 max-xl:order-1">
 				<h1 class="truncate text-lg font-semibold tracking-tight">{titleOf(slug)}</h1>
 				<span class="text-xs text-muted-foreground max-sm:hidden">
-					{LAYER_TITLE[item.layer].slice(0, -1)}
+					{LAYER_TITLE[item.layer].slice(0, -1)}<span class="max-2xl:hidden">
+						: {LAYER_MEANS[item.layer]}
+					</span>
 				</span>
 			</div>
 			<div

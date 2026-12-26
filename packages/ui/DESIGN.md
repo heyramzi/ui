@@ -62,6 +62,8 @@ above, and no `transition: all`.
 ## Atoms: `src/shadcn`
 
 An atom is one control and owns its states: rest, hover, focus, active, disabled, loading.
+What it's built from doesn't count: `ThemeToggle` stands on a switch and on Button, and it's still
+one control with one job. A molecule arranges several controls, like `ButtonGroup`.
 
 **May:** read tokens, set its own role radius, own its open and close motion through a `t-*`
 class, and expose a variant.

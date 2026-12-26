@@ -105,7 +105,6 @@
 			<Moon aria-hidden="true" size={14} weight="fill" />
 		</span>
 		<span class="theme-toggle-slide__thumb" aria-hidden="true">
-			<span class="theme-toggle-slide__ring"></span>
 			<Sun
 				aria-hidden="true"
 				size={14}

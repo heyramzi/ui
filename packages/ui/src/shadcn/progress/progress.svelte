@@ -12,13 +12,18 @@
 		max = 100,
 		value,
 		tone,
+		size = "default",
 		...restProps
 	}: WithoutChildrenOrChild<ProgressPrimitive.RootProps> & {
 		/** How much is done. `null` is work with no known end: the bar sweeps. */
 		value?: number | null;
 		/** The fill's colour on the severity scale. Left out, the primary colour. */
 		tone?: Tone;
+		/** The bar's height: `sm` is 4px, `default` is 6px, `lg` is 8px. */
+		size?: "sm" | "default" | "lg";
 	} = $props();
+
+	const HEIGHT = { sm: "h-1", default: "h-1.5", lg: "h-2" };
 
 	const unknown = $derived(value === null);
 
@@ -34,7 +39,9 @@
 	bind:ref
 	data-slot="progress"
 	class={cn(
-		"bg-muted h-1.5 rounded-full relative flex w-full items-center overflow-x-hidden",
+		// A foreground wash, because `bg-muted` (L 0.94) vanished on the 0.945 canvas.
+		"bg-foreground/8 rounded-full relative flex w-full items-center overflow-x-hidden",
+		HEIGHT[size],
 		className,
 	)}
 	{value}
@@ -64,6 +71,7 @@
 			flex: 1;
 			width: 100%;
 			height: 100%;
+			border-radius: inherit;
 			transition:
 				opacity var(--duration-quick) var(--ease-smooth-out),
 				transform var(--duration-slow) var(--ease-smooth-out);

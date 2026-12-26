@@ -31,6 +31,14 @@ export const LAYER_TITLE = {
   organism: "Organisms",
 } as const;
 
+/** What puts a component in its layer: the job it does, never what it's built from. */
+export const LAYER_MEANS = {
+  token: "the shared values",
+  atom: "one control, one job",
+  molecule: "several parts arranged together",
+  organism: "a whole surface",
+} as const;
+
 export const plural = (count: number, one: string, many = `${one}s`) =>
   `${count} ${count === 1 ? one : many}`;
 

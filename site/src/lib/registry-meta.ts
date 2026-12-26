@@ -192,8 +192,26 @@ export const meta: Record<string, Meta> = {
   badge: {
     title: "Badge",
     icon: "tag",
-    description: "Filled, tinted and outlined labels, and a tone for severity.",
-    height: 200,
+    description: "A small label for a fact, in 4 variants, 6 tones and 2 sizes.",
+    height: 1200,
+  },
+  progress: {
+    title: "Progress",
+    icon: "gauge",
+    description: "A bar that shows how much is done, or that work is running with no known end.",
+    height: 1200,
+  },
+  spinner: {
+    title: "Spinner",
+    icon: "ring",
+    description: "A turning ring for a short wait, at the 5 icon sizes.",
+    height: 1200,
+  },
+  skeleton: {
+    title: "Skeleton",
+    icon: "square",
+    description: "Grey shapes that hold the place of content while it loads.",
+    height: 900,
   },
   kbd: {
     title: "Kbd",

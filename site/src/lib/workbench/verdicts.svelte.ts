@@ -1,3 +1,4 @@
+import approved from "#lib/workbench/approved.json";
 import { appsOf, plural } from "#lib/workbench/kit.js";
 import type { AtlasItem } from "#lib/workbench/types.js";
 
@@ -14,6 +15,8 @@ export type Verdict = {
 export type State = "unreviewed" | "approved" | "flagged" | "changed";
 
 const KEY = "ui-workbench";
+/** The approvals from `approved.json` this browser already took, so undoing one here sticks. */
+const TAKEN_KEY = "ui-workbench-taken";
 
 /** What a session has to know before it drops the component. */
 function appsLine(item: AtlasItem): string[] {
@@ -31,9 +34,23 @@ export class Verdicts {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
       if (saved && typeof saved === "object") this.#all = saved as Record<string, Verdict>;
+      this.#takeApproved();
     } catch {
       /* Storage can be blocked or hold an old shape. Start empty. */
     }
+  }
+
+  /** Adds the approvals given in chat (`site/scripts/approve.ts`), each one once. */
+  #takeApproved() {
+    const given: Record<string, string> = approved;
+    const taken = JSON.parse(localStorage.getItem(TAKEN_KEY) ?? "{}") as Record<string, string>;
+    const fresh = Object.entries(given).filter(([slug, hash]) => taken[slug] !== hash);
+    if (!fresh.length) return;
+    for (const [slug, hash] of fresh) {
+      this.#all[slug] = { state: "approved", note: "", hash, seen: "approved in chat" };
+    }
+    localStorage.setItem(TAKEN_KEY, JSON.stringify({ ...taken, ...Object.fromEntries(fresh) }));
+    this.#save();
   }
 
   of = (slug: string): Verdict | undefined => this.#all[slug];

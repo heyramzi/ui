@@ -1785,6 +1785,13 @@
           "default": "\"default\""
         },
         {
+          "name": "size",
+          "type": "BadgeSize",
+          "values": ["\"sm\"", "\"default\""],
+          "default": "\"default\"",
+          "description": "`sm` is 16px, for a dense row or beside small text; `default` is 20px."
+        },
+        {
           "name": "tone",
           "type": "Tone",
           "values": [
@@ -11676,6 +11683,12 @@
           "description": "The fill's colour on the severity scale. Left out, the primary colour."
         },
         {
+          "name": "size",
+          "type": "\"sm\" | \"default\" | \"lg\"",
+          "default": "\"default\"",
+          "description": "The bar's height: `sm` is 4px, `default` is 6px, `lg` is 8px."
+        },
+        {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
@@ -14511,7 +14524,8 @@
         {
           "name": "weight",
           "type": "IconWeight",
-          "values": ["\"bold\"", "\"duotone\"", "\"fill\"", "\"light\"", "\"thin\"", "\"regular\""]
+          "values": ["\"bold\"", "\"duotone\"", "\"fill\"", "\"light\"", "\"thin\"", "\"regular\""],
+          "description": "The stroke's weight. Left out, it's regular, and bold at `size-3` (12px)."
         },
         {
           "name": "class",

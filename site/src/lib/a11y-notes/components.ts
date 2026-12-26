@@ -81,7 +81,7 @@ export const componentNotes: Record<string, A11yNote> = {
   spinner: {
     notes: [
       "It's a status named \"Loading\". Pass aria-label to say what's loading.",
-      "With reduced motion on, it stops spinning.",
+      "With reduced motion on, it fades in and out in place.",
     ],
   },
   sonner: {
