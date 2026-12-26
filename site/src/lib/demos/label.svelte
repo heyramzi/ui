@@ -5,6 +5,7 @@
 	import * as Field from "@heyramzi/ui/shadcn/field";
 	import { Input } from "@heyramzi/ui/shadcn/input";
 	import { Label } from "@heyramzi/ui/shadcn/label";
+	import * as NativeSelect from "@heyramzi/ui/shadcn/native-select";
 	import { Switch } from "@heyramzi/ui/shadcn/switch";
 
 	const uid = $props.id();
@@ -60,9 +61,18 @@
 	</div>
 {/snippet}
 
-<!-- The label comes before its field, so it can't see the field is off. The group tells it. -->
+{#snippet mutedLabel()}
+	<div class="flex flex-col gap-2">
+		<Label for="{uid}-stage" variant="muted">Project stage</Label>
+		<NativeSelect.Root id="{uid}-stage" class="w-full" size="sm">
+			<NativeSelect.Option value="brief">Brief</NativeSelect.Option>
+			<NativeSelect.Option value="review">Client review</NativeSelect.Option>
+		</NativeSelect.Root>
+	</div>
+{/snippet}
+
 {#snippet disabledField()}
-	<div class="group flex flex-col gap-2" data-disabled="true">
+	<div class="flex flex-col gap-2">
 		<Label for="{uid}-number">Invoice number</Label>
 		<Input id="{uid}-number" autocomplete="off" disabled value="2027-014" />
 	</div>
@@ -146,7 +156,8 @@
 				"With a hint",
 				"The hint sits under the field, and a screen reader reads it too.",
 			)}
-			{@render row(disabledField, "Disabled", "The label fades with its field.")}
+			{@render row(mutedLabel, "Muted", "Small and grey, for a tight side panel.")}
+			{@render row(disabledField, "Disabled", "The label fades with its field, by itself.")}
 		</ul>
 	</section>
 
@@ -159,11 +170,7 @@
 				"The words are part of the target, so it's easy to click.",
 			)}
 			{@render row(toggle, "Switch", "Name the thing it turns on. Don't write “Turn on”.")}
-			{@render row(
-				disabledCheckbox,
-				"Disabled",
-				"Put the label after the control and it fades by itself.",
-			)}
+			{@render row(disabledCheckbox, "Disabled", "The label fades with its control too.")}
 		</ul>
 	</section>
 

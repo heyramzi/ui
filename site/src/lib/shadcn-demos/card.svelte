@@ -18,7 +18,7 @@
 			<div class="flex flex-col gap-6">
 				<div class="grid gap-2">
 					<Label for="email">Email</Label>
-					<Input id="email" type="email" placeholder="m@example.com" required />
+					<Input id="email" type="email" autocomplete="email" placeholder="m@example.com" required />
 				</div>
 				<div class="grid gap-2">
 					<div class="flex items-center">
@@ -27,7 +27,7 @@
 							Forgot your password?
 						</a>
 					</div>
-					<Input id="password" type="password" required />
+					<Input id="password" type="password" autocomplete="current-password" required />
 				</div>
 			</div>
 		</form>

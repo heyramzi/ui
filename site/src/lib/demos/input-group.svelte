@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	import { Field, FieldLabel, SimpleField } from "@heyramzi/ui/shadcn/field";
+	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import * as InputGroup from "@heyramzi/ui/shadcn/input-group";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import { ArrowUp, EnvelopeSimple, MagnifyingGlass, Paperclip, X } from "phosphor-svelte";
@@ -196,10 +196,8 @@
 	</SimpleField>
 {/snippet}
 
-<!-- SimpleField can't fade its label, so this one is built from Field. -->
 {#snippet disabled()}
-	<Field class="gap-2" data-disabled="true">
-		<FieldLabel for="{uid}-disabled">Hourly rate</FieldLabel>
+	<SimpleField label="Hourly rate" for="{uid}-disabled">
 		<InputGroup.Root aria-disabled="true">
 			<InputGroup.Input
 				id="{uid}-disabled"
@@ -212,7 +210,7 @@
 				<InputGroup.Text>€ per hour</InputGroup.Text>
 			</InputGroup.Addon>
 		</InputGroup.Root>
-	</Field>
+	</SimpleField>
 {/snippet}
 
 <div class="@container flex w-full max-w-3xl flex-col gap-12">

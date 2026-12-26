@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import { CaretUp } from "phosphor-svelte";
 
 	let {
 		ref = $bindable(null),
@@ -13,11 +13,14 @@
 <SelectPrimitive.ScrollUpButton
 	bind:ref
 	data-slot="select-scroll-up-button"
-	class={cn(
-		"bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4 top-0 w-full",
-		className,
-	)}
+	class={cn("bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4", className)}
 	{...restProps}
 >
-	<CaretUp aria-hidden="true" size={16} />
+	<IconPlaceholder
+		lucide="ChevronUpIcon"
+		tabler="IconChevronUp"
+		hugeicons="ArrowUp01Icon"
+		phosphor="CaretUpIcon"
+		remixicon="RiArrowUpSLine"
+	/>
 </SelectPrimitive.ScrollUpButton>

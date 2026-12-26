@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Label } from "#src/shadcn/label/index.js";
+	import { Label } from "#src/ui/label/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

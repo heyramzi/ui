@@ -8240,15 +8240,6 @@
       "file": "packages/ui/src/ui/input/input.svelte",
       "props": [
         {
-          "name": "type",
-          "type": "InputType"
-        },
-        {
-          "name": "files",
-          "type": "undefined",
-          "bindable": true
-        },
-        {
           "name": "size",
           "type": "InputSize | number | null",
           "default": "\"default\"",
@@ -8256,12 +8247,20 @@
         },
         {
           "name": "ref",
-          "type": "HTMLElement | null",
+          "type": "HTMLInputElement | null",
           "default": "null",
           "bindable": true
         },
         {
           "name": "value",
+          "bindable": true
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\""
+        },
+        {
+          "name": "files",
           "bindable": true
         },
         {
@@ -8278,8 +8277,7 @@
         {
           "kind": "package",
           "label": "HTMLInputAttributes",
-          "from": "svelte/elements",
-          "omit": ["type"]
+          "from": "svelte/elements"
         }
       ]
     },
@@ -9232,8 +9230,15 @@
   "label": [
     {
       "name": "Label",
-      "file": "packages/ui/src/shadcn/label/label.svelte",
+      "file": "packages/ui/src/ui/label/label.svelte",
       "props": [
+        {
+          "name": "variant",
+          "type": "LabelVariant",
+          "values": ["\"default\"", "\"muted\""],
+          "default": "\"default\"",
+          "description": "`muted` is small and grey, for a tight panel; `default` is the size of the field's text."
+        },
         {
           "name": "ref",
           "type": "HTMLElement | null",
@@ -10864,13 +10869,15 @@
   ],
   "native-select": [
     {
-      "name": "NativeSelect.Root",
-      "file": "packages/ui/src/shadcn/native-select/native-select.svelte",
+      "name": "NativeSelect",
+      "file": "packages/ui/src/ui/native-select/native-select.svelte",
       "props": [
         {
           "name": "size",
-          "type": "\"sm\" | \"default\"",
-          "default": "\"default\""
+          "type": "NativeSelectSize",
+          "values": ["\"default\"", "\"sm\""],
+          "default": "\"default\"",
+          "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px."
         },
         {
           "name": "ref",
@@ -10895,61 +10902,6 @@
         {
           "kind": "package",
           "label": "HTMLSelectAttributes",
-          "from": "svelte/elements",
-          "omit": ["size"]
-        }
-      ]
-    },
-    {
-      "name": "NativeSelect.Option",
-      "file": "packages/ui/src/shadcn/native-select/native-select-option.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOptionElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOptionAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "NativeSelect.OptGroup",
-      "file": "packages/ui/src/shadcn/native-select/native-select-opt-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOptgroupElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOptgroupAttributes",
           "from": "svelte/elements"
         }
       ]
@@ -12069,7 +12021,7 @@
   "scroll-area": [
     {
       "name": "ScrollArea.Root",
-      "file": "packages/ui/src/shadcn/scroll-area/scroll-area.svelte",
+      "file": "packages/ui/src/ui/scroll-area/scroll-area.svelte",
       "props": [
         {
           "name": "orientation",
@@ -12079,13 +12031,11 @@
         },
         {
           "name": "scrollbarXClasses",
-          "type": "string | undefined",
-          "default": "\"\""
+          "type": "string | undefined"
         },
         {
           "name": "scrollbarYClasses",
-          "type": "string | undefined",
-          "default": "\"\""
+          "type": "string | undefined"
         },
         {
           "name": "viewportRef",
@@ -12106,6 +12056,20 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"auto\""
+        },
+        {
+          "name": "role"
+        },
+        {
+          "name": "aria-label"
+        },
+        {
+          "name": "aria-labelledby"
         }
       ],
       "bases": [
@@ -12119,7 +12083,7 @@
     },
     {
       "name": "ScrollArea.Scrollbar",
-      "file": "packages/ui/src/shadcn/scroll-area/scroll-area-scrollbar.svelte",
+      "file": "packages/ui/src/ui/scroll-area/scroll-area-scrollbar.svelte",
       "props": [
         {
           "name": "ref",
@@ -12500,36 +12464,15 @@
   ],
   "select": [
     {
-      "name": "Select.Root",
-      "file": "packages/ui/src/shadcn/select/select.svelte",
-      "props": [
-        {
-          "name": "open",
-          "type": "boolean",
-          "default": "false",
-          "bindable": true
-        },
-        {
-          "name": "value",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.Root",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Select.Trigger",
-      "file": "packages/ui/src/shadcn/select/select-trigger.svelte",
+      "name": "Trigger",
+      "file": "packages/ui/src/ui/select/select-trigger.svelte",
       "props": [
         {
           "name": "size",
-          "type": "\"sm\" | \"default\"",
-          "default": "\"default\""
+          "type": "SelectTriggerSize",
+          "values": ["\"default\"", "\"sm\""],
+          "default": "\"default\"",
+          "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px."
         },
         {
           "name": "ref",
@@ -12556,8 +12499,8 @@
       ]
     },
     {
-      "name": "Select.Content",
-      "file": "packages/ui/src/shadcn/select/select-content.svelte",
+      "name": "Content",
+      "file": "packages/ui/src/ui/select/select-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -12579,11 +12522,6 @@
           "default": "4"
         },
         {
-          "name": "collisionPadding",
-          "type": "number",
-          "default": "8"
-        },
-        {
           "name": "children",
           "type": "Snippet"
         },
@@ -12591,6 +12529,11 @@
           "name": "preventScroll",
           "type": "boolean",
           "default": "true"
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         }
       ],
       "bases": [
@@ -12603,58 +12546,8 @@
       ]
     },
     {
-      "name": "Select.Group",
-      "file": "packages/ui/src/shadcn/select/select-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.Group",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Select.Label",
-      "file": "packages/ui/src/shadcn/select/select-label.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Select.Item",
-      "file": "packages/ui/src/shadcn/select/select-item.svelte",
+      "name": "Item",
+      "file": "packages/ui/src/ui/select/select-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -12683,116 +12576,6 @@
           "label": "Select.Item",
           "from": "bits-ui",
           "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "Select.Separator",
-      "file": "packages/ui/src/shadcn/select/select-separator.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Separator.Root",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Select.ScrollDownButton",
-      "file": "packages/ui/src/shadcn/select/select-scroll-down-button.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.ScrollDownButton",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
-      "name": "Select.ScrollUpButton",
-      "file": "packages/ui/src/shadcn/select/select-scroll-up-button.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.ScrollUpButton",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
-      "name": "Select.GroupHeading",
-      "file": "packages/ui/src/shadcn/select/select-group-heading.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.GroupHeading",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Select.Portal",
-      "file": "packages/ui/src/shadcn/select/select-portal.svelte",
-      "props": [],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Select.Portal",
-          "from": "bits-ui"
         }
       ]
     }

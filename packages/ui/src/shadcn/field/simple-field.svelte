@@ -57,7 +57,8 @@
 	{#if label}
 		<FieldLabel
 			for={htmlFor}
-			class={labelVariant === "muted" ? "text-muted-foreground text-xs" : undefined}
+			variant={labelVariant}
+			class={labelVariant === "muted" ? "leading-4" : undefined}
 		>
 			{label}
 		</FieldLabel>

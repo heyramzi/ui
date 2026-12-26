@@ -203,7 +203,8 @@ export const componentNotes: Record<string, A11yNote> = {
   "scroll-area": {
     notes: [
       "The content scrolls natively, so the wheel, touch and a focused element inside all scroll it.",
-      "The viewport sets no tabindex. Chrome and Firefox still let Tab reach it when nothing inside can take focus, and then the arrow keys scroll it. Safari doesn't.",
+      "Tab reaches the box that scrolls. The arrow keys scroll it from there.",
+      "Give it an aria-label. A screen reader says it when the box takes the focus.",
     ],
   },
 };

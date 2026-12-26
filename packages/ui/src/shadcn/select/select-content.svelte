@@ -1,18 +1,16 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
-	import SelectPortal from "#src/shadcn/select/select-portal.svelte";
-	import SelectScrollUpButton from "#src/shadcn/select/select-scroll-up-button.svelte";
-	import SelectScrollDownButton from "#src/shadcn/select/select-scroll-down-button.svelte";
 	import { cn, type WithoutChild } from "#src/lib/utils.js";
-	import type { ComponentProps } from "svelte";
 	import type { WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import SelectPortal from "./select-portal.svelte";
+	import SelectScrollDownButton from "./select-scroll-down-button.svelte";
+	import SelectScrollUpButton from "./select-scroll-up-button.svelte";
+	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		sideOffset = 4,
-		// 8px between the list and the viewport edge, as the dropdown and popover keep.
-		collisionPadding = 8,
 		portalProps,
 		children,
 		preventScroll = true,
@@ -26,20 +24,18 @@
 	<SelectPrimitive.Content
 		bind:ref
 		{sideOffset}
-		{collisionPadding}
 		{preventScroll}
 		data-slot="select-content"
 		class={cn(
-			// 14px around 10px rows inside a 4px inset, so the corners run concentric.
-			"t-dropdown bg-popover text-popover-foreground min-w-36 rounded-xl shadow-edge-raised relative isolate z-50 max-h-[var(--bits-floating-available-height,100svh)] max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto overscroll-contain",
-			className,
+			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100 cn-menu-target cn-menu-translucent relative z-50 max-h-(--bits-select-content-available-height) origin-(--bits-select-content-transform-origin) overflow-x-hidden overflow-y-auto",
+			className
 		)}
 		{...restProps}
 	>
 		<SelectScrollUpButton />
 		<SelectPrimitive.Viewport
 			class={cn(
-				"h-(--bits-select-anchor-height) w-full min-w-(--bits-select-anchor-width) scroll-my-1 p-1",
+				"h-(--bits-select-anchor-height) w-full min-w-(--bits-select-anchor-width) scroll-my-1"
 			)}
 		>
 			{@render children?.()}

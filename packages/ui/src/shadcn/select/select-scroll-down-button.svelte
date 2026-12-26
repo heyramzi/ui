@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from "bits-ui";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import { CaretDown } from "phosphor-svelte";
 
 	let {
 		ref = $bindable(null),
@@ -13,11 +13,14 @@
 <SelectPrimitive.ScrollDownButton
 	bind:ref
 	data-slot="select-scroll-down-button"
-	class={cn(
-		"bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4 bottom-0 w-full",
-		className,
-	)}
+	class={cn("bg-popover z-10 flex cursor-default items-center justify-center py-1 [&_svg:not([class*='size-'])]:size-4", className)}
 	{...restProps}
 >
-	<CaretDown aria-hidden="true" size={16} />
+	<IconPlaceholder
+		lucide="ChevronDownIcon"
+		tabler="IconChevronDown"
+		hugeicons="ArrowDown01Icon"
+		phosphor="CaretDownIcon"
+		remixicon="RiArrowDownSLine"
+	/>
 </SelectPrimitive.ScrollDownButton>

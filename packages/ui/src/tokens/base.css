@@ -101,14 +101,10 @@
   }
   html {
     @apply font-sans;
-    scrollbar-color: var(--gray-300) transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
     /* WHY: iOS Safari inflates text in landscape unless this is pinned. */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-  }
-  .dark html,
-  html.dark {
-    scrollbar-color: var(--brand-line) transparent;
   }
   h1,
   h2,

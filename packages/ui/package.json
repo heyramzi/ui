@@ -209,6 +209,30 @@
       "node": "./dist/ui/kbd/index.js",
       "default": "./src/ui/kbd/index.ts"
     },
+    "./shadcn/label": {
+      "svelte": "./src/ui/label/index.ts",
+      "types": "./src/ui/label/index.ts",
+      "node": "./dist/ui/label/index.js",
+      "default": "./src/ui/label/index.ts"
+    },
+    "./shadcn/native-select": {
+      "svelte": "./src/ui/native-select/index.ts",
+      "types": "./src/ui/native-select/index.ts",
+      "node": "./dist/ui/native-select/index.js",
+      "default": "./src/ui/native-select/index.ts"
+    },
+    "./shadcn/scroll-area": {
+      "svelte": "./src/ui/scroll-area/index.ts",
+      "types": "./src/ui/scroll-area/index.ts",
+      "node": "./dist/ui/scroll-area/index.js",
+      "default": "./src/ui/scroll-area/index.ts"
+    },
+    "./shadcn/select": {
+      "svelte": "./src/ui/select/index.ts",
+      "types": "./src/ui/select/index.ts",
+      "node": "./dist/ui/select/index.js",
+      "default": "./src/ui/select/index.ts"
+    },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",
       "types": "./src/ui/textarea/index.ts",

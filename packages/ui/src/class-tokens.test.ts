@@ -32,20 +32,22 @@ describe("class strings", () => {
     expect(found).toEqual([]);
   });
 
-  // Keyframes restart from their first frame, so a popup closed mid-open jumped open first (TSK-4974).
-  it("never open or close a surface on keyframes", () => {
-    const found = sourceFiles(src).filter((file) =>
-      /(?:open|closed)\]?:animate-(?:in|out|accordion|collapsible)\b/.test(
-        readFileSync(file, "utf8"),
-      ),
-    );
-    expect(found.map((file) => relative(src, file))).toEqual([]);
-  });
-
-  // shadcn's own file under a wrapper still fades its ring; ui/wrappers.test.ts holds what we draw.
+  // shadcn's own file under a wrapper keeps its own classes; ui/wrappers.test.ts holds what we draw.
   const isRaw = (file: string) =>
     /^shadcn\/[^/]+\//.test(relative(src, file)) &&
     existsSync(join(src, "ui", relative(src, file).split("/")[1]));
+
+  // Keyframes restart from their first frame, so a popup closed mid-open jumped open first (TSK-4974).
+  it("never open or close a surface on keyframes", () => {
+    const found = sourceFiles(src).filter(
+      (file) =>
+        !isRaw(file) &&
+        /(?:open|closed)\]?:animate-(?:in|out|accordion|collapsible)\b/.test(
+          readFileSync(file, "utf8").replace(/drop:[^\s"]+/g, ""),
+        ),
+    );
+    expect(found.map((file) => relative(src, file))).toEqual([]);
+  });
 
   it("never fade a focus ring in", () => {
     const files = sourceFiles(src, /(?<!\.test)\.(?:svelte|ts)$/).filter((file) => !isRaw(file));

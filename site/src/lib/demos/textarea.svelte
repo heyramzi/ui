@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	import { Field, FieldLabel, SimpleField } from "@heyramzi/ui/shadcn/field";
+	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import { Input } from "@heyramzi/ui/shadcn/input";
 	import { Textarea } from "@heyramzi/ui/shadcn/textarea";
 
@@ -114,17 +114,15 @@
 	</SimpleField>
 {/snippet}
 
-<!-- SimpleField can't fade its label, so this one is built from Field. -->
 {#snippet disabled()}
-	<Field class="gap-2" data-disabled="true">
-		<FieldLabel for="{uid}-disabled">Reply to the client</FieldLabel>
+	<SimpleField label="Reply to the client" for="{uid}-disabled">
 		<Textarea
 			id="{uid}-disabled"
 			autocomplete="off"
 			disabled
 			value="Thanks, we'll start on Monday."
 		/>
-	</Field>
+	</SimpleField>
 {/snippet}
 
 {#snippet sentences()}

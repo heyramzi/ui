@@ -52,13 +52,12 @@
 	</ul>
 {/snippet}
 
-<!-- The bars stay on here so they can be seen at rest. -->
 {#snippet vertical()}
-	<ScrollArea type="always" class="h-44 rounded-xl border">{@render taskList()}</ScrollArea>
+	<ScrollArea aria-label="Tasks" class="h-44 rounded-xl border">{@render taskList()}</ScrollArea>
 {/snippet}
 
 {#snippet horizontal()}
-	<ScrollArea type="always" orientation="horizontal" class="rounded-xl border">
+	<ScrollArea orientation="horizontal" aria-label="Weeks of the project" class="rounded-xl border">
 		<ol class="flex w-max gap-6 p-4 text-sm">
 			{#each weeks as { dates, work } (dates)}
 				<li>
@@ -71,7 +70,7 @@
 {/snippet}
 
 {#snippet both()}
-	<ScrollArea type="always" orientation="both" class="h-44 rounded-xl border">
+	<ScrollArea orientation="both" aria-label="Timesheet" class="h-44 rounded-xl border">
 		<table class="mb-2 w-max text-sm">
 			<thead class="text-muted-foreground">
 				<tr>
@@ -95,20 +94,24 @@
 	</ScrollArea>
 {/snippet}
 
+{#snippet auto()}
+	<ScrollArea aria-label="Tasks" class="h-32 rounded-xl border">{@render taskList()}</ScrollArea>
+{/snippet}
+
 {#snippet hover()}
-	<ScrollArea class="h-32 rounded-xl border">{@render taskList()}</ScrollArea>
+	<ScrollArea type="hover" aria-label="Tasks" class="h-32 rounded-xl border">
+		{@render taskList()}
+	</ScrollArea>
 {/snippet}
 
 {#snippet scroll()}
-	<ScrollArea type="scroll" class="h-32 rounded-xl border">{@render taskList()}</ScrollArea>
-{/snippet}
-
-{#snippet always()}
-	<ScrollArea type="always" class="h-32 rounded-xl border">{@render taskList()}</ScrollArea>
+	<ScrollArea type="scroll" aria-label="Tasks" class="h-32 rounded-xl border">
+		{@render taskList()}
+	</ScrollArea>
 {/snippet}
 
 {#snippet short()}
-	<ScrollArea type="auto" class="h-32 rounded-xl border">
+	<ScrollArea aria-label="Tasks for today" class="h-32 rounded-xl border">
 		<ul class="flex flex-col gap-3 p-4 text-sm">
 			{#each tasks.slice(0, 3) as task (task)}<li>{task}</li>{/each}
 		</ul>
@@ -141,16 +144,16 @@
 		<SectionHeader title="When the bar shows" />
 		<ul class="flex flex-col gap-8">
 			{@render row(
+				auto,
+				"Auto",
+				"It shows when there's more to see, with a mouse, a finger or the arrow keys. This is the default.",
+			)}
+			{@render row(short, "Auto, and it all fits", "There's nothing to scroll, so there's no bar.")}
+			{@render row(scroll, "Scroll", "It shows while the list moves, then it goes away.")}
+			{@render row(
 				hover,
 				"Hover",
-				"It shows while the pointer is over the box. This is the default.",
-			)}
-			{@render row(scroll, "Scroll", "It shows while the list moves, then it goes away.")}
-			{@render row(always, "Always", "Use it when people could miss that there's more below.")}
-			{@render row(
-				short,
-				"Auto",
-				"It shows only when there's something to scroll. This list fits, so there's no bar.",
+				"It shows while the pointer is over the box. A keyboard never shows it.",
 			)}
 		</ul>
 	</section>
@@ -164,7 +167,7 @@
 				"Start with this one. It works everywhere, but the bar can take a strip off the side.",
 			)}
 			{@render row(
-				always,
+				auto,
 				"ScrollArea",
 				"Use it in a small box with no room for that strip. The bar floats over the content and looks the same on Mac and Windows.",
 			)}

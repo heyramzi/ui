@@ -1,7 +1,7 @@
 import { FOCUS_RING } from "#src/ui/focus-ring.js";
 
-/* One set of states for every field, written 3 times because Tailwind needs whole class names: on
- * the field itself, on a box around one, and on the cells of a code.
+/* One set of states for every field, written 4 times because Tailwind needs whole class names: on
+ * the field itself, on a box around one, on a native select's box, and on the cells of a code.
  *
  *   rest       the 3:1 edge, pressed in a little
  *   hover      the edge darkens, never on a field you can't type in
@@ -78,6 +78,20 @@ export const FIELD_BOX = [
 
 /** On the bare field in that box. */
 export const FIELD_BARE = VALUE;
+
+/** On the box around a native select, the only place shadcn takes a class. `drop:` can't reach the
+ * select, so each class wins by coming later. An app's `[&_select]:` still beats a resting one. */
+export const FIELD_WITHIN = [
+  "[&>:where(select)]:rounded-lg [&>:where(select)]:text-foreground [&>:where(select)]:shadow-field",
+  "[&>:where(select)]:transition-[color,background-color,border-color] [&>:where(select)]:duration-[var(--duration-quick)] [&>:where(select)]:ease-[var(--ease-smooth-out)] motion-reduce:[&>:where(select)]:transition-none",
+  "dark:hover:[&>:where(select)]:bg-input/30 hover:[&>:where(select):not(:focus-visible,:disabled,[aria-invalid=true])]:border-foreground/60",
+  "[&>:where(select):focus-visible]:ring-0 [&>:where(select):focus-visible]:shadow-(--ring-focus) [&>:where(select):focus-visible]:duration-0",
+  "[&>:where(select):focus-visible]:outline-2 [&>:where(select):focus-visible]:-outline-offset-1 [&>:where(select):focus-visible]:outline-ring [&>:where(select):focus-visible]:outline-solid",
+  "[&>:where(select)[aria-invalid=true]]:ring-0 dark:[&>:where(select)[aria-invalid=true]]:border-destructive",
+  "[&>:where(select)[aria-invalid=true]:focus-visible]:shadow-(--ring-focus-error) [&>:where(select)[aria-invalid=true]:focus-visible]:outline-destructive",
+  "[&>:where(select:disabled)]:bg-foreground/8 dark:[&>:where(select:disabled)]:bg-foreground/8",
+  "[&>:where(select):autofill]:bg-clip-text [&>:where(select):autofill]:[-webkit-text-fill-color:var(--color-foreground)] dark:[&>:where(select):autofill]:inset-shadow-[0_0_0_100vmax_color-mix(in_oklab,var(--color-input)_30%,transparent)]",
+].join(" ");
 
 /** On each cell of a code. The real field lies over the cells, so its states are read from the root. */
 export const FIELD_CELL = [

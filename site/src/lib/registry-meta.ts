@@ -322,15 +322,15 @@ export const meta: Record<string, Meta> = {
   select: {
     title: "Select",
     icon: "select",
-    description: "A themed menu with grouped options.",
-    height: 240,
+    description: "A field that opens a list, to pick one choice.",
+    height: 1400,
   },
   "native-select": {
     title: "Native select",
     icon: "select",
     description:
       "The browser's own select, styled like the kit's fields. Phones open their own picker.",
-    height: 200,
+    height: 900,
   },
   drawer: {
     title: "Drawer",

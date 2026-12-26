@@ -370,9 +370,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "c18092b99e526f55",
-			"adapted": [
-				"label/index.ts"
-			]
+			"raw": {
+				"label/index.ts": "02ab811af1131bca",
+				"label/label.svelte": "86d0c09afd6adc1c"
+			}
 		},
 		"marker": {
 			"type": "registry:ui",
@@ -411,10 +412,12 @@
 			"type": "registry:ui",
 			"files": 4,
 			"sha256": "e7a9d58e9f61cea2",
-			"adapted": [
-				"native-select/index.ts",
-				"native-select/native-select.svelte"
-			]
+			"raw": {
+				"native-select/index.ts": "5e1219cf4258c27b",
+				"native-select/native-select-opt-group.svelte": "f50464359bb84d56",
+				"native-select/native-select-option.svelte": "ea4bb35be8764833",
+				"native-select/native-select.svelte": "fc8f307f2ea8e269"
+			}
 		},
 		"pagination": {
 			"type": "registry:ui",
@@ -466,26 +469,31 @@
 			"type": "registry:ui",
 			"files": 3,
 			"sha256": "c12167d60b93d913",
-			"adapted": [
-				"scroll-area/index.ts",
-				"scroll-area/scroll-area-scrollbar.svelte",
-				"scroll-area/scroll-area.svelte"
-			]
+			"raw": {
+				"scroll-area/index.ts": "fae5273ec686165b",
+				"scroll-area/scroll-area-scrollbar.svelte": "6b952b84a57b0b58",
+				"scroll-area/scroll-area.svelte": "8900bb9fef138801"
+			}
 		},
 		"select": {
 			"type": "registry:ui",
 			"files": 13,
 			"sha256": "16dc0fd9568c95fe",
-			"adapted": [
-				"select/index.ts",
-				"select/select-content.svelte",
-				"select/select-item.svelte",
-				"select/select-scroll-down-button.svelte",
-				"select/select-scroll-up-button.svelte",
-				"select/select-separator.svelte",
-				"select/select-trigger.svelte",
-				"select/select-value.svelte"
-			]
+			"raw": {
+				"select/index.ts": "ceef37f172d2c942",
+				"select/select-content.svelte": "2e822c3771fdd6e9",
+				"select/select-group-heading.svelte": "ee090fa85e937492",
+				"select/select-group.svelte": "3c1a4118d18ea0e6",
+				"select/select-item.svelte": "4f49b0d43f5c0310",
+				"select/select-label.svelte": "037ab04486fdb081",
+				"select/select-portal.svelte": "24b87358b4ec5589",
+				"select/select-scroll-down-button.svelte": "9dc203b06845b789",
+				"select/select-scroll-up-button.svelte": "37b709501134e82d",
+				"select/select-separator.svelte": "08742fefaef7a145",
+				"select/select-trigger.svelte": "c31eb1ae965cc12a",
+				"select/select-value.svelte": "493cfc9afa76951b",
+				"select/select.svelte": "91d576a91778b069"
+			}
 		},
 		"separator": {
 			"type": "registry:ui",

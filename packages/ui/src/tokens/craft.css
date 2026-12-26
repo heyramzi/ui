@@ -38,6 +38,17 @@
   }
 }
 
+/* ── Scrollbar ───────────────────────────────────────────────
+   The browser's own. A line's grey is 1.3:1 on a dark page, so dark takes a
+   field's edge. */
+:root {
+  --scrollbar-thumb: var(--gray-300);
+}
+
+.dark {
+  --scrollbar-thumb: var(--color-input);
+}
+
 /* ── Elevation ───────────────────────────────────────────────
    `--elev-card` and its hover carry their own hairline, so a box that also
    draws `border` gets a 2px edge. The other steps carry none. */

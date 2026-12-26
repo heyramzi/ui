@@ -1,8 +1,8 @@
 <script lang="ts" module>
-	import { MinusIcon } from "phosphor-svelte";
+	import { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon } from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. */
-	const ICONS = { MinusIcon };
+	const ICONS = { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon };
 </script>
 
 <script lang="ts">
@@ -10,6 +10,7 @@
 	let {
 		phosphor,
 		class: className,
+		"data-slot": slot,
 	}: {
 		phosphor: keyof typeof ICONS;
 		lucide?: string;
@@ -17,9 +18,11 @@
 		hugeicons?: string;
 		remixicon?: string;
 		class?: string;
+		"data-slot"?: string;
+		"aria-hidden"?: boolean;
 	} = $props();
 
 	const Icon = $derived(ICONS[phosphor]);
 </script>
 
-<Icon aria-hidden="true" class={className} />
+<Icon aria-hidden="true" data-slot={slot} class={className} />

@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
-	import { Field, FieldLabel, SimpleField } from "@heyramzi/ui/shadcn/field";
+	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import { Input, SecretInput } from "@heyramzi/ui/shadcn/input";
 	import * as InputGroup from "@heyramzi/ui/shadcn/input-group";
 	import { Label } from "@heyramzi/ui/shadcn/label";
@@ -182,12 +182,10 @@
 	</SimpleField>
 {/snippet}
 
-<!-- SimpleField can't fade its label, so this one is built from Field. -->
 {#snippet disabled()}
-	<Field class="gap-2" data-disabled="true">
-		<FieldLabel for="{uid}-disabled">Discount code</FieldLabel>
+	<SimpleField label="Discount code" for="{uid}-disabled">
 		<Input id="{uid}-disabled" autocomplete="off" disabled value="SPRING10" />
-	</Field>
+	</SimpleField>
 {/snippet}
 
 {#snippet readOnly()}

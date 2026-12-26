@@ -71,8 +71,12 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/shadcn/dialog/dialog.svelte",
     "packages/ui/src/shadcn/dialog/dialog-content.svelte",
   ],
-  select: ["packages/ui/src/shadcn/select/select.svelte"],
-  "native-select": ["packages/ui/src/shadcn/native-select/native-select.svelte"],
+  select: [
+    "packages/ui/src/ui/select/select-trigger.svelte",
+    "packages/ui/src/ui/select/select-content.svelte",
+    "packages/ui/src/ui/select/select-item.svelte",
+  ],
+  "native-select": ["packages/ui/src/ui/native-select/native-select.svelte"],
   drawer: ["packages/ui/src/shadcn/drawer/drawer-content.svelte"],
   combobox: [
     "packages/ui/src/shadcn/popover/popover-content.svelte",

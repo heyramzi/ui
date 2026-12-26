@@ -9,7 +9,7 @@
 	import { Input } from "#src/ui/input/index.js";
 	import { Textarea } from "#src/ui/textarea/index.js";
 	import { Spinner } from "#src/shadcn/spinner/index.js";
-	import * as Select from "#src/shadcn/select/index.js";
+	import * as Select from "#src/ui/select/index.js";
 	import { Picker } from "#src/components/picker/index.js";
 	import { TagsInput } from "#src/components/tags-input/index.js";
 	import StatusBadge from "#src/status/status-badge.svelte";
@@ -333,7 +333,7 @@
 								<Select.Trigger
 									size="sm"
 									aria-label={t.edit(row.label)}
-									class="-ml-1.5 min-h-7 h-auto w-fit max-w-full gap-1.5 border-transparent bg-transparent px-1.5 shadow-none transition-colors hover:bg-muted/60 focus-visible:shadow-(--ring-focus) data-[state=open]:bg-muted/60"
+									class="-ml-1.5 w-fit max-w-full gap-1.5 border-transparent bg-transparent px-1.5 shadow-none transition-colors hover:bg-muted/60 focus-visible:shadow-(--ring-focus) data-[state=open]:bg-muted/60"
 								>
 									<span data-slot="select-value" class="flex min-w-0 items-center gap-1.5">
 										{@render display(row)}

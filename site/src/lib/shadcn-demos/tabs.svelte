@@ -46,11 +46,11 @@
 				<Card.Content class="grid gap-6">
 					<div class="grid gap-3">
 						<Label for="tabs-demo-current">Current password</Label>
-						<Input id="tabs-demo-current" type="password" />
+						<Input id="tabs-demo-current" type="password" autocomplete="current-password" />
 					</div>
 					<div class="grid gap-3">
 						<Label for="tabs-demo-new">New password</Label>
-						<Input id="tabs-demo-new" type="password" />
+						<Input id="tabs-demo-new" type="password" autocomplete="new-password" />
 					</div>
 				</Card.Content>
 				<Card.Footer>
