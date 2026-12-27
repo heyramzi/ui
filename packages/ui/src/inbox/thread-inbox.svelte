@@ -14,6 +14,7 @@
 		Sparkle,
 		UserPlus,
 	} from "phosphor-svelte";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import DetailHeader from "#src/components/list-page/detail-header.svelte";
 	import DetailPanel from "#src/lib/panel.svelte";
 	import FilterItem from "#src/components/list-page/filter-item.svelte";
@@ -139,6 +140,8 @@
 	// The inbox opens on what waits on the person. For info holds everything else.
 	let filter = $state<InboxFilter>({ ...NO_FILTER, view: "needs-you" });
 	let snoozing = $state(false);
+	// A filter changes which rows show, and no thread left, so its rows come and go at once.
+	let filtering = $state(false);
 	const uid = $props.id();
 	const snoozeChoicesId = `${uid}-snooze`;
 	let pane = $state<"rail" | "detail">("rail");
@@ -185,6 +188,25 @@
 		})),
 	);
 
+	function refilter(change: () => void): void {
+		filtering = true;
+		change();
+		void tick().then(() => (filtering = false));
+	}
+
+	/** Puts focus on the open thread's row. One on its way out still reads as current. */
+	async function focusCurrent(): Promise<void> {
+		await tick();
+		root?.querySelector<HTMLElement>('.md-rail li:not([inert]) [aria-current="page"]')?.focus();
+	}
+
+	/** Runs a job that takes the open thread away. Focus in its row or the snooze row moves on, or the keys go dead. */
+	function leave(job: () => void): void {
+		const held = document.activeElement?.closest(`.md-rail, #${CSS.escape(snoozeChoicesId)}`);
+		job();
+		if (held && root?.contains(held)) void focusCurrent();
+	}
+
 	function open(thread: InboxThread): void {
 		selected = thread.key;
 		snoozing = false;
@@ -195,8 +217,7 @@
 		if (!visible.length) return;
 		const from = current ? visible.indexOf(current) : -1;
 		open(visible[Math.max(0, Math.min(visible.length - 1, from + step))]);
-		await tick();
-		root?.querySelector<HTMLElement>('.md-rail [aria-current="page"]')?.focus();
+		await focusCurrent();
 	}
 
 	function toggleRead(): void {
@@ -204,8 +225,10 @@
 	}
 
 	function snooze(until: Date): void {
-		if (current) onSnooze?.({ thread: current, until });
-		snoozing = false;
+		leave(() => {
+			if (current) onSnooze?.({ thread: current, until });
+			snoozing = false;
+		});
 	}
 
 	/** A snoozed thread comes back at once. Any other opens the snooze row. */
@@ -228,9 +251,11 @@
 		const gone = current;
 		const index = visible.indexOf(gone);
 		const next = visible[index + 1] ?? visible[index - 1];
-		if (next) selected = next.key;
-		snoozing = false;
-		onClear(gone);
+		leave(() => {
+			if (next) selected = next.key;
+			snoozing = false;
+			onClear(gone);
+		});
 	}
 
 	function clearRead(): void {
@@ -323,7 +348,7 @@
 					<SegmentedFilter
 						options={views}
 						value={filter.view}
-						onValueChange={(view) => (filter = { ...filter, view })}
+						onValueChange={(view) => refilter(() => (filter = { ...filter, view }))}
 						ariaLabel={labels.title}
 						class="min-w-0 flex-1"
 					/>
@@ -331,14 +356,18 @@
 						label={labels.filter}
 						count={narrowed}
 						align="end"
-						onClear={() => {
-							filter = { ...NO_FILTER, view: filter.view };
-							if (showSnoozed) onShowSnoozed?.(false);
-						}}
+						onClear={() =>
+							refilter(() => {
+								filter = { ...NO_FILTER, view: filter.view };
+								if (showSnoozed) onShowSnoozed?.(false);
+							})}
 						clearLabel={labels.clearFilters}
 					>
 						{#if onShowSnoozed}
-							<FilterItem checked={showSnoozed} onclick={() => onShowSnoozed(!showSnoozed)}>
+							<FilterItem
+								checked={showSnoozed}
+								onclick={() => refilter(() => onShowSnoozed(!showSnoozed))}
+							>
 								{labels.showSnoozed}
 							</FilterItem>
 						{/if}
@@ -348,7 +377,7 @@
 								<FilterItem
 									variant="radio"
 									checked={filter.type === type}
-									onclick={() => (filter = { ...filter, type })}
+									onclick={() => refilter(() => (filter = { ...filter, type }))}
 								>
 									{type === ALL ? labels.all : (typeLabels[type] ?? type)}
 								</FilterItem>
@@ -359,7 +388,7 @@
 							<FilterItem
 								variant="radio"
 								checked={filter.who === who}
-								onclick={() => (filter = { ...filter, who })}
+								onclick={() => refilter(() => (filter = { ...filter, who }))}
 							>
 								{who === ALL ? labels.anyone : who}
 							</FilterItem>
@@ -397,35 +426,40 @@
 				<ol aria-label={labels.title}>
 					{#each visible as thread (thread.key)}
 						{const last = $derived(lastEntry(thread))}
-						<li>
-							<RailRow
-								title={thread.subject.title}
-								titleLines={2}
-								selected={current?.key === thread.key}
-								onclick={() => open(thread)}
-								preview={sentenceOf(last, labels)}
-								meta={[
-									thread.subject.ref,
-									thread.subject.snoozedUntil
-										? `${labels.snoozed} ${when(thread.subject.snoozedUntil)}`
-										: when(thread.latestAt),
-								]}
-								metaTruncate="last"
-							>
-								{#snippet trailing()}
-									{#if thread.subject.snoozedUntil}
-										<BellSlash class="size-3.5 text-muted-foreground" aria-label={labels.snoozed} />
-									{:else if thread.needsYou}
-										<StatusPill tone="warning">{labels.needsYou}</StatusPill>
-									{:else if thread.unread > 0}
-										<Circle
-											weight="fill"
-											class="size-2 text-primary"
-											aria-label="{thread.unread} {labels.unread}"
-										/>
-									{/if}
-								{/snippet}
-							</RailRow>
+						<li class="t-row" in:rowIn={{ live: !filtering }} out:rowOut={{ live: !filtering }}>
+							<div>
+								<RailRow
+									title={thread.subject.title}
+									titleLines={2}
+									selected={current?.key === thread.key}
+									onclick={() => open(thread)}
+									preview={sentenceOf(last, labels)}
+									meta={[
+										thread.subject.ref,
+										thread.subject.snoozedUntil
+											? `${labels.snoozed} ${when(thread.subject.snoozedUntil)}`
+											: when(thread.latestAt),
+									]}
+									metaTruncate="last"
+								>
+									{#snippet trailing()}
+										{#if thread.subject.snoozedUntil}
+											<BellSlash
+												class="size-3.5 text-muted-foreground"
+												aria-label={labels.snoozed}
+											/>
+										{:else if thread.needsYou}
+											<StatusPill tone="warning">{labels.needsYou}</StatusPill>
+										{:else if thread.unread > 0}
+											<Circle
+												weight="fill"
+												class="size-2 text-primary"
+												aria-label="{thread.unread} {labels.unread}"
+											/>
+										{/if}
+									{/snippet}
+								</RailRow>
+							</div>
 						</li>
 					{:else}
 						<li class="flex h-full flex-col items-center">
@@ -442,7 +476,7 @@
 								<Button
 									size="sm"
 									variant="outline"
-									onclick={() => (filter = { ...NO_FILTER, view: filter.view })}
+									onclick={() => refilter(() => (filter = { ...NO_FILTER, view: filter.view }))}
 								>
 									{labels.clearFilters}
 								</Button>
@@ -503,17 +537,21 @@
 				</DetailHeader>
 
 				{#if snoozing}
-					<div
-						id={snoozeChoicesId}
-						class="flex flex-wrap gap-2"
-						role="group"
-						aria-label={labels.snooze}
-					>
-						{#each snoozeChoices(new Date()) as choice, index (choice.id)}
-							<Button size="sm" variant="outline" onclick={() => snooze(choice.until)}>
-								<Kbd>{index + 1}</Kbd>{snoozeLabel(choice.id)}
-							</Button>
-						{/each}
+					<div class="t-row" in:rowIn out:rowOut>
+						<div>
+							<div
+								id={snoozeChoicesId}
+								class="flex flex-wrap gap-2"
+								role="group"
+								aria-label={labels.snooze}
+							>
+								{#each snoozeChoices(new Date()) as choice, index (choice.id)}
+									<Button size="sm" variant="outline" onclick={() => snooze(choice.until)}>
+										<Kbd>{index + 1}</Kbd>{snoozeLabel(choice.id)}
+									</Button>
+								{/each}
+							</div>
+						</div>
 					</div>
 				{/if}
 
@@ -530,18 +568,21 @@
 
 				{#if comments.length + events.length > 0}
 					<DetailPanel>
-						<Thread
-							{comments}
-							{events}
-							labels={{
-								agent: labels.agent,
-								...threadLabels,
-							}}
-							avatar={avatar ? threadAvatar : undefined}
-							attachments={attachments ? threadAttachments : undefined}
-							when={(comment) => when(comment.createdAt)}
-							whenEvent={(event) => when(event.at)}
-						/>
+						<!-- Keyed, so moving to another thread is instant and its comments don't unfold. -->
+						{#key current.key}
+							<Thread
+								{comments}
+								{events}
+								labels={{
+									agent: labels.agent,
+									...threadLabels,
+								}}
+								avatar={avatar ? threadAvatar : undefined}
+								attachments={attachments ? threadAttachments : undefined}
+								when={(comment) => when(comment.createdAt)}
+								whenEvent={(event) => when(event.at)}
+							/>
+						{/key}
 					</DetailPanel>
 				{/if}
 			{:else}

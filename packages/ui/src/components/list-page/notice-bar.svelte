@@ -5,6 +5,7 @@
 	import type { Snippet } from "svelte";
 	import { Warning, Info, CheckCircle, XCircle } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import { Alert } from "#src/ui/alert/index.js";
 	import { TONE_CLASS, type Tone as SeverityTone } from "#src/lib/tone.js";
 	import type { PhosphorIcon } from "#src/lib/icon-types.js";
@@ -49,20 +50,25 @@
 <!-- =========================== -->
 <!-- WHY `status` for the calm tones: info and success shouldn't interrupt a
      screen reader the way a failure does. -->
-<Alert
-	variant={tone === "destructive" ? "destructive" : "default"}
-	role={tone === "destructive" || tone === "warning" ? "alert" : "status"}
-	class={cn(
-		"flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl [&>svg]:translate-y-0",
-		TONE_CLASS[tone],
-		className,
-	)}
->
-	<Icon class="size-4 shrink-0" aria-hidden="true" />
-	<span class="min-w-0 flex-1 font-medium">{@render children()}</span>
-	{#if actions}
-		<div class="flex shrink-0 items-center gap-2">
-			{@render actions()}
-		</div>
-	{/if}
-</Alert>
+<!-- It folds in and out, so a strip that turns up mid-page doesn't shove it. -->
+<div class="t-row w-full" in:rowIn out:rowOut>
+	<div>
+		<Alert
+			variant={tone === "destructive" ? "destructive" : "default"}
+			role={tone === "destructive" || tone === "warning" ? "alert" : "status"}
+			class={cn(
+				"flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl [&>svg]:translate-y-0",
+				TONE_CLASS[tone],
+				className,
+			)}
+		>
+			<Icon class="size-4 shrink-0" aria-hidden="true" />
+			<span class="min-w-0 flex-1 font-medium">{@render children()}</span>
+			{#if actions}
+				<div class="flex shrink-0 items-center gap-2">
+					{@render actions()}
+				</div>
+			{/if}
+		</Alert>
+	</div>
+</div>

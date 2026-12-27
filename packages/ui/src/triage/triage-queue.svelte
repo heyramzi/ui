@@ -1,6 +1,7 @@
 <script lang="ts" generics="T">
 	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import { focusAfterRender } from "#src/lib/focus.js";
 
 	interface Props {
@@ -29,9 +30,8 @@
 	let drawn: string[] = [];
 
 	function onfocusin(event: FocusEvent) {
-		const rows = root?.querySelector("[data-triage-rows]")?.children;
-		const at = rows ? [...rows].findIndex((r) => r.contains(event.target as Node)) : -1;
-		focusedKey = drawn[at] ?? null;
+		const held = (event.target as Element).closest<HTMLElement>("[data-triage-row]");
+		focusedKey = held?.dataset.triageRow ?? null;
 	}
 
 	function onfocusout(event: FocusEvent) {
@@ -48,39 +48,63 @@
 		if (at === -1) return;
 		focusedKey = null;
 		const active = document.activeElement;
-		if (active && active !== document.body) return;
-		const next = Math.min(at, keys.length - 1) + 1;
-		void focusAfterRender(root, `[data-triage-rows] > :nth-child(${next})`, "[data-triage-empty]");
+		// The row stays in the page, inert, while it folds.
+		if (active && active !== document.body && !active.closest("[inert]")) return;
+		const next = keys[Math.min(at, keys.length - 1)];
+		void focusAfterRender(
+			root,
+			next === undefined ? null : `[data-triage-row="${CSS.escape(next)}"] > div > *`,
+			"[data-triage-empty]",
+		);
 	});
 </script>
 
-<div bind:this={root} class="contents" {onfocusin} {onfocusout}>
+<div bind:this={root} class="flex min-w-0 flex-col" {onfocusin} {onfocusout}>
 	{#if items.length === 0}
-		<div
-			tabindex="-1"
-			data-triage-empty
-			class={cn(
-				"border-border flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center outline-none focus-visible:shadow-(--ring-focus)",
-				className,
-			)}
-		>
-			<span class="text-muted-foreground" aria-hidden="true">{@render icon?.()}</span>
-			<p class="text-muted-foreground text-sm">{empty}</p>
-		</div>
-	{:else if kind === "plans"}
-		<div data-triage-rows class={cn("space-y-4", className)}>
-			{#each items as item (key(item))}
-				{@render row(item)}
-			{/each}
+		<div class="t-row" in:rowIn out:rowOut>
+			<div>
+				<div
+					tabindex="-1"
+					data-triage-empty
+					class={cn(
+						"border-border flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center outline-none focus-visible:shadow-(--ring-focus)",
+						className,
+					)}
+				>
+					<span class="text-muted-foreground" aria-hidden="true">{@render icon?.()}</span>
+					<p class="text-muted-foreground text-sm">{empty}</p>
+				</div>
+			</div>
 		</div>
 	{:else}
-		<ul
-			data-triage-rows
-			class={cn("bg-card border-border divide-border divide-y rounded-xl border", className)}
-		>
-			{#each items as item (key(item))}
-				{@render row(item)}
-			{/each}
-		</ul>
+		<!-- The last row to leave takes the whole list with it, and the empty state opens under it. -->
+		<div class="t-row" in:rowIn out:rowOut>
+			<div>
+				{#if kind === "plans"}
+					<div data-triage-rows class={cn("flex flex-col gap-4", className)}>
+						{#each items as item (key(item))}
+							<div class="t-row" data-triage-row={key(item)} in:rowIn out:rowOut>
+								<div>{@render row(item)}</div>
+							</div>
+						{/each}
+					</div>
+				{:else}
+					<!-- The divider sits on the row's content, inside what folds. -->
+					<ul
+						data-triage-rows
+						class={cn(
+							"bg-card border-border [&>li:not(:last-child)>div>*]:border-border rounded-xl border [&>li:not(:last-child)>div>*]:border-b",
+							className,
+						)}
+					>
+						{#each items as item (key(item))}
+							<li class="t-row" data-triage-row={key(item)} in:rowIn out:rowOut>
+								<div>{@render row(item)}</div>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		</div>
 	{/if}
 </div>

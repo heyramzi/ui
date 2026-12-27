@@ -34,6 +34,8 @@
 		untrack(() => (loading ? "wait" : "content")),
 	);
 	let shownAt = 0;
+	// Content fades in only where a skeleton stood. A fast answer is simply there.
+	let faded = $state(false);
 
 	$effect(() => {
 		const isLoading = loading;
@@ -42,8 +44,10 @@
 			if (isLoading) {
 				if (phase === "skeleton") return;
 				phase = "wait";
+				faded = false;
 				timer = setTimeout(() => {
 					phase = "skeleton";
+					faded = true;
 					shownAt = performance.now();
 				}, showDelay);
 			} else if (phase === "skeleton") {
@@ -61,5 +65,20 @@
 {#if phase === "skeleton"}
 	{@render skeleton()}
 {:else if phase === "content"}
-	{@render children()}
+	<!-- No box of its own, so the content sits in the caller's layout as before. -->
+	<div class={["contents", faded && "skeleton-reveal"]}>{@render children()}</div>
 {/if}
+
+<style>
+	@layer theme, base, components, utilities;
+
+	@layer components {
+		.skeleton-reveal > :global(*) {
+			transition: opacity var(--duration-quick) var(--ease-smooth-out);
+
+			@starting-style {
+				opacity: 0;
+			}
+		}
+	}
+</style>

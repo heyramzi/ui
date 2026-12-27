@@ -42,8 +42,9 @@
 	{:else}
 		<span>{label}</span>
 	{/if}
+	<!-- The fold's own two times, so they end together. -->
 	<ChevronDownIcon
 		aria-hidden="true"
-		class="size-4 shrink-0 transition-transform group-data-[state=open]:rotate-180"
+		class="size-4 shrink-0 transition-[rotate] duration-(--fold-close-dur) ease-(--fold-ease) group-data-[state=open]:rotate-180 group-data-[state=open]:duration-(--fold-open-dur) motion-reduce:transition-none"
 	/>
 </CollapsibleTrigger>

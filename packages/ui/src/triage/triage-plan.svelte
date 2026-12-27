@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { Button } from "#src/ui/button/index.js";
+	import { FieldError } from "#src/ui/field/index.js";
 	import { Input } from "#src/ui/input/index.js";
 	import { cn } from "#src/lib/utils.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import { DEFAULT_TRIAGE_PLAN_LABELS, type TriagePlanLabels } from "#src/triage/types.js";
 
@@ -49,20 +51,22 @@
 	const id = $props.id();
 	let words = $derived({ ...DEFAULT_TRIAGE_PLAN_LABELS, ...labels });
 	let picking = $state(false);
-	let busy = $state(false);
+	let busy = $state<"approve" | "pick" | "dismiss" | null>(null);
 	let task = $state("");
 	let card: HTMLElement | undefined = $state();
 
-	// aria-disabled, not disabled, while busy: a disabled button drops focus to the page.
-	const busyLook = "aria-disabled:pointer-events-none aria-disabled:opacity-50";
+	// The button that was pressed shows it's working; the others dim. aria-disabled, not disabled:
+	// a disabled button drops focus to the page.
+	const busyLook =
+		"aria-disabled:not-aria-busy:pointer-events-none aria-disabled:not-aria-busy:opacity-50";
 
-	async function run(job: () => void | Promise<void>) {
+	async function run(name: NonNullable<typeof busy>, job: () => void | Promise<void>) {
 		if (busy) return;
-		busy = true;
+		busy = name;
 		try {
 			await job();
 		} finally {
-			busy = false;
+			busy = null;
 		}
 	}
 
@@ -113,53 +117,76 @@
 	{/if}
 
 	{#if error}
-		<p
-			class="bg-destructive/10 text-destructive-ink mt-3 rounded-lg px-3 py-2 text-sm [overflow-wrap:anywhere]"
-			role="alert"
-		>
+		<FieldError class="bg-destructive/10 mt-3 rounded-lg px-3 py-2 [overflow-wrap:anywhere]">
 			{error}
-		</p>
+		</FieldError>
 	{/if}
 
 	{#if picking}
-		<!-- WHY: Esc from any control in the form cancels, so one listener sits on the form. -->
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-		<form
-			class="mt-4 space-y-2"
-			onsubmit={(event) => {
-				event.preventDefault();
-				run(() => onPick(task.trim()));
-			}}
-			onkeydown={(event) => {
-				if (event.key !== "Escape") return;
-				event.preventDefault();
-				void setPicking(false);
-			}}
-		>
-			<label for="{id}-task" class="text-foreground block text-sm font-medium">
-				{words.taskLabel}
-			</label>
-			<Input id="{id}-task" bind:value={task} required autocomplete="off" />
-			<div class="flex flex-wrap gap-2">
-				<Button type="submit" aria-disabled={busy} class={busyLook}>{words.useTask}</Button>
-				<Button type="button" variant="outline" onclick={() => setPicking(false)}>
-					{words.cancel}
-				</Button>
+		<div class="t-row" in:rowIn out:rowOut>
+			<div>
+				<!-- WHY: Esc from any control in the form cancels, so one listener sits on the form. -->
+				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+				<form
+					class="mt-4 space-y-2"
+					onsubmit={(event) => {
+						event.preventDefault();
+						run("pick", () => onPick(task.trim()));
+					}}
+					onkeydown={(event) => {
+						if (event.key !== "Escape") return;
+						event.preventDefault();
+						void setPicking(false);
+					}}
+				>
+					<label for="{id}-task" class="text-foreground block text-sm font-medium">
+						{words.taskLabel}
+					</label>
+					<Input id="{id}-task" bind:value={task} required autocomplete="off" />
+					<div class="flex flex-wrap gap-2">
+						<Button
+							type="submit"
+							loading={busy === "pick"}
+							aria-disabled={busy !== null}
+							class={busyLook}
+						>
+							{words.useTask}
+						</Button>
+						<Button type="button" variant="outline" onclick={() => setPicking(false)}>
+							{words.cancel}
+						</Button>
+					</div>
+				</form>
 			</div>
-		</form>
+		</div>
 	{:else}
-		<div class="mt-4 flex flex-wrap gap-2">
-			{#if plan}
-				<Button aria-disabled={busy} class={busyLook} onclick={() => run(onApprove)}>
-					{words.approve}
-				</Button>
-				<Button variant="outline" data-triage-pick onclick={() => setPicking(true)}>
-					{words.pick}
-				</Button>
-			{/if}
-			<Button variant="ghost" aria-disabled={busy} class={busyLook} onclick={() => run(onDismiss)}>
-				{words.dismiss}
-			</Button>
+		<div class="t-row" in:rowIn out:rowOut>
+			<div>
+				<div class="mt-4 flex flex-wrap gap-2">
+					{#if plan}
+						<Button
+							loading={busy === "approve"}
+							aria-disabled={busy !== null}
+							class={busyLook}
+							onclick={() => run("approve", onApprove)}
+						>
+							{words.approve}
+						</Button>
+						<Button variant="outline" data-triage-pick onclick={() => setPicking(true)}>
+							{words.pick}
+						</Button>
+					{/if}
+					<Button
+						variant="ghost"
+						loading={busy === "dismiss"}
+						aria-disabled={busy !== null}
+						class={busyLook}
+						onclick={() => run("dismiss", onDismiss)}
+					>
+						{words.dismiss}
+					</Button>
+				</div>
+			</div>
 		</div>
 	{/if}
 </article>

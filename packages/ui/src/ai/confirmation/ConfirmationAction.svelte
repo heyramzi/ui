@@ -2,6 +2,7 @@
 	import type { ButtonProps } from "#src/ui/button/index.js";
 
 	export interface ConfirmationActionProps extends ButtonProps {
+		/** The button's name while it works. On screen, a spinner takes the label's place. */
 		busyLabel?: string;
 		busyWhen?: "always" | "default" | "never";
 	}
@@ -48,13 +49,15 @@
 	{size}
 	type="button"
 	{disabled}
+	loading={showBusy}
+	aria-label={showBusy && busyLabel ? busyLabel : rest["aria-label"]}
 	aria-disabled={ctx.executing || undefined}
 	onclickcapture={blockWhileRunning}
-	class={cn("h-8 px-3 text-sm", ctx.executing && "pointer-events-none opacity-50", className)}
+	class={cn(
+		"h-8 px-3 text-sm",
+		ctx.executing && !showBusy && "pointer-events-none opacity-50",
+		className,
+	)}
 >
-	{#if showBusy && busyLabel}
-		{busyLabel}
-	{:else}
-		{@render children?.()}
-	{/if}
+	{@render children?.()}
 </Button>

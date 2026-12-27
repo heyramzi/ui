@@ -54,7 +54,10 @@
 	<section
 		bind:this={section}
 		tabindex="-1"
-		class={cn("flex flex-col gap-2 rounded-xl bg-card p-3 shadow-card outline-none", className)}
+		class={cn(
+			"t-enter flex flex-col gap-2 rounded-xl bg-card p-3 shadow-card outline-none",
+			className,
+		)}
 		aria-label="Confirmation"
 		aria-busy={executing ? "true" : undefined}
 		aria-live="polite"

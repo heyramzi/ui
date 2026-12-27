@@ -15,7 +15,7 @@
 
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
-	import { fade } from "svelte/transition";
+	import { FieldError } from "#src/ui/field/index.js";
 
 	let {
 		class: className,
@@ -54,8 +54,6 @@
 >
 	{@render children?.()}
 	{#if error}
-		<p role="alert" class="text-destructive-ink px-3 pb-2 text-xs" in:fade={{ duration: 150 }}>
-			{error}
-		</p>
+		<FieldError class="px-3 pb-2 text-xs">{error}</FieldError>
 	{/if}
 </form>
