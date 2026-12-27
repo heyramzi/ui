@@ -342,6 +342,12 @@ export const meta: Record<string, Meta> = {
     description: "A menu that opens where you right-click, or where you press and hold.",
     height: 1300,
   },
+  "alert-dialog": {
+    title: "Alert dialog",
+    icon: "dialog",
+    description: "A question the person has to answer before they go on.",
+    height: 620,
+  },
   dialog: {
     title: "Dialog",
     icon: "dialog",
