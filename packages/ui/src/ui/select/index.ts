@@ -6,11 +6,11 @@ import {
   SelectPortal,
   SelectScrollDownButton,
   SelectScrollUpButton,
-  SelectSeparator,
   SelectValue,
 } from "#src/shadcn/select/index.js";
 import Content from "#src/ui/select/select-content.svelte";
 import Item from "#src/ui/select/select-item.svelte";
+import Separator from "#src/ui/select/select-separator.svelte";
 import Trigger, { type SelectTriggerSize } from "#src/ui/select/select-trigger.svelte";
 
 export type { SelectTriggerSize };
@@ -22,7 +22,7 @@ export {
   Item,
   Content,
   Trigger,
-  SelectSeparator as Separator,
+  Separator,
   SelectScrollDownButton as ScrollDownButton,
   SelectScrollUpButton as ScrollUpButton,
   SelectGroupHeading as GroupHeading,
@@ -35,7 +35,7 @@ export {
   Item as SelectItem,
   Content as SelectContent,
   Trigger as SelectTrigger,
-  SelectSeparator,
+  Separator as SelectSeparator,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectGroupHeading,
