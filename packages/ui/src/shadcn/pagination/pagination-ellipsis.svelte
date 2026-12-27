@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DotsThree } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithElementRef, type WithoutChildren } from "#src/lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
@@ -14,9 +14,15 @@
 	bind:this={ref}
 	aria-hidden="true"
 	data-slot="pagination-ellipsis"
-	class={cn("any-pointer-coarse:size-11 size-8 [&_svg:not([class*='size-'])]:size-4 flex items-center justify-center", className)}
+	class={cn("size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4 flex items-center justify-center", className)}
 	{...restProps}
 >
-	<DotsThree aria-hidden="true" />
+	<IconPlaceholder
+		lucide="MoreHorizontalIcon"
+		tabler="IconDots"
+		hugeicons="MoreHorizontalCircle01Icon"
+		phosphor="DotsThreeIcon"
+		remixicon="RiMoreLine"
+	/>
 	<span class="sr-only">More pages</span>
 </span>

@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "#src/lib/utils.js";
-	import { Card } from "#src/shadcn/card/index.js";
+	import { Card } from "#src/ui/card/index.js";
 
 	interface Props extends HTMLAttributes<HTMLElement> {
 		/** The bottom row: dates, subtasks, time, avatars. */

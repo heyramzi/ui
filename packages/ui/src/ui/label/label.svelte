@@ -5,6 +5,12 @@
 	 * disabled, or holds only disabled fields. An app's opacity wins. */
 	const FADE =
 		"[:where(&:has(+_:disabled))]:opacity-50 [:where(&:has(+_*_:is(input,select,textarea):disabled):not(:has(+_*_:is(input,select,textarea):enabled)))]:opacity-50";
+
+	/** What we add to shadcn's label. FieldLabel passes it too, because shadcn's draws the raw one. */
+	export const labelChanges = (variant: LabelVariant) => [
+		FADE,
+		variant === "muted" && "text-xs text-muted-foreground",
+	];
 </script>
 
 <script lang="ts">
@@ -22,8 +28,4 @@
 	} = $props();
 </script>
 
-<RawLabel
-	bind:ref
-	class={[FADE, variant === "muted" && "text-xs text-muted-foreground", className]}
-	{...restProps}
-/>
+<RawLabel bind:ref class={[labelChanges(variant), className]} {...restProps} />

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CaretRight } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithElementRef } from "#src/lib/utils.js";
 	import type { HTMLLiAttributes } from "svelte/elements";
 
@@ -22,6 +22,13 @@
 	{#if children}
 		{@render children?.()}
 	{:else}
-		<CaretRight aria-hidden="true" />
+		<IconPlaceholder
+			lucide="ChevronRightIcon"
+			tabler="IconChevronRight"
+			hugeicons="ArrowRight01Icon"
+			phosphor="CaretRightIcon"
+			remixicon="RiArrowRightSLine"
+			class="cn-rtl-flip"
+		/>
 	{/if}
 </li>

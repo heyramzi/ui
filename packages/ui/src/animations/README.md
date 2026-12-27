@@ -53,7 +53,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `toast-open-close` | `shadcn/sonner` — svelte-sonner owns toast motion. |
 | `banner-stacking` | `shadcn/sonner` — stacking and hover spread are what it does. |
 | `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
-| `tabs-sliding` | `shadcn/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
+| `tabs-sliding` | `ui/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
 | `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
 | `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `ui/skeleton/skeleton.svelte` — the pulse. |
@@ -74,7 +74,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `drawer-sheet` | `animations/drawer.css` on `shadcn/drawer`. |
 | `progress-bar` | `ui/progress`: `value={null}` runs the sweep. |
 | `spinner` | `ui/spinner`: the ring. `button` owns its delay and its fade. |
-| `pagination` | `shadcn/pagination` with `lib/sliding-pill.ts`. |
+| `pagination` | `ui/pagination` with `lib/sliding-pill.ts`. |
 | `file-dropzone` | `components/file-drop-zone`: drag-over, and rows on `list-row.css`. |
 | `rating-stars` | `components/star-rating-input`. |
 | `copy-to-clipboard` | `components/copy`. |

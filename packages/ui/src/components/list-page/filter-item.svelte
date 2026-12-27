@@ -51,10 +51,10 @@
 		<span
 			aria-hidden="true"
 			class={cn(
-				"flex size-4 shrink-0 items-center justify-center rounded-sm border shadow-btn transition-[background-color,border-color] duration-quick ease-smooth-out",
+				"flex size-4 shrink-0 items-center justify-center rounded-sm border transition-[background-color,border-color] duration-quick ease-smooth-out",
 				checked
 					? "border-primary bg-primary text-primary-foreground"
-					: "border-input dark:bg-input/30",
+					: "border-input shadow-field dark:bg-input/30",
 			)}
 		>
 			{#if checked}

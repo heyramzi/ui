@@ -4,7 +4,7 @@
 	// =========================
 	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
-	import * as Tabs from "#src/shadcn/tabs/index.js";
+	import * as Tabs from "#src/ui/tabs/index.js";
 
 	// =========================
 	// TYPES

@@ -1,15 +1,15 @@
 <script lang="ts" module>
-	import { FOCUS_RING } from "#src/ui/focus-ring.js";
+	import { CHOICE } from "#src/ui/choice-states.js";
 
-	// Inside a card label shadcn takes the ring off the box. Ours keeps it.
-	const IN_CARD =
-		"drop:group-has-[:focus-visible]/field-label:ring-0 drop:group-has-[:focus-visible]/field-label:not-data-checked:border-input drop:group-has-[:focus-visible]/field-label:data-checked:border-primary";
+	/** Some of a list is ticked. Filled like a tick, because a dash alone read as an empty box. */
+	const SOME =
+		"data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground dark:data-[state=indeterminate]:bg-primary";
 
 	const LOOK = [
-		FOCUS_RING,
-		IN_CARD,
+		CHOICE,
+		SOME,
 		"drop:shadow-xs drop:transition-shadow",
-		"rounded-sm shadow-btn not-data-checked:enabled:hover:border-foreground/60 any-pointer-coarse:after:-inset-[15px]",
+		"rounded-sm any-pointer-coarse:after:-inset-[15px]",
 		"transition-[background-color,border-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]",
 	];
 </script>

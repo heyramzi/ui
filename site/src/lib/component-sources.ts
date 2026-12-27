@@ -28,8 +28,8 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/shadcn/sidebar/sidebar-menu-button.svelte",
     "packages/ui/src/shadcn/sidebar/sidebar-inset.svelte",
   ],
-  card: ["packages/ui/src/shadcn/card/card.svelte"],
-  tabs: ["packages/ui/src/shadcn/tabs/tabs-list.svelte", "packages/ui/src/lib/sliding-pill.ts"],
+  card: ["packages/ui/src/ui/card/card.svelte"],
+  tabs: ["packages/ui/src/ui/tabs/tabs-list.svelte", "packages/ui/src/lib/sliding-pill.ts"],
   segmented: [
     "packages/ui/src/components/segmented/animated-tabs.svelte",
     "packages/ui/src/components/segmented/segmented-filter.svelte",
@@ -66,7 +66,7 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/components/table-view/types.ts",
   ],
   "hold-to-confirm": ["packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte"],
-  "simple-field": ["packages/ui/src/shadcn/field/simple-field.svelte"],
+  "simple-field": ["packages/ui/src/ui/field/simple-field.svelte"],
   dialog: [
     "packages/ui/src/shadcn/dialog/dialog.svelte",
     "packages/ui/src/shadcn/dialog/dialog-content.svelte",
@@ -84,12 +84,12 @@ export const componentSources: Record<string, string[]> = {
   ],
   "date-picker": [
     "packages/ui/src/shadcn/popover/popover-content.svelte",
-    "packages/ui/src/shadcn/calendar/calendar.svelte",
+    "packages/ui/src/ui/calendar/calendar.svelte",
   ],
   "button-group": ["packages/ui/src/ui/button-group/button-group.svelte"],
   "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],
-  item: ["packages/ui/src/shadcn/item/item.svelte"],
-  pagination: ["packages/ui/src/shadcn/pagination/pagination.svelte"],
+  item: ["packages/ui/src/ui/item/item.svelte"],
+  pagination: ["packages/ui/src/ui/pagination/pagination-content.svelte"],
   accordion: [
     "packages/ui/src/ui/accordion/accordion-trigger.svelte",
     "packages/ui/src/ui/accordion/accordion-content.svelte",

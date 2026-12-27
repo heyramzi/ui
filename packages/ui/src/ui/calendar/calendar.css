@@ -1,0 +1,50 @@
+@layer theme, base, components, utilities;
+
+/* Our look on the parts shadcn's Calendar draws itself and takes no class for: the two arrows,
+   the month and year pickers, the weekday row. In `utilities`, because its own classes are there
+   and win from anywhere lower. The days are ui/calendar/calendar-day.svelte. */
+
+@layer utilities {
+  /* In a wide box the month keeps its own width, under its own name. */
+  [data-calendar-root] > div > div {
+    width: auto;
+  }
+
+  [data-calendar-root] [data-calendar-grid] {
+    gap: var(--spacing);
+  }
+
+  [data-calendar-root] [data-calendar-head-cell] {
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+
+  /* The arrows are our ghost button, from ui/button/button-variants.ts. */
+  [data-calendar-root] :is([data-calendar-prev-button], [data-calendar-next-button]) {
+    border-radius: var(--radius-lg);
+    background-clip: border-box;
+    transition:
+      background-color var(--duration-quick) var(--ease-smooth-out),
+      color var(--duration-quick) var(--ease-smooth-out),
+      translate var(--duration-micro) var(--ease-smooth-out);
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in oklab, var(--color-foreground) 6%, transparent);
+      }
+    }
+
+    &:focus-visible {
+      border-color: transparent;
+      box-shadow: var(--ring-focus);
+    }
+  }
+
+  [data-calendar-root] span:has(> :is([data-calendar-month-select], [data-calendar-year-select])) {
+    box-shadow: var(--shadow-field);
+
+    &:has(:focus) {
+      box-shadow: var(--ring-focus);
+    }
+  }
+}

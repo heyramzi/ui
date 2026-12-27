@@ -1,19 +1,25 @@
 <script lang="ts" module>
 	import {
 		CaretDownIcon,
+		CaretLeftIcon,
+		CaretRightIcon,
 		CaretUpIcon,
 		CheckIcon,
 		CircleIcon,
 		CircleNotchIcon,
+		DotsThreeIcon,
 		MinusIcon,
 	} from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. The spinner is a ring here. */
 	const ICONS = {
 		CaretDownIcon,
+		CaretLeftIcon,
+		CaretRightIcon,
 		CaretUpIcon,
 		CheckIcon,
 		CircleIcon,
+		DotsThreeIcon,
 		MinusIcon,
 		SpinnerIcon: CircleNotchIcon,
 	};

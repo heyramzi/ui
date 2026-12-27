@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import { CaretLeft } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { buttonVariants } from "../button/index.js";
 
@@ -13,8 +13,12 @@
 </script>
 
 {#snippet Fallback()}
-	<CaretLeft
-		aria-hidden="true"
+	<IconPlaceholder
+		lucide="ChevronLeftIcon"
+		tabler="IconChevronLeft"
+		hugeicons="ArrowLeftIcon"
+		phosphor="CaretLeftIcon"
+		remixicon="RiArrowLeftSLine"
 		class={cn("cn-rtl-flip size-4", className)}
 	/>
 	<span>Previous</span>

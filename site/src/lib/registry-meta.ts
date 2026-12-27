@@ -261,6 +261,18 @@ export const meta: Record<string, Meta> = {
     description: "One box for each character of a code, over one real field.",
     height: 1300,
   },
+  checkbox: {
+    title: "Checkbox",
+    icon: "form",
+    description: "A box to tick, alone or in a list where any number can be on.",
+    height: 1300,
+  },
+  "radio-group": {
+    title: "Radio group",
+    icon: "form",
+    description: "A few choices in view, where picking one drops the last.",
+    height: 1400,
+  },
   sidebar: {
     title: "Sidebar",
     icon: "sidepanel",

@@ -4,7 +4,7 @@
 	// =========================
 	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
-	import * as Field from "#src/shadcn/field/index.js";
+	import * as Field from "#src/ui/field/index.js";
 
 	// =========================
 	// TYPES

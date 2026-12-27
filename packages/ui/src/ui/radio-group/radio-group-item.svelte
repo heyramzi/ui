@@ -1,14 +1,10 @@
 <script lang="ts" module>
-	import { FOCUS_RING } from "#src/ui/focus-ring.js";
+	import { CHOICE } from "#src/ui/choice-states.js";
 
 	const CIRCLE = [
-		FOCUS_RING,
-		"drop:group-has-[:focus-visible]/field-label:ring-0 drop:group-has-[:focus-visible]/field-label:not-data-checked:border-input drop:group-has-[:focus-visible]/field-label:data-checked:border-primary",
-		// Red is an edge with no halo, as on a field, and it stays on a checked circle.
-		"drop:aria-invalid:ring-3 drop:aria-invalid:aria-checked:border-primary drop:dark:aria-invalid:border-destructive/50",
-		// The label next to a disabled circle doesn't fade.
-		"drop:peer drop:data-checked:text-primary-foreground",
-		"shadow-field after:-inset-2 any-pointer-coarse:after:-inset-3.5",
+		CHOICE,
+		"drop:data-checked:text-primary-foreground",
+		"after:-inset-2 any-pointer-coarse:after:-inset-3.5",
 		"transition-[background-color,border-color] duration-[var(--duration-micro)] ease-[var(--ease-smooth-out)] focus-visible:transition-[background-color]",
 	];
 

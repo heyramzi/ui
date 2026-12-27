@@ -23,13 +23,13 @@
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "b785892e7de0d4ba",
-			"adapted": [
-				"alert/alert-action.svelte",
-				"alert/alert-description.svelte",
-				"alert/alert-title.svelte",
-				"alert/alert.svelte",
-				"alert/index.ts"
-			]
+			"raw": {
+				"alert/alert-action.svelte": "5fa592e0088dbc4c",
+				"alert/alert-description.svelte": "0bf56330f7df09ce",
+				"alert/alert-title.svelte": "dedd8ce2e6349659",
+				"alert/alert.svelte": "6c0dc4a1041e4158",
+				"alert/index.ts": "302f47a86f22ba64"
+			}
 		},
 		"alert-dialog": {
 			"type": "registry:ui",
@@ -92,16 +92,16 @@
 			"type": "registry:ui",
 			"files": 8,
 			"sha256": "5267366500c668f9",
-			"adapted": [
-				"breadcrumb/breadcrumb-ellipsis.svelte",
-				"breadcrumb/breadcrumb-item.svelte",
-				"breadcrumb/breadcrumb-link.svelte",
-				"breadcrumb/breadcrumb-list.svelte",
-				"breadcrumb/breadcrumb-page.svelte",
-				"breadcrumb/breadcrumb-separator.svelte",
-				"breadcrumb/breadcrumb.svelte",
-				"breadcrumb/index.ts"
-			]
+			"raw": {
+				"breadcrumb/breadcrumb-ellipsis.svelte": "0dd7412eacb3b7b8",
+				"breadcrumb/breadcrumb-item.svelte": "ae0caf19dfb8a3ff",
+				"breadcrumb/breadcrumb-link.svelte": "4a3e795fb778b285",
+				"breadcrumb/breadcrumb-list.svelte": "9f8f73faaae8cf71",
+				"breadcrumb/breadcrumb-page.svelte": "278795b9e216e0e9",
+				"breadcrumb/breadcrumb-separator.svelte": "8992ea79ac0d7444",
+				"breadcrumb/breadcrumb.svelte": "801c08c5ada40fa4",
+				"breadcrumb/index.ts": "8981b482e381ebdc"
+			}
 		},
 		"bubble": {
 			"type": "registry:ui",
@@ -139,36 +139,42 @@
 			"type": "registry:ui",
 			"files": 19,
 			"sha256": "8095d2f367504aaa",
-			"adapted": [
-				"calendar/calendar-caption.svelte",
-				"calendar/calendar-cell.svelte",
-				"calendar/calendar-day.svelte",
-				"calendar/calendar-grid.svelte",
-				"calendar/calendar-head-cell.svelte",
-				"calendar/calendar-month-select.svelte",
-				"calendar/calendar-month.svelte",
-				"calendar/calendar-months.svelte",
-				"calendar/calendar-next-button.svelte",
-				"calendar/calendar-prev-button.svelte",
-				"calendar/calendar-year-select.svelte",
-				"calendar/calendar.svelte",
-				"calendar/index.ts"
-			]
+			"raw": {
+				"calendar/calendar-caption.svelte": "62df1670e41761a3",
+				"calendar/calendar-cell.svelte": "4ca28a40731a24b7",
+				"calendar/calendar-day.svelte": "36608e53eacceece",
+				"calendar/calendar-grid-body.svelte": "3fc44dcaf6bfbb47",
+				"calendar/calendar-grid-head.svelte": "a7bd5f9e1fa06a7d",
+				"calendar/calendar-grid-row.svelte": "0adf984b3a6d29d6",
+				"calendar/calendar-grid.svelte": "b0ec9c8ea3da2da8",
+				"calendar/calendar-head-cell.svelte": "3d0b702658a8e14e",
+				"calendar/calendar-header.svelte": "75a8846ef5e9ee9c",
+				"calendar/calendar-heading.svelte": "861e9476f3c66e10",
+				"calendar/calendar-month-select.svelte": "cffe86a2d016c5a1",
+				"calendar/calendar-month.svelte": "e6b8f59482471e53",
+				"calendar/calendar-months.svelte": "8e7a4bbd9bbc2eea",
+				"calendar/calendar-nav.svelte": "62ee71b2b44e423c",
+				"calendar/calendar-next-button.svelte": "c9668c8af87de7e9",
+				"calendar/calendar-prev-button.svelte": "547007ee96ab72ff",
+				"calendar/calendar-year-select.svelte": "3755aa14a7876097",
+				"calendar/calendar.svelte": "ffd48986d396fdc7",
+				"calendar/index.ts": "a267391a4f992a01"
+			}
 		},
 		"card": {
 			"type": "registry:ui",
 			"files": 8,
 			"sha256": "44f36469b3c10d62",
-			"adapted": [
-				"card/card-action.svelte",
-				"card/card-content.svelte",
-				"card/card-description.svelte",
-				"card/card-footer.svelte",
-				"card/card-header.svelte",
-				"card/card-title.svelte",
-				"card/card.svelte",
-				"card/index.ts"
-			]
+			"raw": {
+				"card/card-action.svelte": "d6a3c0760bca0fdd",
+				"card/card-content.svelte": "7e1caed94e2401ee",
+				"card/card-description.svelte": "bf1f5d092cdc5172",
+				"card/card-footer.svelte": "02ba2d06796956c9",
+				"card/card-header.svelte": "d76c169f43e7ab1f",
+				"card/card-title.svelte": "973c122e61a57e75",
+				"card/card.svelte": "1dea531fce4314c7",
+				"card/index.ts": "902fce6bb450b161"
+			}
 		},
 		"checkbox": {
 			"type": "registry:ui",
@@ -283,32 +289,33 @@
 			"type": "registry:ui",
 			"files": 7,
 			"sha256": "4dbdee6867fcedfd",
-			"adapted": [
-				"empty/empty-content.svelte",
-				"empty/empty-description.svelte",
-				"empty/empty-media.svelte",
-				"empty/empty-title.svelte",
-				"empty/empty.svelte",
-				"empty/index.ts"
-			]
+			"raw": {
+				"empty/empty-content.svelte": "20c8ab5645ac2881",
+				"empty/empty-description.svelte": "4fbc9d3fe72a87d1",
+				"empty/empty-header.svelte": "c3a1635aa5db02d9",
+				"empty/empty-media.svelte": "399fe24ab7cbd94d",
+				"empty/empty-title.svelte": "06f2fa66284d88dd",
+				"empty/empty.svelte": "2a327bc567b433fe",
+				"empty/index.ts": "0a1a66a6ca11d87f"
+			}
 		},
 		"field": {
 			"type": "registry:ui",
 			"files": 11,
 			"sha256": "da16021afea7f18c",
-			"adapted": [
-				"field/field-content.svelte",
-				"field/field-description.svelte",
-				"field/field-error.svelte",
-				"field/field-group.svelte",
-				"field/field-label.svelte",
-				"field/field-legend.svelte",
-				"field/field-separator.svelte",
-				"field/field-set.svelte",
-				"field/field-title.svelte",
-				"field/field.svelte",
-				"field/index.ts"
-			]
+			"raw": {
+				"field/field-content.svelte": "45d4c8ab24afdb3c",
+				"field/field-description.svelte": "a7415dc0a78c58ca",
+				"field/field-error.svelte": "e1ef7862a2afc842",
+				"field/field-group.svelte": "74c48ed3c637f7d9",
+				"field/field-label.svelte": "b5f4527e059726c9",
+				"field/field-legend.svelte": "b3d3ef561c287bdd",
+				"field/field-separator.svelte": "d1d9e3989818dd0e",
+				"field/field-set.svelte": "f2dfef5fb6387329",
+				"field/field-title.svelte": "759a93f72286fd02",
+				"field/field.svelte": "d50130409994eb34",
+				"field/index.ts": "bcb06970be601e71"
+			}
 		},
 		"hover-card": {
 			"type": "registry:ui",
@@ -358,9 +365,19 @@
 			"type": "registry:ui",
 			"files": 11,
 			"sha256": "74074bb57a3156e3",
-			"adapted": [
-				"item/item.svelte"
-			]
+			"raw": {
+				"item/index.ts": "4e025e2589f83b08",
+				"item/item-actions.svelte": "c8fba5fa809bb61b",
+				"item/item-content.svelte": "7b75c1d3398f058c",
+				"item/item-description.svelte": "ec6054be0bde24e6",
+				"item/item-footer.svelte": "9a8b48c893e34915",
+				"item/item-group.svelte": "b3bb629a89262272",
+				"item/item-header.svelte": "d27bbe2f1b92efd7",
+				"item/item-media.svelte": "853fbec2bb3ca45d",
+				"item/item-separator.svelte": "4e807ad3e311886e",
+				"item/item-title.svelte": "340dade9dc443760",
+				"item/item.svelte": "47fc58db3789ce4f"
+			}
 		},
 		"kbd": {
 			"type": "registry:ui",
@@ -429,15 +446,18 @@
 			"type": "registry:ui",
 			"files": 10,
 			"sha256": "004d3f3083594150",
-			"adapted": [
-				"pagination/pagination-content.svelte",
-				"pagination/pagination-ellipsis.svelte",
-				"pagination/pagination-link.svelte",
-				"pagination/pagination-next-button.svelte",
-				"pagination/pagination-next.svelte",
-				"pagination/pagination-prev-button.svelte",
-				"pagination/pagination-previous.svelte"
-			]
+			"raw": {
+				"pagination/index.ts": "cf60dd6eaa9d2fb1",
+				"pagination/pagination-content.svelte": "0cf4f749ef574a33",
+				"pagination/pagination-ellipsis.svelte": "4b0cdd05ce2d0af3",
+				"pagination/pagination-item.svelte": "44945d102fd3ff12",
+				"pagination/pagination-link.svelte": "7a5464c64fb90c3c",
+				"pagination/pagination-next-button.svelte": "c785514e250215b1",
+				"pagination/pagination-next.svelte": "6d9002286f38c4a5",
+				"pagination/pagination-prev-button.svelte": "e1b5685e1b622e59",
+				"pagination/pagination-previous.svelte": "a48ed74c7a9a4781",
+				"pagination/pagination.svelte": "67410a211e8b1a77"
+			}
 		},
 		"popover": {
 			"type": "registry:ui",
@@ -600,26 +620,29 @@
 			"type": "registry:ui",
 			"files": 9,
 			"sha256": "963bd250ffa76ef0",
-			"adapted": [
-				"table/index.ts",
-				"table/table-cell.svelte",
-				"table/table-head.svelte",
-				"table/table-header.svelte",
-				"table/table-row.svelte",
-				"table/table.svelte"
-			]
+			"raw": {
+				"table/index.ts": "ed3a56b288df81be",
+				"table/table-body.svelte": "ed9ab40c1ec1fb71",
+				"table/table-caption.svelte": "9a23e887a18bf8db",
+				"table/table-cell.svelte": "ea619f03a5488d8c",
+				"table/table-footer.svelte": "5105e82d04fb82d3",
+				"table/table-head.svelte": "4b525c2b8072423a",
+				"table/table-header.svelte": "1dc5c69e9be835a5",
+				"table/table-row.svelte": "0b2562056e4eb358",
+				"table/table.svelte": "46d5eaaed046901e"
+			}
 		},
 		"tabs": {
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "fedc5ed38bd5bdd5",
-			"adapted": [
-				"tabs/index.ts",
-				"tabs/tabs-content.svelte",
-				"tabs/tabs-list.svelte",
-				"tabs/tabs-trigger.svelte",
-				"tabs/tabs.svelte"
-			]
+			"raw": {
+				"tabs/index.ts": "4a8820e5d8d4a924",
+				"tabs/tabs-content.svelte": "8e11843f55654bff",
+				"tabs/tabs-list.svelte": "de64a9b062748b6b",
+				"tabs/tabs-trigger.svelte": "128c8253deea79f5",
+				"tabs/tabs.svelte": "47f695547a4ffc69"
+			}
 		},
 		"textarea": {
 			"type": "registry:ui",
