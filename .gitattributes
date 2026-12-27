@@ -1,0 +1,2 @@
+# Written by packages/ui/scripts/sync-shadcn.mjs, and a hand edit fails sync:check. The gates read our own code only.
+packages/ui/src/shadcn/spinner/spinner.svelte linguist-generated
