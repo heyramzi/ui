@@ -273,6 +273,18 @@ export const meta: Record<string, Meta> = {
     description: "A few choices in view, where picking one drops the last.",
     height: 1400,
   },
+  switch: {
+    title: "Switch",
+    icon: "form",
+    description: "Turns one setting on or off, and the change happens at once.",
+    height: 1300,
+  },
+  slider: {
+    title: "Slider",
+    icon: "form",
+    description: "A thumb to drag along a line, to pick a number or a range.",
+    height: 1100,
+  },
   sidebar: {
     title: "Sidebar",
     icon: "sidepanel",
