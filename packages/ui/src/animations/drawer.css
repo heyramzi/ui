@@ -11,8 +11,12 @@
     --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  [data-slot="drawer-overlay"][data-vaul-snap-points="false"] {
+  /* shadcn's own fade on the backdrop, on every drawer. */
+  [data-slot="drawer-overlay"] {
     animation: none !important;
+  }
+
+  [data-slot="drawer-overlay"][data-vaul-snap-points="false"] {
     transition: opacity var(--drawer-dur) var(--drawer-ease);
   }
 

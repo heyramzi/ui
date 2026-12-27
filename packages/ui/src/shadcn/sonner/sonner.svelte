@@ -1,75 +1,70 @@
 <script lang="ts">
-	import { CheckCircle, Info, Warning, XCircle } from "phosphor-svelte";
-
-	import { Spinner } from "#src/shadcn/spinner/index.js";
-	import { Toaster as Sonner, type ToasterProps as SonnerProps } from "svelte-sonner";
 	import { mode } from "mode-watcher";
+	import { Toaster as Sonner, type ToasterProps as SonnerProps } from "svelte-sonner";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 
-	import { cn } from "#src/lib/utils.js";
-	import { TONE_ICON, type Tone } from "#src/lib/tone.js";
-
-	let { style, ...restProps }: SonnerProps = $props();
-
-	// `richColors` tints the whole toast and brings its own ink, so the icon takes that there.
-	const icon = (tone: Tone) =>
-		cn("size-4", TONE_ICON[tone], "in-data-[rich-colors=true]:text-current");
+	let { ...restProps }: SonnerProps = $props();
 </script>
 
 <Sonner
 	theme={mode.current}
 	class="toaster group"
-	style="--normal-bg: var(--color-popover); --normal-text: var(--color-popover-foreground); --normal-border: var(--color-border); {style ?? ''}"
+	style="--normal-bg: var(--color-popover); --normal-text: var(--color-popover-foreground); --normal-border: var(--color-border);"
+	toastOptions={{
+		classes: {
+			toast: "cn-toast",
+		},
+	}}
 	{...restProps}
-	>{#snippet loadingIcon()}
-		<!-- Hidden: the words say what's loading, and a settled promise toast keeps this in the page. -->
-		<Spinner aria-hidden="true" />
+>
+	{#snippet loadingIcon()}
+		<IconPlaceholder
+			lucide="Loader2Icon"
+			tabler="IconLoader"
+			hugeicons="Loading03Icon"
+			phosphor="SpinnerIcon"
+			remixicon="RiLoaderLine"
+			class="size-4 animate-spin"
+		/>
 	{/snippet}
 	{#snippet successIcon()}
-		<CheckCircle aria-hidden="true" class={icon("success")} />
+		<IconPlaceholder
+			lucide="CircleCheckIcon"
+			tabler="IconCircleCheck"
+			hugeicons="CheckmarkCircle02Icon"
+			phosphor="CheckCircleIcon"
+			remixicon="RiCheckboxCircleLine"
+			class="size-4"
+		/>
 	{/snippet}
 	{#snippet errorIcon()}
-		<XCircle aria-hidden="true" class={icon("destructive")} />
+		<IconPlaceholder
+			lucide="OctagonXIcon"
+			tabler="IconAlertOctagon"
+			hugeicons="MultiplicationSignCircleIcon"
+			phosphor="XCircleIcon"
+			remixicon="RiErrorWarningLine"
+			class="size-4"
+		/>
 	{/snippet}
 	{#snippet infoIcon()}
-		<Info aria-hidden="true" class={icon("info")} />
+		<IconPlaceholder
+			lucide="InfoIcon"
+			tabler="IconInfoCircle"
+			hugeicons="InformationCircleIcon"
+			phosphor="InfoIcon"
+			remixicon="RiInformationLine"
+			class="size-4"
+		/>
 	{/snippet}
 	{#snippet warningIcon()}
-		<Warning aria-hidden="true" class={icon("warning")} />
+		<IconPlaceholder
+			lucide="TriangleAlertIcon"
+			tabler="IconAlertTriangle"
+			hugeicons="Alert02Icon"
+			phosphor="WarningIcon"
+			remixicon="RiCloseCircleLine"
+			class="size-4"
+		/>
 	{/snippet}
 </Sonner>
-
-<!-- Sonner types these out, unlayered: a system font, 8px and 4px corners, a black focus ring that
-     vanishes in dark, and a description grey picked by its `theme` prop, which goes unreadable
-     where the page is dark and the prop isn't. -->
-<style>
-	:global(ol[data-sonner-toaster]) {
-		--border-radius: var(--radius-xl);
-		font-family: inherit;
-	}
-
-	:global(
-		[data-sonner-toaster] [data-sonner-toast][data-styled="true"]:not([data-rich-colors="true"]) [data-description]
-	) {
-		color: var(--color-muted-foreground);
-	}
-
-	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]) {
-		border-radius: var(--radius-sm);
-	}
-
-	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]:focus-visible) {
-		box-shadow: var(--ring-focus);
-	}
-
-	/* The button draws 24px tall, so on touch its hit area grows to 44. */
-	@media (any-pointer: coarse) {
-		:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]) {
-			position: relative;
-		}
-		:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]::after) {
-			content: "";
-			position: absolute;
-			inset: -10px;
-		}
-	}
-</style>

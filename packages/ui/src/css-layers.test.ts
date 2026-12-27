@@ -76,7 +76,7 @@ function rules(node: Node): AST.CSS.Rule[] {
  * unlayered to keep winning: xyflow's layer can rank above ours, and sonner's CSS has no layer. */
 const LIBRARY_PARTS: Record<string, string> = {
   "canvas/": "svelte-flow",
-  "shadcn/sonner/": "data-sonner-toaster",
+  "ui/sonner/": "data-sonner-toaster",
 };
 
 function overridesLibrary(file: string, css: string, node: Node): boolean {

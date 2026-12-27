@@ -50,18 +50,18 @@ One behaviour, one implementation. Where a component already did the job, the up
 | --- | --- |
 | `toggle` | `ui/switch/switch.svelte` — the thumb slide, on our switch. |
 | `checkbox-check` | `ui/checkbox/checkbox.svelte` — the fill and border, on our checkbox. |
-| `toast-open-close` | `shadcn/sonner` — svelte-sonner owns toast motion. |
-| `banner-stacking` | `shadcn/sonner` — stacking and hover spread are what it does. |
+| `toast-open-close` | `ui/sonner` — svelte-sonner owns toast motion. |
+| `banner-stacking` | `ui/sonner` — stacking and hover spread are what it does. |
 | `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
 | `tabs-sliding` | `ui/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
-| `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
+| `tooltip-open-close` | `ui/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
 | `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `ui/skeleton/skeleton.svelte` — the pulse. |
 | `notification-badge` | `ui/badge/badge.svelte` — the badge. |
 | `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |
 | `streaming-text` | `effects/reveal/TextEffect.svelte` — word by word with a blur. |
 | `texts-reveal` | `effects/reveal/TextEffect.svelte` — the staggered rise. |
-| `panel-reveal` | `shadcn/sheet/sheet.css` — the sheet slide, imported by the sheet itself. |
+| `panel-reveal` | `ui/sheet/sheet.css` — the sheet slide, imported by the sheet itself. |
 | `icon-swap` | `effects/theme-toggle/ThemeToggle.svelte` — the sun, moon and monitor icons cross-fade. |
 | `chip-add-and-remove` | `components/chip/tag-chip.svelte`: a chip with `onRemove` fades in, and its gap folds when it goes. |
 | `table-sort-reorder` | `components/data-table/glide-rows.ts`: sorted rows glide, up to 50 of them. |
@@ -71,7 +71,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `focus-ring` | `tokens/base.css`: `--ring-focus`, instant. |
 | `radio` | `ui/radio-group`: the circle fills, then the dot scales in. |
 | `magnetic-slider` | `ui/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |
-| `drawer-sheet` | `animations/drawer.css` on `shadcn/drawer`. |
+| `drawer-sheet` | `animations/drawer.css` on `ui/drawer`. |
 | `progress-bar` | `ui/progress`: `value={null}` runs the sweep. |
 | `spinner` | `ui/spinner`: the ring. `button` owns its delay and its fade. |
 | `pagination` | `ui/pagination` with `lib/sliding-pill.ts`. |

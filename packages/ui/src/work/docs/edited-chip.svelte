@@ -5,7 +5,7 @@
 	import { docLooks } from "#src/components/work-parts/looks.js";
 	import { ClockCounterClockwise, SlidersHorizontal } from "phosphor-svelte";
 	import { Avatar, AvatarFallback, AvatarImage } from "#src/ui/avatar/index.js";
-	import { Popover, PopoverContent, PopoverTrigger } from "#src/shadcn/popover/index.js";
+	import { Popover, PopoverContent, PopoverTrigger } from "#src/ui/popover/index.js";
 	import { Switch } from "#src/ui/switch/index.js";
 	import { initials } from "#src/lib/initials.js";
 	import { editStamp, editedLabel, type DateInput } from "#src/work/docs/edited.js";

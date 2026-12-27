@@ -5,31 +5,42 @@
 		CaretLeftIcon,
 		CaretRightIcon,
 		CaretUpIcon,
+		CheckCircleIcon,
 		CheckIcon,
 		CircleIcon,
 		CircleNotchIcon,
 		CopyIcon,
 		DotsThreeIcon,
+		InfoIcon,
 		MagnifyingGlassIcon,
 		MinusIcon,
 		SidebarSimpleIcon,
+		WarningIcon,
+		XCircleIcon,
+		XIcon,
 	} from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. The spinner is a ring here. */
 	const ICONS = {
+		// The kit's spinner is the open ring, here as in `Spinner`.
 		ArrowDownIcon,
 		CaretDownIcon,
 		CaretLeftIcon,
 		CaretRightIcon,
 		CaretUpIcon,
+		CheckCircleIcon,
 		CheckIcon,
 		CircleIcon,
 		CopyIcon,
 		DotsThreeIcon,
+		InfoIcon,
 		MagnifyingGlassIcon,
 		MinusIcon,
 		SidebarIcon: SidebarSimpleIcon,
 		SpinnerIcon: CircleNotchIcon,
+		WarningIcon,
+		XCircleIcon,
+		XIcon,
 	};
 </script>
 

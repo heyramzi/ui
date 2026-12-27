@@ -27,7 +27,7 @@
 		AlertDialogFooter,
 		AlertDialogHeader,
 		AlertDialogTitle,
-	} from "#src/shadcn/alert-dialog/index.js";
+	} from "#src/ui/alert-dialog/index.js";
 	import { buttonVariants } from "#src/ui/button/index.js";
 	import { copyText } from "#src/components/copy/clipboard.js";
 	import {
@@ -40,7 +40,7 @@
 		CommandSeparator,
 		CommandShortcut,
 	} from "#src/ui/command/index.js";
-	import { Popover, PopoverContent, PopoverTrigger } from "#src/shadcn/popover/index.js";
+	import { Popover, PopoverContent, PopoverTrigger } from "#src/ui/popover/index.js";
 	import { docLabels, type DocLabels } from "#src/work/docs/labels.js";
 	import {
 		copyOptions,

@@ -4,7 +4,6 @@ import {
   SidebarHeader,
   SidebarMenuBadge,
   SidebarMenuItem,
-  SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubItem,
   useSidebar,
@@ -18,6 +17,7 @@ import Inset from "#src/ui/sidebar/sidebar-inset.svelte";
 import Menu from "#src/ui/sidebar/sidebar-menu.svelte";
 import MenuAction from "#src/ui/sidebar/sidebar-menu-action.svelte";
 import MenuButton from "#src/ui/sidebar/sidebar-menu-button.svelte";
+import MenuSkeleton from "#src/ui/sidebar/sidebar-menu-skeleton.svelte";
 import MenuSubButton from "#src/ui/sidebar/sidebar-menu-sub-button.svelte";
 import Provider from "#src/ui/sidebar/sidebar-provider.svelte";
 import Rail from "#src/ui/sidebar/sidebar-rail.svelte";
@@ -41,7 +41,7 @@ export {
   SidebarMenuBadge as MenuBadge,
   MenuButton,
   SidebarMenuItem as MenuItem,
-  SidebarMenuSkeleton as MenuSkeleton,
+  MenuSkeleton,
   SidebarMenuSub as MenuSub,
   MenuSubButton,
   SidebarMenuSubItem as MenuSubItem,
@@ -65,7 +65,7 @@ export {
   SidebarMenuBadge,
   MenuButton as SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSkeleton,
+  MenuSkeleton as SidebarMenuSkeleton,
   SidebarMenuSub,
   MenuSubButton as SidebarMenuSubButton,
   SidebarMenuSubItem,

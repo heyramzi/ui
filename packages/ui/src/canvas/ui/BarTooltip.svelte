@@ -4,7 +4,7 @@
 	// =========================
 	import type { Snippet } from "svelte";
 	import { Kbd } from "#src/ui/kbd/index.js";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 
 	// =========================
 	// TYPES

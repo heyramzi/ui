@@ -11,7 +11,7 @@
 	import { mergeProps } from "bits-ui";
 	import type { ComponentProps } from "svelte";
 	import { SidebarMenuButton as RawMenuButton, useSidebar } from "#src/shadcn/sidebar/index.js";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 
 	let {
 		ref = $bindable(null),

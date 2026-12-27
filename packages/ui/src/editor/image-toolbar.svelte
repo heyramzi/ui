@@ -3,8 +3,8 @@
 	// IMPORTS
 	// =========================
 	import { Toolbar } from "bits-ui";
-	import * as Popover from "#src/shadcn/popover/index.js";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Popover from "#src/ui/popover/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import { Trash, TextAlignLeft, TextAlignCenter, TextAlignRight } from "phosphor-svelte";
 
 	// =========================

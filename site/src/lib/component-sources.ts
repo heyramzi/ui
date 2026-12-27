@@ -68,8 +68,11 @@ export const componentSources: Record<string, string[]> = {
   "hold-to-confirm": ["packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte"],
   "simple-field": ["packages/ui/src/ui/field/simple-field.svelte"],
   dialog: [
-    "packages/ui/src/shadcn/dialog/dialog.svelte",
-    "packages/ui/src/shadcn/dialog/dialog-content.svelte",
+    "packages/ui/src/ui/dialog/dialog-content.svelte",
+    "packages/ui/src/ui/dialog/dialog-header.svelte",
+    "packages/ui/src/ui/dialog/dialog-footer.svelte",
+    "packages/ui/src/ui/alert-dialog/alert-dialog-content.svelte",
+    "packages/ui/src/ui/sheet/sheet-content.svelte",
   ],
   select: [
     "packages/ui/src/ui/select/select-trigger.svelte",
@@ -77,7 +80,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/select/select-item.svelte",
   ],
   "native-select": ["packages/ui/src/ui/native-select/native-select.svelte"],
-  drawer: ["packages/ui/src/shadcn/drawer/drawer-content.svelte"],
+  drawer: [
+    "packages/ui/src/shadcn/drawer/drawer-content.svelte",
+    "packages/ui/src/animations/drawer.css",
+  ],
+  sonner: ["packages/ui/src/ui/sonner/sonner.svelte"],
   combobox: [
     "packages/ui/src/shadcn/popover/popover-content.svelte",
     "packages/ui/src/ui/command/command.svelte",

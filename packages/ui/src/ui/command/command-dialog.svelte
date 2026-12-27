@@ -19,7 +19,7 @@
 	import type { ComponentProps } from "svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { CommandDialog as RawDialog } from "#src/shadcn/command/index.js";
-	import * as Dialog from "#src/shadcn/dialog/index.js";
+	import * as Dialog from "#src/ui/dialog/index.js";
 	import Command from "#src/ui/command/command.svelte";
 
 	let {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Sheet from "#src/shadcn/sheet/index.js";
+	import * as Sheet from "#src/ui/sheet/index.js";
 	import { cn, type WithElementRef } from "#src/lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { SIDEBAR_WIDTH_MOBILE } from "#src/shadcn/sidebar/constants.js";

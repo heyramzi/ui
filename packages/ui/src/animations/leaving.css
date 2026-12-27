@@ -10,6 +10,8 @@
   .t-dropdown[data-state="closed"],
   .t-modal[data-state="closed"],
   .t-modal-backdrop[data-state="closed"],
+  [data-slot="sheet-overlay"][data-state="closed"],
+  [data-slot="alert-dialog-overlay"][data-state="closed"],
   [data-slot="drawer-content"][data-state="closed"] {
     pointer-events: none !important;
   }
