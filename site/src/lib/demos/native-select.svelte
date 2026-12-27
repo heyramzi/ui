@@ -67,6 +67,20 @@
 	</NativeSelect.Root>
 {/snippet}
 
+{#snippet terms()}
+	<NativeSelect.Option value="">Pick the terms</NativeSelect.Option>
+	<NativeSelect.Option value="15">15 days</NativeSelect.Option>
+	<NativeSelect.Option value="30">30 days</NativeSelect.Option>
+{/snippet}
+
+{#snippet placeholder()}
+	<SimpleField label="Payment terms" for="{uid}-empty">
+		<NativeSelect.Root id="{uid}-empty" class="w-full">
+			{@render terms()}
+		</NativeSelect.Root>
+	</SimpleField>
+{/snippet}
+
 <!-- The part's own focus classes, held on so the ring can be seen at rest. -->
 {#snippet focused()}
 	<SimpleField label="Task status" for="{uid}-focused">
@@ -86,9 +100,7 @@
 		error={term ? undefined : "Pick when the client has to pay."}
 	>
 		<NativeSelect.Root id="{uid}-error" class="w-full" bind:value={term}>
-			<NativeSelect.Option value="">Pick the terms</NativeSelect.Option>
-			<NativeSelect.Option value="15">15 days</NativeSelect.Option>
-			<NativeSelect.Option value="30">30 days</NativeSelect.Option>
+			{@render terms()}
 		</NativeSelect.Root>
 	</SimpleField>
 {/snippet}
@@ -130,6 +142,7 @@
 	<section class="flex flex-col gap-5">
 		<SectionHeader title="States" />
 		<ul class="flex flex-col gap-8">
+			{@render row(placeholder, "Placeholder", "Nothing is picked yet. It says what to pick.")}
 			{@render row(focused, "Focused", "The ring shows where you are.")}
 			{@render row(error, "Error", "The message says how to fix it. Pick one and it goes away.")}
 			{@render row(disabled, "Disabled", "It can't be used right now. Its label fades too.")}

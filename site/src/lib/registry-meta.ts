@@ -354,7 +354,7 @@ export const meta: Record<string, Meta> = {
     icon: "select",
     description:
       "The browser's own select, styled like the kit's fields. Phones open their own picker.",
-    height: 900,
+    height: 1030,
   },
   drawer: {
     title: "Drawer",
