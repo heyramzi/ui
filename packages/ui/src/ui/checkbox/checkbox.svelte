@@ -5,9 +5,14 @@
 	const SOME =
 		"data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground dark:data-[state=indeterminate]:bg-primary";
 
+	/** A filled box answers hover as a primary button does. Its edge goes, so the fill is one tone. */
+	const FILLED_HOVER =
+		"hover:[&:not([data-state=unchecked],:disabled,[aria-invalid=true])]:border-transparent hover:[&:not([data-state=unchecked],:disabled)]:bg-primary/90";
+
 	const LOOK = [
 		CHOICE,
 		SOME,
+		FILLED_HOVER,
 		"drop:shadow-xs drop:transition-shadow",
 		"rounded-sm any-pointer-coarse:after:-inset-[15px]",
 		"transition-[background-color,border-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]",
