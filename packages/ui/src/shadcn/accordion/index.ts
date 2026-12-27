@@ -1,16 +1,16 @@
-import Root from "#src/shadcn/accordion/accordion.svelte";
-import Content from "#src/shadcn/accordion/accordion-content.svelte";
-import Item from "#src/shadcn/accordion/accordion-item.svelte";
-import Trigger from "#src/shadcn/accordion/accordion-trigger.svelte";
+import Content from "./accordion-content.svelte";
+import Item from "./accordion-item.svelte";
+import Trigger from "./accordion-trigger.svelte";
+import Root from "./accordion.svelte";
 
 export {
-  Content,
-  Content as AccordionContent,
-  Item,
-  Item as AccordionItem,
-  Root,
-  //
-  Root as Accordion,
-  Trigger,
-  Trigger as AccordionTrigger,
+	Root,
+	Content,
+	Item,
+	Trigger,
+	//
+	Root as Accordion,
+	Content as AccordionContent,
+	Item as AccordionItem,
+	Trigger as AccordionTrigger,
 };

@@ -109,7 +109,7 @@
 		"accordion": {
 			"name": "Accordion",
 			"sha256": "2579a8c31fdb0826",
-			"local": "shadcn/accordion/accordion-content.svelte"
+			"local": "ui/collapsible/fold.css"
 		},
 		"toast-open-close": {
 			"name": "Toast open/close",

@@ -8,9 +8,8 @@
 </script>
 
 <script lang="ts">
-	import "#src/shadcn/collapsible/fold.css";
 	import { cn } from "#src/lib/utils.js";
-	import { CollapsibleContent } from "#src/shadcn/collapsible/index.js";
+	import { CollapsibleContent } from "#src/ui/collapsible/index.js";
 
 	let { class: className, children, ...rest }: ReasoningContentProps = $props();
 </script>

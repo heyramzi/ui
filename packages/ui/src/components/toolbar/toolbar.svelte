@@ -76,7 +76,6 @@
 		bind:value={() => search ?? "", (next) => (search = next)}
 		placeholder={searchPlaceholder}
 		label={searchLabel}
-		size="sm"
 		class="w-56 max-w-full"
 	/>
 {/snippet}

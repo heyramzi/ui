@@ -41,9 +41,8 @@
 	</div>
 {/snippet}
 
-<!-- The row sets the height. Without one the line has nothing to fill and doesn't show. -->
 {#snippet columns()}
-	<div class="flex h-10 gap-4 text-sm">
+	<div class="flex gap-4 text-sm">
 		<div class="flex-1">
 			<p class="text-muted-foreground">Budget</p>
 			<p class="font-medium tabular-nums">€12,000</p>
@@ -56,19 +55,18 @@
 	</div>
 {/snippet}
 
-<!-- The height goes behind the same variant as the part's own, or the part's full height wins. -->
 {#snippet tools()}
 	<div role="group" aria-label="Text style" class="flex items-center gap-1">
 		<Button variant="ghost" icon aria-label="Bold"><TextB aria-hidden="true" /></Button>
 		<Button variant="ghost" icon aria-label="Italic"><TextItalic aria-hidden="true" /></Button>
-		<Separator orientation="vertical" class="mx-1 data-[orientation=vertical]:h-4" />
+		<Separator orientation="vertical" class="mx-1 h-4" />
 		<Button variant="ghost" icon aria-label="Bulleted list">
 			<ListBullets aria-hidden="true" />
 		</Button>
 		<Button variant="ghost" icon aria-label="Numbered list">
 			<ListNumbers aria-hidden="true" />
 		</Button>
-		<Separator orientation="vertical" class="mx-1 data-[orientation=vertical]:h-4" />
+		<Separator orientation="vertical" class="mx-1 h-4" />
 		<Button variant="ghost" icon aria-label="Add a link"><LinkSimple aria-hidden="true" /></Button>
 	</div>
 {/snippet}
@@ -76,9 +74,9 @@
 {#snippet facts()}
 	<div class="flex items-center gap-2.5 text-sm text-muted-foreground">
 		<span>Kickoff call</span>
-		<Separator orientation="vertical" class="data-[orientation=vertical]:h-3" />
+		<Separator orientation="vertical" class="h-3" />
 		<span>12 March</span>
-		<Separator orientation="vertical" class="data-[orientation=vertical]:h-3" />
+		<Separator orientation="vertical" class="h-3" />
 		<span class="tabular-nums">45 min</span>
 	</div>
 {/snippet}
@@ -131,15 +129,11 @@
 	<section class="flex flex-col gap-5">
 		<SectionHeader title="Vertical" />
 		<ul class="flex flex-col gap-8">
-			{@render row(
-				columns,
-				"Between columns",
-				"It fills the row, so give the row a height. This one is 40px.",
-			)}
+			{@render row(columns, "Between columns", "It's as tall as the row. You don't set a height.")}
 			{@render row(
 				tools,
 				"In a toolbar",
-				"Set it to 16px. It groups the buttons that go together.",
+				"Set it to 16px and it sits in the middle. It groups the buttons that go together.",
 			)}
 			{@render row(facts, "Between facts", "Set it to 12px, so it's no taller than the words.")}
 		</ul>

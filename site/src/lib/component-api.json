@@ -1,6 +1,39 @@
 {
   "accordion": [
     {
+      "name": "Accordion.Trigger",
+      "file": "packages/ui/src/ui/accordion/accordion-trigger.svelte",
+      "props": [
+        {
+          "name": "level",
+          "type": "AccordionPrimitive.HeaderProps[\"level\"]",
+          "default": "3"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Accordion.Trigger",
+          "from": "bits-ui",
+          "omit": ["child"]
+        }
+      ]
+    },
+    {
       "name": "Accordion.Root",
       "file": "packages/ui/src/shadcn/accordion/accordion.svelte",
       "props": [
@@ -51,46 +84,8 @@
       ]
     },
     {
-      "name": "Accordion.Trigger",
-      "file": "packages/ui/src/shadcn/accordion/accordion-trigger.svelte",
-      "props": [
-        {
-          "name": "level",
-          "type": "AccordionPrimitive.HeaderProps[\"level\"]",
-          "default": "3"
-        },
-        {
-          "name": "indicator",
-          "type": "Snippet",
-          "description": "Replaces the caret, e.g. a plus that turns into a minus. Style it off `group-aria-expanded/accordion-trigger:`."
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Accordion.Trigger",
-          "from": "bits-ui",
-          "omit": ["child"]
-        }
-      ]
-    },
-    {
       "name": "Accordion.Content",
-      "file": "packages/ui/src/shadcn/accordion/accordion-content.svelte",
+      "file": "packages/ui/src/ui/accordion/accordion-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -3876,13 +3871,28 @@
     },
     {
       "name": "Collapsible.Content",
-      "file": "packages/ui/src/shadcn/collapsible/collapsible-content.svelte",
+      "file": "packages/ui/src/ui/collapsible/collapsible-content.svelte",
       "props": [
         {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
+          "name": "child",
+          "type": "Snippet"
+        },
+        {
+          "name": "forceMount"
         }
       ],
       "bases": [
@@ -8286,11 +8296,6 @@
       "file": "packages/ui/src/ui/input/secret-input.svelte",
       "props": [
         {
-          "name": "variant",
-          "type": "\"lock\" | \"obfuscate\"",
-          "default": "\"lock\""
-        },
-        {
           "name": "value",
           "type": "string",
           "default": "\"\"",
@@ -8299,13 +8304,6 @@
         {
           "name": "class",
           "type": "string"
-        },
-        {
-          "name": "size",
-          "type": "InputSize",
-          "values": ["\"default\"", "\"sm\""],
-          "default": "\"default\"",
-          "description": "`sm` is 28px; `default` is 32px."
         },
         {
           "name": "revealLabel",
@@ -8318,12 +8316,6 @@
           "type": "string",
           "default": "\"Hide value\"",
           "description": "The same button's name while the value shows."
-        },
-        {
-          "name": "maskedLabel",
-          "type": "string",
-          "default": "\"Encrypted value\"",
-          "description": "The name of the `obfuscate` box."
         }
       ],
       "bases": [
@@ -9482,11 +9474,6 @@
           "type": "string",
           "default": "\"Search\"",
           "description": "The box's accessible name. A placeholder isn't one, and it goes away once you type."
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"default\"",
-          "default": "\"default\""
         },
         {
           "name": "class",
@@ -10869,7 +10856,7 @@
   ],
   "native-select": [
     {
-      "name": "NativeSelect",
+      "name": "NativeSelect.Root",
       "file": "packages/ui/src/ui/native-select/native-select.svelte",
       "props": [
         {
@@ -10902,6 +10889,60 @@
         {
           "kind": "package",
           "label": "HTMLSelectAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "NativeSelect.Option",
+      "file": "packages/ui/src/shadcn/native-select/native-select-option.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLOptionElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLOptionAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "NativeSelect.OptGroup",
+      "file": "packages/ui/src/shadcn/native-select/native-select-opt-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLOptgroupElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLOptgroupAttributes",
           "from": "svelte/elements"
         }
       ]
@@ -12464,7 +12505,7 @@
   ],
   "select": [
     {
-      "name": "Trigger",
+      "name": "Select.Trigger",
       "file": "packages/ui/src/ui/select/select-trigger.svelte",
       "props": [
         {
@@ -12499,7 +12540,7 @@
       ]
     },
     {
-      "name": "Content",
+      "name": "Select.Content",
       "file": "packages/ui/src/ui/select/select-content.svelte",
       "props": [
         {
@@ -12546,7 +12587,30 @@
       ]
     },
     {
-      "name": "Item",
+      "name": "Select.Group",
+      "file": "packages/ui/src/shadcn/select/select-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.Group",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Select.Item",
       "file": "packages/ui/src/ui/select/select-item.svelte",
       "props": [
         {
@@ -12578,12 +12642,191 @@
           "omit": ["child"]
         }
       ]
+    },
+    {
+      "name": "Select.Root",
+      "file": "packages/ui/src/shadcn/select/select.svelte",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true
+        },
+        {
+          "name": "value",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.Root",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Select.Separator",
+      "file": "packages/ui/src/shadcn/select/select-separator.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Separator.Root",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Select.GroupHeading",
+      "file": "packages/ui/src/shadcn/select/select-group-heading.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.GroupHeading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Select.Value",
+      "file": "packages/ui/src/shadcn/select/select-value.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.Value",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Select.Label",
+      "file": "packages/ui/src/shadcn/select/select-label.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Select.ScrollDownButton",
+      "file": "packages/ui/src/shadcn/select/select-scroll-down-button.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.ScrollDownButton",
+          "from": "bits-ui",
+          "omit": ["child", "children"]
+        }
+      ]
+    },
+    {
+      "name": "Select.ScrollUpButton",
+      "file": "packages/ui/src/shadcn/select/select-scroll-up-button.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.ScrollUpButton",
+          "from": "bits-ui",
+          "omit": ["child", "children"]
+        }
+      ]
+    },
+    {
+      "name": "Select.Portal",
+      "file": "packages/ui/src/shadcn/select/select-portal.svelte",
+      "props": [],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Select.Portal",
+          "from": "bits-ui"
+        }
+      ]
     }
   ],
   "separator": [
     {
       "name": "Separator",
-      "file": "packages/ui/src/shadcn/separator/separator.svelte",
+      "file": "packages/ui/src/ui/separator/separator.svelte",
       "props": [
         {
           "name": "ref",
@@ -12599,6 +12842,11 @@
           "name": "data-slot",
           "type": "string",
           "default": "\"separator\""
+        },
+        {
+          "name": "orientation",
+          "type": "string",
+          "default": "\"horizontal\""
         }
       ],
       "bases": [

@@ -73,7 +73,7 @@ const PORTED = {
   "tooltip-open-close": "shadcn/tooltip/tooltip-content.svelte",
   "3d-tilt": "animations/card-tilt.css",
   "dropdown-menu-morph": "animations/plus-menu-morph.css",
-  accordion: "shadcn/accordion/accordion-content.svelte",
+  accordion: "ui/collapsible/fold.css",
   "like-button": "animations/like-button.css",
   "learn-more-hover": "animations/learn-more-hover.css",
   "spinning-counter": "animations/spinning-counter.css",

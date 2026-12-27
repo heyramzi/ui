@@ -119,13 +119,6 @@
 	</SimpleField>
 {/snippet}
 
-{#snippet savedKey()}
-	<div class="flex flex-col gap-2 text-sm">
-		<p class="leading-snug font-medium">API key</p>
-		<SecretInput variant="obfuscate" maskedLabel="API key, hidden" value="demo-key-for-the-page" />
-	</div>
-{/snippet}
-
 {#snippet file()}
 	<SimpleField label="Signed quote" for="{uid}-file">
 		<Input id="{uid}-file" type="file" accept="application/pdf" autocomplete="off" />
@@ -255,7 +248,6 @@
 			{@render row(prefix, "Prefix", "The start is always the same, so nobody types it.")}
 			{@render row(suffix, "Suffix", "The unit sits after the number, so nobody has to guess it.")}
 			{@render row(password, "Password", "SecretInput hides the value. The lock shows it.")}
-			{@render row(savedKey, "Saved secret", "It proves a key is there. You can't edit it.")}
 			{@render row(file, "File", "One file in a plain form. To drop several, use FileDropZone.")}
 		</ul>
 	</section>

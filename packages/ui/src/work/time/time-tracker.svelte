@@ -298,10 +298,8 @@
 						aria-describedby={invalid ? invalidId : undefined}
 						autocomplete="off"
 						inputmode="text"
-						class={cn(
-							"h-7 text-(length:--text-control) tabular-nums md:text-(length:--text-control)",
-							preview && "pr-12",
-						)}
+						size="sm"
+						class={cn("tabular-nums", preview && "pr-12")}
 					/>
 					{#if preview && preview !== duration.trim()}
 						<span
@@ -316,14 +314,15 @@
 					type="date"
 					bind:value={day}
 					aria-label={labels.date}
-					class="h-7 text-(length:--text-control) tabular-nums md:text-(length:--text-control)"
+					size="sm"
+					class="tabular-nums"
 				/>
 				<Input
 					bind:value={note}
 					placeholder={labels.notePlaceholder}
 					aria-label={labels.note}
 					autocomplete="off"
-					class="h-7 text-(length:--text-control) md:text-(length:--text-control)"
+					size="sm"
 				/>
 				<Button type="submit" variant="outline" size="sm" disabled={saving || !duration.trim()}>
 					{saving ? labels.saving : labels.log}
@@ -423,7 +422,7 @@
 											},
 										]}
 									>
-										<Avatar.Root class="size-5" title={name} aria-hidden="true">
+										<Avatar.Root size="xs" title={name} aria-hidden="true">
 											<Avatar.Fallback
 												class="text-xs font-semibold text-white"
 												style="background: {personColor(getPersonId?.(entry) ?? name)}"

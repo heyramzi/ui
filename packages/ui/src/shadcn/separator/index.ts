@@ -1,7 +1,7 @@
-import Root from "#src/shadcn/separator/separator.svelte";
+import Root from "./separator.svelte";
 
 export {
-  Root,
-  //
-  Root as Separator,
+	Root,
+	//
+	Root as Separator,
 };

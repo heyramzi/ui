@@ -292,12 +292,7 @@
 				applyLink();
 			}}
 		>
-			<Input
-				type="url"
-				bind:value={linkUrl}
-				placeholder="Paste link..."
-				class="h-7 w-52 text-(length:--text-control)"
-			/>
+			<Input type="url" bind:value={linkUrl} placeholder="Paste link..." size="sm" class="w-52" />
 			<Button type="submit" size="sm" icon aria-label="Apply link">
 				<LinkSimple aria-hidden="true" size={14} />
 			</Button>

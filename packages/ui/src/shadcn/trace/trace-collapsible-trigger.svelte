@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Collapsible from "#src/shadcn/collapsible/index.js";
+	import * as Collapsible from "#src/ui/collapsible/index.js";
 	import { CaretRight } from "phosphor-svelte";
 	import { cn, type WithoutChild } from "#src/lib/utils.js";
 	import TraceIcon from "./trace-icon.svelte";

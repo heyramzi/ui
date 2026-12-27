@@ -90,7 +90,10 @@ export const componentSources: Record<string, string[]> = {
   "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],
   item: ["packages/ui/src/shadcn/item/item.svelte"],
   pagination: ["packages/ui/src/shadcn/pagination/pagination.svelte"],
-  accordion: ["packages/ui/src/shadcn/accordion/accordion.svelte"],
+  accordion: [
+    "packages/ui/src/ui/accordion/accordion-trigger.svelte",
+    "packages/ui/src/ui/accordion/accordion-content.svelte",
+  ],
   avatar: ["packages/ui/src/shadcn/avatar/avatar.svelte"],
   marquee: ["packages/ui/src/effects/marquee/Marquee.svelte"],
   "border-beam": ["packages/ui/src/effects/border-beam/BorderBeam.svelte"],

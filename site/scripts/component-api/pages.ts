@@ -38,6 +38,11 @@ export function exportsOf(dir: string): Map<string, string[]> {
       const binding = scopeOf(rec).get(local);
       if (binding?.kind === "import" && binding.imported === "default") {
         add(resolveImport(index, binding.source), exported);
+      } else if (binding?.kind === "import") {
+        // A wrapper's index hands on the raw parts it leaves alone, by name, from shadcn's index.
+        const barrel = resolveImport(index, binding.source);
+        const from = barrel?.endsWith("/index.ts") ? [...exportsOf(dirname(barrel))] : [];
+        add(from.find(([, all]) => all.includes(binding.imported))?.[0] ?? null, exported);
       }
     }
   }
@@ -96,7 +101,7 @@ export function namesOf(files: string[]): { label: string; tags: string[] }[] {
     const ns = rootNames?.find((n) => n !== "Root");
     if (ns && exported.length) {
       const short = exported.find((n) => !n.startsWith(ns) || n === ns) ?? exported[0];
-      const siblings = files.filter((f) => dirname(f) === dirname(file)).length;
+      const siblings = files.filter((f) => dirExports.has(f)).length;
       return { label: siblings > 1 ? `${ns}.${short}` : ns, tags: [`${ns}.${short}`, ...exported] };
     }
     const label = exported[0] ?? pascal(basename(file));

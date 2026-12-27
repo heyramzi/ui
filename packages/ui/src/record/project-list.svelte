@@ -89,7 +89,8 @@
 				value={(project.progress.done / project.progress.total) * 100}
 				tone={project.progress.done === project.progress.total ? "success" : undefined}
 				max={100}
-				class="h-1 flex-1"
+				size="sm"
+				class="flex-1"
 				aria-label={t.stepsCount(project.progress.done, project.progress.total)}
 			/>
 			<span class="text-xs tabular-nums text-muted-foreground">

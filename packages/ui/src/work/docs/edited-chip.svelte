@@ -58,7 +58,7 @@
 </script>
 
 {#snippet person(who: Person)}
-	<Avatar class="size-5">
+	<Avatar size="xs">
 		{#if who.image}<AvatarImage src={who.image} alt="" />{/if}
 		<AvatarFallback class="text-[9px]">{initials(who.name)}</AvatarFallback>
 	</Avatar>

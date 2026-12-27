@@ -3,7 +3,7 @@
 	import { CaretDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";
-	import * as Collapsible from "#src/shadcn/collapsible/index.js";
+	import * as Collapsible from "#src/ui/collapsible/index.js";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import type { KanbanRailState } from "#src/work/kanban-rail-state.svelte.js";
 	import type { KanbanColumn as KanbanColumnDef } from "#src/work/kanban-types.js";

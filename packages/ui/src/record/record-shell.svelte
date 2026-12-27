@@ -88,7 +88,8 @@
 							<Progress
 								value={percent}
 								max={100}
-								class="h-1 flex-1"
+								size="sm"
+								class="flex-1"
 								aria-label={t.stepsCount(railProgress.done, railProgress.total)}
 							/>
 						{:else}

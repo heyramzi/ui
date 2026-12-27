@@ -55,7 +55,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
 | `tabs-sliding` | `shadcn/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
 | `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
-| `accordion` | `shadcn/accordion/accordion-content.svelte` with `shadcn/collapsible/fold.css` — `.t-fold`, a grid row that turns around mid-way. |
+| `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `shadcn/skeleton/skeleton.svelte` — the pulse. |
 | `notification-badge` | `ui/badge/badge.svelte` — the badge. |
 | `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |

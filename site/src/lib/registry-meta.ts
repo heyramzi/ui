@@ -362,7 +362,7 @@ export const meta: Record<string, Meta> = {
     title: "Collapsible",
     icon: "accordion",
     description: "One part of a page that hides until you ask for it.",
-    height: 1300,
+    height: 1200,
   },
   separator: {
     title: "Separator",

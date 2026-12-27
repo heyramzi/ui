@@ -1,6 +1,5 @@
 <script lang="ts">
-	import "#src/shadcn/collapsible/fold.css";
-	import * as Collapsible from "#src/shadcn/collapsible/index.js";
+	import * as Collapsible from "#src/ui/collapsible/index.js";
 	import { cn, type WithoutChild } from "#src/lib/utils.js";
 	import type { Collapsible as CollapsiblePrimitive } from "bits-ui";
 

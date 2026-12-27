@@ -11,12 +11,13 @@
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "1d4844e9f62daf9c",
-			"adapted": [
-				"accordion/accordion-content.svelte",
-				"accordion/accordion-trigger.svelte",
-				"accordion/accordion.svelte",
-				"accordion/index.ts"
-			]
+			"raw": {
+				"accordion/accordion-content.svelte": "6439353e85410b9e",
+				"accordion/accordion-item.svelte": "38224ca3e052cac9",
+				"accordion/accordion-trigger.svelte": "ab71ee163b26c136",
+				"accordion/accordion.svelte": "8b0bd897d0b80bfa",
+				"accordion/index.ts": "1443c0101e7575a3"
+			}
 		},
 		"alert": {
 			"type": "registry:ui",
@@ -194,9 +195,12 @@
 			"type": "registry:ui",
 			"files": 4,
 			"sha256": "2a4fe5a26c427528",
-			"adapted": [
-				"collapsible/index.ts"
-			]
+			"raw": {
+				"collapsible/collapsible-content.svelte": "08f2c76caf329b2f",
+				"collapsible/collapsible-trigger.svelte": "066166f31c61727c",
+				"collapsible/collapsible.svelte": "a998b5edbc6c6eee",
+				"collapsible/index.ts": "aef5cf5fc61e295f"
+			}
 		},
 		"command": {
 			"type": "registry:ui",
@@ -499,10 +503,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "12e3a347df5b3cd4",
-			"adapted": [
-				"separator/index.ts",
-				"separator/separator.svelte"
-			]
+			"raw": {
+				"separator/index.ts": "373b9f0055896b82",
+				"separator/separator.svelte": "aafee792b4295bf7"
+			}
 		},
 		"sheet": {
 			"type": "registry:ui",

@@ -2,7 +2,6 @@
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import * as Accordion from "@heyramzi/ui/shadcn/accordion";
-	import { Minus } from "phosphor-svelte";
 
 	const questions = [
 		{
@@ -101,7 +100,7 @@
 				</p>
 				<p>
 					Photos are extra. A half day with our photographer costs €600.
-					<a href="#accordion-answers" class="underline underline-offset-3">See what you get.</a>
+					<a href="#accordion-answers">See what you get.</a>
 				</p>
 			</Accordion.Content>
 		</Accordion.Item>
@@ -117,36 +116,6 @@
 		<Accordion.Item value="files" disabled>
 			<Accordion.Trigger>Final files</Accordion.Trigger>
 			<Accordion.Content>They're ready to download.</Accordion.Content>
-		</Accordion.Item>
-	</Accordion.Root>
-{/snippet}
-
-<!-- Two minus signs, one of them stood up. It lies down when the item opens. The slot name gives
-     the icon the caret's size, colour and place. -->
-{#snippet plusIcon()}
-	<span data-slot="accordion-trigger-icon" class="grid shrink-0" aria-hidden="true">
-		<Minus aria-hidden="true" class="col-start-1 row-start-1 size-full" />
-		<Minus
-			aria-hidden="true"
-			class="col-start-1 row-start-1 size-full rotate-90 transition-transform duration-(--duration-fast) ease-(--ease-smooth-out) group-aria-expanded/accordion-trigger:rotate-0 motion-reduce:transition-none"
-		/>
-	</span>
-{/snippet}
-
-{#snippet caret()}
-	<Accordion.Root type="single">
-		<Accordion.Item value="start">
-			<Accordion.Trigger>When can you start?</Accordion.Trigger>
-			<Accordion.Content>Two weeks after you sign.</Accordion.Content>
-		</Accordion.Item>
-	</Accordion.Root>
-{/snippet}
-
-{#snippet plus()}
-	<Accordion.Root type="single">
-		<Accordion.Item value="start">
-			<Accordion.Trigger indicator={plusIcon}>When can you start?</Accordion.Trigger>
-			<Accordion.Content>Two weeks after you sign.</Accordion.Content>
 		</Accordion.Item>
 	</Accordion.Root>
 {/snippet}
@@ -189,8 +158,16 @@
 	<section id="accordion-answers" class="flex flex-col gap-3">
 		<SectionHeader title="Long text" />
 		<ul class="flex flex-col gap-8">
-			{@render row(longQuestion, "Long question", "The caret stays by the first line.")}
-			{@render row(longAnswer, "Long answer", "It opens to any height. Nothing scrolls inside.")}
+			{@render row(
+				longQuestion,
+				"Long question",
+				"The caret stays on the first line, clear of the words.",
+			)}
+			{@render row(
+				longAnswer,
+				"Long answer",
+				"It opens to any height. A link in the text gets its underline.",
+			)}
 		</ul>
 	</section>
 
@@ -198,14 +175,6 @@
 		<SectionHeader title="Disabled" />
 		<ul class="flex flex-col gap-8">
 			{@render row(disabled, "Disabled item", "It fades and can't open. Tab skips it.")}
-		</ul>
-	</section>
-
-	<section class="flex flex-col gap-3">
-		<SectionHeader title="Icon" />
-		<ul class="flex flex-col gap-8">
-			{@render row(caret, "Caret", "The default. It turns over when the item opens.")}
-			{@render row(plus, "Plus", "Pass your own icon as indicator. This one turns into a minus.")}
 		</ul>
 	</section>
 

@@ -14,7 +14,7 @@
 		type KanbanColumnView,
 	} from "#src/work/kanban-board-state.svelte.js";
 	import { Button } from "#src/ui/button/index.js";
-	import * as Collapsible from "#src/shadcn/collapsible/index.js";
+	import * as Collapsible from "#src/ui/collapsible/index.js";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import type {
 		KanbanCardContext,

@@ -173,6 +173,12 @@
       "node": "./dist/shadcn/hooks/*.js",
       "default": "./src/shadcn/hooks/*.ts"
     },
+    "./shadcn/accordion": {
+      "svelte": "./src/ui/accordion/index.ts",
+      "types": "./src/ui/accordion/index.ts",
+      "node": "./dist/ui/accordion/index.js",
+      "default": "./src/ui/accordion/index.ts"
+    },
     "./shadcn/badge": {
       "svelte": "./src/ui/badge/index.ts",
       "types": "./src/ui/badge/index.ts",
@@ -184,6 +190,12 @@
       "types": "./src/ui/button/index.ts",
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
+    },
+    "./shadcn/collapsible": {
+      "svelte": "./src/ui/collapsible/index.ts",
+      "types": "./src/ui/collapsible/index.ts",
+      "node": "./dist/ui/collapsible/index.js",
+      "default": "./src/ui/collapsible/index.ts"
     },
     "./shadcn/input": {
       "svelte": "./src/ui/input/index.ts",
@@ -232,6 +244,12 @@
       "types": "./src/ui/select/index.ts",
       "node": "./dist/ui/select/index.js",
       "default": "./src/ui/select/index.ts"
+    },
+    "./shadcn/separator": {
+      "svelte": "./src/ui/separator/index.ts",
+      "types": "./src/ui/separator/index.ts",
+      "node": "./dist/ui/separator/index.js",
+      "default": "./src/ui/separator/index.ts"
     },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",

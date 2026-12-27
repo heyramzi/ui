@@ -364,7 +364,7 @@
 									/>
 								{:else}
 									<Input
-										class="h-7 text-sm"
+										size="sm"
 										type={inputType(row)}
 										inputmode={row.input === "number" ? "decimal" : undefined}
 										bind:value={draft}

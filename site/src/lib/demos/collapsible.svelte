@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	// Accordion also loads the stylesheet behind `t-fold`. Collapsible doesn't load it by itself.
 	import * as Accordion from "@heyramzi/ui/shadcn/accordion";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import * as Collapsible from "@heyramzi/ui/shadcn/collapsible";
@@ -45,20 +44,6 @@
 	</Collapsible.Root>
 {/snippet}
 
-<!-- `t-fold` needs one plain wrapper. Padding goes inside it, or the fold never closes all the way. -->
-{#snippet folding()}
-	<Collapsible.Root>
-		<Collapsible.Trigger class={rowTrigger}>
-			{@render header("Billing address")}
-		</Collapsible.Trigger>
-		<Collapsible.Content class="t-fold">
-			<div>
-				<p class="px-2 pt-1 pb-2 text-sm text-muted-foreground">14 rue des Lices, 35000 Rennes</p>
-			</div>
-		</Collapsible.Content>
-	</Collapsible.Root>
-{/snippet}
-
 {#snippet person(name: string)}
 	<li class="px-2 py-1.5">{name}</li>
 {/snippet}
@@ -68,12 +53,10 @@
 		<ul class="text-sm">
 			{#each people as name (name)}{@render person(name)}{/each}
 		</ul>
-		<Collapsible.Content class="t-fold">
-			<div>
-				<ul class="text-sm">
-					{#each morePeople as name (name)}{@render person(name)}{/each}
-				</ul>
-			</div>
+		<Collapsible.Content>
+			<ul class="text-sm">
+				{#each morePeople as name (name)}{@render person(name)}{/each}
+			</ul>
 		</Collapsible.Content>
 		<Collapsible.Trigger>
 			{#snippet child({ props })}
@@ -92,14 +75,12 @@
 			<span class="flex-1 text-muted-foreground tabular-nums">3</span>
 			<CaretDown aria-hidden="true" class={[turn, "group-data-[state=open]:rotate-180"]} />
 		</Collapsible.Trigger>
-		<Collapsible.Content class="t-fold">
-			<div>
-				<ul class="text-sm text-muted-foreground">
-					<li class="px-2 py-1.5">Send the logo to the sign maker</li>
-					<li class="px-2 py-1.5">Pick the menu paper</li>
-					<li class="px-2 py-1.5">Invoice the first half</li>
-				</ul>
-			</div>
+		<Collapsible.Content>
+			<ul class="text-sm text-muted-foreground">
+				<li class="px-2 py-1.5">Send the logo to the sign maker</li>
+				<li class="px-2 py-1.5">Pick the menu paper</li>
+				<li class="px-2 py-1.5">Invoice the first half</li>
+			</ul>
 		</Collapsible.Content>
 	</Collapsible.Root>
 {/snippet}
@@ -118,29 +99,25 @@
 {#snippet nested()}
 	<Collapsible.Root open>
 		<Collapsible.Trigger class={rowTrigger}>{@render folder("Atelier Morel")}</Collapsible.Trigger>
-		<Collapsible.Content class="t-fold">
-			<div>
-				<div class="pl-5.5 text-sm">
-					<Collapsible.Root open>
-						<Collapsible.Trigger class={rowTrigger}>{@render folder("Logo")}</Collapsible.Trigger>
-						<Collapsible.Content class="t-fold">
-							<div>
-								<ul>
-									{@render file("logo-black.svg")}
-									{@render file("logo-white.svg")}
-								</ul>
-							</div>
-						</Collapsible.Content>
-					</Collapsible.Root>
-					<Collapsible.Root>
-						<Collapsible.Trigger class={rowTrigger}>
-							{@render folder("Shop sign")}
-						</Collapsible.Trigger>
-						<Collapsible.Content class="t-fold">
-							<div><ul>{@render file("sign-final.pdf")}</ul></div>
-						</Collapsible.Content>
-					</Collapsible.Root>
-				</div>
+		<Collapsible.Content>
+			<div class="pl-5.5 text-sm">
+				<Collapsible.Root open>
+					<Collapsible.Trigger class={rowTrigger}>{@render folder("Logo")}</Collapsible.Trigger>
+					<Collapsible.Content>
+						<ul>
+							{@render file("logo-black.svg")}
+							{@render file("logo-white.svg")}
+						</ul>
+					</Collapsible.Content>
+				</Collapsible.Root>
+				<Collapsible.Root>
+					<Collapsible.Trigger class={rowTrigger}>
+						{@render folder("Shop sign")}
+					</Collapsible.Trigger>
+					<Collapsible.Content>
+						<ul>{@render file("sign-final.pdf")}</ul>
+					</Collapsible.Content>
+				</Collapsible.Root>
 			</div>
 		</Collapsible.Content>
 	</Collapsible.Root>
@@ -206,12 +183,7 @@
 	<section class="flex flex-col gap-5">
 		<SectionHeader title="Motion" />
 		<ul class="flex flex-col gap-8">
-			{@render row(plain, "As it ships", "It opens at once, with no motion.")}
-			{@render row(
-				folding,
-				"With t-fold",
-				"Add class t-fold and one div inside. It then opens and closes like the accordion.",
-			)}
+			{@render row(plain, "Fold", "It opens to any height. Click again halfway and it turns back.")}
 		</ul>
 	</section>
 
@@ -219,7 +191,7 @@
 		<SectionHeader title="Accordion, collapsible or tabs?" />
 		<ul class="flex flex-col gap-8">
 			{@render row(accordion, "Accordion", "Several parts of the same kind, like questions.")}
-			{@render row(folding, "Collapsible", "One part to hide, on its own.")}
+			{@render row(plain, "Collapsible", "One part to hide, on its own.")}
 			{@render row(tabs, "Tabs", "A few views of one thing. One is always open.")}
 		</ul>
 	</section>
