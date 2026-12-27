@@ -12,26 +12,23 @@ export type ShadcnPart = {
   added?: string[];
 };
 
-export const ORIGINS = ["shadcn", "edited", "ours"] as const;
+export const ORIGINS = ["shadcn", "wrapped", "ours"] as const;
 export type Origin = (typeof ORIGINS)[number];
 
 export const ORIGIN_LABEL: Record<Origin, string> = {
   shadcn: "shadcn",
-  edited: "shadcn, edited",
+  wrapped: "shadcn, wrapped",
   ours: "Ours",
 };
 
 export type OriginInfo = {
   origin: Origin;
-  /** Upstream's files behind it, and how many we changed. Both 0 when it's ours. */
+  /** Upstream's files behind it, or 0 when it's ours. */
   files: number;
-  changed: number;
   /** Its page on shadcn-svelte.com. */
   docs?: string;
-  /** Its untouched original, which the repo keeps beside our version. */
+  /** shadcn's untouched code in our repo. */
   original?: string;
-  /** Ours wraps the original and never edits it. */
-  wrapped?: boolean;
   /** The shadcn parts it imports, by slug. */
   builtOn: string[];
 };
@@ -53,24 +50,16 @@ export function originOf(component: {
   const main = FOLDER.test(files[0] ?? "") ? own[0] : undefined;
   const folder = main?.split("/")[0];
   if (!main || !folder || parts[folder]?.added?.includes(main))
-    return { origin: "ours", files: 0, changed: 0, builtOn };
+    return { origin: "ours", files: 0, builtOn };
 
-  // A recipe (Combobox, Date Picker) has no folder of its own, so it's as edited as its parts.
+  // A recipe (Combobox, Date Picker) has no folder of its own, so it counts its parts' files.
   const behind = new Set(folder === slug ? [slug] : [folder, ...builtOn]);
-  let [total, changed] = [0, 0];
-  for (const name of behind) {
-    total += parts[name]?.files ?? 0;
-    changed += parts[name]?.changed ?? 0;
-  }
-  const wrapped = parts[folder]?.wrapped;
-  const home = wrapped ? "src/shadcn" : ".upstream/shadcn";
+  const total = [...behind].reduce((n, name) => n + (parts[name]?.files ?? 0), 0);
   return {
-    origin: changed ? "edited" : "shadcn",
+    origin: parts[folder]?.wrapped ? "wrapped" : "shadcn",
     files: total,
-    changed,
     docs: `https://shadcn-svelte.com/docs/components/${slug}`,
-    original: `https://github.com/heyramzi/ui/tree/main/packages/ui/${home}/${folder}`,
-    wrapped,
+    original: `https://github.com/heyramzi/ui/tree/main/packages/ui/src/shadcn/${folder}`,
     builtOn,
   };
 }

@@ -796,7 +796,7 @@
     },
     {
       "name": "AlertDialog.Content",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-content.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -811,6 +811,11 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\""
         }
       ],
       "bases": [
@@ -824,7 +829,7 @@
     },
     {
       "name": "AlertDialog.Header",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-header.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -851,7 +856,7 @@
     },
     {
       "name": "AlertDialog.Title",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-title.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -874,7 +879,7 @@
     },
     {
       "name": "AlertDialog.Description",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-description.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -897,7 +902,7 @@
     },
     {
       "name": "AlertDialog.Footer",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-footer.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-footer.svelte",
       "props": [
         {
           "name": "band",
@@ -930,7 +935,7 @@
     },
     {
       "name": "AlertDialog.Cancel",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-cancel.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-cancel.svelte",
       "props": [
         {
           "name": "ref",
@@ -941,6 +946,16 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"outline\""
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\""
         },
         {
           "name": "type",
@@ -958,7 +973,7 @@
     },
     {
       "name": "AlertDialog.Action",
-      "file": "packages/ui/src/shadcn/alert-dialog/alert-dialog-action.svelte",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-action.svelte",
       "props": [
         {
           "name": "ref",
@@ -969,6 +984,16 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"default\""
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\""
         }
       ],
       "bases": [
@@ -1291,7 +1316,7 @@
   "attachment": [
     {
       "name": "Attachment.Root",
-      "file": "packages/ui/src/shadcn/attachment/attachment.svelte",
+      "file": "packages/ui/src/ui/attachment/attachment.svelte",
       "props": [
         {
           "name": "state",
@@ -1423,7 +1448,7 @@
     },
     {
       "name": "Attachment.Title",
-      "file": "packages/ui/src/shadcn/attachment/attachment-title.svelte",
+      "file": "packages/ui/src/ui/attachment/attachment-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -1436,13 +1461,13 @@
           "type": "string"
         },
         {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
           "name": "id",
           "type": "string",
           "default": "getAttachmentTitleId()"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
         }
       ],
       "bases": [
@@ -1482,7 +1507,7 @@
     },
     {
       "name": "Attachment.Trigger",
-      "file": "packages/ui/src/shadcn/attachment/attachment-trigger.svelte",
+      "file": "packages/ui/src/ui/attachment/attachment-trigger.svelte",
       "props": [
         {
           "name": "child",
@@ -1541,7 +1566,7 @@
     },
     {
       "name": "Attachment.Action",
-      "file": "packages/ui/src/shadcn/attachment/attachment-action.svelte",
+      "file": "packages/ui/src/ui/attachment/attachment-action.svelte",
       "props": [
         {
           "name": "variant",
@@ -1577,10 +1602,6 @@
           "type": "HTMLButtonElement | HTMLAnchorElement | null",
           "default": "null",
           "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
         },
         {
           "name": "aria-label"
@@ -3107,7 +3128,7 @@
   "code-block": [
     {
       "name": "CodeBlock.Root",
-      "file": "packages/ui/src/shadcn/code-block/code-block.svelte",
+      "file": "packages/ui/src/ui/code-block/code-block.svelte",
       "props": [
         {
           "name": "variant",
@@ -3227,7 +3248,7 @@
     },
     {
       "name": "CodeBlock.CopyButton",
-      "file": "packages/ui/src/shadcn/code-block/code-block-copy-button.svelte",
+      "file": "packages/ui/src/ui/code-block/code-block-copy-button.svelte",
       "props": [
         {
           "name": "size",
@@ -3467,11 +3488,6 @@
           "name": "align",
           "type": "string",
           "default": "\"center\""
-        },
-        {
-          "name": "collisionPadding",
-          "type": "number",
-          "default": "8"
         }
       ],
       "bases": [
@@ -3484,7 +3500,7 @@
     },
     {
       "name": "Command",
-      "file": "packages/ui/src/shadcn/command/command.svelte",
+      "file": "packages/ui/src/ui/command/command.svelte",
       "props": [
         {
           "name": "api",
@@ -3525,7 +3541,7 @@
   "command": [
     {
       "name": "Command.Root",
-      "file": "packages/ui/src/shadcn/command/command.svelte",
+      "file": "packages/ui/src/ui/command/command.svelte",
       "props": [
         {
           "name": "api",
@@ -3564,16 +3580,12 @@
     },
     {
       "name": "Command.Input",
-      "file": "packages/ui/src/shadcn/command/command-input.svelte",
+      "file": "packages/ui/src/ui/command/command-input.svelte",
       "props": [
         {
-          "name": "wrapperClass",
-          "type": "string",
-          "description": "Classes for the row that holds the glyph, the field and `trailing`."
-        },
-        {
           "name": "size",
-          "type": "\"default\" | \"lg\"",
+          "type": "keyof typeof SIZE",
+          "values": ["\"default\"", "\"lg\""],
           "default": "\"default\"",
           "description": "`lg` is the standalone search header; `default` is a combobox popover."
         },
@@ -3603,14 +3615,13 @@
         {
           "kind": "package",
           "label": "Command.Input",
-          "from": "bits-ui",
-          "omit": ["size"]
+          "from": "bits-ui"
         }
       ]
     },
     {
       "name": "Command.List",
-      "file": "packages/ui/src/shadcn/command/command-list.svelte",
+      "file": "packages/ui/src/ui/command/command-list.svelte",
       "props": [
         {
           "name": "ref",
@@ -3660,7 +3671,7 @@
     },
     {
       "name": "Command.Item",
-      "file": "packages/ui/src/shadcn/command/command-item.svelte",
+      "file": "packages/ui/src/ui/command/command-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -3687,7 +3698,7 @@
     },
     {
       "name": "Command.Group",
-      "file": "packages/ui/src/shadcn/command/command-group.svelte",
+      "file": "packages/ui/src/ui/command/command-group.svelte",
       "props": [
         {
           "name": "heading",
@@ -3748,7 +3759,7 @@
       "props": [
         {
           "name": "ref",
-          "type": "HTMLElement | null",
+          "type": "HTMLSpanElement | null",
           "default": "null",
           "bindable": true
         },
@@ -3764,14 +3775,14 @@
       "bases": [
         {
           "kind": "package",
-          "label": "HTMLAttributes<HTMLElement>",
+          "label": "HTMLAttributes<HTMLSpanElement>",
           "from": "svelte/elements"
         }
       ]
     },
     {
       "name": "Command.Dialog",
-      "file": "packages/ui/src/shadcn/command/command-dialog.svelte",
+      "file": "packages/ui/src/ui/command/command-dialog.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -3796,12 +3807,6 @@
           "name": "showCloseButton",
           "type": "boolean",
           "default": "false"
-        },
-        {
-          "name": "closeLabel",
-          "type": "string",
-          "default": "\"Close\"",
-          "description": "What a screen reader calls the close button, in the app's language."
         },
         {
           "name": "class",
@@ -3843,7 +3848,7 @@
     },
     {
       "name": "Command.LinkItem",
-      "file": "packages/ui/src/shadcn/command/command-link-item.svelte",
+      "file": "packages/ui/src/ui/command/command-link-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -4093,7 +4098,7 @@
     },
     {
       "name": "ContextMenu.Content",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-content.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -4106,13 +4111,13 @@
           "bindable": true
         },
         {
+          "name": "class",
+          "type": "string"
+        },
+        {
           "name": "collisionPadding",
           "type": "number",
           "default": "8"
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": [
@@ -4125,7 +4130,7 @@
     },
     {
       "name": "ContextMenu.Item",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-item.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-item.svelte",
       "props": [
         {
           "name": "inset",
@@ -4203,7 +4208,7 @@
     },
     {
       "name": "ContextMenu.SubTrigger",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-sub-trigger.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-sub-trigger.svelte",
       "props": [
         {
           "name": "inset",
@@ -4235,7 +4240,7 @@
     },
     {
       "name": "ContextMenu.SubContent",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-sub-content.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-sub-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -4250,6 +4255,16 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "align",
+          "type": "string",
+          "default": "\"start\""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "default": "0"
         }
       ],
       "bases": [
@@ -4262,7 +4277,7 @@
     },
     {
       "name": "ContextMenu.Separator",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-separator.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-separator.svelte",
       "props": [
         {
           "name": "ref",
@@ -4285,7 +4300,7 @@
     },
     {
       "name": "ContextMenu.CheckboxItem",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-checkbox-item.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-checkbox-item.svelte",
       "props": [
         {
           "name": "inset",
@@ -4316,6 +4331,11 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "default": "true"
         }
       ],
       "bases": [
@@ -4373,7 +4393,7 @@
     },
     {
       "name": "ContextMenu.Label",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-label.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-label.svelte",
       "props": [
         {
           "name": "inset",
@@ -4404,7 +4424,7 @@
     },
     {
       "name": "ContextMenu.RadioItem",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-radio-item.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-radio-item.svelte",
       "props": [
         {
           "name": "inset",
@@ -4423,6 +4443,11 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "default": "true"
         }
       ],
       "bases": [
@@ -4435,20 +4460,8 @@
       ]
     },
     {
-      "name": "ContextMenu.Portal",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-portal.svelte",
-      "props": [],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "ContextMenu.Portal",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
       "name": "ContextMenu.GroupHeading",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-group-heading.svelte",
+      "file": "packages/ui/src/ui/context-menu/context-menu-group-heading.svelte",
       "props": [
         {
           "name": "inset",
@@ -4469,6 +4482,18 @@
         {
           "kind": "package",
           "label": "ContextMenu.GroupHeading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "ContextMenu.Portal",
+      "file": "packages/ui/src/shadcn/context-menu/context-menu-portal.svelte",
+      "props": [],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "ContextMenu.Portal",
           "from": "bits-ui"
         }
       ]
@@ -5203,11 +5228,6 @@
           "name": "align",
           "type": "string",
           "default": "\"center\""
-        },
-        {
-          "name": "collisionPadding",
-          "type": "number",
-          "default": "8"
         }
       ],
       "bases": [
@@ -5311,6 +5331,60 @@
   ],
   "dialog": [
     {
+      "name": "Dialog.Content",
+      "file": "packages/ui/src/ui/dialog/dialog-content.svelte",
+      "props": [
+        {
+          "name": "portalProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof DialogPortal>>"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "What a screen reader calls the built-in close button, in the app's language."
+        },
+        {
+          "name": "overlayClass",
+          "type": "string",
+          "description": "Classes for the backdrop this dialog mounts, which is its sibling in the portal and so cannot be reached from the content's own class."
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Dialog.Content",
+          "from": "bits-ui",
+          "omit": ["child", "children"]
+        }
+      ]
+    },
+    {
       "name": "Dialog.Root",
       "file": "packages/ui/src/shadcn/dialog/dialog.svelte",
       "props": [
@@ -5354,57 +5428,8 @@
       ]
     },
     {
-      "name": "Dialog.Content",
-      "file": "packages/ui/src/shadcn/dialog/dialog-content.svelte",
-      "props": [
-        {
-          "name": "portalProps",
-          "type": "WithoutChildrenOrChild<ComponentProps<typeof DialogPortal>>"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
-        },
-        {
-          "name": "showCloseButton",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
-          "name": "closeLabel",
-          "type": "string",
-          "default": "\"Close\"",
-          "description": "What a screen reader calls the built-in close button, in the app's language."
-        },
-        {
-          "name": "overlayClass",
-          "type": "string",
-          "description": "Classes for the backdrop this dialog mounts, which is its sibling in the portal and so cannot be reached from the content's own class."
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Dialog.Content",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
       "name": "Dialog.Header",
-      "file": "packages/ui/src/shadcn/dialog/dialog-header.svelte",
+      "file": "packages/ui/src/ui/dialog/dialog-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -5431,7 +5456,7 @@
     },
     {
       "name": "Dialog.Title",
-      "file": "packages/ui/src/shadcn/dialog/dialog-title.svelte",
+      "file": "packages/ui/src/ui/dialog/dialog-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -5454,7 +5479,7 @@
     },
     {
       "name": "Dialog.Body",
-      "file": "packages/ui/src/shadcn/dialog/dialog-body.svelte",
+      "file": "packages/ui/src/ui/dialog/dialog-body.svelte",
       "props": [
         {
           "name": "ref",
@@ -5481,7 +5506,7 @@
     },
     {
       "name": "Dialog.Footer",
-      "file": "packages/ui/src/shadcn/dialog/dialog-footer.svelte",
+      "file": "packages/ui/src/ui/dialog/dialog-footer.svelte",
       "props": [
         {
           "name": "showCloseButton",
@@ -5505,6 +5530,11 @@
           "type": "HTMLDivElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
         },
         {
           "name": "class",
@@ -5548,6 +5578,94 @@
       ]
     },
     {
+      "name": "AlertDialog",
+      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-content.svelte",
+      "props": [
+        {
+          "name": "portalProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"default\""
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "AlertDialog.Content",
+          "from": "bits-ui",
+          "omit": ["child"]
+        }
+      ]
+    },
+    {
+      "name": "Sheet",
+      "file": "packages/ui/src/ui/sheet/sheet-content.svelte",
+      "props": [
+        {
+          "name": "portalProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>"
+        },
+        {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "side",
+          "type": "Side",
+          "values": ["\"left\"", "\"right\"", "\"bottom\""],
+          "default": "\"right\""
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "\"Close\"",
+          "description": "What a screen reader calls the built-in close button, in the app's language."
+        },
+        {
+          "name": "floating",
+          "type": "boolean",
+          "description": "From `sm` up a left or right sheet floats 8px off the edge, like SidePanel; `floating={false}` keeps it flush. A phone stays full bleed for the width."
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Dialog.Content",
+          "from": "bits-ui",
+          "omit": ["child", "children"]
+        }
+      ]
+    },
+    {
       "name": "Dialog.Description",
       "file": "packages/ui/src/shadcn/dialog/dialog-description.svelte",
       "props": [
@@ -5584,7 +5702,7 @@
     },
     {
       "name": "Dialog.Overlay",
-      "file": "packages/ui/src/shadcn/dialog/dialog-overlay.svelte",
+      "file": "packages/ui/src/ui/dialog/dialog-overlay.svelte",
       "props": [
         {
           "name": "ref",
@@ -6043,25 +6161,20 @@
   ],
   "dropdown-menu": [
     {
-      "name": "DropdownMenu.CheckboxGroup",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-checkbox-group.svelte",
+      "name": "DropdownMenu.DropdownMenu",
+      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu.svelte",
       "props": [
         {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "value",
-          "default": "[]",
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
           "bindable": true
         }
       ],
       "bases": [
         {
           "kind": "package",
-          "label": "DropdownMenu.CheckboxGroup",
+          "label": "DropdownMenu.Root",
           "from": "bits-ui"
         }
       ]
@@ -6087,7 +6200,7 @@
     },
     {
       "name": "DropdownMenu.Content",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-content.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -6110,13 +6223,13 @@
           "default": "\"start\""
         },
         {
+          "name": "class",
+          "type": "string"
+        },
+        {
           "name": "collisionPadding",
           "type": "number",
           "default": "8"
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": [
@@ -6129,7 +6242,7 @@
     },
     {
       "name": "DropdownMenu.Label",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-label.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-label.svelte",
       "props": [
         {
           "name": "inset",
@@ -6179,7 +6292,7 @@
     },
     {
       "name": "DropdownMenu.Item",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-item.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-item.svelte",
       "props": [
         {
           "name": "inset",
@@ -6238,7 +6351,7 @@
     },
     {
       "name": "DropdownMenu.Separator",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-separator.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-separator.svelte",
       "props": [
         {
           "name": "ref",
@@ -6280,7 +6393,7 @@
     },
     {
       "name": "DropdownMenu.SubTrigger",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-sub-trigger.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
       "props": [
         {
           "name": "inset",
@@ -6311,7 +6424,7 @@
     },
     {
       "name": "DropdownMenu.SubContent",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-sub-content.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -6324,13 +6437,23 @@
           "bindable": true
         },
         {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "align",
+          "type": "string",
+          "default": "\"start\""
+        },
+        {
+          "name": "alignOffset",
+          "type": "number",
+          "default": "0"
+        },
+        {
           "name": "collisionPadding",
           "type": "number",
           "default": "8"
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": [
@@ -6342,8 +6465,32 @@
       ]
     },
     {
+      "name": "DropdownMenu.CheckboxGroup",
+      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-checkbox-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "value",
+          "default": "[]",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "DropdownMenu.CheckboxGroup",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "DropdownMenu.CheckboxItem",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-checkbox-item.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
       "props": [
         {
           "name": "children",
@@ -6370,6 +6517,11 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "default": "true"
         }
       ],
       "bases": [
@@ -6382,6 +6534,33 @@
       ]
     },
     {
+      "name": "DropdownMenu.GroupHeading",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
+      "props": [
+        {
+          "name": "inset",
+          "type": "boolean"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "DropdownMenu.GroupHeading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "DropdownMenu.Portal",
       "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-portal.svelte",
       "props": [],
@@ -6389,25 +6568,6 @@
         {
           "kind": "package",
           "label": "DropdownMenu.Portal",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "DropdownMenu.DropdownMenu",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu.svelte",
-      "props": [
-        {
-          "name": "open",
-          "type": "boolean",
-          "default": "false",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "DropdownMenu.Root",
           "from": "bits-ui"
         }
       ]
@@ -6437,7 +6597,7 @@
     },
     {
       "name": "DropdownMenu.RadioItem",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-radio-item.svelte",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -6452,6 +6612,11 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "default": "true"
         }
       ],
       "bases": [
@@ -6460,33 +6625,6 @@
           "label": "DropdownMenu.RadioItem",
           "from": "bits-ui",
           "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "DropdownMenu.GroupHeading",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-group-heading.svelte",
-      "props": [
-        {
-          "name": "inset",
-          "type": "boolean"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "DropdownMenu.GroupHeading",
-          "from": "bits-ui"
         }
       ]
     }
@@ -7420,7 +7558,7 @@
     },
     {
       "name": "HoverCard.Content",
-      "file": "packages/ui/src/shadcn/hover-card/hover-card-content.svelte",
+      "file": "packages/ui/src/ui/hover-card/hover-card-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -7437,14 +7575,19 @@
           "type": "string"
         },
         {
-          "name": "align",
+          "name": "side",
           "type": "string",
-          "default": "\"center\""
+          "default": "\"top\""
         },
         {
           "name": "sideOffset",
           "type": "number",
           "default": "4"
+        },
+        {
+          "name": "align",
+          "type": "string",
+          "default": "\"center\""
         }
       ],
       "bases": [
@@ -10022,35 +10165,8 @@
       ]
     },
     {
-      "name": "Message.BubbleGroup",
-      "file": "packages/ui/src/shadcn/message/bubble-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Message.Bubble",
-      "file": "packages/ui/src/shadcn/message/bubble.svelte",
+      "file": "packages/ui/src/ui/message/bubble.svelte",
       "props": [
         {
           "name": "variant",
@@ -10096,7 +10212,7 @@
     },
     {
       "name": "Message.BubbleContent",
-      "file": "packages/ui/src/shadcn/message/bubble-content.svelte",
+      "file": "packages/ui/src/ui/message/bubble-content.svelte",
       "props": [
         {
           "name": "child",
@@ -10111,45 +10227,6 @@
         {
           "name": "class",
           "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Message.BubbleReactions",
-      "file": "packages/ui/src/shadcn/message/bubble-reactions.svelte",
-      "props": [
-        {
-          "name": "side",
-          "type": "BubbleReactionsSide",
-          "values": ["\"top\"", "\"bottom\""],
-          "default": "\"bottom\""
-        },
-        {
-          "name": "align",
-          "type": "BubbleReactionsAlign",
-          "values": ["\"start\"", "\"end\""],
-          "default": "\"end\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
         }
       ],
       "bases": [
@@ -10327,32 +10404,8 @@
     },
     {
       "name": "MessageScroller.Button",
-      "file": "packages/ui/src/shadcn/message-scroller/message-scroller-button.svelte",
+      "file": "packages/ui/src/ui/message-scroller/message-scroller-button.svelte",
       "props": [
-        {
-          "name": "variant",
-          "type": "ButtonVariant",
-          "values": [
-            "\"default\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\"",
-            "\"text\"",
-            "\"dashed\""
-          ],
-          "default": "\"outline\""
-        },
-        {
-          "name": "size",
-          "type": "ButtonSize",
-          "values": ["\"sm\"", "\"default\"", "\"lg\""],
-          "default": "\"sm\""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "description": "What a screen reader calls the icon-only button, in the app's language. Defaults to \"Scroll to end\", or \"Scroll to start\" when `direction=\"start\"`."
-        },
         {
           "name": "ref",
           "type": "HTMLElement | null",
@@ -10375,6 +10428,16 @@
         {
           "name": "child",
           "type": "Snippet"
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"secondary\""
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "default": "\"icon-sm\""
         },
         {
           "name": "onclick"
@@ -11043,7 +11106,7 @@
     },
     {
       "name": "Popover.Content",
-      "file": "packages/ui/src/shadcn/popover/popover-content.svelte",
+      "file": "packages/ui/src/ui/popover/popover-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -12569,22 +12632,27 @@
     },
     {
       "name": "Sheet.Content",
-      "file": "packages/ui/src/shadcn/sheet/sheet-content.svelte",
+      "file": "packages/ui/src/ui/sheet/sheet-content.svelte",
       "props": [
         {
           "name": "portalProps",
           "type": "WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>"
         },
         {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
           "name": "side",
           "type": "Side",
           "values": ["\"left\"", "\"right\"", "\"bottom\""],
           "default": "\"right\""
-        },
-        {
-          "name": "showCloseButton",
-          "type": "boolean",
-          "default": "true"
         },
         {
           "name": "closeLabel",
@@ -12596,11 +12664,6 @@
           "name": "floating",
           "type": "boolean",
           "description": "From `sm` up a left or right sheet floats 8px off the edge, like SidePanel; `floating={false}` keeps it flush. A phone stays full bleed for the width."
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
         },
         {
           "name": "ref",
@@ -12624,7 +12687,7 @@
     },
     {
       "name": "Sheet.Header",
-      "file": "packages/ui/src/shadcn/sheet/sheet-header.svelte",
+      "file": "packages/ui/src/ui/sheet/sheet-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -12651,7 +12714,7 @@
     },
     {
       "name": "Sheet.Title",
-      "file": "packages/ui/src/shadcn/sheet/sheet-title.svelte",
+      "file": "packages/ui/src/ui/sheet/sheet-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -12697,7 +12760,7 @@
     },
     {
       "name": "Sheet.Footer",
-      "file": "packages/ui/src/shadcn/sheet/sheet-footer.svelte",
+      "file": "packages/ui/src/ui/sheet/sheet-footer.svelte",
       "props": [
         {
           "name": "band",
@@ -12784,7 +12847,7 @@
     },
     {
       "name": "Sheet.Body",
-      "file": "packages/ui/src/shadcn/sheet/sheet-body.svelte",
+      "file": "packages/ui/src/ui/sheet/sheet-body.svelte",
       "props": [
         {
           "name": "ref",
@@ -12899,7 +12962,7 @@
   "sidebar": [
     {
       "name": "Sidebar.Provider",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-provider.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-provider.svelte",
       "props": [
         {
           "name": "open",
@@ -12947,7 +13010,7 @@
     },
     {
       "name": "Sidebar.Root",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar.svelte",
       "props": [
         {
           "name": "side",
@@ -13016,7 +13079,7 @@
     },
     {
       "name": "Sidebar.Content",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-content.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -13043,7 +13106,7 @@
     },
     {
       "name": "Sidebar.Group",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-group.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-group.svelte",
       "props": [
         {
           "name": "ref",
@@ -13070,7 +13133,7 @@
     },
     {
       "name": "Sidebar.GroupLabel",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-group-label.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-group-label.svelte",
       "props": [
         {
           "name": "child",
@@ -13128,7 +13191,7 @@
     },
     {
       "name": "Sidebar.Menu",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu.svelte",
       "props": [
         {
           "name": "ref",
@@ -13182,7 +13245,7 @@
     },
     {
       "name": "Sidebar.MenuButton",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-button.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-button.svelte",
       "props": [
         {
           "name": "isActive",
@@ -13292,7 +13355,7 @@
     },
     {
       "name": "Sidebar.Inset",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-inset.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-inset.svelte",
       "props": [
         {
           "name": "ref",
@@ -13319,7 +13382,7 @@
     },
     {
       "name": "Sidebar.GroupAction",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-group-action.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-group-action.svelte",
       "props": [
         {
           "name": "child",
@@ -13350,7 +13413,7 @@
     },
     {
       "name": "Sidebar.Input",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-input.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-input.svelte",
       "props": [
         {
           "name": "ref",
@@ -13377,7 +13440,7 @@
     },
     {
       "name": "Sidebar.MenuAction",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-action.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-action.svelte",
       "props": [
         {
           "name": "child",
@@ -13413,7 +13476,7 @@
     },
     {
       "name": "Sidebar.MenuSkeleton",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-skeleton.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-skeleton.svelte",
       "props": [
         {
           "name": "showIcon",
@@ -13472,7 +13535,7 @@
     },
     {
       "name": "Sidebar.MenuSubButton",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-sub-button.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-sub-button.svelte",
       "props": [
         {
           "name": "child",
@@ -13540,14 +13603,8 @@
     },
     {
       "name": "Sidebar.Rail",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-rail.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-rail.svelte",
       "props": [
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Toggle Sidebar\"",
-          "description": "The rail's name and hover tooltip, in the app's language."
-        },
         {
           "name": "ref",
           "type": "HTMLButtonElement | null",
@@ -13573,7 +13630,7 @@
     },
     {
       "name": "Sidebar.Separator",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-separator.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-separator.svelte",
       "props": [
         {
           "name": "ref",
@@ -13594,26 +13651,16 @@
     },
     {
       "name": "Sidebar.Trigger",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-trigger.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-trigger.svelte",
       "props": [
         {
           "name": "onclick",
           "type": "(e: MouseEvent) => void"
         },
         {
-          "name": "label",
-          "type": "string",
-          "default": "\"Toggle Sidebar\"",
-          "description": "What a screen reader calls the icon-only button, in the app's language."
-        },
-        {
           "name": "ref",
           "default": "null",
           "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": [
@@ -13997,10 +14044,14 @@
   "sonner": [
     {
       "name": "Toaster",
-      "file": "packages/ui/src/shadcn/sonner/sonner.svelte",
+      "file": "packages/ui/src/ui/sonner/sonner.svelte",
       "props": [
         {
           "name": "style",
+          "type": "string"
+        },
+        {
+          "name": "class",
           "type": "string"
         }
       ],
@@ -16281,7 +16332,7 @@
   "tooltip": [
     {
       "name": "Tooltip.Root",
-      "file": "packages/ui/src/shadcn/tooltip/tooltip.svelte",
+      "file": "packages/ui/src/ui/tooltip/tooltip.svelte",
       "props": [
         {
           "name": "open",
@@ -16300,7 +16351,7 @@
     },
     {
       "name": "Tooltip.Provider",
-      "file": "packages/ui/src/shadcn/tooltip/tooltip-provider.svelte",
+      "file": "packages/ui/src/ui/tooltip/tooltip-provider.svelte",
       "props": [
         {
           "name": "delayDuration",
@@ -16342,12 +16393,8 @@
     },
     {
       "name": "Tooltip.Content",
-      "file": "packages/ui/src/shadcn/tooltip/tooltip-content.svelte",
+      "file": "packages/ui/src/ui/tooltip/tooltip-content.svelte",
       "props": [
-        {
-          "name": "arrowClasses",
-          "type": "string"
-        },
         {
           "name": "portalProps",
           "type": "WithoutChildrenOrChild<ComponentProps<typeof TooltipPortal>>"
@@ -16375,6 +16422,9 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "arrowClasses"
         }
       ],
       "bases": [
@@ -16401,7 +16451,7 @@
   "trace": [
     {
       "name": "Trace.Root",
-      "file": "packages/ui/src/shadcn/trace/trace.svelte",
+      "file": "packages/ui/src/ui/trace/trace.svelte",
       "props": [
         {
           "name": "ref",
@@ -16428,7 +16478,7 @@
     },
     {
       "name": "Trace.Line",
-      "file": "packages/ui/src/shadcn/trace/trace-line.svelte",
+      "file": "packages/ui/src/ui/trace/trace-line.svelte",
       "props": [
         {
           "name": "status",
@@ -16543,7 +16593,7 @@
     },
     {
       "name": "Trace.CollapsibleTrigger",
-      "file": "packages/ui/src/shadcn/trace/trace-collapsible-trigger.svelte",
+      "file": "packages/ui/src/ui/trace/trace-collapsible-trigger.svelte",
       "props": [
         {
           "name": "ref",
@@ -16571,7 +16621,7 @@
     },
     {
       "name": "Trace.CollapsibleContent",
-      "file": "packages/ui/src/shadcn/trace/trace-collapsible-content.svelte",
+      "file": "packages/ui/src/ui/trace/trace-collapsible-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -16599,7 +16649,7 @@
     },
     {
       "name": "Trace.Description",
-      "file": "packages/ui/src/shadcn/trace/trace-description.svelte",
+      "file": "packages/ui/src/ui/trace/trace-description.svelte",
       "props": [
         {
           "name": "ref",

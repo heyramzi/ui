@@ -136,7 +136,6 @@
 										state={verdicts.stateOf(item)}
 										current={item.slug === current}
 										animate={item.slug === judged}
-										edited={originFor(item).origin === "edited"}
 										{onnavigate}
 									/>
 								</li>

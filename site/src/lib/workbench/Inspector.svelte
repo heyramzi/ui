@@ -51,15 +51,13 @@
 	/** The more of it is ours, the heavier the badge. */
 	const WEIGHT: Record<Origin, BadgeVariant> = {
 		shadcn: "outline",
-		edited: "secondary",
+		wrapped: "secondary",
 		ours: "default",
 	};
 	const story = $derived(
 		from.origin === "ours"
 			? !shadcnParts.length && "Uses no shadcn part"
-			: from.changed
-				? `${from.changed} of ${plural(from.files, "file")} changed`
-				: "As shipped",
+			: `${plural(from.files, "file")} from shadcn, as shipped`,
 	);
 
 	// The same rule with the same fix says it once, over the lines that break it.
@@ -121,7 +119,7 @@
 		</div>
 		{#if from.original}
 			<p class="text-(length:--text-control) text-muted-foreground">
-				{from.changed ? "We edit a copy." : from.wrapped ? "We wrap it." : "We use it as it is."}
+				{from.origin === "wrapped" ? "Our wrapper adds the rest." : "We use it as it is."}
 				<a
 					class="rounded-sm text-foreground underline underline-offset-2 outline-none focus-visible:shadow-(--ring-focus)"
 					href={from.original}

@@ -192,7 +192,12 @@ function build(): Atlas {
   }
 
   const looks = repeatedLooks(
-    new Map([...files].map(([slug, own]) => [slug, own.filter((f) => owner.get(f) === slug)])),
+    new Map(
+      [...files].map(([slug, own]) => [
+        slug,
+        own.filter((f) => owner.get(f) === slug && !isRaw(f)),
+      ]),
+    ),
     rel,
   );
 
@@ -245,7 +250,10 @@ function build(): Atlas {
       motion: mine.flatMap((file) => motionOf(file, rel(file))),
       findings: [
         ...upward,
-        ...mine.flatMap((file) => findingsOf(file, rel(file), layerOfFile(file) ?? layer)),
+        // shadcn's own code isn't ours to fix, so only the wrapper is judged.
+        ...mine
+          .filter((file) => !isRaw(file))
+          .flatMap((file) => findingsOf(file, rel(file), layerOfFile(file) ?? layer)),
         ...(looks.get(slug) ?? []),
       ],
     };
@@ -300,6 +308,6 @@ if (arg === "--check") {
   writeFileSync(OUT, json);
   const count = atlas.items.reduce((n, i) => n + i.findings.length, 0);
   console.log(`wrote ${rel(OUT)}: ${atlas.items.length} components, ${count} findings`);
-  // The same edit can turn a shadcn part from as shipped to edited, so origin.json follows.
+  // The same change can add a wrapper to a shadcn part, so origin.json follows.
   await import("./origin.ts");
 }

@@ -21,7 +21,6 @@
 		relation,
 		dim = false,
 		animate = false,
-		edited = false,
 		onnavigate,
 	}: {
 		item: AtlasItem;
@@ -33,8 +32,6 @@
 		dim?: boolean;
 		/** Draws the state's mark in, for the component that was just judged. */
 		animate?: boolean;
-		/** Says at the row's end that we changed shadcn's copy. */
-		edited?: boolean;
 		onnavigate?: () => void;
 	} = $props();
 
@@ -79,11 +76,6 @@
 	<StatusIcon statuses={states} status={state} size={12} {animate} />
 	<span class="min-w-0 flex-1 truncate">{titleOf(item.slug)}</span>
 	<span class="sr-only">, {states.label(state)}</span>
-	{#if edited}
-		<span class="shrink-0 text-2xs font-normal text-muted-foreground">
-			<span class="sr-only">, </span>edited
-		</span>
-	{/if}
 	{#if breaks && worst}
 		<span
 			class={cn(
