@@ -7,8 +7,10 @@ import Description from "#src/ui/field/field-description.svelte";
 import Separator from "#src/ui/field/field-separator.svelte";
 import Error from "#src/ui/field/field-error.svelte";
 import Simple from "#src/ui/field/simple-field.svelte";
+import { fieldTriggerClass } from "#src/ui/field/field-trigger.js";
 
 export {
+  fieldTriggerClass,
   Field,
   FieldSet as Set,
   FieldLegend as Legend,

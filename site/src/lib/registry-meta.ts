@@ -366,9 +366,8 @@ export const meta: Record<string, Meta> = {
   combobox: {
     title: "Combobox",
     icon: "select",
-    description:
-      "A searchable list of choices: a Popover holding a Command. Type to filter, Enter to pick.",
-    height: 320,
+    description: "A field that opens a list you can search, for when the list is long.",
+    height: 920,
   },
   "date-picker": {
     title: "Date picker",
