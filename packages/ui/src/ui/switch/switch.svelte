@@ -4,6 +4,9 @@
 	const TRACK = [
 		FOCUS_RING,
 		"drop:focus-visible:border-ring drop:group-has-[:focus-visible]/field-label:ring-0 drop:group-has-[:focus-visible]/field-label:border-transparent",
+		// As on a checkbox: a hovered off track stands out more, and an error is a red edge, no halo.
+		"hover:not-disabled:data-unchecked:bg-[color-mix(in_oklab,var(--color-input),var(--color-foreground)_15%)]",
+		"drop:aria-invalid:ring-3 drop:aria-invalid:ring-destructive/20 drop:dark:aria-invalid:ring-destructive/40 drop:dark:aria-invalid:border-destructive/50 aria-invalid:focus-visible:shadow-(--ring-focus-error)",
 		"drop:shadow-xs drop:dark:data-unchecked:bg-input/80 data-[size=default]:h-[18px]",
 		"transition-[background-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]",
 		// The hit area is 32px tall, and 44px under a thumb.

@@ -2,7 +2,7 @@
 	export type SelectTriggerSize = "default" | "sm";
 
 	const HEIGHT =
-		"drop:data-[size=default]:h-9 drop:data-[size=sm]:h-8 relative h-(--control-height) py-1";
+		"drop:data-[size=default]:h-9 drop:data-[size=sm]:h-8 relative h-(--control-height) py-1 text-base md:text-sm";
 
 	/** 28px, with 32px to click. A finger gets 40px, as on a small Button. */
 	const SM =
