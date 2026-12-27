@@ -1,28 +1,47 @@
 <script lang="ts" module>
-	import { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon } from "phosphor-svelte";
+	import {
+		CaretDownIcon,
+		CaretUpIcon,
+		CheckIcon,
+		CircleIcon,
+		CircleNotchIcon,
+		MinusIcon,
+	} from "phosphor-svelte";
 
-	/** Each glyph a raw shadcn part asks for by its Phosphor name. */
-	const ICONS = { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon };
+	/** Each glyph a raw shadcn part asks for by its Phosphor name. The spinner is a ring here. */
+	const ICONS = {
+		CaretDownIcon,
+		CaretUpIcon,
+		CheckIcon,
+		CircleIcon,
+		MinusIcon,
+		SpinnerIcon: CircleNotchIcon,
+	};
 </script>
 
 <script lang="ts">
+	import type { ComponentProps } from "svelte";
+	import type { PhosphorIcon } from "#src/lib/icon-types.js";
+
 	// shadcn names one glyph per icon set and its site picks one. We only have Phosphor.
 	let {
 		phosphor,
-		class: className,
-		"data-slot": slot,
-	}: {
+		lucide: _lucide,
+		tabler: _tabler,
+		hugeicons: _hugeicons,
+		remixicon: _remixicon,
+		...restProps
+	}: ComponentProps<PhosphorIcon> & {
 		phosphor: keyof typeof ICONS;
 		lucide?: string;
 		tabler?: string;
 		hugeicons?: string;
 		remixicon?: string;
-		class?: string;
-		"data-slot"?: string;
-		"aria-hidden"?: boolean;
 	} = $props();
 
-	const Icon = $derived(ICONS[phosphor]);
+	const Icon: PhosphorIcon = $derived(ICONS[phosphor]);
+	// A glyph with a name of its own, like the spinner's, is read out.
+	const hidden = $derived(restProps["aria-label"] ? undefined : true);
 </script>
 
-<Icon aria-hidden="true" data-slot={slot} class={className} />
+<Icon aria-hidden={hidden} {...restProps} />

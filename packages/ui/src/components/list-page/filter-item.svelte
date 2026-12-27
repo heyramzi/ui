@@ -6,7 +6,6 @@
 	import { DropdownMenu } from "bits-ui";
 	import { Check } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { checkboxBoxClass } from "#src/shadcn/checkbox/checkbox-box.js";
 
 	// =========================
 	// TYPES
@@ -48,10 +47,15 @@
 			{/if}
 		</span>
 	{:else}
+		<!-- Checkbox's look, drawn: a real one would put a button inside a button. -->
 		<span
 			aria-hidden="true"
-			data-state={checked ? "checked" : "unchecked"}
-			class={checkboxBoxClass}
+			class={cn(
+				"flex size-4 shrink-0 items-center justify-center rounded-sm border shadow-btn transition-[background-color,border-color] duration-quick ease-smooth-out",
+				checked
+					? "border-primary bg-primary text-primary-foreground"
+					: "border-input dark:bg-input/30",
+			)}
 		>
 			{#if checked}
 				<Check aria-hidden="true" size={14} />
