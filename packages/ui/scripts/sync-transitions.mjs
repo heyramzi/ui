@@ -62,7 +62,7 @@ const PORTED = {
   "panel-reveal": "ui/sheet/sheet.css",
   "page-side-by-side": "animations/page-side-by-side.css",
   "icon-swap": "effects/theme-toggle/ThemeToggle.svelte",
-  "success-check": "animations/success-check.css",
+  "success-check": "components/success-check/success-check.svelte",
   "avatar-group-hover": "animations/avatar-group-hover.css",
   "error-state-shake": "animations/input-shake.css",
   "input-clear-with-dissolve": "animations/input-clear-dissolve.css",

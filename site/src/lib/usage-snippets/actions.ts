@@ -26,6 +26,11 @@ export const actions: Record<string, string> = {
   </Empty.Content>
 </Empty.Root>`,
 
+  "success-check": `
+{#if saved}
+  <SuccessCheck />
+{/if}`,
+
   "hold-to-confirm": `
 <HoldToConfirm onConfirm={() => (deleted = true)}>
   {#snippet idle()}Hold to delete{/snippet}

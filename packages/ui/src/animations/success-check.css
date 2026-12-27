@@ -1,118 +1,69 @@
 @layer theme, base, components, utilities;
 
-/* Transitions.dev — Success check */
-/* Source: https://github.com/Jakubantalik/transitions.dev */
-
-/*
-  Wrap the icon in .t-success-check and flip data-state from "out" to "in".
-  Replace the stroke-dasharray placeholder (20) with your path's getTotalLength().
-*/
+/* After "Success check" by Jakub Antalík, https://transitions.dev/transitions/success-check/.
+   The whole disc comes into focus while the tick draws from its short arm to its long one.
+   `components/success-check` draws the shape. */
 
 @layer components {
-  :root {
-    --check-opacity-dur: var(--duration-slow, 300ms);
-    --check-rotate-dur: var(--duration-slow, 300ms);
-    --check-rotate-from: 80deg;
-    --check-bob-dur: var(--duration-slow, 300ms);
-    --check-y-amount: 40px;
-    --check-blur-dur: var(--duration-slow, 300ms);
-    --check-blur-from: 10px;
-    --check-path-dur: var(--duration-slow, 300ms);
-    --check-path-delay: 80ms;
-    --check-ease-out: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
-    --check-ease-opacity: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
-    --check-ease-rotate: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
-    --check-ease-bob: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
-    --check-ease-path: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+  /* The green is livelier than `--success`, and a white tick still reads on it at 3 to 1. */
+  .t-success-disc {
+    color: oklch(0.64 0.2 143);
+    background: linear-gradient(rgb(255 255 255 / 0.14), transparent 40%) currentColor;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.07),
+      inset 0 1px 1px rgb(255 255 255 / 0.28),
+      inset 0 -1.5px 1.5px rgb(0 0 0 / 0.12),
+      0 1px 1px rgb(0 0 0 / 0.1),
+      0 2px 6px -1px color-mix(in oklab, currentColor 45%, transparent);
+    animation: t-success-focus var(--duration-slow, 300ms)
+      var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
 
-  /* Wrapper drives the appear animation; it doesn't own any
-     sizing or color so you can drop in any icon. */
-  .t-success-check {
-    display: inline-block;
-    transform-origin: center;
-    opacity: 0;
-    will-change: transform, opacity, filter;
+  /* The gap is longer than the line, or its round end shows as a dot before the line starts. */
+  .t-success-tick {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    animation: t-success-draw var(--duration-slow, 300ms)
+      var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)) 100ms both;
   }
 
-  /* overflow: visible keeps the stroke from clipping while it
-     draws; display: block kills the inline whitespace under SVGs. */
-  .t-success-check svg {
-    display: block;
-    overflow: visible;
-  }
-
-  /* Stroke-draw setup. Replace 20 with the result of
-     path.getTotalLength() for your path; round caps mean any
-     sub-pixel overshoot is invisible. */
-  .t-success-check svg path {
-    stroke-dasharray: 20;
-    stroke-dashoffset: 20;
-  }
-
-  .t-success-check[data-state="in"] {
-    animation:
-      t-check-fade var(--check-opacity-dur) var(--check-ease-opacity) forwards,
-      t-check-rotate var(--check-rotate-dur) var(--check-ease-rotate) forwards,
-      t-check-blur var(--check-blur-dur) var(--check-ease-out) forwards,
-      t-check-bob var(--check-bob-dur) var(--check-ease-bob) forwards;
-  }
-
-  .t-success-check[data-state="in"] svg path {
-    animation: t-check-draw var(--check-path-dur) var(--check-ease-path)
-      var(--check-path-delay, 0ms) forwards;
+  /* `--check-ink` is for a disc too light for a white tick. */
+  .t-success-disc .t-success-tick {
+    stroke: var(--check-ink, white);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .t-success-check {
-      animation: none !important;
-      opacity: 1;
+    .t-success-disc,
+    .t-success-tick {
+      animation: none;
     }
-    .t-success-check svg path {
-      animation: none !important;
-      stroke-dashoffset: 0 !important;
+  }
+
+  /* High contrast mode drops the shadows and repaints the colours, so both take its own. */
+  @media (forced-colors: active) {
+    .t-success-disc {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+    .t-success-disc .t-success-tick {
+      stroke: Canvas;
     }
   }
 }
 
-@keyframes t-check-fade {
+@keyframes t-success-focus {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
+    filter: blur(6px);
+    transform: translateY(var(--distance-small, 6px)) scale(0.9);
   }
 }
 
-@keyframes t-check-rotate {
+@keyframes t-success-draw {
   from {
-    transform: rotate(var(--check-rotate-from));
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes t-check-blur {
-  from {
-    filter: blur(var(--check-blur-from));
-  }
-  to {
-    filter: blur(0);
-  }
-}
-
-@keyframes t-check-bob {
-  from {
-    translate: 0 var(--check-y-amount);
-  }
-  to {
-    translate: 0 0;
-  }
-}
-
-@keyframes t-check-draw {
-  to {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 1.2;
   }
 }

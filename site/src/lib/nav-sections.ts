@@ -35,7 +35,16 @@ export const sections: Section[] = [
       },
       {
         title: "Feedback",
-        items: ["badge", "alert", "progress", "spinner", "skeleton", "sonner", "empty"],
+        items: [
+          "badge",
+          "alert",
+          "success-check",
+          "progress",
+          "spinner",
+          "skeleton",
+          "sonner",
+          "empty",
+        ],
       },
       {
         title: "Data display",

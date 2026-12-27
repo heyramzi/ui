@@ -15,10 +15,10 @@ export const transitionCredit = (slug: string): Credit => ({
 
 /** The original of the motion a demo card imports, read off its import line. */
 export function creditOfImport(line: string | undefined): Credit | undefined {
-  const file = line?.match(/animations\/([\w-]+)/)?.[1];
+  const file = line?.match(/(?:animations|components)\/([\w-]+)/)?.[1];
   if (!file) return;
-  const found = Object.entries(transitions).find(([, { local }]) =>
-    local?.startsWith(`animations/${file}.`),
+  const found = Object.entries(transitions).find(
+    ([, { local }]) => local?.match(/^(?:animations|components)\/([\w-]+)/)?.[1] === file,
   );
   return found && transitionCredit(found[0]);
 }

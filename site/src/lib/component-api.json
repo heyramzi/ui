@@ -14570,6 +14570,37 @@
       "bases": []
     }
   ],
+  "success-check": [
+    {
+      "name": "SuccessCheck",
+      "file": "packages/ui/src/components/success-check/success-check.svelte",
+      "props": [
+        {
+          "name": "bare",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only the tick, for a small mark beside a word like Saved."
+        },
+        {
+          "name": "ref",
+          "type": "SVGSVGElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "SVGAttributes<SVGSVGElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    }
+  ],
   "suggestion": [
     {
       "name": "Suggestions.Suggestion",

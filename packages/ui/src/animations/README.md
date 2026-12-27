@@ -36,7 +36,7 @@ The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don
 | `resize.css` | `.t-resize` | standalone |
 | `shimmer-text.css` | `.t-shimmer` | `thinking-states.css` |
 | `spinning-counter.css` | `.t-reel`, `.t-reel-col` | standalone |
-| `success-check.css` | `.t-success-check` | standalone |
+| `success-check.css` | `.t-success-check` | `components/success-check`, which draws the disc and the tick |
 | `text-swap.css` + `text-swap.ts` | `.t-text-swap` | standalone |
 | `thinking-states.css` | `.t-think`, `.t-think-text` | standalone |
 

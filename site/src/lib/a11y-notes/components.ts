@@ -19,6 +19,14 @@ export const componentNotes: Record<string, A11yNote> = {
       "Inside a clickable row or card, the press copies and doesn't open the row.",
     ],
   },
+  "success-check": {
+    keys: [],
+    notes: [
+      'A screen reader skips it, so put the result in words beside it, like "Saved".',
+      "When the words replace a form, move focus to them or put them in a live region.",
+      "With reduced motion on, the finished check is there at once.",
+    ],
+  },
   "hold-to-confirm": {
     keys: [
       {

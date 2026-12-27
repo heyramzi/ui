@@ -37,6 +37,7 @@ export const componentSources: Record<string, string[]> = {
   ],
   picker: ["packages/ui/src/components/picker/picker.svelte"],
   toolbar: ["packages/ui/src/components/toolbar/toolbar.svelte"],
+  "success-check": ["packages/ui/src/components/success-check/success-check.svelte"],
   "copy-button": ["packages/ui/src/components/copy/copy-button.svelte"],
   "doc-page": [
     "packages/ui/src/components/docs/doc-page.svelte",

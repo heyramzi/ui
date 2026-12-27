@@ -54,7 +54,7 @@
 		"success-check": {
 			"name": "Success check",
 			"sha256": "b7e1cd8f3aacf099",
-			"local": "animations/success-check.css"
+			"local": "components/success-check/success-check.svelte"
 		},
 		"avatar-group-hover": {
 			"name": "Avatar group hover",

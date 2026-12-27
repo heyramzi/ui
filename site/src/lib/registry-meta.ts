@@ -324,6 +324,12 @@ export const meta: Record<string, Meta> = {
     description: "An icon or a chip that copies a value, then shows a check.",
     height: 200,
   },
+  "success-check": {
+    title: "Success check",
+    icon: "check",
+    description: "A check that draws itself once, when something worked.",
+    height: 520,
+  },
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",

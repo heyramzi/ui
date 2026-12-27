@@ -56,8 +56,8 @@ const SHOWN_ON: [string, string][] = [
   ["src/onboarding/", "/onboarding"],
   ["src/slides/", "/slides/presenter"],
 ];
-/** One control that lives in a molecule folder. */
-const CONTROLS = ["components/copy"];
+/** A control that lives in a molecule folder. */
+const CONTROLS = ["components/copy", "components/success-check"];
 /** shadcn parts that arrange several controls or a block of content, so they're molecules. */
 const GROUPS = [
   "alert",
