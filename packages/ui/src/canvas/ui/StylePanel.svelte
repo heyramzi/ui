@@ -40,7 +40,7 @@
 	import BarTooltip from "#src/canvas/ui/BarTooltip.svelte";
 	import { placeBeside, type Box } from "#src/canvas/ui/place-panel.js";
 	import "#src/canvas/ui/canvas-ui.css";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 
 	// =========================
 	// TYPES

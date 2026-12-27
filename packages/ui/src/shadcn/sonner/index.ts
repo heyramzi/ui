@@ -1,1 +1,1 @@
-export { default as Toaster } from "#src/shadcn/sonner/sonner.svelte";
+export { default as Toaster } from "./sonner.svelte";

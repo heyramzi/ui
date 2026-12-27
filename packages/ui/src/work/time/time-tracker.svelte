@@ -4,7 +4,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { initial } from "#src/lib/initials.js";
 	import { TONE_COLOR, TONE_TEXT } from "#src/lib/tone.js";
-	import * as Popover from "#src/shadcn/popover/index.js";
+	import * as Popover from "#src/ui/popover/index.js";
 	import { Button, buttonVariants } from "#src/ui/button/index.js";
 	import { Input } from "#src/ui/input/index.js";
 	import * as Avatar from "#src/shadcn/avatar/index.js";

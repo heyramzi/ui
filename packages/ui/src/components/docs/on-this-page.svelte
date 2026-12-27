@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import { CaretDown, List } from "phosphor-svelte";
-	import * as Popover from "#src/shadcn/popover/index.js";
+	import * as Popover from "#src/ui/popover/index.js";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import type { DocHeading } from "#src/components/docs/scroll-spy.svelte.js";
 

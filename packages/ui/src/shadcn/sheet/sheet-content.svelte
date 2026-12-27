@@ -1,17 +1,15 @@
 <script lang="ts" module>
-	// Sheets slide in from the left, right or bottom. `top` never had a caller.
-	export type Side = "left" | "right" | "bottom";
+	export type Side = "top" | "right" | "bottom" | "left";
 </script>
 
 <script lang="ts">
-	import "#src/shadcn/sheet/sheet.css";
 	import { Dialog as SheetPrimitive } from "bits-ui";
-	import type { Snippet } from "svelte";
-	import SheetPortal from "#src/shadcn/sheet/sheet-portal.svelte";
-	import SheetOverlay from "#src/shadcn/sheet/sheet-overlay.svelte";
-	import { Button } from "#src/ui/button/index.js";
-	import { X } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
+	import { Button } from "#src/shadcn/button/index.js";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import SheetOverlay from "./sheet-overlay.svelte";
+	import SheetPortal from "./sheet-portal.svelte";
+	import type { Snippet } from "svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -19,8 +17,6 @@
 		class: className,
 		side = "right",
 		showCloseButton = true,
-		closeLabel = "Close",
-		floating,
 		portalProps,
 		children,
 		...restProps
@@ -28,39 +24,8 @@
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>;
 		side?: Side;
 		showCloseButton?: boolean;
-		/** What a screen reader calls the built-in close button, in the app's language. */
-		closeLabel?: string;
-		/**
-		 * From `sm` up a left or right sheet floats 8px off the edge, like SidePanel;
-		 * `floating={false}` keeps it flush. A phone stays full bleed for the width.
-		 */
-		floating?: boolean;
 		children: Snippet;
 	} = $props();
-
-	// Side sheets float unless a caller opts out; a bottom sheet stays docked.
-	const floats = $derived(floating ?? side !== "bottom");
-
-	// Plain side utilities, not `data-[side=x]:` variants, because the variant outranks a
-	// caller's `sm:max-w-xl` and tailwind-merge can't dedupe across modifier sets.
-	const SIDE_CLASS: Record<Side, string> = {
-		// h-dvh: on iOS Safari h-full sizes a fixed panel to the taller layout viewport and
-		// hides the footer. `shadow-edge-overlay` draws the hairline, so no side border.
-		right: "inset-y-0 right-0 h-dvh w-3/4 sm:max-w-sm",
-		left: "inset-y-0 left-0 h-dvh w-3/4 sm:max-w-sm",
-		// Full width, capped at 80vh so the overlay stays visible. The safe-area
-		// padding keeps the last row clear of the home indicator.
-		bottom:
-			"inset-x-0 bottom-0 h-auto max-h-[80vh] w-full rounded-t-2xl pb-[env(safe-area-inset-bottom)]",
-	};
-
-	// Floating: an 8px inset (`2`) on the sheet's own sides, the height cut by both gutters,
-	// and the overlay radius on every corner (DESIGN.md rule 2).
-	const FLOATING_CLASS: Record<Side, string> = {
-		right: "sm:inset-y-2 sm:right-2 sm:h-[calc(100dvh-1rem)] sm:rounded-2xl",
-		left: "sm:inset-y-2 sm:left-2 sm:h-[calc(100dvh-1rem)] sm:rounded-2xl",
-		bottom: "sm:inset-x-2 sm:bottom-2 sm:w-[calc(100%-1rem)] sm:rounded-2xl",
-	};
 </script>
 
 <SheetPortal {...portalProps}>
@@ -69,13 +34,9 @@
 		bind:ref
 		data-slot="sheet-content"
 		data-side={side}
-		data-floating={floats || undefined}
-		data-close={showCloseButton || undefined}
 		class={cn(
-			"t-sheet bg-popover text-popover-foreground fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-edge-overlay",
-			SIDE_CLASS[side],
-			floats && FLOATING_CLASS[side],
-			className,
+			"bg-popover text-popover-foreground fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-[side=bottom]:data-open:slide-in-from-bottom-10 data-[side=left]:data-open:slide-in-from-left-10 data-[side=right]:data-open:slide-in-from-right-10 data-[side=top]:data-open:slide-in-from-top-10 data-closed:animate-out data-closed:fade-out-0 data-[side=bottom]:data-closed:slide-out-to-bottom-10 data-[side=left]:data-closed:slide-out-to-left-10 data-[side=right]:data-closed:slide-out-to-right-10 data-[side=top]:data-closed:slide-out-to-top-10",
+			className
 		)}
 		{...restProps}
 	>
@@ -83,9 +44,15 @@
 		{#if showCloseButton}
 			<SheetPrimitive.Close data-slot="sheet-close">
 				{#snippet child({ props })}
-					<Button variant="ghost" class="absolute top-3 right-2" size="sm" icon {...props}>
-						<X aria-hidden="true" size={16} />
-						<span class="sr-only">{closeLabel}</span>
+					<Button variant="ghost" class="absolute top-4 right-4" size="icon-sm" {...props}>
+						<IconPlaceholder
+							lucide="XIcon"
+							tabler="IconX"
+							hugeicons="Cancel01Icon"
+							phosphor="XIcon"
+							remixicon="RiCloseLine"
+						/>
+						<span class="sr-only">Close</span>
 					</Button>
 				{/snippet}
 			</SheetPrimitive.Close>

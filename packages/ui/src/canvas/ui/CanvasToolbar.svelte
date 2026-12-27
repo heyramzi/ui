@@ -24,7 +24,7 @@
 	import "#src/canvas/ui/canvas-ui.css";
 	import ToolIcon from "#src/canvas/components/icons/ToolIcon.svelte";
 	import BarTooltip from "#src/canvas/ui/BarTooltip.svelte";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import {
 		hasBrush,
 		hasColor,

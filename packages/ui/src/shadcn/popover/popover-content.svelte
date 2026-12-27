@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Popover as PopoverPrimitive } from "bits-ui";
-	import PopoverPortal from "#src/shadcn/popover/popover-portal.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import PopoverPortal from "./popover-portal.svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -9,12 +9,6 @@
 		class: className,
 		sideOffset = 4,
 		align = "center",
-		// A surface never sits flush against the viewport edge. floating-ui shifts a popover back into view with no gutter of its own,
-
-		// so a picker in a right-hand property column came to rest with its border ON the edge and read as clipped.
-
-		// Eight pixels is the smallest gap that reads as a gap.
-		collisionPadding = 8,
 		portalProps,
 		...restProps
 	}: PopoverPrimitive.ContentProps & {
@@ -28,10 +22,9 @@
 		data-slot="popover-content"
 		{sideOffset}
 		{align}
-		{collisionPadding}
 		class={cn(
-			"t-dropdown bg-popover text-popover-foreground rounded-2xl p-4 text-sm shadow-edge-raised z-50 w-72 max-h-[var(--bits-floating-available-height,100svh)] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain outline-hidden",
-			className,
+			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 flex flex-col gap-4 rounded-md p-4 text-sm shadow-md ring-1 duration-100 z-50 w-72 origin-(--bits-popover-content-transform-origin) outline-hidden",
+			className
 		)}
 		{...restProps}
 	/>

@@ -2,7 +2,7 @@
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";
 	import type { Snippet } from "svelte";
 	import Command from "#src/shadcn/command/command.svelte";
-	import * as Dialog from "#src/shadcn/dialog/index.js";
+	import * as Dialog from "#src/ui/dialog/index.js";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
 
 	let {

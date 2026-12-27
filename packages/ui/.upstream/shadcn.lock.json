@@ -1,7 +1,7 @@
 {
 	"source": "https://github.com/huntabyte/shadcn-svelte",
 	"registry": "https://shadcn-svelte.com/registry/styles/vega/index.json",
-	"fetchedAt": "2026-12-26",
+	"fetchedAt": "2026-12-27",
 	"components": 57,
 	"localOnly": [
 		"hooks"
@@ -35,18 +35,21 @@
 			"type": "registry:ui",
 			"files": 13,
 			"sha256": "4dee3d315dea5df8",
-			"adapted": [
-				"alert-dialog/alert-dialog-action.svelte",
-				"alert-dialog/alert-dialog-cancel.svelte",
-				"alert-dialog/alert-dialog-content.svelte",
-				"alert-dialog/alert-dialog-description.svelte",
-				"alert-dialog/alert-dialog-footer.svelte",
-				"alert-dialog/alert-dialog-header.svelte",
-				"alert-dialog/alert-dialog-media.svelte",
-				"alert-dialog/alert-dialog-overlay.svelte",
-				"alert-dialog/alert-dialog-title.svelte",
-				"alert-dialog/index.ts"
-			]
+			"raw": {
+				"alert-dialog/alert-dialog-action.svelte": "e9c9ff163d113f3b",
+				"alert-dialog/alert-dialog-cancel.svelte": "aa464b3f002c1143",
+				"alert-dialog/alert-dialog-content.svelte": "c381a802ba8561ee",
+				"alert-dialog/alert-dialog-description.svelte": "5bceb47dcc9ec4fe",
+				"alert-dialog/alert-dialog-footer.svelte": "143e25c272f9c4b6",
+				"alert-dialog/alert-dialog-header.svelte": "7993dd70cd9aa0cb",
+				"alert-dialog/alert-dialog-media.svelte": "f68241916e6c91cd",
+				"alert-dialog/alert-dialog-overlay.svelte": "8208faf52dae4597",
+				"alert-dialog/alert-dialog-portal.svelte": "d22f34819101fd31",
+				"alert-dialog/alert-dialog-title.svelte": "e4b77e75989688f4",
+				"alert-dialog/alert-dialog-trigger.svelte": "a67e66a34328c2e5",
+				"alert-dialog/alert-dialog.svelte": "c2334b4dfaa493fd",
+				"alert-dialog/index.ts": "c5f9d236b6a31568"
+			}
 		},
 		"attachment": {
 			"type": "registry:ui",
@@ -241,23 +244,38 @@
 			"type": "registry:ui",
 			"files": 11,
 			"sha256": "21872e256e85ce91",
-			"adapted": [
-				"dialog/dialog-content.svelte",
-				"dialog/dialog-description.svelte",
-				"dialog/dialog-footer.svelte",
-				"dialog/dialog-header.svelte",
-				"dialog/dialog-overlay.svelte",
-				"dialog/dialog-title.svelte",
-				"dialog/index.ts"
-			]
+			"raw": {
+				"dialog/dialog-close.svelte": "6c83834e784d664a",
+				"dialog/dialog-content.svelte": "16df9369fe624eab",
+				"dialog/dialog-description.svelte": "6dcf3df6898f1e61",
+				"dialog/dialog-footer.svelte": "2ed2be70a88f005e",
+				"dialog/dialog-header.svelte": "7bc3616b4190a41b",
+				"dialog/dialog-overlay.svelte": "83337cf0b53bba0d",
+				"dialog/dialog-portal.svelte": "3b2cb5839a37df9b",
+				"dialog/dialog-title.svelte": "66a35d9556d2d680",
+				"dialog/dialog-trigger.svelte": "04bd582df1b66bda",
+				"dialog/dialog.svelte": "ce89223b8c6893ca",
+				"dialog/index.ts": "86cbb06b1ee7bf91"
+			}
 		},
 		"drawer": {
 			"type": "registry:ui",
 			"files": 12,
 			"sha256": "c7918bfa9fca7c47",
-			"adapted": [
-				"drawer/drawer-overlay.svelte"
-			]
+			"raw": {
+				"drawer/drawer-close.svelte": "b40f55f558271a73",
+				"drawer/drawer-content.svelte": "355753e951961032",
+				"drawer/drawer-description.svelte": "db9c57fb3accc243",
+				"drawer/drawer-footer.svelte": "73113e8e640467a0",
+				"drawer/drawer-header.svelte": "212b56e23b06b973",
+				"drawer/drawer-nested.svelte": "23ed6a0e78874029",
+				"drawer/drawer-overlay.svelte": "102ded4641678549",
+				"drawer/drawer-portal.svelte": "83f86d21d23ee2b3",
+				"drawer/drawer-title.svelte": "7d411cccfb203583",
+				"drawer/drawer-trigger.svelte": "28c8c95033e2dfe0",
+				"drawer/drawer.svelte": "01c35fb5f5da8940",
+				"drawer/index.ts": "180b5f89f9861270"
+			}
 		},
 		"dropdown-menu": {
 			"type": "registry:ui",
@@ -312,10 +330,13 @@
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "75867de9ad018c67",
-			"adapted": [
-				"hover-card/hover-card-content.svelte",
-				"hover-card/index.ts"
-			]
+			"raw": {
+				"hover-card/hover-card-content.svelte": "b09db1422345d9db",
+				"hover-card/hover-card-portal.svelte": "d3216878bb6fb12f",
+				"hover-card/hover-card-trigger.svelte": "5a5ea4846fc485c9",
+				"hover-card/hover-card.svelte": "4e891251decddccf",
+				"hover-card/index.ts": "256b1efd693f18ec"
+			}
 		},
 		"input": {
 			"type": "registry:ui",
@@ -441,14 +462,17 @@
 			"type": "registry:ui",
 			"files": 9,
 			"sha256": "4dcb6059f1c1721a",
-			"adapted": [
-				"popover/index.ts",
-				"popover/popover-content.svelte",
-				"popover/popover-description.svelte",
-				"popover/popover-header.svelte",
-				"popover/popover-title.svelte",
-				"popover/popover-trigger.svelte"
-			]
+			"raw": {
+				"popover/index.ts": "f54d6856ced01caa",
+				"popover/popover-close.svelte": "b2c49f936bc3d290",
+				"popover/popover-content.svelte": "c95e707487e0d257",
+				"popover/popover-description.svelte": "24082bd5120d0448",
+				"popover/popover-header.svelte": "cddb072430af3a4d",
+				"popover/popover-portal.svelte": "eb7cb7cb43f4dcb3",
+				"popover/popover-title.svelte": "3e699b3c9ad95e45",
+				"popover/popover-trigger.svelte": "bfc5b9f554cf1567",
+				"popover/popover.svelte": "1a497d130d8f295e"
+			}
 		},
 		"progress": {
 			"type": "registry:ui",
@@ -512,14 +536,19 @@
 			"type": "registry:ui",
 			"files": 11,
 			"sha256": "7b514f348877a35c",
-			"adapted": [
-				"sheet/index.ts",
-				"sheet/sheet-content.svelte",
-				"sheet/sheet-footer.svelte",
-				"sheet/sheet-header.svelte",
-				"sheet/sheet-overlay.svelte",
-				"sheet/sheet-title.svelte"
-			]
+			"raw": {
+				"sheet/index.ts": "2661bb021d33c265",
+				"sheet/sheet-close.svelte": "c39ef58db2218a6f",
+				"sheet/sheet-content.svelte": "702b44bebaab7863",
+				"sheet/sheet-description.svelte": "ab0d37898c1df467",
+				"sheet/sheet-footer.svelte": "1d1319aab6556973",
+				"sheet/sheet-header.svelte": "874a6522c66f9d0f",
+				"sheet/sheet-overlay.svelte": "547f70aac677cfee",
+				"sheet/sheet-portal.svelte": "be9ddf336a0cad9e",
+				"sheet/sheet-title.svelte": "0b34822e704ee922",
+				"sheet/sheet-trigger.svelte": "78e212b9622e3346",
+				"sheet/sheet.svelte": "6287b3745c781d5a"
+			}
 		},
 		"sidebar": {
 			"type": "registry:ui",
@@ -571,10 +600,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "7f3743860f16ef10",
-			"adapted": [
-				"sonner/index.ts",
-				"sonner/sonner.svelte"
-			]
+			"raw": {
+				"sonner/index.ts": "949175f16f1112f5",
+				"sonner/sonner.svelte": "7668a6072e731f0e"
+			}
 		},
 		"spinner": {
 			"type": "registry:ui",
@@ -651,13 +680,14 @@
 			"type": "registry:ui",
 			"files": 6,
 			"sha256": "b7ccf9039d632283",
-			"adapted": [
-				"tooltip/index.ts",
-				"tooltip/tooltip-content.svelte",
-				"tooltip/tooltip-provider.svelte",
-				"tooltip/tooltip-trigger.svelte",
-				"tooltip/tooltip.svelte"
-			]
+			"raw": {
+				"tooltip/index.ts": "7323d228e913de7c",
+				"tooltip/tooltip-content.svelte": "386d2dcc4f7e504b",
+				"tooltip/tooltip-portal.svelte": "defa201f0957c688",
+				"tooltip/tooltip-provider.svelte": "4922a2d1f12f73d9",
+				"tooltip/tooltip-trigger.svelte": "1c6c2d0e7cbd095a",
+				"tooltip/tooltip.svelte": "06a8382ad3c26bea"
+			}
 		},
 		"trace": {
 			"type": "registry:ui",

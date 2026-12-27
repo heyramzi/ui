@@ -179,6 +179,12 @@
       "node": "./dist/ui/accordion/index.js",
       "default": "./src/ui/accordion/index.ts"
     },
+    "./shadcn/alert-dialog": {
+      "svelte": "./src/ui/alert-dialog/index.ts",
+      "types": "./src/ui/alert-dialog/index.ts",
+      "node": "./dist/ui/alert-dialog/index.js",
+      "default": "./src/ui/alert-dialog/index.ts"
+    },
     "./shadcn/badge": {
       "svelte": "./src/ui/badge/index.ts",
       "types": "./src/ui/badge/index.ts",
@@ -196,6 +202,24 @@
       "types": "./src/ui/collapsible/index.ts",
       "node": "./dist/ui/collapsible/index.js",
       "default": "./src/ui/collapsible/index.ts"
+    },
+    "./shadcn/dialog": {
+      "svelte": "./src/ui/dialog/index.ts",
+      "types": "./src/ui/dialog/index.ts",
+      "node": "./dist/ui/dialog/index.js",
+      "default": "./src/ui/dialog/index.ts"
+    },
+    "./shadcn/drawer": {
+      "svelte": "./src/ui/drawer/index.ts",
+      "types": "./src/ui/drawer/index.ts",
+      "node": "./dist/ui/drawer/index.js",
+      "default": "./src/ui/drawer/index.ts"
+    },
+    "./shadcn/hover-card": {
+      "svelte": "./src/ui/hover-card/index.ts",
+      "types": "./src/ui/hover-card/index.ts",
+      "node": "./dist/ui/hover-card/index.js",
+      "default": "./src/ui/hover-card/index.ts"
     },
     "./shadcn/input": {
       "svelte": "./src/ui/input/index.ts",
@@ -233,6 +257,12 @@
       "node": "./dist/ui/native-select/index.js",
       "default": "./src/ui/native-select/index.ts"
     },
+    "./shadcn/popover": {
+      "svelte": "./src/ui/popover/index.ts",
+      "types": "./src/ui/popover/index.ts",
+      "node": "./dist/ui/popover/index.js",
+      "default": "./src/ui/popover/index.ts"
+    },
     "./shadcn/scroll-area": {
       "svelte": "./src/ui/scroll-area/index.ts",
       "types": "./src/ui/scroll-area/index.ts",
@@ -251,11 +281,29 @@
       "node": "./dist/ui/separator/index.js",
       "default": "./src/ui/separator/index.ts"
     },
+    "./shadcn/sheet": {
+      "svelte": "./src/ui/sheet/index.ts",
+      "types": "./src/ui/sheet/index.ts",
+      "node": "./dist/ui/sheet/index.js",
+      "default": "./src/ui/sheet/index.ts"
+    },
+    "./shadcn/sonner": {
+      "svelte": "./src/ui/sonner/index.ts",
+      "types": "./src/ui/sonner/index.ts",
+      "node": "./dist/ui/sonner/index.js",
+      "default": "./src/ui/sonner/index.ts"
+    },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",
       "types": "./src/ui/textarea/index.ts",
       "node": "./dist/ui/textarea/index.js",
       "default": "./src/ui/textarea/index.ts"
+    },
+    "./shadcn/tooltip": {
+      "svelte": "./src/ui/tooltip/index.ts",
+      "types": "./src/ui/tooltip/index.ts",
+      "node": "./dist/ui/tooltip/index.js",
+      "default": "./src/ui/tooltip/index.ts"
     },
     "./raw/*": {
       "svelte": "./src/shadcn/*/index.ts",

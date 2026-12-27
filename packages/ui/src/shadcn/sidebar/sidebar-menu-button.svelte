@@ -28,7 +28,7 @@
 </script>
 
 <script lang="ts">
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import { cn, type WithElementRef, type WithoutChildrenOrChild } from "#src/lib/utils.js";
 	import { mergeProps } from "bits-ui";
 	import type { ComponentProps, Snippet } from "svelte";

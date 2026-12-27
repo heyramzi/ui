@@ -1,8 +1,31 @@
 <script lang="ts" module>
-	import { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon } from "phosphor-svelte";
+	import {
+		CaretDownIcon,
+		CaretUpIcon,
+		CheckCircleIcon,
+		CheckIcon,
+		CircleNotchIcon,
+		InfoIcon,
+		MinusIcon,
+		WarningIcon,
+		XCircleIcon,
+		XIcon,
+	} from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. */
-	const ICONS = { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon };
+	const ICONS = {
+		CaretDownIcon,
+		CaretUpIcon,
+		CheckCircleIcon,
+		CheckIcon,
+		InfoIcon,
+		MinusIcon,
+		// The kit's spinner is the open ring, here as in `Spinner`.
+		SpinnerIcon: CircleNotchIcon,
+		WarningIcon,
+		XCircleIcon,
+		XIcon,
+	};
 </script>
 
 <script lang="ts">

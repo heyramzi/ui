@@ -6,23 +6,16 @@
 		ref = $bindable(null),
 		class: className,
 		children,
-		band = false,
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
-		/** A hairline and a quiet surface out to both edges and the bottom corners. Last child only. */
-		band?: boolean;
-	} = $props();
+	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 </script>
 
 <div
 	bind:this={ref}
 	data-slot="alert-dialog-footer"
-	data-band={band || undefined}
 	class={cn(
-		"flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end",
-		"data-band:border-border data-band:bg-muted/50 data-band:mt-2 data-band:border-t",
-		"data-band:mx-[calc(-1*var(--dialog-pad))] data-band:mb-[calc(-1*var(--dialog-pad))] data-band:px-(--dialog-pad) data-band:py-4",
-		className,
+		"flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+		className
 	)}
 	{...restProps}
 >

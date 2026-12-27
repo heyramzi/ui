@@ -2,7 +2,7 @@
 	// A span whose `text` shows as a tooltip on hover and on focus. A native title never
 	// showed on focus, so the keyboard never reached it.
 	import type { Snippet } from "svelte";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	interface Props {

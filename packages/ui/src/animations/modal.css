@@ -78,6 +78,32 @@
     transition: opacity var(--modal-close-dur) var(--modal-ease);
   }
 
+  /* shadcn's sheet and alert dialog mount their own backdrop and give it no class, so it's named
+     here. WHY !important: shadcn's utilities, its keyframes included, sit in a later layer. */
+  :is([data-slot="sheet-overlay"], [data-slot="alert-dialog-overlay"]) {
+    animation-name: none !important;
+    background: var(--modal-backdrop-color) !important;
+    -webkit-backdrop-filter: blur(var(--modal-backdrop-blur)) !important;
+    backdrop-filter: blur(var(--modal-backdrop-blur)) !important;
+    transition: opacity var(--modal-open-dur) var(--modal-ease);
+  }
+
+  :is([data-slot="sheet-overlay"], [data-slot="alert-dialog-overlay"])[data-state="closed"] {
+    opacity: 0;
+    transition: opacity var(--modal-close-dur) var(--modal-ease);
+  }
+
+  /* shadcn's `duration-100` again. Reduced motion has its own time, set in tokens/base.css. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-slot="sheet-overlay"], [data-slot="alert-dialog-overlay"]) {
+      transition-duration: var(--modal-open-dur) !important;
+    }
+
+    :is([data-slot="sheet-overlay"], [data-slot="alert-dialog-overlay"])[data-state="closed"] {
+      transition-duration: var(--modal-close-dur) !important;
+    }
+  }
+
   /* bits-ui mounts a dialog already open, so without a start value it skipped its opening (TSK-4974). */
   @starting-style {
     .t-modal[data-state="open"] {
@@ -85,7 +111,8 @@
       opacity: 0;
     }
 
-    .t-modal-backdrop[data-state="open"] {
+    .t-modal-backdrop[data-state="open"],
+    :is([data-slot="sheet-overlay"], [data-slot="alert-dialog-overlay"])[data-state="open"] {
       opacity: 0;
     }
   }

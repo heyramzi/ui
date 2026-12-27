@@ -9,8 +9,8 @@
 	import { Button } from "#src/ui/button/index.js";
 	import { Input } from "#src/ui/input/index.js";
 	import { Kbd } from "#src/ui/kbd/index.js";
-	import * as Popover from "#src/shadcn/popover/index.js";
-	import * as Tooltip from "#src/shadcn/tooltip/index.js";
+	import * as Popover from "#src/ui/popover/index.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import {
 		TextB,
 		TextItalic,

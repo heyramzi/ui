@@ -6,7 +6,7 @@
 	import { CaretRight } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { AnimatedTabs, type TabDef } from "#src/components/segmented/index.js";
-	import * as Sheet from "#src/shadcn/sheet/index.js";
+	import * as Sheet from "#src/ui/sheet/index.js";
 	import { Progress } from "#src/shadcn/progress/index.js";
 	import { gutterClass } from "#src/record/gutter.js";
 	import { resolveLabels, type RecordLabels } from "#src/record/types.js";

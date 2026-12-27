@@ -8,7 +8,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
-	import * as Sheet from "#src/shadcn/sheet/index.js";
+	import * as Sheet from "#src/ui/sheet/index.js";
 	import { OpenIn, type OpenInTool } from "#src/components/open-in/index.js";
 	import { CopyButton } from "#src/components/copy/index.js";
 	import { TONE_TEXT, type Tone } from "#src/lib/tone.js";
