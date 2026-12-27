@@ -336,6 +336,12 @@ export const meta: Record<string, Meta> = {
     description: "A label, a hint or an error, and the control, with the message linked to it.",
     height: 280,
   },
+  "context-menu": {
+    title: "Context menu",
+    icon: "click",
+    description: "A menu that opens where you right-click, or where you press and hold.",
+    height: 1300,
+  },
   dialog: {
     title: "Dialog",
     icon: "dialog",
