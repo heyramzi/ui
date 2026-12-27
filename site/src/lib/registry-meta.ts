@@ -362,6 +362,30 @@ export const meta: Record<string, Meta> = {
       "The browser's own select, styled like the kit's fields. Phones open their own picker.",
     height: 900,
   },
+  tooltip: {
+    title: "Tooltip",
+    icon: "dialog",
+    description: "A short hint that names a control when you point at it or tab to it.",
+    height: 1100,
+  },
+  "hover-card": {
+    title: "Hover card",
+    icon: "dialog",
+    description: "A preview of what a link opens, shown while you point at it.",
+    height: 800,
+  },
+  popover: {
+    title: "Popover",
+    icon: "dialog",
+    description: "A small panel a button opens, for details, a short form or a few settings.",
+    height: 1000,
+  },
+  "dropdown-menu": {
+    title: "Dropdown menu",
+    icon: "select",
+    description: "A list of actions a button opens. The arrow keys move and Enter picks.",
+    height: 1300,
+  },
   drawer: {
     title: "Drawer",
     icon: "sidepanel",

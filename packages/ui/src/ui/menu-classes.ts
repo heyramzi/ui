@@ -14,12 +14,16 @@ export const menuItemClass = tv({
       default:
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground",
       destructive:
-        "text-destructive-ink *:[svg]:text-destructive hover:bg-destructive/10 focus:bg-destructive/10 focus:text-destructive-ink dark:hover:bg-destructive/20 dark:focus:bg-destructive/20",
+        "text-destructive-ink *:[svg]:text-destructive hover:bg-destructive/10 focus:bg-destructive/10 focus:text-destructive-ink dark:hover:bg-destructive/20 dark:focus:bg-destructive/20 focus:[&>[data-slot$=menu-shortcut]]:text-destructive-ink",
     },
     /** A row in a set where a sibling carries a leading mark. */
     inset: { true: "pl-7", false: "" },
-    /** A checkbox or radio row, with room for its tick at the end. */
-    check: { true: "pr-8", false: "" },
+    /** A checkbox or radio row, with room for its tick at the end. A new tick fades in, as the fill
+     * of a checkbox does. One that's on when the menu opens is simply there. */
+    check: {
+      true: "pr-8 [&>[data-slot$=item-indicator]]:transition-opacity [&>[data-slot$=item-indicator]]:duration-[var(--duration-quick)] [&>[data-slot$=item-indicator]]:ease-[var(--ease-smooth-out)] aria-[checked=false]:[&>[data-slot$=item-indicator]]:opacity-0",
+      false: "",
+    },
     /** A row that opens a submenu. */
     opens: { true: "data-open:bg-accent data-open:text-accent-foreground", false: "" },
     /** Panels that fill their width: a canvas menu, a picker column. */

@@ -17,6 +17,8 @@
 		ref = $bindable(null),
 		class: className,
 		sideOffset = 6,
+		// 8px between the tooltip and the window's edge, as every other popup keeps.
+		collisionPadding = 8,
 		...restProps
 	}: Omit<ComponentProps<typeof RawContent>, "arrowClasses"> = $props();
 </script>
@@ -25,6 +27,8 @@
 <RawContent
 	bind:ref
 	{sideOffset}
+	{collisionPadding}
+	role="tooltip"
 	arrowClasses="hidden"
 	class={[
 		POPUP_MOTION,

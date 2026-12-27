@@ -79,12 +79,14 @@
       opacity var(--dropdown-close-dur) var(--dropdown-ease);
   }
 
-  /* bits-ui mounts a surface already open, so these 3 need a start value. Menus and selects get none:
-     people open them all day, so they open at once and animate only as they close (TSK-4974). */
+  /* bits-ui mounts a surface already open, so each needs a start value. A select gets none: it's a
+     field, so it opens at once and animates only as it closes. */
   @starting-style {
     .t-dropdown:is(
         [data-slot="popover-content"],
-        [data-slot="hover-card-content"]
+        [data-slot="hover-card-content"],
+        [data-slot$="-menu-content"],
+        [data-slot$="-menu-sub-content"]
       )[data-state="open"] {
       transform: scale(var(--dropdown-pre-scale));
       opacity: 0;

@@ -150,11 +150,13 @@
     [data-slot="dropdown-menu-item"],
     [data-slot="dropdown-menu-checkbox-item"],
     [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
     [data-slot="select-item"],
     [data-slot="command-item"],
     [data-slot="context-menu-item"],
     [data-slot="context-menu-checkbox-item"],
-    [data-slot="context-menu-radio-item"] {
+    [data-slot="context-menu-radio-item"],
+    [data-slot="context-menu-sub-trigger"] {
       min-height: 44px;
     }
   }
