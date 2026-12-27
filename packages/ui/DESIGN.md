@@ -65,8 +65,9 @@ An atom is one control and owns its states: rest, hover, focus, active, disabled
 What it's built from doesn't count: `ThemeToggle` stands on a switch and on Button, and it's still
 one control with one job. A molecule arranges several controls, like `ButtonGroup`.
 
-**May:** read tokens, set its own role radius, own its open and close motion through a `t-*`
-class, and expose a variant.
+**Must:** move with a recipe from `src/animations` when it opens, closes, changes view, succeeds or
+fails. It stays still only where a rule above says so (Ramzi, 27 Dec 2026).
+**May:** read tokens, set its own role radius, and expose a variant.
 **May not:** hold a raw value, know which screen it sits on, or animate something the user
 triggers from the keyboard many times a day.
 
