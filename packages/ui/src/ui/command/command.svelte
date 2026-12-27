@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { ComponentProps } from "svelte";
+	import { onMount, tick, type ComponentProps } from "svelte";
+	import { revealInScroller } from "#src/lib/reveal-in-scroller.js";
 	import { Command as RawCommand } from "#src/shadcn/command/index.js";
 
 	let {
@@ -7,18 +8,24 @@
 		ref = $bindable(null),
 		value = $bindable(""),
 		class: className,
-		// WHY: bits-ui scrolls the first item into view on mount, which moves the whole page when the
-		// menu is inline (TSK-5090). Only a menu opened on a chosen value has something to reveal.
-		disableInitialScroll = !value,
 		...restProps
 	}: ComponentProps<typeof RawCommand> = $props();
+
+	// bits-ui scrolls the page with the list on mount (TSK-5090), so that's off. A list opened on a
+	// chosen value still has a row to show, and only the list moves.
+	onMount(async () => {
+		if (!value) return;
+		await tick();
+		const row = ref?.querySelector<HTMLElement>("[data-command-item][data-selected]");
+		if (row) revealInScroller(row, "center");
+	});
 </script>
 
 <RawCommand
 	bind:api
 	bind:value
 	bind:ref
-	{disableInitialScroll}
+	disableInitialScroll
 	class={["p-0", className]}
 	{...restProps}
 />

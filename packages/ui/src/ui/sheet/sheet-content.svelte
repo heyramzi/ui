@@ -18,8 +18,7 @@
 		left: "inset-y-0 left-0 h-dvh w-3/4 sm:max-w-sm",
 		// Full width, capped at 80vh so the overlay stays visible. The safe-area
 		// padding keeps the last row clear of the home indicator.
-		bottom:
-			"inset-x-0 bottom-0 h-auto max-h-[80vh] w-full rounded-t-2xl pb-[env(safe-area-inset-bottom)]",
+		bottom: "inset-x-0 bottom-0 max-h-[80vh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]",
 	};
 
 	// Floating: an 8px inset (`2`) on the sheet's own sides, the height cut by both gutters,
@@ -27,7 +26,7 @@
 	const FLOATING: Record<Side, string> = {
 		right: "sm:inset-y-2 sm:right-2 sm:h-[calc(100dvh-1rem)] sm:rounded-2xl",
 		left: "sm:inset-y-2 sm:left-2 sm:h-[calc(100dvh-1rem)] sm:rounded-2xl",
-		bottom: "sm:inset-x-2 sm:bottom-2 sm:w-[calc(100%-1rem)] sm:rounded-2xl",
+		bottom: "sm:inset-x-2 sm:bottom-2 sm:rounded-2xl",
 	};
 </script>
 
@@ -84,7 +83,14 @@
 	{#if showCloseButton}
 		<SheetClose>
 			{#snippet child({ props })}
-				<Button variant="ghost" class="absolute top-3 right-2" size="sm" icon {...props}>
+				<!-- Centred on the title's 24px line, the glyph's right edge 16px in like the text. -->
+				<Button
+					variant="ghost"
+					class="absolute top-3.5 right-2.5 any-pointer-coarse:top-2 any-pointer-coarse:right-1"
+					size="sm"
+					icon
+					{...props}
+				>
 					<X aria-hidden="true" size={16} />
 					<span class="sr-only">{closeLabel}</span>
 				</Button>

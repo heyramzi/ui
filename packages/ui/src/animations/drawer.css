@@ -7,13 +7,16 @@
    drawer with snap points already moves on transitions, so it keeps vaul's own rules. */
 @layer components {
   :root {
-    --drawer-dur: 500ms;
+    --drawer-dur: var(--duration-overlay, 500ms);
     --drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  /* shadcn's own fade on the backdrop, on every drawer. */
+  /* On every drawer: no keyframes, and the same scrim as a dialog and a sheet. */
   [data-slot="drawer-overlay"] {
     animation: none !important;
+    background: var(--scrim, rgb(0 0 0 / 0.32)) !important;
+    -webkit-backdrop-filter: blur(var(--scrim-blur, 2px)) !important;
+    backdrop-filter: blur(var(--scrim-blur, 2px)) !important;
   }
 
   [data-slot="drawer-overlay"][data-vaul-snap-points="false"] {

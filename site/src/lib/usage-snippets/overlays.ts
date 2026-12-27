@@ -165,14 +165,14 @@ export const overlays: Record<string, string> = {
 </Picker>`,
 
   tabs: `
-<Tabs bind:value={tab}>
-  <TabsList>
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">A sliding indicator follows the active tab.</TabsContent>
-  <TabsContent value="activity">Nothing here yet.</TabsContent>
-</Tabs>`,
+<Tabs.Root bind:value={tab}>
+  <Tabs.List aria-label="Project">
+    <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+    <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="overview">The spring menu ships on 12 March.</Tabs.Content>
+  <Tabs.Content value="activity">Ana moved the photo day to Friday.</Tabs.Content>
+</Tabs.Root>`,
 
   segmented: `
 <AnimatedTabs tabs={views} bind:value={tab} ariaLabel="View" />

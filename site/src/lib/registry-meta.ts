@@ -297,7 +297,12 @@ export const meta: Record<string, Meta> = {
     description: "A surface with a header, content and footer.",
     height: 300,
   },
-  tabs: { title: "Tabs", icon: "tabs", description: "Tabs with a sliding indicator.", height: 260 },
+  tabs: {
+    title: "Tabs",
+    icon: "tabs",
+    description: "A row of tabs that shows one part of a page at a time.",
+    height: 780,
+  },
   segmented: {
     title: "Segmented control",
     icon: "tabs",
@@ -400,9 +405,20 @@ export const meta: Record<string, Meta> = {
   drawer: {
     title: "Drawer",
     icon: "sidepanel",
-    description:
-      "A panel that slides in and can be dragged shut, on vaul-svelte. From the bottom on a phone, from the side on a desk.",
-    height: 280,
+    description: "A panel for a phone that a thumb can drag shut.",
+    height: 560,
+  },
+  sheet: {
+    title: "Sheet",
+    icon: "sidepanel",
+    description: "A panel that slides in from an edge, over the page.",
+    height: 680,
+  },
+  command: {
+    title: "Command",
+    icon: "select",
+    description: "A search field and its list, to find a page or run something.",
+    height: 1500,
   },
   combobox: {
     title: "Combobox",

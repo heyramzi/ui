@@ -176,6 +176,17 @@
 
 /* Unlayered so it beats utilities and scoped rules. A component that wants
    different behaviour writes its own reduced-motion block with `!important`. */
+/* High contrast mode drops shadows, and a dialog, a sheet, a drawer and the palette have no other
+   edge. WHY !important: they turn their own outline off. */
+@layer components {
+  @media (forced-colors: active) {
+    .shadow-edge-overlay {
+      outline: 1px solid !important;
+      outline-offset: -1px;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

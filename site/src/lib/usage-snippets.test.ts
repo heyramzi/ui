@@ -68,6 +68,6 @@ describe("usage snippets", () => {
     expect(await strangers("dialog", "<Dialog.Root><Dialog.Drawer /></Dialog.Root>")).toEqual([
       "<Dialog.Drawer>",
     ]);
-    expect(await strangers("tabs", "<Tabs><Button /></Tabs>")).toEqual(["<Button>"]);
+    expect(await strangers("tabs", "<Tabs.Root><Button /></Tabs.Root>")).toEqual(["<Button>"]);
   });
 });
