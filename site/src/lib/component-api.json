@@ -669,7 +669,7 @@
   "alert": [
     {
       "name": "Alert.Root",
-      "file": "packages/ui/src/shadcn/alert/alert.svelte",
+      "file": "packages/ui/src/ui/alert/alert.svelte",
       "props": [
         {
           "name": "variant",
@@ -688,11 +688,6 @@
           "type": "string"
         },
         {
-          "name": "role",
-          "type": "string",
-          "default": "\"alert\""
-        },
-        {
           "name": "children",
           "type": "Snippet"
         }
@@ -707,7 +702,7 @@
     },
     {
       "name": "Alert.Title",
-      "file": "packages/ui/src/shadcn/alert/alert-title.svelte",
+      "file": "packages/ui/src/ui/alert/alert-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -734,7 +729,7 @@
     },
     {
       "name": "Alert.Description",
-      "file": "packages/ui/src/shadcn/alert/alert-description.svelte",
+      "file": "packages/ui/src/ui/alert/alert-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -1608,7 +1603,7 @@
   "avatar": [
     {
       "name": "Avatar.Root",
-      "file": "packages/ui/src/shadcn/avatar/avatar.svelte",
+      "file": "packages/ui/src/ui/avatar/avatar.svelte",
       "props": [
         {
           "name": "size",
@@ -1644,7 +1639,7 @@
     },
     {
       "name": "Avatar.Fallback",
-      "file": "packages/ui/src/shadcn/avatar/avatar-fallback.svelte",
+      "file": "packages/ui/src/ui/avatar/avatar-fallback.svelte",
       "props": [
         {
           "name": "ref",
@@ -1666,7 +1661,7 @@
       ]
     },
     {
-      "name": "Avatar.Image",
+      "name": "Avatar",
       "file": "packages/ui/src/shadcn/avatar/avatar-image.svelte",
       "props": [
         {
@@ -1690,7 +1685,7 @@
     },
     {
       "name": "Avatar.Group",
-      "file": "packages/ui/src/shadcn/avatar/avatar-group.svelte",
+      "file": "packages/ui/src/ui/avatar/avatar-group.svelte",
       "props": [
         {
           "name": "ref",
@@ -1717,7 +1712,7 @@
     },
     {
       "name": "Avatar.GroupCount",
-      "file": "packages/ui/src/shadcn/avatar/avatar-group-count.svelte",
+      "file": "packages/ui/src/ui/avatar/avatar-group-count.svelte",
       "props": [
         {
           "name": "ref",
@@ -1744,7 +1739,7 @@
     },
     {
       "name": "Avatar.Badge",
-      "file": "packages/ui/src/shadcn/avatar/avatar-badge.svelte",
+      "file": "packages/ui/src/ui/avatar/avatar-badge.svelte",
       "props": [
         {
           "name": "ref",
@@ -2187,7 +2182,7 @@
     },
     {
       "name": "Breadcrumb.Ellipsis",
-      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-ellipsis.svelte",
+      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-ellipsis.svelte",
       "props": [
         {
           "name": "ref",
@@ -2317,7 +2312,7 @@
   "button-group": [
     {
       "name": "ButtonGroup.Root",
-      "file": "packages/ui/src/shadcn/button-group/button-group.svelte",
+      "file": "packages/ui/src/ui/button-group/button-group.svelte",
       "props": [
         {
           "name": "orientation",
@@ -2350,7 +2345,7 @@
     },
     {
       "name": "ButtonGroup.Text",
-      "file": "packages/ui/src/shadcn/button-group/button-group-text.svelte",
+      "file": "packages/ui/src/ui/button-group/button-group-text.svelte",
       "props": [
         {
           "name": "child",
@@ -2377,7 +2372,7 @@
     },
     {
       "name": "ButtonGroup.Separator",
-      "file": "packages/ui/src/shadcn/button-group/button-group-separator.svelte",
+      "file": "packages/ui/src/ui/button-group/button-group-separator.svelte",
       "props": [
         {
           "name": "ref",
@@ -2405,7 +2400,7 @@
   "calendar": [
     {
       "name": "Day",
-      "file": "packages/ui/src/shadcn/calendar/calendar-day.svelte",
+      "file": "packages/ui/src/ui/calendar/calendar-day.svelte",
       "props": [
         {
           "name": "ref",
@@ -2428,20 +2423,13 @@
     },
     {
       "name": "Calendar",
-      "file": "packages/ui/src/shadcn/calendar/calendar.svelte",
+      "file": "packages/ui/src/ui/calendar/calendar.svelte",
       "props": [
         {
           "name": "buttonVariant",
-          "type": "ButtonVariant",
-          "values": [
-            "\"default\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\"",
-            "\"text\"",
-            "\"dashed\""
-          ],
-          "default": "\"ghost\""
+          "type": "never",
+          "default": "\"ghost\"",
+          "description": "The arrows are always ghosts: calendar.css draws them."
         },
         {
           "name": "captionLayout",
@@ -2467,7 +2455,8 @@
         },
         {
           "name": "day",
-          "type": "Snippet<[{ day: DateValue; outsideMonth: boolean }]>"
+          "type": "Snippet<[{ day: DateValue; outsideMonth: boolean }]>",
+          "default": "ownDay"
         },
         {
           "name": "ref",
@@ -2521,461 +2510,6 @@
           "omit": ["child", "children"]
         }
       ]
-    },
-    {
-      "name": "Cell",
-      "file": "packages/ui/src/shadcn/calendar/calendar-cell.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.Cell",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Grid",
-      "file": "packages/ui/src/shadcn/calendar/calendar-grid.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.Grid",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Header",
-      "file": "packages/ui/src/shadcn/calendar/calendar-header.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.Header",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Months",
-      "file": "packages/ui/src/shadcn/calendar/calendar-months.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "GridRow",
-      "file": "packages/ui/src/shadcn/calendar/calendar-grid-row.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.GridRow",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Heading",
-      "file": "packages/ui/src/shadcn/calendar/calendar-heading.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.Heading",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "GridBody",
-      "file": "packages/ui/src/shadcn/calendar/calendar-grid-body.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.GridBody",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "GridHead",
-      "file": "packages/ui/src/shadcn/calendar/calendar-grid-head.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.GridHead",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "HeadCell",
-      "file": "packages/ui/src/shadcn/calendar/calendar-head-cell.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.HeadCell",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "NextButton",
-      "file": "packages/ui/src/shadcn/calendar/calendar-next-button.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "ButtonVariant",
-          "values": [
-            "\"default\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\"",
-            "\"text\"",
-            "\"dashed\""
-          ],
-          "default": "\"ghost\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.NextButton",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "PrevButton",
-      "file": "packages/ui/src/shadcn/calendar/calendar-prev-button.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "ButtonVariant",
-          "values": [
-            "\"default\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\"",
-            "\"text\"",
-            "\"dashed\""
-          ],
-          "default": "\"ghost\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.PrevButton",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Nav",
-      "file": "packages/ui/src/shadcn/calendar/calendar-nav.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Month",
-      "file": "packages/ui/src/shadcn/calendar/calendar-month.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "YearSelect",
-      "file": "packages/ui/src/shadcn/calendar/calendar-year-select.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "value"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.YearSelect",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
-      "name": "MonthSelect",
-      "file": "packages/ui/src/shadcn/calendar/calendar-month-select.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "value"
-        },
-        {
-          "name": "onchange"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.MonthSelect",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
-      "name": "Caption",
-      "file": "packages/ui/src/shadcn/calendar/calendar-caption.svelte",
-      "props": [
-        {
-          "name": "captionLayout",
-          "type": "ComponentProps<typeof Calendar>[\"captionLayout\"]",
-          "required": true
-        },
-        {
-          "name": "months",
-          "type": "ComponentProps<typeof CalendarMonthSelect>[\"months\"]",
-          "required": true
-        },
-        {
-          "name": "monthFormat",
-          "type": "ComponentProps<typeof CalendarMonthSelect>[\"monthFormat\"]",
-          "required": true
-        },
-        {
-          "name": "years",
-          "type": "ComponentProps<typeof CalendarYearSelect>[\"years\"]",
-          "required": true
-        },
-        {
-          "name": "yearFormat",
-          "type": "ComponentProps<typeof CalendarYearSelect>[\"yearFormat\"]",
-          "required": true
-        },
-        {
-          "name": "month",
-          "type": "DateValue",
-          "required": true
-        },
-        {
-          "name": "placeholder",
-          "type": "DateValue | undefined",
-          "bindable": true,
-          "required": true
-        },
-        {
-          "name": "locale",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "monthIndex",
-          "type": "number",
-          "default": "0"
-        }
-      ],
-      "bases": []
     }
   ],
   "canvas": [
@@ -3086,7 +2620,7 @@
   "card": [
     {
       "name": "Card.Root",
-      "file": "packages/ui/src/shadcn/card/card.svelte",
+      "file": "packages/ui/src/ui/card/card.svelte",
       "props": [
         {
           "name": "size",
@@ -3145,12 +2679,13 @@
     },
     {
       "name": "Card.Title",
-      "file": "packages/ui/src/shadcn/card/card-title.svelte",
+      "file": "packages/ui/src/ui/card/card-title.svelte",
       "props": [
         {
           "name": "as",
           "type": "\"div\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
-          "default": "\"div\""
+          "default": "\"div\"",
+          "description": "The level of a real section title. Without one, a page of cards has no headings for a screen reader (WCAG 2.4.6)."
         },
         {
           "name": "ref",
@@ -3204,7 +2739,7 @@
     },
     {
       "name": "Card.Content",
-      "file": "packages/ui/src/shadcn/card/card-content.svelte",
+      "file": "packages/ui/src/ui/card/card-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -3459,7 +2994,7 @@
   "checkbox": [
     {
       "name": "Checkbox",
-      "file": "packages/ui/src/shadcn/checkbox/checkbox.svelte",
+      "file": "packages/ui/src/ui/checkbox/checkbox.svelte",
       "props": [
         {
           "name": "ref",
@@ -5685,20 +5220,13 @@
     },
     {
       "name": "Calendar",
-      "file": "packages/ui/src/shadcn/calendar/calendar.svelte",
+      "file": "packages/ui/src/ui/calendar/calendar.svelte",
       "props": [
         {
           "name": "buttonVariant",
-          "type": "ButtonVariant",
-          "values": [
-            "\"default\"",
-            "\"outline\"",
-            "\"ghost\"",
-            "\"destructive\"",
-            "\"text\"",
-            "\"dashed\""
-          ],
-          "default": "\"ghost\""
+          "type": "never",
+          "default": "\"ghost\"",
+          "description": "The arrows are always ghosts: calendar.css draws them."
         },
         {
           "name": "captionLayout",
@@ -5724,7 +5252,8 @@
         },
         {
           "name": "day",
-          "type": "Snippet<[{ day: DateValue; outsideMonth: boolean }]>"
+          "type": "Snippet<[{ day: DateValue; outsideMonth: boolean }]>",
+          "default": "ownDay"
         },
         {
           "name": "ref",
@@ -6965,7 +6494,7 @@
   "empty": [
     {
       "name": "Empty.Root",
-      "file": "packages/ui/src/shadcn/empty/empty.svelte",
+      "file": "packages/ui/src/ui/empty/empty.svelte",
       "props": [
         {
           "name": "ref",
@@ -6991,7 +6520,7 @@
       ]
     },
     {
-      "name": "Empty.Header",
+      "name": "Empty",
       "file": "packages/ui/src/shadcn/empty/empty-header.svelte",
       "props": [
         {
@@ -7019,7 +6548,7 @@
     },
     {
       "name": "Empty.Media",
-      "file": "packages/ui/src/shadcn/empty/empty-media.svelte",
+      "file": "packages/ui/src/ui/empty/empty-media.svelte",
       "props": [
         {
           "name": "variant",
@@ -7052,7 +6581,7 @@
     },
     {
       "name": "Empty.Title",
-      "file": "packages/ui/src/shadcn/empty/empty-title.svelte",
+      "file": "packages/ui/src/ui/empty/empty-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -7079,7 +6608,7 @@
     },
     {
       "name": "Empty.Description",
-      "file": "packages/ui/src/shadcn/empty/empty-description.svelte",
+      "file": "packages/ui/src/ui/empty/empty-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -7106,7 +6635,7 @@
     },
     {
       "name": "Empty.Content",
-      "file": "packages/ui/src/shadcn/empty/empty-content.svelte",
+      "file": "packages/ui/src/ui/empty/empty-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -7135,7 +6664,7 @@
   "field": [
     {
       "name": "Field",
-      "file": "packages/ui/src/shadcn/field/field.svelte",
+      "file": "packages/ui/src/ui/field/field.svelte",
       "props": [
         {
           "name": "orientation",
@@ -7254,7 +6783,7 @@
     },
     {
       "name": "Content",
-      "file": "packages/ui/src/shadcn/field/field-content.svelte",
+      "file": "packages/ui/src/ui/field/field-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -7281,8 +6810,14 @@
     },
     {
       "name": "Label",
-      "file": "packages/ui/src/shadcn/field/field-label.svelte",
+      "file": "packages/ui/src/ui/field/field-label.svelte",
       "props": [
+        {
+          "name": "variant",
+          "type": "LabelVariant",
+          "values": ["\"default\"", "\"muted\""],
+          "default": "\"default\""
+        },
         {
           "name": "ref",
           "default": "null",
@@ -7306,7 +6841,7 @@
     },
     {
       "name": "Title",
-      "file": "packages/ui/src/shadcn/field/field-title.svelte",
+      "file": "packages/ui/src/ui/field/field-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -7333,7 +6868,7 @@
     },
     {
       "name": "Description",
-      "file": "packages/ui/src/shadcn/field/field-description.svelte",
+      "file": "packages/ui/src/ui/field/field-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -7360,7 +6895,7 @@
     },
     {
       "name": "Separator",
-      "file": "packages/ui/src/shadcn/field/field-separator.svelte",
+      "file": "packages/ui/src/ui/field/field-separator.svelte",
       "props": [
         {
           "name": "children",
@@ -7387,7 +6922,7 @@
     },
     {
       "name": "Error",
-      "file": "packages/ui/src/shadcn/field/field-error.svelte",
+      "file": "packages/ui/src/ui/field/field-error.svelte",
       "props": [
         {
           "name": "children",
@@ -7418,7 +6953,7 @@
     },
     {
       "name": "Simple",
-      "file": "packages/ui/src/shadcn/field/simple-field.svelte",
+      "file": "packages/ui/src/ui/field/simple-field.svelte",
       "props": [
         {
           "name": "label",
@@ -8681,7 +8216,7 @@
   "item": [
     {
       "name": "Item.Root",
-      "file": "packages/ui/src/shadcn/item/item.svelte",
+      "file": "packages/ui/src/ui/item/item.svelte",
       "props": [
         {
           "name": "child",
@@ -11058,6 +10593,33 @@
   ],
   "pagination": [
     {
+      "name": "Pagination.Content",
+      "file": "packages/ui/src/ui/pagination/pagination-content.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLUListElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLUListElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Pagination.Root",
       "file": "packages/ui/src/shadcn/pagination/pagination.svelte",
       "props": [
@@ -11102,33 +10664,6 @@
       ]
     },
     {
-      "name": "Pagination.Content",
-      "file": "packages/ui/src/shadcn/pagination/pagination-content.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLUListElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLUListElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Pagination.Item",
       "file": "packages/ui/src/shadcn/pagination/pagination-item.svelte",
       "props": [
@@ -11153,14 +10688,8 @@
     },
     {
       "name": "Pagination.Previous",
-      "file": "packages/ui/src/shadcn/pagination/pagination-previous.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-previous.svelte",
       "props": [
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Previous\"",
-          "description": "The text beside the arrow from `sm` up. Name the button with `aria-label`."
-        },
         {
           "name": "ref",
           "type": "HTMLElement | null",
@@ -11182,7 +10711,7 @@
     },
     {
       "name": "Pagination.Ellipsis",
-      "file": "packages/ui/src/shadcn/pagination/pagination-ellipsis.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-ellipsis.svelte",
       "props": [
         {
           "name": "ref",
@@ -11206,18 +10735,18 @@
     },
     {
       "name": "Pagination.Link",
-      "file": "packages/ui/src/shadcn/pagination/pagination-link.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-link.svelte",
       "props": [
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "required": true
+        },
         {
           "name": "size",
           "type": "ButtonSize",
           "values": ["\"sm\"", "\"default\"", "\"lg\""],
           "default": "\"default\""
-        },
-        {
-          "name": "isActive",
-          "type": "boolean",
-          "required": true
         },
         {
           "name": "ref",
@@ -11247,14 +10776,8 @@
     },
     {
       "name": "Pagination.Next",
-      "file": "packages/ui/src/shadcn/pagination/pagination-next.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-next.svelte",
       "props": [
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Next\"",
-          "description": "The text beside the arrow from `sm` up. Name the button with `aria-label`."
-        },
         {
           "name": "ref",
           "type": "HTMLElement | null",
@@ -11676,7 +11199,7 @@
   "progress": [
     {
       "name": "Progress",
-      "file": "packages/ui/src/shadcn/progress/progress.svelte",
+      "file": "packages/ui/src/ui/progress/progress.svelte",
       "props": [
         {
           "name": "value",
@@ -11698,7 +11221,8 @@
         },
         {
           "name": "size",
-          "type": "\"sm\" | \"default\" | \"lg\"",
+          "type": "keyof typeof HEIGHT",
+          "values": ["\"sm\"", "\"default\"", "\"lg\""],
           "default": "\"default\"",
           "description": "The bar's height: `sm` is 4px, `default` is 6px, `lg` is 8px."
         },
@@ -11763,7 +11287,7 @@
   "radio-group": [
     {
       "name": "RadioGroup.Root",
-      "file": "packages/ui/src/shadcn/radio-group/radio-group.svelte",
+      "file": "packages/ui/src/ui/radio-group/radio-group.svelte",
       "props": [
         {
           "name": "ref",
@@ -11792,7 +11316,7 @@
     },
     {
       "name": "RadioGroup.Item",
-      "file": "packages/ui/src/shadcn/radio-group/radio-group-item.svelte",
+      "file": "packages/ui/src/ui/radio-group/radio-group-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -14103,7 +13627,7 @@
   "simple-field": [
     {
       "name": "Simple",
-      "file": "packages/ui/src/shadcn/field/simple-field.svelte",
+      "file": "packages/ui/src/ui/field/simple-field.svelte",
       "props": [
         {
           "name": "label",
@@ -14144,7 +13668,7 @@
   "skeleton": [
     {
       "name": "Skeleton.Root",
-      "file": "packages/ui/src/shadcn/skeleton/skeleton.svelte",
+      "file": "packages/ui/src/ui/skeleton/skeleton.svelte",
       "props": [
         {
           "name": "ref",
@@ -14168,7 +13692,7 @@
     },
     {
       "name": "Skeleton.Delay",
-      "file": "packages/ui/src/shadcn/skeleton/skeleton-delay.svelte",
+      "file": "packages/ui/src/ui/skeleton/skeleton-delay.svelte",
       "props": [
         {
           "name": "loading",
@@ -14433,7 +13957,7 @@
   "slider": [
     {
       "name": "Slider",
-      "file": "packages/ui/src/shadcn/slider/slider.svelte",
+      "file": "packages/ui/src/ui/slider/slider.svelte",
       "props": [
         {
           "name": "valueText",
@@ -14576,7 +14100,7 @@
   "spinner": [
     {
       "name": "Spinner",
-      "file": "packages/ui/src/shadcn/spinner/spinner.svelte",
+      "file": "packages/ui/src/ui/spinner/spinner.svelte",
       "props": [
         {
           "name": "weight",
@@ -14601,6 +14125,9 @@
         },
         {
           "name": "stroke"
+        },
+        {
+          "name": "className"
         },
         {
           "name": "aria-label",
@@ -15090,7 +14617,7 @@
   "switch": [
     {
       "name": "Switch",
-      "file": "packages/ui/src/shadcn/switch/switch.svelte",
+      "file": "packages/ui/src/ui/switch/switch.svelte",
       "props": [
         {
           "name": "size",
@@ -15127,7 +14654,7 @@
   "table": [
     {
       "name": "Table.Root",
-      "file": "packages/ui/src/shadcn/table/table.svelte",
+      "file": "packages/ui/src/ui/table/table.svelte",
       "props": [
         {
           "name": "ref",
@@ -15181,7 +14708,7 @@
     },
     {
       "name": "Table.Header",
-      "file": "packages/ui/src/shadcn/table/table-header.svelte",
+      "file": "packages/ui/src/ui/table/table-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -15208,7 +14735,7 @@
     },
     {
       "name": "Table.Row",
-      "file": "packages/ui/src/shadcn/table/table-row.svelte",
+      "file": "packages/ui/src/ui/table/table-row.svelte",
       "props": [
         {
           "name": "ref",
@@ -15235,7 +14762,7 @@
     },
     {
       "name": "Table.Head",
-      "file": "packages/ui/src/shadcn/table/table-head.svelte",
+      "file": "packages/ui/src/ui/table/table-head.svelte",
       "props": [
         {
           "name": "ref",
@@ -15289,7 +14816,7 @@
     },
     {
       "name": "Table.Cell",
-      "file": "packages/ui/src/shadcn/table/table-cell.svelte",
+      "file": "packages/ui/src/ui/table/table-cell.svelte",
       "props": [
         {
           "name": "wrap",
@@ -15524,7 +15051,7 @@
   "tabs": [
     {
       "name": "Tabs.List",
-      "file": "packages/ui/src/shadcn/tabs/tabs-list.svelte",
+      "file": "packages/ui/src/ui/tabs/tabs-list.svelte",
       "props": [
         {
           "name": "size",
@@ -15537,6 +15064,11 @@
           "type": "HTMLElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "variant",
+          "type": "string",
+          "default": "\"default\""
         },
         {
           "name": "class",
@@ -15557,7 +15089,7 @@
     },
     {
       "name": "Tabs.Root",
-      "file": "packages/ui/src/shadcn/tabs/tabs.svelte",
+      "file": "packages/ui/src/ui/tabs/tabs.svelte",
       "props": [
         {
           "name": "ref",
@@ -15586,7 +15118,7 @@
     },
     {
       "name": "Tabs.Trigger",
-      "file": "packages/ui/src/shadcn/tabs/tabs-trigger.svelte",
+      "file": "packages/ui/src/ui/tabs/tabs-trigger.svelte",
       "props": [
         {
           "name": "ref",
@@ -15609,7 +15141,7 @@
     },
     {
       "name": "Tabs.Content",
-      "file": "packages/ui/src/shadcn/tabs/tabs-content.svelte",
+      "file": "packages/ui/src/ui/tabs/tabs-content.svelte",
       "props": [
         {
           "name": "ref",
@@ -16540,7 +16072,7 @@
   "toggle": [
     {
       "name": "Toggle",
-      "file": "packages/ui/src/shadcn/toggle/toggle.svelte",
+      "file": "packages/ui/src/ui/toggle/toggle.svelte",
       "props": [
         {
           "name": "variant",
@@ -16583,7 +16115,7 @@
   "toggle-group": [
     {
       "name": "ToggleGroup.Root",
-      "file": "packages/ui/src/shadcn/toggle-group/toggle-group.svelte",
+      "file": "packages/ui/src/ui/toggle-group/toggle-group.svelte",
       "props": [
         {
           "name": "variant",
@@ -16601,6 +16133,11 @@
           "name": "spacing",
           "type": "number",
           "default": "0"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\""
         },
         {
           "name": "ref",
@@ -16627,7 +16164,7 @@
     },
     {
       "name": "ToggleGroup.Item",
-      "file": "packages/ui/src/shadcn/toggle-group/toggle-group-item.svelte",
+      "file": "packages/ui/src/ui/toggle-group/toggle-group-item.svelte",
       "props": [
         {
           "name": "variant",
