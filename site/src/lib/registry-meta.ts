@@ -360,7 +360,7 @@ export const meta: Record<string, Meta> = {
     icon: "select",
     description:
       "The browser's own select, styled like the kit's fields. Phones open their own picker.",
-    height: 900,
+    height: 1030,
   },
   tooltip: {
     title: "Tooltip",
@@ -396,15 +396,20 @@ export const meta: Record<string, Meta> = {
   combobox: {
     title: "Combobox",
     icon: "select",
-    description:
-      "A searchable list of choices: a Popover holding a Command. Type to filter, Enter to pick.",
-    height: 320,
+    description: "A field that opens a list you can search, for when the list is long.",
+    height: 920,
+  },
+  calendar: {
+    title: "Calendar",
+    icon: "select",
+    description: "A month of days, to pick one or several.",
+    height: 3500,
   },
   "date-picker": {
     title: "Date picker",
     icon: "select",
-    description: "A button that opens a Calendar in a Popover and shows the picked date in words.",
-    height: 420,
+    description: "A field that opens a calendar and shows the picked date in words.",
+    height: 920,
   },
   accordion: {
     title: "Accordion",

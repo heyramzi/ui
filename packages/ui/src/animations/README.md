@@ -31,7 +31,7 @@ The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don
 | `list-row.css` + `list-row.ts` | `.t-row`, with `rowIn` and `rowOut` | `components/file-drop-zone` |
 | `modal.css` | `.t-modal`, `.t-modal-backdrop` | `shadcn/dialog`, `shadcn/alert-dialog` |
 | `number-subtle-change.css` + `.ts` | `.t-number`, through `changeNumber` | standalone |
-| `page-side-by-side.css` | `.t-page` | standalone |
+| `page-side-by-side.css` + `.ts` | `.t-page`, or `slidePages` for pages a click replaces | `shadcn/calendar` |
 | `plus-menu-morph.css` | `.t-morph`, `.t-morph-plus`, `.t-morph-menu` | standalone |
 | `resize.css` | `.t-resize` | standalone |
 | `shimmer-text.css` | `.t-shimmer` | `thinking-states.css` |
