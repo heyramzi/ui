@@ -24,7 +24,7 @@ The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don
 | `digit-pop-in.css` | `.t-digit` | standalone |
 | `dropdown.css` | `.t-dropdown` | `shadcn/tooltip`, `dropdown-menu`, `popover`, `context-menu` and `select` content |
 | `input-clear-dissolve.css` | `.t-clear`, `.t-clear-mirror`, `.t-clear-glow` | standalone |
-| `input-shake.css` | `.t-input-wrap`, `.t-input`, `.t-error-msg` | (none, form layer moved to upsys) |
+| `input-shake.css` | `.t-input-wrap`, `.t-input`, `.t-error-msg` | `ui/input-otp` (the shake), `ui/field` (`FieldError` fades in) |
 | `learn-more-hover.css` | `.t-learn`, `.t-learn-chevron` | standalone |
 | `leaving.css` | `[data-state="closed"]` on the surfaces above | dialogs, sheets, drawers, popups: a closing one lets clicks through to the page |
 | `like-button.css` | `.t-like`, `.t-like-particles` | standalone |
@@ -91,7 +91,7 @@ These styles are **not** auto-loaded with the components. Consumers import them 
 @import "@heyramzi/ui/animations";
 ```
 
-The two merged into components are the exception — `switch.svelte` and `checkbox.svelte` import their own CSS, so they animate with no consumer action.
+Some components import their own CSS, so they animate with no consumer action: `sheet`, `collapsible`, `accordion`, `progress`, and `input-shake.css` through `input-otp` and `field`.
 
 ## Tunable tokens
 

@@ -13,6 +13,16 @@
 	let pasted = $state("");
 	let wrong = $state(wrongCode);
 
+	const rightCode = "271828";
+	let tried = $state("");
+	let answer = $state<"right" | "wrong">();
+
+	/** Stands in for the server. A wrong code empties the boxes, the way an app does. */
+	function check(code: string) {
+		answer = code === rightCode ? "right" : "wrong";
+		if (answer === "wrong") tried = "";
+	}
+
 	/** Cells drawn by hand, so a cursor can be seen without a click. */
 	const cellsOf = (code: string, active: number) =>
 		Array.from({ length: 3 }, (_, i) => ({
@@ -141,6 +151,36 @@
 	/>
 {/snippet}
 
+{#snippet tryIt()}
+	<SimpleField
+		label="Code from the email"
+		for="{uid}-try"
+		error={answer === "wrong" && !tried ? "That code is wrong. Try again." : undefined}
+	>
+		<InputOTP.Root
+			inputId="{uid}-try"
+			maxlength={6}
+			pattern={DIGITS}
+			bind:value={tried}
+			onComplete={check}
+			success={answer === "right" ? "Code accepted. Signing you in." : undefined}
+			children={halves}
+		/>
+	</SimpleField>
+{/snippet}
+
+{#snippet right()}
+	<InputOTP.Root
+		maxlength={6}
+		pattern={DIGITS}
+		aria-label="Right code"
+		disabled
+		value={rightCode}
+		success="Code accepted. Signing you in."
+		children={halves}
+	/>
+{/snippet}
+
 {#snippet error()}
 	<SimpleField
 		label="Code from the email"
@@ -200,8 +240,14 @@
 			{@render row(empty, "Empty", "Hover it and all the edges darken. It's one field.")}
 			{@render row(active, "Active box", "The ring and the cursor show where the next one goes.")}
 			{@render row(filled, "Filled", "Click a box to change that digit.")}
+			{@render row(
+				tryIt,
+				"Try a code",
+				"271828 is right and turns the boxes green. Any other code shakes them.",
+			)}
 			{@render row(error, "Wrong code", "Every box turns red. Delete a digit and it goes away.")}
 			{@render row(errorActive, "Wrong code, active", "The ring stays, in red.")}
+			{@render row(right, "Right code", "The boxes stay green while the next page loads.")}
 			{@render row(disabled, "Disabled", "The code is being checked, so it can't change.")}
 		</ul>
 	</section>
