@@ -6,7 +6,7 @@
 
 	/** 28px, with 32px to click. A finger gets 40px, as on a small Button. */
 	const SM =
-		"h-7 text-(length:--text-control) after:absolute after:top-1/2 after:left-0 after:h-[max(100%,2rem)] after:w-full after:-translate-y-1/2 any-pointer-coarse:h-10";
+		"h-7 text-(length:--text-control) md:text-(length:--text-control) after:absolute after:top-1/2 after:left-0 after:h-[max(100%,2rem)] after:w-full after:-translate-y-1/2 any-pointer-coarse:h-10";
 
 	/** Turns over while the list is open, so the trigger says which way it goes. */
 	const CARET =

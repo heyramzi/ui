@@ -326,7 +326,7 @@ export const meta: Record<string, Meta> = {
   },
   "success-check": {
     title: "Success check",
-    icon: "check",
+    icon: "activity",
     description: "A check that draws itself once, when something worked.",
     height: 520,
   },

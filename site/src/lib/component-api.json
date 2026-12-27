@@ -2420,29 +2420,6 @@
   ],
   "calendar": [
     {
-      "name": "Day",
-      "file": "packages/ui/src/ui/calendar/calendar-day.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Calendar.Day",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
       "name": "Calendar",
       "file": "packages/ui/src/ui/calendar/calendar.svelte",
       "props": [
@@ -2521,6 +2498,11 @@
           "name": "fixedWeeks",
           "type": "boolean",
           "default": "true"
+        },
+        {
+          "name": "initialFocus",
+          "type": "boolean",
+          "default": "false"
         }
       ],
       "bases": [
@@ -2529,6 +2511,29 @@
           "label": "Calendar.Root",
           "from": "bits-ui",
           "omit": ["child", "children"]
+        }
+      ]
+    },
+    {
+      "name": "Day",
+      "file": "packages/ui/src/ui/calendar/calendar-day.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Calendar.Day",
+          "from": "bits-ui"
         }
       ]
     }
@@ -3463,7 +3468,7 @@
   "combobox": [
     {
       "name": "Popover",
-      "file": "packages/ui/src/shadcn/popover/popover-content.svelte",
+      "file": "packages/ui/src/ui/popover/popover-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -3488,6 +3493,14 @@
           "name": "align",
           "type": "string",
           "default": "\"center\""
+        },
+        {
+          "name": "side"
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         }
       ],
       "bases": [
@@ -4188,6 +4201,75 @@
       ]
     },
     {
+      "name": "ContextMenu.Group",
+      "file": "packages/ui/src/shadcn/context-menu/context-menu-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "ContextMenu.Group",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "ContextMenu.GroupHeading",
+      "file": "packages/ui/src/ui/context-menu/context-menu-group-heading.svelte",
+      "props": [
+        {
+          "name": "inset",
+          "type": "boolean"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "ContextMenu.GroupHeading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "ContextMenu.Separator",
+      "file": "packages/ui/src/ui/context-menu/context-menu-separator.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "ContextMenu.Separator",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "ContextMenu.Sub",
       "file": "packages/ui/src/shadcn/context-menu/context-menu-sub.svelte",
       "props": [
@@ -4276,25 +4358,33 @@
       ]
     },
     {
-      "name": "ContextMenu.Separator",
-      "file": "packages/ui/src/ui/context-menu/context-menu-separator.svelte",
+      "name": "ContextMenu.Label",
+      "file": "packages/ui/src/ui/context-menu/context-menu-label.svelte",
       "props": [
         {
+          "name": "inset",
+          "type": "boolean"
+        },
+        {
           "name": "ref",
-          "type": "HTMLElement | null",
+          "type": "HTMLDivElement | null",
           "default": "null",
           "bindable": true
         },
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
         }
       ],
       "bases": [
         {
           "kind": "package",
-          "label": "ContextMenu.Separator",
-          "from": "bits-ui"
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
         }
       ]
     },
@@ -4373,56 +4463,6 @@
       ]
     },
     {
-      "name": "ContextMenu.Group",
-      "file": "packages/ui/src/shadcn/context-menu/context-menu-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "ContextMenu.Group",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "ContextMenu.Label",
-      "file": "packages/ui/src/ui/context-menu/context-menu-label.svelte",
-      "props": [
-        {
-          "name": "inset",
-          "type": "boolean"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "ContextMenu.RadioItem",
       "file": "packages/ui/src/ui/context-menu/context-menu-radio-item.svelte",
       "props": [
@@ -4456,33 +4496,6 @@
           "label": "ContextMenu.RadioItem",
           "from": "bits-ui",
           "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "ContextMenu.GroupHeading",
-      "file": "packages/ui/src/ui/context-menu/context-menu-group-heading.svelte",
-      "props": [
-        {
-          "name": "inset",
-          "type": "boolean"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "ContextMenu.GroupHeading",
-          "from": "bits-ui"
         }
       ]
     },
@@ -5203,7 +5216,7 @@
   "date-picker": [
     {
       "name": "Popover",
-      "file": "packages/ui/src/shadcn/popover/popover-content.svelte",
+      "file": "packages/ui/src/ui/popover/popover-content.svelte",
       "props": [
         {
           "name": "portalProps",
@@ -5228,6 +5241,14 @@
           "name": "align",
           "type": "string",
           "default": "\"center\""
+        },
+        {
+          "name": "side"
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         }
       ],
       "bases": [
@@ -5317,6 +5338,11 @@
           "name": "fixedWeeks",
           "type": "boolean",
           "default": "true"
+        },
+        {
+          "name": "initialFocus",
+          "type": "boolean",
+          "default": "false"
         }
       ],
       "bases": [
@@ -5578,6 +5604,29 @@
       ]
     },
     {
+      "name": "Dialog.Description",
+      "file": "packages/ui/src/shadcn/dialog/dialog-description.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Dialog.Description",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "AlertDialog",
       "file": "packages/ui/src/ui/alert-dialog/alert-dialog-content.svelte",
       "props": [
@@ -5662,29 +5711,6 @@
           "label": "Dialog.Content",
           "from": "bits-ui",
           "omit": ["child", "children"]
-        }
-      ]
-    },
-    {
-      "name": "Dialog.Description",
-      "file": "packages/ui/src/shadcn/dialog/dialog-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Dialog.Description",
-          "from": "bits-ui"
         }
       ]
     },
@@ -6241,56 +6267,6 @@
       ]
     },
     {
-      "name": "DropdownMenu.Label",
-      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-label.svelte",
-      "props": [
-        {
-          "name": "inset",
-          "type": "boolean"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "DropdownMenu.Group",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "DropdownMenu.Group",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
       "name": "DropdownMenu.Item",
       "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-item.svelte",
       "props": [
@@ -6369,6 +6345,83 @@
           "kind": "package",
           "label": "DropdownMenu.Separator",
           "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "DropdownMenu.Group",
+      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "DropdownMenu.Group",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "DropdownMenu.GroupHeading",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
+      "props": [
+        {
+          "name": "inset",
+          "type": "boolean"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "DropdownMenu.GroupHeading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "DropdownMenu.Label",
+      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-label.svelte",
+      "props": [
+        {
+          "name": "inset",
+          "type": "boolean"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
         }
       ]
     },
@@ -6534,45 +6587,6 @@
       ]
     },
     {
-      "name": "DropdownMenu.GroupHeading",
-      "file": "packages/ui/src/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
-      "props": [
-        {
-          "name": "inset",
-          "type": "boolean"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "DropdownMenu.GroupHeading",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "DropdownMenu.Portal",
-      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-portal.svelte",
-      "props": [],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "DropdownMenu.Portal",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
       "name": "DropdownMenu.RadioGroup",
       "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-radio-group.svelte",
       "props": [
@@ -6625,6 +6639,18 @@
           "label": "DropdownMenu.RadioItem",
           "from": "bits-ui",
           "omit": ["child"]
+        }
+      ]
+    },
+    {
+      "name": "DropdownMenu.Portal",
+      "file": "packages/ui/src/shadcn/dropdown-menu/dropdown-menu-portal.svelte",
+      "props": [],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "DropdownMenu.Portal",
+          "from": "bits-ui"
         }
       ]
     }
@@ -7539,13 +7565,21 @@
     },
     {
       "name": "HoverCard.Trigger",
-      "file": "packages/ui/src/shadcn/hover-card/hover-card-trigger.svelte",
+      "file": "packages/ui/src/ui/hover-card/hover-card-trigger.svelte",
       "props": [
         {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
           "bindable": true
+        },
+        {
+          "name": "child",
+          "type": "Snippet"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
         }
       ],
       "bases": [
@@ -7588,6 +7622,11 @@
           "name": "align",
           "type": "string",
           "default": "\"center\""
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         }
       ],
       "bases": [
@@ -8188,6 +8227,11 @@
       "file": "packages/ui/src/ui/input-otp/input-otp.svelte",
       "props": [
         {
+          "name": "success",
+          "type": "string",
+          "description": "The code is right. Every box turns green, and a screen reader says this text."
+        },
+        {
           "name": "ref",
           "type": "HTMLElement | null",
           "default": "null",
@@ -8209,7 +8253,22 @@
           "bindable": true
         },
         {
+          "name": "maxlength",
+          "type": "number",
+          "default": "6"
+        },
+        {
+          "name": "readonly"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
           "name": "onclick"
+        },
+        {
+          "name": "onValueChange"
         }
       ],
       "bases": [
@@ -11136,6 +11195,9 @@
           "default": "\"center\""
         },
         {
+          "name": "side"
+        },
+        {
           "name": "collisionPadding",
           "type": "number",
           "default": "8"
@@ -11146,33 +11208,6 @@
           "kind": "package",
           "label": "Popover.Content",
           "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Popover.Description",
-      "file": "packages/ui/src/shadcn/popover/popover-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
         }
       ]
     },
@@ -11206,6 +11241,33 @@
     {
       "name": "Popover.Title",
       "file": "packages/ui/src/shadcn/popover/popover-title.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Popover.Description",
+      "file": "packages/ui/src/shadcn/popover/popover-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -14583,7 +14645,7 @@
         },
         {
           "name": "ref",
-          "type": "SVGSVGElement | null",
+          "type": "HTMLSpanElement | null",
           "default": "null",
           "bindable": true
         },
@@ -14595,8 +14657,9 @@
       "bases": [
         {
           "kind": "package",
-          "label": "SVGAttributes<SVGSVGElement>",
-          "from": "svelte/elements"
+          "label": "HTMLAttributes<HTMLSpanElement>",
+          "from": "svelte/elements",
+          "omit": ["children"]
         }
       ]
     }
@@ -16384,29 +16447,6 @@
       ]
     },
     {
-      "name": "Tooltip.Provider",
-      "file": "packages/ui/src/ui/tooltip/tooltip-provider.svelte",
-      "props": [
-        {
-          "name": "delayDuration",
-          "type": "number",
-          "default": "400"
-        },
-        {
-          "name": "skipDelayDuration",
-          "type": "number",
-          "default": "300"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Tooltip.Provider",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
       "name": "Tooltip.Trigger",
       "file": "packages/ui/src/shadcn/tooltip/tooltip-trigger.svelte",
       "props": [
@@ -16459,12 +16499,40 @@
         },
         {
           "name": "arrowClasses"
+        },
+        {
+          "name": "collisionPadding",
+          "type": "number",
+          "default": "8"
         }
       ],
       "bases": [
         {
           "kind": "package",
           "label": "Tooltip.Content",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Tooltip.Provider",
+      "file": "packages/ui/src/ui/tooltip/tooltip-provider.svelte",
+      "props": [
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "default": "400"
+        },
+        {
+          "name": "skipDelayDuration",
+          "type": "number",
+          "default": "300"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Tooltip.Provider",
           "from": "bits-ui"
         }
       ]

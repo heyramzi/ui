@@ -6,7 +6,7 @@
 	import * as Tooltip from "@heyramzi/ui/shadcn/tooltip";
 	import {
 		Archive,
-		ArrowClockwise,
+		ArrowsClockwise,
 		Copy,
 		LinkSimple,
 		MagnifyingGlass,
@@ -63,7 +63,7 @@
 		<Tooltip.Trigger>
 			{#snippet child({ props })}
 				<Button {...props} variant="outline">
-					<ArrowClockwise aria-hidden="true" />
+					<ArrowsClockwise aria-hidden="true" />
 					Check again
 				</Button>
 			{/snippet}

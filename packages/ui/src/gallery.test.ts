@@ -38,7 +38,11 @@ describe("site gallery coverage", () => {
       .filter((file) => file.endsWith(".css") && file !== "index.css")
       // `leaving.css` only sets who takes the clicks: nothing in it moves, so there's nothing to stage.
       .filter((file) => file !== "leaving.css")
-      .filter((file) => !section.includes(`animations/${file.replace(".css", "")}`));
+      .map((file) => file.replace(".css", ""))
+      // A component that draws its own animation is imported in the CSS file's place.
+      .filter(
+        (name) => !["animations", "components"].some((dir) => section.includes(`${dir}/${name}`)),
+      );
     expect(missing).toEqual([]);
   });
 

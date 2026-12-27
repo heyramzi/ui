@@ -16,6 +16,13 @@
 * `Switch` answers hover, and an error on it is a red edge with no halo.
 * A `Slider`'s empty line shows in dark, and a finger can grab it along its whole length.
 * The picked row of a menu or a `Select` is easier to see in dark. `Select`'s text is 16px on a phone, like an `Input`, and `Select.Separator` reaches both edges.
+* `Dialog.Body` scrolls by itself, so a long form keeps its title and buttons in view. A long `AlertDialog` scrolls too.
+* A `DropdownMenu` with no width class fits its longest row, where it used to be as wide as its button. Menus open with the same motion as a popover.
+* `HoverCard.Content` lost its 12px top margin, so remove any `mt-0`. A side card opens below in a narrow window.
+* `Calendar` slides to the next month, and its days are 44px on touch. `initialFocus` works inside a popover.
+* `Command` and submenu rows are 44px on touch.
+* `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
+* `FieldError` fades in.
 * A link in an `AlertDialog` description is underlined.
 * `Toaster` adds your `class` to its own, where it used to replace it.
 
@@ -31,6 +38,9 @@
 
 ### New to use
 
+* `SuccessCheck` from `components/success-check` draws the disc and the tick, and plays when it mounts. It replaces the `.t-success-check` classes, so delete your own disc and SVG. `bare` shows only the tick.
+* `success="Code accepted"` on `InputOTP` turns the boxes green and tells a screen reader.
+* `fieldTriggerClass()` from `shadcn/field` gives a popover's button the same box as a `Select`.
 * `Label` takes `variant="muted"`, small and grey.
 * `Select.Value` shows the picked label, or a `placeholder`.
 * An `aria-label` on `ScrollArea` names the box that scrolls, so a screen reader says it.

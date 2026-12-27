@@ -33,6 +33,7 @@
         "**/packages/ui/src/charts/ring-chart.svelte",
         "**/packages/ui/src/charts/gauge-chart.svelte",
         "**/packages/ui/src/status/status-dot.svelte",
+        "**/packages/ui/src/components/success-check/success-check.svelte",
         "**/packages/ui/src/work/time/time-ring.svelte",
         "**/packages/ui/src/work/gantt/gantt-grid.svelte"
       ],

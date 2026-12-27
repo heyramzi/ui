@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { Archive, ArrowUpRight, Copy, LinkSimple, PencilSimple, Trash } from "phosphor-svelte";
+	import { Archive, ArrowSquareOut, Copy, LinkSimple, PencilSimple, Trash } from "phosphor-svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import * as ContextMenu from "@heyramzi/ui/shadcn/context-menu";
 
@@ -63,13 +63,13 @@
 {/snippet}
 
 {#snippet actionRows()}
-	<ContextMenu.Item><ArrowUpRight />Open</ContextMenu.Item>
+	<ContextMenu.Item><ArrowSquareOut aria-hidden="true" />Open</ContextMenu.Item>
 	<ContextMenu.Item>
-		<PencilSimple />Rename
+		<PencilSimple aria-hidden="true" />Rename
 		<ContextMenu.Shortcut>F2</ContextMenu.Shortcut>
 	</ContextMenu.Item>
 	<ContextMenu.Item>
-		<Copy />Duplicate
+		<Copy aria-hidden="true" />Duplicate
 		<ContextMenu.Shortcut>⌘D</ContextMenu.Shortcut>
 	</ContextMenu.Item>
 {/snippet}
@@ -130,15 +130,15 @@
 {/snippet}
 
 {#snippet dangerRows()}
-	<ContextMenu.Item><ArrowUpRight />Open</ContextMenu.Item>
+	<ContextMenu.Item><ArrowSquareOut aria-hidden="true" />Open</ContextMenu.Item>
 	<ContextMenu.Separator />
-	<ContextMenu.Item variant="destructive"><Trash />Delete</ContextMenu.Item>
+	<ContextMenu.Item variant="destructive"><Trash aria-hidden="true" />Delete</ContextMenu.Item>
 {/snippet}
 
 {#snippet offRows()}
-	<ContextMenu.Item><LinkSimple />Copy link</ContextMenu.Item>
-	<ContextMenu.Item disabled><Archive />Archive</ContextMenu.Item>
-	<ContextMenu.Item><Copy />Duplicate</ContextMenu.Item>
+	<ContextMenu.Item><LinkSimple aria-hidden="true" />Copy link</ContextMenu.Item>
+	<ContextMenu.Item disabled><Archive aria-hidden="true" />Archive</ContextMenu.Item>
+	<ContextMenu.Item><Copy aria-hidden="true" />Duplicate</ContextMenu.Item>
 {/snippet}
 
 {#snippet actions()}{@render area(actionRows, "Actions")}{/snippet}
