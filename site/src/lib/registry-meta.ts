@@ -369,6 +369,12 @@ export const meta: Record<string, Meta> = {
     description: "A field that opens a list you can search, for when the list is long.",
     height: 920,
   },
+  calendar: {
+    title: "Calendar",
+    icon: "select",
+    description: "A month of days, to pick one or several.",
+    height: 3500,
+  },
   "date-picker": {
     title: "Date picker",
     icon: "select",

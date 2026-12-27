@@ -40,11 +40,53 @@
     }
   }
 
-  [data-calendar-root] span:has(> :is([data-calendar-month-select], [data-calendar-year-select])) {
-    box-shadow: var(--shadow-field);
-
-    &:has(:focus) {
-      box-shadow: var(--ring-focus);
+  /* 44px days touch each other, so the rows need no gap. */
+  @media (any-pointer: coarse) {
+    [data-calendar-root] [data-calendar-grid-body] [data-calendar-grid-row] {
+      margin-top: 0;
     }
+  }
+
+  /* The month and the year, with the states of a field from ui/field-states.ts. */
+  [data-calendar-root] span:has(> :is([data-calendar-month-select], [data-calendar-year-select])) {
+    border-color: var(--color-input);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-field);
+    transition: border-color var(--duration-quick) var(--ease-smooth-out);
+
+    @media (hover: hover) {
+      &:hover:not(:has(:disabled)) {
+        border-color: color-mix(in oklab, var(--color-foreground) 60%, transparent);
+      }
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-ring);
+      outline-offset: -1px;
+      box-shadow: var(--ring-focus);
+      transition-duration: 0s;
+    }
+  }
+
+  /* shadcn fades the days alone. */
+  [data-calendar-root][data-disabled]
+    :is(
+      [data-calendar-prev-button],
+      [data-calendar-next-button],
+      [data-calendar-header],
+      [data-calendar-head-cell]
+    ) {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* A day nobody can pick doesn't answer the pointer. */
+  [data-calendar-root] [data-calendar-day]:is([data-unavailable], [data-readonly] *) {
+    pointer-events: none;
+  }
+
+  /* The select is see-through over its own label. At 16px iOS doesn't zoom in on it. */
+  [data-calendar-root] :is([data-calendar-month-select], [data-calendar-year-select]) {
+    font-size: 1rem;
   }
 }

@@ -15,9 +15,13 @@
 	bind:ref
 	class={[
 		"drop:not-data-selected:hover:bg-accent/50 drop:not-data-selected:hover:text-accent-foreground drop:data-[selected]:hover:text-foreground",
+		// A clicked day has focus too, and only the keyboard's shows.
+		"drop:focus:border-ring drop:focus:ring-ring/50",
 		buttonVariants({ variant: "ghost" }),
-		"flex size-(--cell-size) gap-1 p-0 leading-none font-normal",
-		"dark:hover:text-accent-foreground dark:data-[selected]:hover:bg-accent/50",
+		"flex size-(--cell-size) gap-1 p-0 leading-none font-normal any-pointer-coarse:px-0",
+		// The picked day stays filled under the pointer, like the main button.
+		"data-[selected]:hover:bg-primary/90 data-[selected]:hover:text-primary-foreground",
+		"[&[data-today]:not([data-selected])]:hover:bg-foreground/12",
 		className,
 	]}
 	{...restProps}

@@ -90,6 +90,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/popover/popover-content.svelte",
     "packages/ui/src/ui/command/command.svelte",
   ],
+  calendar: [
+    "packages/ui/src/ui/calendar/calendar.svelte",
+    "packages/ui/src/ui/calendar/calendar-day.svelte",
+    "packages/ui/src/ui/calendar/calendar.css",
+  ],
   "date-picker": [
     "packages/ui/src/ui/field/field-trigger.ts",
     "packages/ui/src/ui/popover/popover-content.svelte",
