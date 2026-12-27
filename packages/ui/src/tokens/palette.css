@@ -333,7 +333,8 @@
   --color-muted: var(--brand-raised);
   --color-muted-foreground: var(--gray-300);
 
-  --color-accent: var(--brand-raised);
+  /* The picked row of a menu. `--brand-raised` is a 0.04 step from the menu here, too small to see. */
+  --color-accent: color-mix(in oklab, var(--brand-paper) 10%, var(--brand-surface));
   --color-accent-foreground: var(--brand-paper);
 
   --color-destructive: var(--signal-400);
