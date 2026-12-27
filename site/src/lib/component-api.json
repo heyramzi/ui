@@ -8207,6 +8207,9 @@
           "type": "string",
           "default": "\"\"",
           "bindable": true
+        },
+        {
+          "name": "onclick"
         }
       ],
       "bases": [
@@ -12255,7 +12258,7 @@
     },
     {
       "name": "Select.Separator",
-      "file": "packages/ui/src/shadcn/select/select-separator.svelte",
+      "file": "packages/ui/src/ui/select/select-separator.svelte",
       "props": [
         {
           "name": "ref",

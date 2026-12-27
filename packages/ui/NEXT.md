@@ -11,6 +11,11 @@
 * `ToolbarSearch`, the record fields and the time tracker use the small `Input`, so a finger gets a taller field.
 
 * A half-ticked `Checkbox` is filled. An error on a `Checkbox` or a radio is a red edge with no halo. A radio's edge answers hover, its label fades when it's disabled, and its rows sit 44px apart on touch.
+* A focused `Checkbox`, radio, `Switch`, `Slider` or `Button` has an outline in high contrast mode. Stack checkboxes 44px apart on touch, so their tap areas don't overlap.
+* A click on an `InputOTP` box picks that digit, and your text size holds on a phone.
+* `Switch` answers hover, and an error on it is a red edge with no halo.
+* A `Slider`'s empty line shows in dark, and a finger can grab it along its whole length.
+* The picked row of a menu or a `Select` is easier to see in dark. `Select`'s text is 16px on a phone, like an `Input`, and `Select.Separator` reaches both edges.
 * A link in an `AlertDialog` description is underlined.
 * `Toaster` adds your `class` to its own, where it used to replace it.
 
