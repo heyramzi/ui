@@ -8,9 +8,9 @@
 		"drop:-translate-x-1/2 drop:-translate-y-1/2 drop:data-[size=default]:max-w-xs drop:data-[size=sm]:max-w-xs drop:data-[size=default]:sm:max-w-lg inset-0 m-auto h-fit max-w-[calc(100%-2rem)] sm:max-w-md";
 
 	/** The dialog's surface: the edge and depth from `shadow-edge-overlay`, the overlay radius.
-	 * `overflow-hidden` lets a banded footer follow the bottom corners. */
+	 * A long text scrolls inside it, and a banded footer follows the bottom corners. */
 	const SURFACE =
-		"drop:ring-1 drop:ring-foreground/10 gap-4 overflow-hidden rounded-2xl text-sm shadow-edge-overlay";
+		"drop:ring-1 drop:ring-foreground/10 max-h-[calc(100svh-2rem)] gap-4 overflow-y-auto overscroll-contain rounded-2xl text-sm shadow-edge-overlay";
 
 	/** Same padding variable as the dialog, so `AlertDialog.Footer band` reads one number. */
 	const PAD = "[--dialog-pad:1.25rem] sm:[--dialog-pad:1.5rem] p-(--dialog-pad)";

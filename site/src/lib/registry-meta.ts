@@ -342,12 +342,23 @@ export const meta: Record<string, Meta> = {
     description: "A label, a hint or an error, and the control, with the message linked to it.",
     height: 280,
   },
+  "context-menu": {
+    title: "Context menu",
+    icon: "click",
+    description: "A menu that opens where you right-click, or where you press and hold.",
+    height: 1300,
+  },
+  "alert-dialog": {
+    title: "Alert dialog",
+    icon: "dialog",
+    description: "A question the person has to answer before they go on.",
+    height: 620,
+  },
   dialog: {
     title: "Dialog",
     icon: "dialog",
-    description:
-      "Dialog, alert dialog and sheet on one set of parts: header, body and a banded footer.",
-    height: 240,
+    description: "A window over the page, for one short job.",
+    height: 820,
   },
   select: {
     title: "Select",

@@ -159,6 +159,11 @@
     [data-slot="context-menu-sub-trigger"] {
       min-height: 44px;
     }
+
+    /* Holding a link opens Safari's own preview before the menu's 700ms are up. */
+    [data-context-menu-trigger] {
+      -webkit-touch-callout: none;
+    }
   }
 }
 
