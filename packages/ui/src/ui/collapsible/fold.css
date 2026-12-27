@@ -44,18 +44,12 @@
     overflow: hidden;
   }
 
-  /* Once open it clips nothing, or a card's edge and a field's focus ring lose their sides. */
+  /* Once open it clips nothing, or a card's edge and a field's focus ring lose their sides. The
+     delay keeps the clip until the fold ends. */
   .t-fold[data-state="open"] > *,
   [data-t-fold][data-state="open"] > * {
     overflow: visible;
-    animation: fold-clip var(--fold-open-dur);
-  }
-
-  @keyframes fold-clip {
-    from,
-    to {
-      overflow: hidden;
-    }
+    transition: overflow 0s var(--fold-open-dur) allow-discrete;
   }
 
   /* WHY the attribute: bits-ui sets it on a click, not on a fold that is open when the page loads. */
@@ -63,6 +57,11 @@
     .t-fold[data-state="open"][data-starting-style],
     [data-t-fold][data-state="open"][data-starting-style] {
       grid-template-rows: 0fr;
+    }
+
+    .t-fold[data-state="open"][data-starting-style] > *,
+    [data-t-fold][data-state="open"][data-starting-style] > * {
+      overflow: hidden;
     }
   }
 
@@ -76,7 +75,7 @@
 
     .t-fold[data-state="open"] > *,
     [data-t-fold][data-state="open"] > * {
-      animation: none;
+      transition: none;
     }
   }
 }
