@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Brain } from "phosphor-svelte";
-	import * as Trace from "#src/shadcn/trace/index.js";
+	import * as Trace from "#src/ui/trace/index.js";
 	import type { InboxTrace } from "#src/work/inbox/inbox-types.js";
 	import { safeHref } from "#src/lib/safe-href.js";
 

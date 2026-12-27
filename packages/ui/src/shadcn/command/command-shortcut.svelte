@@ -7,17 +7,14 @@
 		class: className,
 		children,
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLElement>> = $props();
+	}: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();
 </script>
 
-<kbd
+<span
 	bind:this={ref}
 	data-slot="command-shortcut"
-	class={cn(
-		"text-muted-foreground group-data-selected/command-item:text-foreground ml-auto font-sans text-xs tracking-widest",
-		className,
-	)}
+	class={cn("text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest", className)}
 	{...restProps}
 >
 	{@render children?.()}
-</kbd>
+</span>

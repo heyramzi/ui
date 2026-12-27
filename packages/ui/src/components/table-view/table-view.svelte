@@ -14,7 +14,7 @@
 	import { CaretDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import * as Table from "#src/shadcn/table/index.js";
-	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
+	import * as ContextMenu from "#src/ui/context-menu/index.js";
 	import { Checkbox } from "#src/shadcn/checkbox/index.js";
 	import { SortableHead, TableSkeleton, glideRows } from "#src/components/data-table/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";

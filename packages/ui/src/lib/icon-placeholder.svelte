@@ -1,8 +1,26 @@
 <script lang="ts" module>
-	import { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon } from "phosphor-svelte";
+	import {
+		ArrowDownIcon,
+		CaretDownIcon,
+		CaretRightIcon,
+		CaretUpIcon,
+		CheckIcon,
+		CopyIcon,
+		MagnifyingGlassIcon,
+		MinusIcon,
+	} from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. */
-	const ICONS = { CaretDownIcon, CaretUpIcon, CheckIcon, MinusIcon };
+	const ICONS = {
+		ArrowDownIcon,
+		CaretDownIcon,
+		CaretRightIcon,
+		CaretUpIcon,
+		CheckIcon,
+		CopyIcon,
+		MagnifyingGlassIcon,
+		MinusIcon,
+	};
 </script>
 
 <script lang="ts">

@@ -179,6 +179,12 @@
       "node": "./dist/ui/accordion/index.js",
       "default": "./src/ui/accordion/index.ts"
     },
+    "./shadcn/attachment": {
+      "svelte": "./src/ui/attachment/index.ts",
+      "types": "./src/ui/attachment/index.ts",
+      "node": "./dist/ui/attachment/index.js",
+      "default": "./src/ui/attachment/index.ts"
+    },
     "./shadcn/badge": {
       "svelte": "./src/ui/badge/index.ts",
       "types": "./src/ui/badge/index.ts",
@@ -191,11 +197,35 @@
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
     },
+    "./shadcn/code-block": {
+      "svelte": "./src/ui/code-block/index.ts",
+      "types": "./src/ui/code-block/index.ts",
+      "node": "./dist/ui/code-block/index.js",
+      "default": "./src/ui/code-block/index.ts"
+    },
     "./shadcn/collapsible": {
       "svelte": "./src/ui/collapsible/index.ts",
       "types": "./src/ui/collapsible/index.ts",
       "node": "./dist/ui/collapsible/index.js",
       "default": "./src/ui/collapsible/index.ts"
+    },
+    "./shadcn/command": {
+      "svelte": "./src/ui/command/index.ts",
+      "types": "./src/ui/command/index.ts",
+      "node": "./dist/ui/command/index.js",
+      "default": "./src/ui/command/index.ts"
+    },
+    "./shadcn/context-menu": {
+      "svelte": "./src/ui/context-menu/index.ts",
+      "types": "./src/ui/context-menu/index.ts",
+      "node": "./dist/ui/context-menu/index.js",
+      "default": "./src/ui/context-menu/index.ts"
+    },
+    "./shadcn/dropdown-menu": {
+      "svelte": "./src/ui/dropdown-menu/index.ts",
+      "types": "./src/ui/dropdown-menu/index.ts",
+      "node": "./dist/ui/dropdown-menu/index.js",
+      "default": "./src/ui/dropdown-menu/index.ts"
     },
     "./shadcn/input": {
       "svelte": "./src/ui/input/index.ts",
@@ -227,6 +257,18 @@
       "node": "./dist/ui/label/index.js",
       "default": "./src/ui/label/index.ts"
     },
+    "./shadcn/message": {
+      "svelte": "./src/ui/message/index.ts",
+      "types": "./src/ui/message/index.ts",
+      "node": "./dist/ui/message/index.js",
+      "default": "./src/ui/message/index.ts"
+    },
+    "./shadcn/message-scroller": {
+      "svelte": "./src/ui/message-scroller/index.ts",
+      "types": "./src/ui/message-scroller/index.ts",
+      "node": "./dist/ui/message-scroller/index.js",
+      "default": "./src/ui/message-scroller/index.ts"
+    },
     "./shadcn/native-select": {
       "svelte": "./src/ui/native-select/index.ts",
       "types": "./src/ui/native-select/index.ts",
@@ -256,6 +298,12 @@
       "types": "./src/ui/textarea/index.ts",
       "node": "./dist/ui/textarea/index.js",
       "default": "./src/ui/textarea/index.ts"
+    },
+    "./shadcn/trace": {
+      "svelte": "./src/ui/trace/index.ts",
+      "types": "./src/ui/trace/index.ts",
+      "node": "./dist/ui/trace/index.js",
+      "default": "./src/ui/trace/index.ts"
     },
     "./raw/*": {
       "svelte": "./src/shadcn/*/index.ts",

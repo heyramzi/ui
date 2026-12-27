@@ -2,7 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
+	import * as ContextMenu from "#src/ui/context-menu/index.js";
 	import { HoldToConfirm } from "#src/components/hold-to-confirm/index.js";
 	import { ArrowRight, Copy, LinkSimple, Trash } from "phosphor-svelte";
 	import { copyText } from "#src/components/copy/clipboard.js";

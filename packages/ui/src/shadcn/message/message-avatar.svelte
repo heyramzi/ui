@@ -14,8 +14,8 @@
 	bind:this={ref}
 	data-slot="message-avatar"
 	class={cn(
-		"cn-message-avatar flex w-fit shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted min-w-8 group-has-data-[slot=message-footer]/message:-translate-y-8",
-		className,
+		"min-w-8 group-has-data-[slot=message-footer]/message:-translate-y-8 flex w-fit shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted",
+		className
 	)}
 	{...restProps}
 >

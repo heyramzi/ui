@@ -1,0 +1,42 @@
+import { computeCommandScore } from "bits-ui";
+import {
+  CommandEmpty,
+  CommandLoading,
+  CommandSeparator,
+  CommandShortcut,
+} from "#src/shadcn/command/index.js";
+import Dialog from "#src/ui/command/command-dialog.svelte";
+import Group from "#src/ui/command/command-group.svelte";
+import Input from "#src/ui/command/command-input.svelte";
+import Item from "#src/ui/command/command-item.svelte";
+import LinkItem from "#src/ui/command/command-link-item.svelte";
+import List from "#src/ui/command/command-list.svelte";
+import Root from "#src/ui/command/command.svelte";
+
+export {
+  // The scorer Command uses by default, for a custom `filter` that wants to rank its own words.
+  computeCommandScore,
+  Root,
+  Dialog,
+  CommandEmpty as Empty,
+  Group,
+  Item,
+  LinkItem,
+  Input,
+  List,
+  CommandSeparator as Separator,
+  CommandShortcut as Shortcut,
+  CommandLoading as Loading,
+  //
+  Root as Command,
+  Dialog as CommandDialog,
+  CommandEmpty,
+  Group as CommandGroup,
+  Item as CommandItem,
+  LinkItem as CommandLinkItem,
+  Input as CommandInput,
+  List as CommandList,
+  CommandSeparator,
+  CommandShortcut,
+  CommandLoading,
+};

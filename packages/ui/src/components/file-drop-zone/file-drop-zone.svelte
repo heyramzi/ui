@@ -15,7 +15,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { focusNeighbour } from "#src/lib/focus.js";
 	import { rowIn, rowOut } from "#src/animations/list-row.js";
-	import * as Attachment from "#src/shadcn/attachment/index.js";
+	import * as Attachment from "#src/ui/attachment/index.js";
 	import {
 		checkFiles,
 		describeLimits,

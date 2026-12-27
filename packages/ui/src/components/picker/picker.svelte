@@ -1,7 +1,7 @@
 <script lang="ts" generics="V extends string">
 	import type { Snippet } from "svelte";
 	import type { Command as CommandPrimitive } from "bits-ui";
-	import * as Command from "#src/shadcn/command/index.js";
+	import * as Command from "#src/ui/command/index.js";
 	import * as Popover from "#src/shadcn/popover/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { PickerGroup, PickerOption } from "#src/components/picker/types.js";

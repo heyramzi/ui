@@ -18,8 +18,8 @@
 	import { Input } from "#src/ui/input/index.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
 	import { DropdownMenu as MenuPrimitive } from "bits-ui";
-	import * as DropdownMenu from "#src/shadcn/dropdown-menu/index.js";
-	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
+	import * as DropdownMenu from "#src/ui/dropdown-menu/index.js";
+	import * as ContextMenu from "#src/ui/context-menu/index.js";
 	import { todayIso } from "#src/work/dates.js";
 	import { formatRange } from "#src/record/format.js";
 	import {

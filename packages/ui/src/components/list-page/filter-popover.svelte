@@ -4,7 +4,7 @@
 	// =========================
 	import { tick, type Snippet } from "svelte";
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
-	import * as DropdownMenu from "#src/shadcn/dropdown-menu/index.js";
+	import * as DropdownMenu from "#src/ui/dropdown-menu/index.js";
 	import { Funnel as FunnelIcon } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";

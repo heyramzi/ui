@@ -39,7 +39,7 @@
 		CommandList,
 		CommandSeparator,
 		CommandShortcut,
-	} from "#src/shadcn/command/index.js";
+	} from "#src/ui/command/index.js";
 	import { Popover, PopoverContent, PopoverTrigger } from "#src/shadcn/popover/index.js";
 	import { docLabels, type DocLabels } from "#src/work/docs/labels.js";
 	import {

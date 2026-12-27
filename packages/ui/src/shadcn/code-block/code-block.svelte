@@ -1,13 +1,12 @@
 <script lang="ts" module>
 	import { tv, type VariantProps } from "tailwind-variants";
 
-	// The focus ring is inset: an outer ring vanished inside any frame that clips, like the docs snippet.
 	export const codeBlockVariants = tv({
-		base: "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:shadow-(--ring-focus-inset) group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
+		base: "rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
 		variants: {
 			variant: {
-				default: "border border-border text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
-				destructive: "border border-destructive/30 text-destructive-ink dark:border-destructive/40",
+				default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
+				destructive: "border border-destructive/30 text-destructive dark:border-destructive/40",
 			},
 		},
 		defaultVariants: {

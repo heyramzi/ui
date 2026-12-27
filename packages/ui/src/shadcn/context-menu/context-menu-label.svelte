@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { cn, type WithElementRef } from "#src/lib/utils.js";
-	import { menuLabelClass } from "#src/shadcn/dropdown-menu/menu-item.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
@@ -18,7 +17,7 @@
 	bind:this={ref}
 	data-slot="context-menu-label"
 	data-inset={inset}
-	class={cn(menuLabelClass, className)}
+	class={cn("text-muted-foreground px-2 py-1.5 text-xs font-medium data-inset:pl-8", className)}
 	{...restProps}
 >
 	{@render children?.()}

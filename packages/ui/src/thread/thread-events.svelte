@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as TraceUI from "#src/shadcn/trace/index.js";
+	import * as TraceUI from "#src/ui/trace/index.js";
 	import { TagChip } from "#src/components/chip/index.js";
 	import type { ThreadEvent } from "#src/thread/types.js";
 	import { safeHref } from "#src/lib/safe-href.js";
