@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
 	import { FieldLabel as Raw } from "#src/shadcn/field/index.js";
+	import { markLabel } from "#src/ui/field/in-label.js";
 	import { labelChanges, type LabelVariant } from "#src/ui/label/label.svelte";
 
 	let {
@@ -9,6 +10,8 @@
 		variant = "default",
 		...restProps
 	}: ComponentProps<typeof Raw> & { variant?: LabelVariant } = $props();
+
+	markLabel();
 </script>
 
 <!-- `leading-snug` again, because the muted size resets shadcn's line height. Around a whole field

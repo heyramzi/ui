@@ -63,6 +63,7 @@
 <!-- `value` is a union TypeScript loses once it's taken apart to be bindable, hence the cast. -->
 <Raw
 	bind:ref
+	aria-disabled={restProps.disabled || undefined}
 	bind:value={value as never}
 	bind:placeholder
 	{day}

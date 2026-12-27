@@ -46,6 +46,7 @@
 	<ContextMenu.Root>
 		<ContextMenu.Trigger
 			disabled={off}
+			aria-disabled={off || undefined}
 			tabindex={off ? -1 : 0}
 			role="group"
 			aria-label="{name} example"

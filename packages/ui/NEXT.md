@@ -23,6 +23,7 @@
 * `Command` and submenu rows are 44px on touch.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.
+* A checkbox, radio or switch in a `Field` inside a `Field.Label` now has a name for a screen reader. Chrome gave it none before.
 * A link in an `AlertDialog` description is underlined.
 * `Toaster` adds your `class` to its own, where it used to replace it.
 
