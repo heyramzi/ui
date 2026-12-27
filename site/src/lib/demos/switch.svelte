@@ -119,9 +119,17 @@
 	<section class="flex flex-col gap-5">
 		<SectionHeader title="Kinds" />
 		<ul class="flex flex-col gap-8">
-			{@render row(one, "One setting", "The change happens at once. A click on the words works too.")}
+			{@render row(
+				one,
+				"One setting",
+				"The change happens at once. A click on the words works too.",
+			)}
 			{@render row(settings, "A settings list", "The switches line up on the right.")}
-			{@render row(described, "With a hint", "The switch lines up with the first line of the text.")}
+			{@render row(
+				described,
+				"With a hint",
+				"The switch lines up with the first line of the text.",
+			)}
 			{@render row(card, "In a card", "The whole card is the click target.")}
 		</ul>
 	</section>
