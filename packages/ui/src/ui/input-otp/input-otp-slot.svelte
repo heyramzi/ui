@@ -14,13 +14,13 @@
 		"drop:border-y drop:border-r drop:first:border-l drop:first:rounded-l-md drop:last:rounded-r-md rounded-lg border";
 </script>
 
-<!-- The cursor follows the size of the text. -->
+<!-- The cursor follows the size of the text, and a size the caller sets wins on a phone too. -->
 <RawSlot
 	bind:ref
 	class={[
 		APART,
 		FIELD_CELL,
-		"size-(--control-height) min-w-0 font-medium tabular-nums any-pointer-coarse:text-base [&_.animate-caret-blink]:h-[1.25em]",
+		"size-(--control-height) min-w-0 font-medium tabular-nums any-pointer-coarse:[:where(&)]:text-base drop:text-sm [:where(&)]:text-sm [&_.animate-caret-blink]:h-[1.25em]",
 		className,
 	]}
 	{...restProps}

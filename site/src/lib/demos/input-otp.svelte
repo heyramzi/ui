@@ -187,7 +187,7 @@
 			{@render row(
 				letters,
 				"Letters and digits",
-				"Set the pattern and a phone shows the full keyboard.",
+				"Set inputmode to text and a phone shows letters too.",
 			)}
 			{@render row(paste, "Pasted", "Paste 271-828. The dash goes and every box fills at once.")}
 			{@render row(large, "Large", "On a sign-in page the code is the only thing to do.")}

@@ -9,4 +9,10 @@
 	}: ComponentProps<typeof RawSeparator> = $props();
 </script>
 
-<RawSeparator bind:ref class={["text-muted-foreground", className]} {...restProps} />
+<!-- Hidden like the cells: a screen reader reads the one real field. -->
+<RawSeparator
+	bind:ref
+	aria-hidden="true"
+	class={["text-muted-foreground", className]}
+	{...restProps}
+/>
