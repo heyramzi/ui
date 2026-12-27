@@ -51,6 +51,18 @@
       visibility 0s linear 0s;
   }
 
+  /* The kit's FieldError mounts with its message, so there's no wrapper to flip: it fades in as it
+     lands, and goes at once, because a fade out would hold its line and move the form late. */
+  .t-error-msg[data-slot="field-error"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--revert-dur, 280ms) ease-out;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
   /* The %-stops are cumulative fractions of 280ms (80, 60, 80,
      60), so recompute them if any segment's duration changes. */
   .t-input.is-shaking {
