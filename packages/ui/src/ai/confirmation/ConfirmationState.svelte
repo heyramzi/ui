@@ -10,19 +10,24 @@
 </script>
 
 <script lang="ts">
+	import type { TransitionConfig } from "svelte/transition";
 	import { getConfirmationContext } from "#src/ai/confirmation/confirmation-context.svelte.js";
 
 	let { when, children }: ConfirmationStateProps = $props();
 
 	const ctx = getConfirmationContext();
+
+	// A local `in:` runs on a swap and skips the first state, which arrives with the card.
+	function arrive(state: HTMLElement): TransitionConfig {
+		state.classList.add("t-enter");
+		return { duration: 0 };
+	}
 </script>
 
 {#if ctx.kind === when}
 	<!-- WHY: the wrapper mirrors the parent section's stack so the state swap can
        animate as one block without changing the children's layout. -->
-	<div
-		class="flex flex-col gap-2 animate-in fade-in slide-in-from-top-1 duration-fast ease-smooth-out motion-reduce:animate-none"
-	>
+	<div in:arrive class="flex flex-col gap-2">
 		{@render children?.()}
 	</div>
 {/if}

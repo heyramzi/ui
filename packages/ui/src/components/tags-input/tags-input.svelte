@@ -6,6 +6,7 @@
 	import { Combobox } from "bits-ui";
 	import { Plus } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { POPUP_MOTION } from "#src/ui/popup-motion.js";
 	import TagChip from "#src/components/chip/tag-chip.svelte";
 	import {
 		addTag,
@@ -117,6 +118,9 @@
 	);
 	const nothing = $derived(!free && editing && !full && query.trim() !== "" && rows.length === 0);
 	const open = $derived(editing && !full && (rows.length > 0 || nothing));
+	// Closing clears the query, so the list keeps its last rows while it fades.
+	let last = { rows: [] as typeof rows, nothing: false };
+	const list = $derived(open ? (last = { rows, nothing }) : last);
 
 	// =========================
 	// FUNCTIONS
@@ -307,25 +311,26 @@
 	onfocusout={onFocusOut}
 	role="presentation"
 >
-	{#if editing}
-		<div
-			class="focus-box -ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg bg-card p-1 ring-1 ring-input"
-		>
-			{#each tags as tag (tag.toLowerCase())}
-				{@render chip(tag, true)}
-			{/each}
-			{#if full}
-				<span class="px-1 text-xs text-muted-foreground">{text.max}</span>
-			{:else if free}
-				{@render box({ onkeydown: onKey, onpaste: onPaste })}
-			{:else}
-				<!-- The list's open state follows the query, so Bits' own open and close requests are dropped. -->
-				<Combobox.Root
-					type="multiple"
-					loop
-					bind:value={() => tags, pick}
-					bind:open={() => open, () => {}}
-				>
+	<!-- The list's open state follows the query, so Bits' own open and close requests are dropped.
+	     The root outlives the edit frame, so the list can fade out after it. -->
+	<Combobox.Root
+		type="multiple"
+		loop
+		bind:value={() => tags, pick}
+		bind:open={() => open, () => {}}
+	>
+		{#if editing}
+			<div
+				class="focus-box -ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg bg-card p-1 ring-1 ring-input"
+			>
+				{#each tags as tag (tag.toLowerCase())}
+					{@render chip(tag, true)}
+				{/each}
+				{#if full}
+					<span class="px-1 text-xs text-muted-foreground">{text.max}</span>
+				{:else if free}
+					{@render box({ onkeydown: onKey, onpaste: onPaste })}
+				{:else}
 					<Combobox.Input onkeydown={onKey} onpaste={onPaste}>
 						{#snippet child({ props })}
 							<!-- The box shows the query, not the text Bits writes after a pick. -->
@@ -333,61 +338,64 @@
 							{@render box({ ...bits, "aria-controls": open ? listId : undefined })}
 						{/snippet}
 					</Combobox.Input>
-					<Combobox.Portal>
-						<!-- WHY customAnchor: the list sits under the whole field, not under the box at the end of the tags. -->
-						<Combobox.Content
-							bind:ref={menu}
-							id={listId}
-							aria-label={label}
-							customAnchor={root}
-							side="bottom"
-							align="start"
-							sideOffset={4}
-							collisionPadding={8}
-							class="z-50 max-h-60 w-(--bits-combobox-anchor-width) min-w-48 rounded-xl bg-popover text-popover-foreground shadow-edge-raised"
+				{/if}
+			</div>
+		{:else}
+			<button
+				type="button"
+				class={cn(
+					"-ml-1.5 flex min-h-7 w-full flex-wrap items-center gap-1 rounded-lg px-1.5 py-1 text-left transition-colors outline-none duration-quick ease-smooth-out hover:bg-foreground/4 focus-visible:shadow-(--ring-focus) disabled:pointer-events-none motion-reduce:transition-none",
+				)}
+				aria-label={tags.length > 0 ? `${label}: ${tags.join(", ")}` : label}
+				{disabled}
+				onclick={start}
+			>
+				{#each tags as tag (tag.toLowerCase())}
+					{@render chip(tag, false)}
+				{:else}
+					<span class="text-sm text-muted-foreground">{text.add}</span>
+				{/each}
+			</button>
+		{/if}
+		<Combobox.Portal>
+			<!-- WHY customAnchor: the list sits under the whole field, not under the box at the end of the tags. -->
+			<Combobox.Content
+				bind:ref={menu}
+				id={listId}
+				aria-label={label}
+				customAnchor={root}
+				side="bottom"
+				align="start"
+				sideOffset={4}
+				collisionPadding={8}
+				class={cn(
+					POPUP_MOTION,
+					"z-50 max-h-60 w-(--bits-combobox-anchor-width) min-w-48 rounded-xl bg-popover text-popover-foreground shadow-edge-raised",
+				)}
+			>
+				<Combobox.Viewport class="p-1">
+					{#each list.rows as row (row.kind + row.name)}
+						<Combobox.Item
+							value={row.name}
+							label={row.name}
+							class="flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 text-sm any-pointer-coarse:min-h-11 data-highlighted:bg-foreground/6 data-highlighted:text-foreground"
 						>
-							<Combobox.Viewport class="p-1">
-								{#each rows as row (row.kind + row.name)}
-									<Combobox.Item
-										value={row.name}
-										label={row.name}
-										class="flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 text-sm any-pointer-coarse:min-h-11 data-highlighted:bg-foreground/6 data-highlighted:text-foreground"
-									>
-										{#if row.kind === "create"}
-											<Plus class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-											<span class="truncate">{text.create(row.name)}</span>
-										{:else}
-											<span class="truncate">{row.name}</span>
-										{/if}
-									</Combobox.Item>
-								{/each}
-								{#if nothing}
-									<div class="flex min-h-8 items-center px-2 text-sm text-muted-foreground">
-										{text.none}
-									</div>
-								{/if}
-							</Combobox.Viewport>
-						</Combobox.Content>
-					</Combobox.Portal>
-				</Combobox.Root>
-			{/if}
-		</div>
-	{:else}
-		<button
-			type="button"
-			class={cn(
-				"-ml-1.5 flex min-h-7 w-full flex-wrap items-center gap-1 rounded-lg px-1.5 py-1 text-left transition-colors outline-none duration-quick ease-smooth-out hover:bg-foreground/4 focus-visible:shadow-(--ring-focus) disabled:pointer-events-none motion-reduce:transition-none",
-			)}
-			aria-label={tags.length > 0 ? `${label}: ${tags.join(", ")}` : label}
-			{disabled}
-			onclick={start}
-		>
-			{#each tags as tag (tag.toLowerCase())}
-				{@render chip(tag, false)}
-			{:else}
-				<span class="text-sm text-muted-foreground">{text.add}</span>
-			{/each}
-		</button>
-	{/if}
+							{#if row.kind === "create"}
+								<Plus class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+								<span class="truncate">{text.create(row.name)}</span>
+							{:else}
+								<span class="truncate">{row.name}</span>
+							{/if}
+						</Combobox.Item>
+					{/each}
+					{#if list.nothing}
+						<div class="flex min-h-8 items-center px-2 text-sm text-muted-foreground">
+							{text.none}
+						</div>
+					{/if}
+				</Combobox.Viewport>
+			</Combobox.Content>
+		</Combobox.Portal>
+	</Combobox.Root>
 	<span class="sr-only" role="status">{announcement}</span>
 </div>

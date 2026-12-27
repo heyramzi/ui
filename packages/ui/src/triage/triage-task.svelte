@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Button } from "#src/ui/button/index.js";
+	import { FieldError } from "#src/ui/field/index.js";
 	import StatusBadge from "#src/status/status-badge.svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { safeHref } from "#src/lib/safe-href.js";
@@ -46,7 +47,6 @@
 	let words = $derived({ ...DEFAULT_TRIAGE_TASK_LABELS, ...labels });
 	let busy = $state(false);
 
-	// aria-disabled, not disabled, while busy: a disabled button drops focus to the page.
 	async function undo() {
 		if (busy) return;
 		busy = true;
@@ -58,7 +58,8 @@
 	}
 </script>
 
-<li
+<!-- The queue's row is the list item. -->
+<div
 	tabindex="-1"
 	class={cn(
 		"flex flex-col gap-3 px-5 py-4 outline-none focus-visible:shadow-(--ring-focus) sm:flex-row sm:items-center sm:justify-between",
@@ -87,18 +88,13 @@
 			<p class="text-muted-foreground text-xs [overflow-wrap:anywhere]">{detail}</p>
 		{/if}
 		{#if error}
-			<p class="text-destructive-ink text-xs [overflow-wrap:anywhere]" role="alert">{error}</p>
+			<FieldError class="text-xs [overflow-wrap:anywhere]">{error}</FieldError>
 		{/if}
 	</div>
 
 	{#if onUndo}
-		<Button
-			variant="outline"
-			class="shrink-0 aria-disabled:pointer-events-none aria-disabled:opacity-50"
-			aria-disabled={busy}
-			onclick={undo}
-		>
+		<Button variant="outline" class="shrink-0" loading={busy} onclick={undo}>
 			{words.undo}
 		</Button>
 	{/if}
-</li>
+</div>

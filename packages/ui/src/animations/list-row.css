@@ -13,12 +13,15 @@
   }
 
   /* A 1fr to 0fr track folds to any height. The child has no padding of its own, which couldn't
-     fold: the gap between rows is a margin inside it. */
+     fold: the gap between rows is a margin inside it, or the list's own `gap`, which `--row-gap`
+     takes back as the row closes. */
   .t-row {
     display: grid;
     grid-template-rows: 1fr;
     grid-template-columns: minmax(0, 1fr);
-    transition: grid-template-rows var(--row-open) var(--row-ease);
+    transition:
+      grid-template-rows var(--row-open) var(--row-ease),
+      margin-block-end var(--row-open) var(--row-ease);
   }
 
   .t-row > * {
@@ -31,6 +34,7 @@
   .t-row[data-row="closed"],
   .t-row[inert] {
     grid-template-rows: 0fr;
+    margin-block-end: calc(var(--row-gap, 0px) * -1);
   }
 
   .t-row[data-row="closed"] > *,
@@ -39,10 +43,12 @@
     translate: 0 calc(var(--row-distance) * -1);
   }
 
-  /* Clipped only while it moves, so a focus ring shows whole at rest. */
+  /* Clipped only while it moves, so a focus ring shows whole at rest. WHY clip: a hidden box still
+     scrolls, so a field focused as its row opens would push its own content up. */
   .t-row[data-row] > *,
   .t-row[inert] > * {
-    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: 4px;
   }
 
   .t-row[data-row="closed"],
@@ -52,13 +58,22 @@
 
   /* Svelte marks a leaving element inert, and clears it if the row comes back half-way. */
   .t-row[inert] {
-    transition: grid-template-rows var(--row-fold) var(--row-ease) var(--row-fade);
+    transition:
+      grid-template-rows var(--row-fold) var(--row-ease) var(--row-fade),
+      margin-block-end var(--row-fold) var(--row-ease) var(--row-fade);
   }
 
   .t-row[inert] > * {
     transition:
       opacity var(--row-fade) var(--row-ease),
       translate var(--row-fade) var(--row-ease);
+  }
+
+  /* A row that swaps for the one beside it folds as that one opens, so the two never stand
+     stacked at full height. */
+  .t-row[inert]:has(+ .t-row[data-row]:not([inert])),
+  .t-row[data-row]:not([inert]) + .t-row[inert] {
+    transition-delay: 0ms;
   }
 
   /* The row still fades; its place opens and closes at once. tokens/base.css sets the timing. */
@@ -72,7 +87,13 @@
     .t-row[data-row="closed"],
     .t-row[inert] {
       grid-template-rows: 1fr;
+      margin-block-end: 0;
       transition: none;
+    }
+
+    .t-row[inert]:has(+ .t-row[data-row]:not([inert])),
+    .t-row[data-row]:not([inert]) + .t-row[inert] {
+      display: none;
     }
   }
 }

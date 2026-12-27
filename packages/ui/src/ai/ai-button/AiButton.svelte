@@ -6,6 +6,7 @@
 	export interface AiButtonProps {
 		status?: AiStatus;
 		label?: string;
+		/** The button's name while it works. On screen, a spinner takes the label's place. */
 		processingLabel?: string;
 		variant?: ButtonProps["variant"];
 		size?: ButtonProps["size"];
@@ -22,7 +23,6 @@
 	// =========================
 	import { cn } from "#src/lib/utils.js";
 	import { Sparkle } from "phosphor-svelte";
-	import { Spinner } from "#src/ui/spinner/index.js";
 	import { Button } from "#src/ui/button/index.js";
 
 	// =========================
@@ -40,50 +40,22 @@
 		iconOnly = false,
 	}: AiButtonProps = $props();
 
-	// A disabled button drops focus to the page, so while it works it's aria-disabled and ignores presses instead.
 	const busy = $derived(status === "processing");
-
-	function handleClick(e: MouseEvent) {
-		if (busy) return;
-		onclick?.(e);
-	}
 </script>
 
 <!-- ===========================
      MARKUP
      =========================== -->
-{#if iconOnly}
-	<Button
-		{variant}
-		size="sm"
-		icon
-		{disabled}
-		aria-disabled={busy || undefined}
-		aria-label={busy ? processingLabel : label}
-		onclick={handleClick}
-		class={cn("relative", busy && "pointer-events-none opacity-50", className)}
-	>
-		{#if busy}
-			<Spinner class="size-4" />
-		{:else}
-			<Sparkle class="size-4" weight="fill" aria-hidden="true" />
-		{/if}
-	</Button>
-{:else}
-	<Button
-		{variant}
-		{size}
-		{disabled}
-		aria-disabled={busy || undefined}
-		onclick={handleClick}
-		class={cn("gap-1.5", busy && "pointer-events-none opacity-50", className)}
-	>
-		{#if busy}
-			<Spinner class="size-3.5" />
-			<span>{processingLabel}</span>
-		{:else}
-			<Sparkle class="size-3.5" weight="fill" aria-hidden="true" />
-			<span>{label}</span>
-		{/if}
-	</Button>
-{/if}
+<Button
+	{variant}
+	size={iconOnly ? "sm" : size}
+	icon={iconOnly}
+	{disabled}
+	loading={busy}
+	aria-label={busy ? processingLabel : iconOnly ? label : undefined}
+	{onclick}
+	class={cn(!iconOnly && "gap-1.5", className)}
+>
+	<Sparkle class={iconOnly ? "size-4" : "size-3.5"} weight="fill" aria-hidden="true" />
+	{#if !iconOnly}<span>{label}</span>{/if}
+</Button>

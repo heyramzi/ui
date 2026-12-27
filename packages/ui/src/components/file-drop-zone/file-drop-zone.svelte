@@ -15,6 +15,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { focusNeighbour } from "#src/lib/focus.js";
 	import { rowIn, rowOut } from "#src/animations/list-row.js";
+	import { FieldError } from "#src/ui/field/index.js";
 	import * as Attachment from "#src/ui/attachment/index.js";
 	import {
 		checkFiles,
@@ -347,12 +348,12 @@
 		{/each}
 	</ul>
 
-	<div id="{uid}-errors" aria-live="polite" class="empty:hidden">
+	<div id="{uid}-errors" class="empty:hidden">
 		{#each messages as message (message)}
-			<p class="flex items-start gap-1.5 text-sm text-destructive">
+			<FieldError class="flex items-start gap-1.5">
 				<XCircle class="mt-0.5 size-4 shrink-0" weight="regular" aria-hidden="true" />
 				<span class="min-w-0 break-words">{message}</span>
-			</p>
+			</FieldError>
 		{/each}
 	</div>
 </div>

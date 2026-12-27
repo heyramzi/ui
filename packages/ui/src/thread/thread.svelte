@@ -1,8 +1,9 @@
 <script lang="ts">
-	import type { Snippet } from "svelte";
+	import { tick, type Snippet } from "svelte";
 	import { Toggle } from "bits-ui";
 	import { ArrowBendDownRight, Check, MapPin, PencilSimple, Trash } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import { shortDate } from "#src/lib/dates.js";
 	import { initial } from "#src/lib/initials.js";
@@ -22,7 +23,13 @@
 		resolveThreadLabels,
 		resolvedCount,
 	} from "#src/thread/logic.js";
-	import type { ThreadComment, ThreadEvent, ThreadLabels, ThreadPost } from "#src/thread/types.js";
+	import type {
+		ThreadComment,
+		ThreadEvent,
+		ThreadLabels,
+		ThreadNode,
+		ThreadPost,
+	} from "#src/thread/types.js";
 
 	interface Props {
 		comments: ThreadComment[];
@@ -86,6 +93,8 @@
 	let nodes = $derived(buildThread(comments));
 	let resolved = $derived(resolvedCount(nodes));
 	let showResolved = $state(false);
+	// The filter changes which rows show, and nothing joined or left, so its rows come and go at once.
+	let filtering = $state(false);
 	let shown = $derived(showResolved ? nodes : nodes.filter((node) => !node.comment.resolved));
 	let items = $derived(interleave(shown, events));
 
@@ -96,6 +105,12 @@
 	let editingId = $state<string | null>(null);
 	let editDraft = $state("");
 	let threadEl: HTMLElement | undefined = $state();
+
+	function filterResolved(show: boolean): void {
+		filtering = true;
+		showResolved = show;
+		void tick().then(() => (filtering = false));
+	}
 
 	async function post(body: string, parentId: string | null): Promise<boolean> {
 		const text = body.trim();
@@ -118,6 +133,13 @@
 
 	async function sendReply(): Promise<void> {
 		if (await post(replyDraft, replyTo)) closeReply();
+	}
+
+	// WHY not `autofocus`: Svelte skips it while the Reply button, still folding, holds focus.
+	function openReply(id: string): void {
+		replyTo = id;
+		replyDraft = "";
+		void focusAfterRender(threadEl, `[data-thread-reply-box="${CSS.escape(id)}"]`);
 	}
 
 	function closeReply(): void {
@@ -180,7 +202,6 @@
 	isReply: boolean,
 )}
 	<div class="focus-box rounded-lg border border-input">
-		<!-- svelte-ignore a11y_autofocus -->
 		<textarea
 			{value}
 			oninput={(event) => set(event.currentTarget.value)}
@@ -188,8 +209,8 @@
 			rows={2}
 			{placeholder}
 			aria-label={placeholder}
-			autofocus={isReply}
 			data-thread-composer={isReply ? undefined : ""}
+			data-thread-reply-box={isReply ? replyTo : undefined}
 			class="focus-bare block max-h-60 min-h-16 w-full resize-none border-0 bg-transparent px-3 py-2 text-sm leading-relaxed [field-sizing:content] placeholder:text-muted-foreground"
 		></textarea>
 		<div class="flex justify-end px-2 pb-2">
@@ -328,6 +349,67 @@
 	</div>
 {/snippet}
 
+{#snippet root(node: ThreadNode)}
+	{const open = $derived(Boolean(onPost) && !node.comment.resolved)}
+	<div
+		class={cn(
+			"flex flex-col gap-3 transition-opacity duration-quick ease-smooth-out",
+			node.comment.resolved && "opacity-60",
+		)}
+		data-resolved={node.comment.resolved || undefined}
+	>
+		{@render row(node.comment, true)}
+		{#if node.comment.resolved}
+			<div class="t-row" in:rowIn out:rowOut>
+				<div><span class="ms-9 text-xs text-muted-foreground">{labels.resolved}</span></div>
+			</div>
+		{/if}
+		{#if node.replies.length > 0}
+			<div class="t-row" in:rowIn out:rowOut>
+				<div>
+					<ol class="ms-3 flex flex-col gap-3 border-s border-border ps-6">
+						{#each node.replies as reply (reply.id)}
+							<li class="t-row" in:rowIn out:rowOut>
+								<div>{@render row(reply, false)}</div>
+							</li>
+						{/each}
+					</ol>
+				</div>
+			</div>
+		{/if}
+		<!-- One chain, so the button folds as the box opens. -->
+		{#if open && replyTo === node.comment.id}
+			<div class="t-row" in:rowIn out:rowOut>
+				<div>
+					<div class="ms-9">
+						{@render composer(
+							replyDraft,
+							labels.replyPlaceholder,
+							sendReply,
+							(next) => (replyDraft = next),
+							true,
+						)}
+					</div>
+				</div>
+			</div>
+		{:else if open}
+			<div class="t-row" in:rowIn out:rowOut>
+				<div>
+					<Button
+						variant="ghost"
+						size="sm"
+						class="ms-9 w-fit"
+						data-thread-reply={node.comment.id}
+						onclick={() => openReply(node.comment.id)}
+					>
+						<ArrowBendDownRight class="size-3.5" aria-hidden="true" />{labels.reply}
+					</Button>
+				</div>
+			</div>
+		{/if}
+	</div>
+{/snippet}
+
 <section
 	bind:this={threadEl}
 	tabindex="-1"
@@ -341,7 +423,7 @@
 		{#if resolved > 0}
 			<!-- A filter on the list, so it reports pressed, not expanded. The wash it had as an
 			     expanded ghost button moves to aria-pressed. -->
-			<Toggle.Root bind:pressed={showResolved}>
+			<Toggle.Root bind:pressed={() => showResolved, filterResolved}>
 				{#snippet child({ props })}
 					<Button
 						{...props}
@@ -368,60 +450,29 @@
 				</li>
 			{/each}
 		</ol>
-	{:else if items.length > 0}
-		<ol class="flex flex-col gap-4">
-			{#each items as item (item.key)}
-				{#if item.type === "events"}
-					<li><ThreadEvents events={item.events} when={whenEvent} /></li>
-				{:else}
-					{const node = $derived(item.node)}
-					<li
-						class={cn("flex flex-col gap-3", node.comment.resolved && "opacity-60")}
-						data-resolved={node.comment.resolved || undefined}
-					>
-						{@render row(node.comment, true)}
-						{#if node.comment.resolved}
-							<span class="ms-9 text-xs text-muted-foreground">{labels.resolved}</span>
-						{/if}
-						{#if node.replies.length > 0}
-							<ol class="ms-3 flex flex-col gap-3 border-s border-border ps-6">
-								{#each node.replies as reply (reply.id)}
-									<li>{@render row(reply, false)}</li>
-								{/each}
-							</ol>
-						{/if}
-						{#if onPost && !node.comment.resolved}
-							{#if replyTo === node.comment.id}
-								<div class="ms-9">
-									{@render composer(
-										replyDraft,
-										labels.replyPlaceholder,
-										sendReply,
-										(next) => (replyDraft = next),
-										true,
-									)}
+	{:else}
+		{#if items.length > 0}
+			<!-- The first comment in and the last one out move with their list. -->
+			<div class="t-row" in:rowIn out:rowOut>
+				<div>
+					<ol class="flex flex-col gap-4">
+						{#each items as item (item.key)}
+							<li class="t-row" in:rowIn={{ live: !filtering }} out:rowOut={{ live: !filtering }}>
+								<div>
+									{#if item.type === "events"}
+										<ThreadEvents events={item.events} when={whenEvent} />
+									{:else}
+										{@render root(item.node)}
+									{/if}
 								</div>
-							{:else}
-								<Button
-									variant="ghost"
-									size="sm"
-									class="ms-9 w-fit"
-									data-thread-reply={node.comment.id}
-									onclick={() => {
-										replyTo = node.comment.id;
-										replyDraft = "";
-									}}
-								>
-									<ArrowBendDownRight class="size-3.5" aria-hidden="true" />{labels.reply}
-								</Button>
-							{/if}
-						{/if}
-					</li>
-				{/if}
-			{/each}
-		</ol>
-	{:else if !onPost}
-		<p class="text-(length:--text-control) text-muted-foreground">{labels.empty}</p>
+							</li>
+						{/each}
+					</ol>
+				</div>
+			</div>
+		{:else if !onPost}
+			<p class="text-(length:--text-control) text-muted-foreground">{labels.empty}</p>
+		{/if}
 	{/if}
 
 	{@render footer?.()}

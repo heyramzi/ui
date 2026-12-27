@@ -79,15 +79,9 @@
       opacity var(--dropdown-close-dur) var(--dropdown-ease);
   }
 
-  /* bits-ui mounts a surface already open, so each needs a start value. A select gets none: it's a
-     field, so it opens at once and animates only as it closes. */
+  /* bits-ui mounts a surface already open, so it needs a start value. */
   @starting-style {
-    .t-dropdown:is(
-        [data-slot="popover-content"],
-        [data-slot="hover-card-content"],
-        [data-slot$="-menu-content"],
-        [data-slot$="-menu-sub-content"]
-      )[data-state="open"] {
+    .t-dropdown[data-state="open"] {
       transform: scale(var(--dropdown-pre-scale));
       opacity: 0;
     }
