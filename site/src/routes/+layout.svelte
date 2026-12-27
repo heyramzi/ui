@@ -3,9 +3,12 @@
 	import { page } from "$app/state";
 	import Nav from "#lib/Nav.svelte";
 	import Sidebar from "#lib/Sidebar.svelte";
+	import { SITE, twinOf } from "#lib/twin.js";
 	import { TooltipProvider } from "@heyramzi/ui/shadcn/tooltip";
 	import { ThemeProvider } from "@heyramzi/ui/components/theme";
 	let { children } = $props();
+
+	const twin = $derived(twinOf(page.url.pathname));
 
 	// The workbench is a tool that fills the window, and its frame holds one component alone.
 	const tool = $derived(page.url.pathname.startsWith("/workbench"));
@@ -20,6 +23,10 @@
      description sat first on every component page and Google read the site blurb for all of them. -->
 <svelte:head>
 	<title>heyramzi/ui | Svelte 5 components and charts</title>
+	{#if !page.error}
+		<link rel="canonical" href="{SITE}{page.url.pathname}" />
+		{#if twin}<link rel="alternate" type="text/markdown" href={twin} />{/if}
+	{/if}
 </svelte:head>
 
 <!-- Follows the system until someone picks. "theme" is the key the site stored before, so an

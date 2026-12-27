@@ -1,10 +1,11 @@
 import api from "#lib/component-api.json";
 import { cards, sectionById, sections } from "#lib/nav.js";
 import { importOf, loadEntry } from "#lib/registry.js";
+import { SITE } from "#lib/twin.js";
 import pkg from "../../../packages/ui/package.json";
 
 /** The production origin every absolute link in the machine-readable files points at. */
-export const SITE = "https://ui.heyramzi.com";
+export { SITE };
 
 export const PACKAGE = "@heyramzi/ui";
 

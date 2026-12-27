@@ -4,16 +4,33 @@
 	import HeroScreen from "#lib/home/HeroScreen.svelte";
 	import LazyDemo from "#lib/home/LazyDemo.svelte";
 	import { picks, sectionIndex } from "#lib/home/picks.js";
+	import { SITE } from "#lib/twin.js";
 
 	const install = "pnpm add @heyramzi/ui";
 	const total = sectionIndex.reduce((n, s) => n + s.count, 0);
+	const description =
+		"Svelte 5 components for our product teams: UI primitives, charts, effects, tasks, agents and slides.";
+	const jsonLd = JSON.stringify({
+		"@context": "https://schema.org",
+		"@graph": [
+			{ "@type": "WebSite", "@id": `${SITE}/#site`, url: `${SITE}/`, name: "heyramzi/ui" },
+			{
+				"@type": "SoftwareSourceCode",
+				name: "@heyramzi/ui",
+				description,
+				url: `${SITE}/`,
+				codeRepository: "https://github.com/heyramzi/ui",
+				programmingLanguage: "Svelte",
+				license: "https://opensource.org/licenses/MIT",
+				isPartOf: { "@id": `${SITE}/#site` },
+			},
+		],
+	});
 </script>
 
 <svelte:head>
-	<title>heyramzi/ui</title><meta
-		name="description"
-		content="Svelte 5 components for our product teams: UI primitives, charts, effects, tasks, agents and slides."
-	/>
+	<title>heyramzi/ui</title><meta name="description" content={description} />
+	{@html `<script type="application/ld+json">${jsonLd}</${"script"}>`}
 </svelte:head>
 
 <div class="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
