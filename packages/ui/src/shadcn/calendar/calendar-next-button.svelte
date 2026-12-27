@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import { CaretRight } from "phosphor-svelte";
-	import { buttonVariants, type ButtonVariant } from "#src/ui/button/index.js";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
+	import { buttonVariants, type ButtonVariant } from "#src/shadcn/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	let {
@@ -16,16 +16,29 @@
 </script>
 
 {#snippet Fallback()}
-	<CaretRight aria-hidden="true" class="size-4" />
+	<IconPlaceholder
+		lucide="ChevronRightIcon"
+		tabler="IconChevronRight"
+		hugeicons="ArrowRightIcon"
+		phosphor="CaretRightIcon"
+		remixicon="RiArrowRightSLine"
+		class={cn("cn-rtl-flip size-4", className)}
+	/>
 {/snippet}
 
 <CalendarPrimitive.NextButton
 	bind:ref
 	class={cn(
 		buttonVariants({ variant }),
-		"size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50 rtl:rotate-180",
-		className,
+		"size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50",
+		"rtl:rotate-180",
+		className
 	)}
-	children={children || Fallback}
 	{...restProps}
-/>
+>
+	{#if children}
+		{@render children?.()}
+	{:else}
+		{@render Fallback()}
+	{/if}
+</CalendarPrimitive.NextButton>

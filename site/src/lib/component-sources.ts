@@ -84,7 +84,7 @@ export const componentSources: Record<string, string[]> = {
   ],
   "date-picker": [
     "packages/ui/src/shadcn/popover/popover-content.svelte",
-    "packages/ui/src/shadcn/calendar/calendar.svelte",
+    "packages/ui/src/ui/calendar/calendar.svelte",
   ],
   "button-group": ["packages/ui/src/shadcn/button-group/button-group.svelte"],
   "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],

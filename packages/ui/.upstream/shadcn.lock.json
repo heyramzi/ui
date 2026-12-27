@@ -137,21 +137,27 @@
 			"type": "registry:ui",
 			"files": 19,
 			"sha256": "8095d2f367504aaa",
-			"adapted": [
-				"calendar/calendar-caption.svelte",
-				"calendar/calendar-cell.svelte",
-				"calendar/calendar-day.svelte",
-				"calendar/calendar-grid.svelte",
-				"calendar/calendar-head-cell.svelte",
-				"calendar/calendar-month-select.svelte",
-				"calendar/calendar-month.svelte",
-				"calendar/calendar-months.svelte",
-				"calendar/calendar-next-button.svelte",
-				"calendar/calendar-prev-button.svelte",
-				"calendar/calendar-year-select.svelte",
-				"calendar/calendar.svelte",
-				"calendar/index.ts"
-			]
+			"raw": {
+				"calendar/calendar-caption.svelte": "62df1670e41761a3",
+				"calendar/calendar-cell.svelte": "4ca28a40731a24b7",
+				"calendar/calendar-day.svelte": "36608e53eacceece",
+				"calendar/calendar-grid-body.svelte": "3fc44dcaf6bfbb47",
+				"calendar/calendar-grid-head.svelte": "a7bd5f9e1fa06a7d",
+				"calendar/calendar-grid-row.svelte": "0adf984b3a6d29d6",
+				"calendar/calendar-grid.svelte": "b0ec9c8ea3da2da8",
+				"calendar/calendar-head-cell.svelte": "3d0b702658a8e14e",
+				"calendar/calendar-header.svelte": "75a8846ef5e9ee9c",
+				"calendar/calendar-heading.svelte": "861e9476f3c66e10",
+				"calendar/calendar-month-select.svelte": "cffe86a2d016c5a1",
+				"calendar/calendar-month.svelte": "e6b8f59482471e53",
+				"calendar/calendar-months.svelte": "8e7a4bbd9bbc2eea",
+				"calendar/calendar-nav.svelte": "62ee71b2b44e423c",
+				"calendar/calendar-next-button.svelte": "c9668c8af87de7e9",
+				"calendar/calendar-prev-button.svelte": "547007ee96ab72ff",
+				"calendar/calendar-year-select.svelte": "3755aa14a7876097",
+				"calendar/calendar.svelte": "ffd48986d396fdc7",
+				"calendar/index.ts": "a267391a4f992a01"
+			}
 		},
 		"card": {
 			"type": "registry:ui",

@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import CalendarCaption from "#src/shadcn/calendar/calendar-caption.svelte";
-	import CalendarCell from "#src/shadcn/calendar/calendar-cell.svelte";
-	import CalendarDay from "#src/shadcn/calendar/calendar-day.svelte";
-	import CalendarGridBody from "#src/shadcn/calendar/calendar-grid-body.svelte";
-	import CalendarGridHead from "#src/shadcn/calendar/calendar-grid-head.svelte";
-	import CalendarGridRow from "#src/shadcn/calendar/calendar-grid-row.svelte";
-	import CalendarGrid from "#src/shadcn/calendar/calendar-grid.svelte";
-	import CalendarHeadCell from "#src/shadcn/calendar/calendar-head-cell.svelte";
-	import CalendarHeader from "#src/shadcn/calendar/calendar-header.svelte";
-	import CalendarMonth from "#src/shadcn/calendar/calendar-month.svelte";
-	import CalendarMonths from "#src/shadcn/calendar/calendar-months.svelte";
-	import CalendarNav from "#src/shadcn/calendar/calendar-nav.svelte";
-	import CalendarNextButton from "#src/shadcn/calendar/calendar-next-button.svelte";
-	import CalendarPrevButton from "#src/shadcn/calendar/calendar-prev-button.svelte";
-	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import type { ButtonVariant } from "#src/ui/button/index.js";
 	import { isEqualMonth, type DateValue } from "@internationalized/date";
+	import { Calendar as CalendarPrimitive } from "bits-ui";
+	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
+	import CalendarCaption from "./calendar-caption.svelte";
+	import CalendarCell from "./calendar-cell.svelte";
+	import CalendarDay from "./calendar-day.svelte";
+	import CalendarGridBody from "./calendar-grid-body.svelte";
+	import CalendarGridHead from "./calendar-grid-head.svelte";
+	import CalendarGridRow from "./calendar-grid-row.svelte";
+	import CalendarGrid from "./calendar-grid.svelte";
+	import CalendarHeadCell from "./calendar-head-cell.svelte";
+	import CalendarHeader from "./calendar-header.svelte";
+	import CalendarMonth from "./calendar-month.svelte";
+	import CalendarMonths from "./calendar-months.svelte";
+	import CalendarNav from "./calendar-nav.svelte";
+	import CalendarNextButton from "./calendar-next-button.svelte";
+	import CalendarPrevButton from "./calendar-prev-button.svelte";
+	import type { ButtonVariant } from "../button/button.svelte";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -34,10 +34,6 @@
 		yearFormat = "numeric",
 		day,
 		disableDaysOutsideMonth = false,
-		// Monday first and six rows always: a five-week month would otherwise resize
-		// the popover as the reader pages through the year.
-		weekStartsOn = 1,
-		fixedWeeks = true,
 		...restProps
 	}: WithoutChildrenOrChild<CalendarPrimitive.RootProps> & {
 		buttonVariant?: ButtonVariant;
@@ -66,11 +62,9 @@ get along, so we shut typescript up by casting `value` to `never`.
 	bind:placeholder
 	{weekdayFormat}
 	{disableDaysOutsideMonth}
-	{weekStartsOn}
-	{fixedWeeks}
 	class={cn(
-		"bg-card group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
-		className,
+		"p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] group/calendar bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+		className
 	)}
 	{locale}
 	{monthFormat}
@@ -101,7 +95,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 					<CalendarGrid>
 						<CalendarGridHead>
 							<CalendarGridRow class="select-none">
-								{#each weekdays as weekday (weekday)}
+								{#each weekdays as weekday, i (i)}
 									<CalendarHeadCell>
 										{weekday.slice(0, 2)}
 									</CalendarHeadCell>

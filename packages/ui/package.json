@@ -203,6 +203,12 @@
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
     },
+    "./shadcn/calendar": {
+      "svelte": "./src/ui/calendar/index.ts",
+      "types": "./src/ui/calendar/index.ts",
+      "node": "./dist/ui/calendar/index.js",
+      "default": "./src/ui/calendar/index.ts"
+    },
     "./shadcn/card": {
       "svelte": "./src/ui/card/index.ts",
       "types": "./src/ui/card/index.ts",

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import { CaretDown } from "phosphor-svelte";
 
 	let {
 		ref = $bindable(null),
@@ -14,11 +14,15 @@
 
 <span
 	class={cn(
-		"has-focus:border-ring border-input relative flex rounded-md border shadow-field has-focus:shadow-(--ring-focus)",
-		className,
+		"relative flex rounded-md border border-input shadow-xs has-focus:border-ring has-focus:ring-[3px] has-focus:ring-ring/50",
+		className
 	)}
 >
-	<CalendarPrimitive.MonthSelect bind:ref class="absolute inset-0 opacity-0" {...restProps}>
+	<CalendarPrimitive.MonthSelect
+		bind:ref
+		class="absolute inset-0 bg-background opacity-0 dark:bg-popover dark:text-popover-foreground"
+		{...restProps}
+	>
 		{#snippet child({ props, monthItems, selectedMonthItem })}
 			<select {...props} {value} {onchange}>
 				{#each monthItems as monthItem (monthItem.value)}
@@ -33,11 +37,18 @@
 				{/each}
 			</select>
 			<span
-				class="[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-3.5"
+				class="flex h-(--cell-size) items-center gap-1 rounded-md ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
 				aria-hidden="true"
 			>
 				{monthItems.find((item) => item.value === value)?.label || selectedMonthItem?.label}
-				<CaretDown aria-hidden="true" class="size-3.5" />
+				<IconPlaceholder
+					lucide="ChevronDownIcon"
+					tabler="IconChevronDown"
+					hugeicons="ArrowDownIcon"
+					phosphor="CaretDownIcon"
+					remixicon="RiArrowDownSLine"
+					class={cn("size-4", className)}
+				/>
 			</span>
 		{/snippet}
 	</CalendarPrimitive.MonthSelect>
