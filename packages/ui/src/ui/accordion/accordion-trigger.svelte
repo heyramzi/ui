@@ -44,6 +44,6 @@
 	<CaretDown
 		aria-hidden="true"
 		data-slot="accordion-trigger-icon"
-		class="pointer-events-none shrink-0 transition-[rotate,color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-aria-expanded/accordion-trigger:rotate-180 motion-reduce:transition-none"
+		class="pointer-events-none shrink-0 transition-[rotate,color] duration-(--fold-close-dur) ease-(--fold-ease) group-aria-expanded/accordion-trigger:rotate-180 group-aria-expanded/accordion-trigger:duration-(--fold-open-dur) motion-reduce:transition-none"
 	/>
 </RawTrigger>

@@ -23,6 +23,12 @@
 * `Command` and submenu rows are 44px on touch.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.
+* `Select` and `TagsInput` open their list with the same motion as a menu, and the `TagsInput` list lines up with its field.
+* `NoticeBar` folds in and out by itself, so remove your own `t-enter`. It has a wrapper now.
+* Rows in `TriageQueue`, `Thread` and the inbox fade, then fold. Clearing or snoozing a thread moves focus to the next one.
+* A working `AiButton` or `ConfirmationAction` keeps its width and shows a spinner. `processingLabel` and `busyLabel` are only read out.
+* `TriageTask` renders a `div`, because `TriageQueue` draws the `li`.
+* Content fades in after a `SkeletonDelay` that showed its skeleton.
 * A checkbox, radio or switch in a `Field` inside a `Field.Label` now has a name for a screen reader. Chrome gave it none before.
 * A link in an `AlertDialog` description is underlined.
 * `Toaster` adds your `class` to its own, where it used to replace it.

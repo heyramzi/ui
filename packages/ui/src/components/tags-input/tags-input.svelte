@@ -358,7 +358,8 @@
 			</button>
 		{/if}
 		<Combobox.Portal>
-			<!-- WHY customAnchor: the list sits under the whole field, not under the box at the end of the tags. -->
+			<!-- WHY customAnchor: the list sits under the whole field, not under the box at the end of the tags.
+			     The 6px is the frame's own -ml-1.5, which the root doesn't have. -->
 			<Combobox.Content
 				bind:ref={menu}
 				id={listId}
@@ -366,11 +367,12 @@
 				customAnchor={root}
 				side="bottom"
 				align="start"
+				alignOffset={-6}
 				sideOffset={4}
 				collisionPadding={8}
 				class={cn(
 					POPUP_MOTION,
-					"z-50 max-h-60 w-(--bits-combobox-anchor-width) min-w-48 rounded-xl bg-popover text-popover-foreground shadow-edge-raised",
+					"z-50 max-h-60 w-[calc(var(--bits-combobox-anchor-width)+0.375rem)] min-w-48 rounded-xl bg-popover text-popover-foreground shadow-edge-raised",
 				)}
 			>
 				<Combobox.Viewport class="p-1">

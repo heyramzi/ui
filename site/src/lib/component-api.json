@@ -593,7 +593,8 @@
         {
           "name": "processingLabel",
           "type": "string",
-          "default": "\"Processing...\""
+          "default": "\"Processing...\"",
+          "description": "The button's name while it works. On screen, a spinner takes the label's place."
         },
         {
           "name": "variant",
@@ -4000,7 +4001,8 @@
       "props": [
         {
           "name": "busyLabel",
-          "type": "string"
+          "type": "string",
+          "description": "The button's name while it works. On screen, a spinner takes the label's place."
         },
         {
           "name": "busyWhen",
