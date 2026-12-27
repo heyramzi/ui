@@ -8,6 +8,7 @@
 	import { StatusDot } from "@heyramzi/ui/status";
 	import { TONE_COLOR } from "@heyramzi/ui/lib/tone.js";
 	import { ORIGIN_LABEL, type Origin } from "#lib/origin.js";
+	import { creditsOf } from "#lib/credits.js";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
 		appsOf,
@@ -46,6 +47,7 @@
 
 	const apps = $derived(appsOf(item));
 	const from = $derived(originFor(item));
+	const credits = $derived(creditsOf(item, from.docs));
 	const shadcnParts = $derived(uses.filter((one) => from.builtOn.includes(one.slug)));
 	const otherParts = $derived(uses.filter((one) => !from.builtOn.includes(one.slug)));
 	/** The more of it is ours, the heavier the badge. */
@@ -94,23 +96,7 @@
 	{@render verdict()}
 
 	<section class="space-y-2">
-		<SectionHeader title="Origin">
-			{#snippet actions()}
-				{#if from.docs}
-					<Button
-						variant="ghost"
-						size="sm"
-						class="-my-1.5 -mr-2.5"
-						href={from.docs}
-						target="_blank"
-						rel="noreferrer"
-					>
-						shadcn-svelte docs
-						<ArrowSquareOut aria-hidden="true" />
-					</Button>
-				{/if}
-			{/snippet}
-		</SectionHeader>
+		<SectionHeader title="Origin" />
 		<div
 			class="flex items-center gap-2 text-(length:--text-control) text-muted-foreground tabular-nums"
 		>
@@ -129,6 +115,24 @@
 					See the raw original
 				</a>
 			</p>
+		{/if}
+		{#if credits.length}
+			<ul class="space-y-1 text-(length:--text-control) text-muted-foreground">
+				{#each credits as credit (credit.href)}
+					<li>
+						<a
+							class="inline-flex items-center gap-1 rounded-sm text-foreground underline underline-offset-2 outline-none focus-visible:shadow-(--ring-focus)"
+							href={credit.href}
+							target="_blank"
+							rel="noreferrer"
+						>
+							{credit.name}
+							<ArrowSquareOut aria-hidden="true" class="size-3.5" />
+						</a>
+						by {credit.by}
+					</li>
+				{/each}
+			</ul>
 		{/if}
 		{#if apps !== undefined}
 			<p

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import { creditOfImport } from "#lib/credits.js";
 
 	// One labelled demo inside a demo that stacks several: a name, a line on what it shows, the
 	// import it needs and an optional replay for one that animates once.
@@ -13,6 +14,7 @@
 	}
 
 	let { title, note, importPath, onaction, actionLabel = "Replay", children }: Props = $props();
+	const original = $derived(creditOfImport(importPath));
 </script>
 
 <article class="rounded-(--radius-xl) border border-border">
@@ -22,6 +24,19 @@
 		<div class="min-w-0">
 			<h3 class="text-sm font-medium">{title}</h3>
 			{#if note}<p class="text-[13px] text-muted-foreground">{note}</p>{/if}
+			{#if original}
+				<p class="text-[13px] text-muted-foreground">
+					Original:
+					<a
+						href={original.href}
+						target="_blank"
+						rel="noreferrer"
+						class="rounded-sm text-foreground underline underline-offset-2 outline-none focus-visible:shadow-(--ring-focus)"
+					>
+						{original.name} by {original.by}
+					</a>
+				</p>
+			{/if}
 		</div>
 		<div class="flex items-center gap-2">
 			{#if onaction}

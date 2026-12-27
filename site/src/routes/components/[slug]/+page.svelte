@@ -50,6 +50,11 @@
 				label: "Bits UI",
 				icon: ArrowSquareOut,
 			},
+			...data.credits.map((credit) => ({
+				href: credit.href,
+				label: `${credit.name} by ${credit.by}`,
+				icon: ArrowSquareOut,
+			})),
 			{ href: `/components/${entry.slug}.md`, label: "Markdown", icon: MarkdownLogo },
 		].filter((link) => !!link),
 	);

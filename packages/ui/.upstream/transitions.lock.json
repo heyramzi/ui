@@ -1,8 +1,8 @@
 {
 	"source": "https://github.com/Jakubantalik/transitions.dev",
 	"data": "https://raw.githubusercontent.com/Jakubantalik/transitions.dev/main/scripts/transitions-data.json",
-	"ref": "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
-	"fetchedAt": "2026-12-26",
+	"ref": "cc33d357f8b58122b30d722fd08468a16ca30716",
+	"fetchedAt": "2026-12-27",
 	"free": 51,
 	"skippedPro": 15,
 	"entries": {
@@ -39,7 +39,7 @@
 		"panel-reveal": {
 			"name": "Panel reveal",
 			"sha256": "0ce5c8a638f70b4d",
-			"local": "shadcn/sheet/sheet-content.svelte"
+			"local": "ui/sheet/sheet.css"
 		},
 		"page-side-by-side": {
 			"name": "Page side-by-side",
@@ -74,7 +74,7 @@
 		"skeleton-loader-and-reveal": {
 			"name": "Skeleton loader and reveal",
 			"sha256": "de909a56779acd8f",
-			"local": "shadcn/skeleton/skeleton.svelte"
+			"local": "ui/skeleton/skeleton.svelte"
 		},
 		"texts-reveal": {
 			"name": "Texts reveal",
@@ -94,7 +94,7 @@
 		"tooltip-open-close": {
 			"name": "Tooltip open/close",
 			"sha256": "712e8268abd05248",
-			"local": "shadcn/tooltip/tooltip-content.svelte"
+			"local": "ui/tooltip/tooltip-content.svelte"
 		},
 		"3d-tilt": {
 			"name": "3D tilt",
@@ -114,7 +114,7 @@
 		"toast-open-close": {
 			"name": "Toast open/close",
 			"sha256": "70c958413e3685f0",
-			"local": "shadcn/sonner/sonner.svelte"
+			"local": "ui/sonner/sonner.svelte"
 		},
 		"like-button": {
 			"name": "Like button",
@@ -129,7 +129,7 @@
 		"checkbox-check": {
 			"name": "Checkbox check",
 			"sha256": "126cee2b6169dce1",
-			"local": "shadcn/checkbox/checkbox.svelte"
+			"local": "ui/checkbox/checkbox.svelte"
 		},
 		"spinning-counter": {
 			"name": "Spinning counter",
@@ -144,7 +144,7 @@
 		"toggle": {
 			"name": "Toggle",
 			"sha256": "894d6d64890ff982",
-			"local": "shadcn/switch/switch.svelte"
+			"local": "ui/switch/switch.svelte"
 		},
 		"thinking-states": {
 			"name": "Thinking states",
@@ -169,7 +169,7 @@
 		"banner-stacking": {
 			"name": "Banner stacking",
 			"sha256": "811d7e86bc8b0808",
-			"local": "shadcn/sonner/sonner.svelte"
+			"local": "ui/sonner/sonner.svelte"
 		},
 		"to-do-reorder": {
 			"name": "To-do reorder",
@@ -179,7 +179,7 @@
 		"magnetic-slider": {
 			"name": "Magnetic slider",
 			"sha256": "22fd02caeeafdaf7",
-			"local": "shadcn/slider/slider.svelte"
+			"local": "ui/slider/slider.svelte"
 		},
 		"button-press-and-hover": {
 			"name": "Button press and hover",
@@ -205,7 +205,7 @@
 		"radio": {
 			"name": "Radio",
 			"sha256": "1a38a64bc25d3dd0",
-			"local": "shadcn/radio-group/radio-group-item.svelte"
+			"local": "ui/radio-group/radio-group-item.svelte"
 		},
 		"drawer-sheet": {
 			"name": "Drawer / sheet",
@@ -215,12 +215,12 @@
 		"progress-bar": {
 			"name": "Progress bar",
 			"sha256": "51592424c73dcfe9",
-			"local": "shadcn/progress/progress.svelte"
+			"local": "ui/progress/progress.svelte"
 		},
 		"spinner": {
 			"name": "Spinner",
 			"sha256": "812698933ffba5e3",
-			"local": "shadcn/spinner/spinner.svelte"
+			"local": "ui/spinner/spinner.svelte"
 		},
 		"chip-add-and-remove": {
 			"name": "Chip add and remove",

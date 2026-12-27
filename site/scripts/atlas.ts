@@ -148,6 +148,53 @@ function reach(file: string, seen = new Set<string>()): string[] {
   return file.endsWith("/index.ts") ? importsOf(file).flatMap((f) => reach(f, seen)) : [file];
 }
 
+// ========================= WHERE THE MOTION COMES FROM
+
+const LOCK = join(ROOT, "packages/ui/.upstream/transitions.lock.json");
+const transitions = JSON.parse(readFileSync(LOCK, "utf8")).entries as Record<
+  string,
+  { local: string | null }
+>;
+/** `tokens/primitives.css` holds several, so its most used class is another one's. */
+const CLASS_OF: Record<string, string> = { "button-press-and-hover": "t-press" };
+
+/** The class a sheet's motion hangs on: the `.t-*` it names most. */
+function classOf(slug: string, file: string): string | undefined {
+  if (CLASS_OF[slug] || !file.endsWith(".css")) return CLASS_OF[slug];
+  const count = new Map<string, number>();
+  for (const [name] of readFileSync(file, "utf8").matchAll(/(?<=\.)t-[a-z-]+/g))
+    count.set(name, (count.get(name) ?? 0) + 1);
+  return [...count].toSorted(([, a], [, b]) => b - a)[0]?.[0];
+}
+
+const origins = Object.entries(transitions).flatMap(([slug, { local }]) => {
+  // The focus ring is on every control, so a link to it on each page would say nothing.
+  if (!local || slug === "focus-ring") return [];
+  const file = join(UI_SRC, local);
+  const name = classOf(slug, file);
+  return [{ slug, file, uses: name && new RegExp(`(?<![\\w-])${name}(?![\\w-])`) }];
+});
+
+/** The transitions a part owns, imports or wears as a class. */
+function motionFrom(files: string[]): string[] {
+  const near = new Set(files.flatMap((file) => [file, ...importsOf(file)]));
+  const text = [...near]
+    .filter((file) => !file.startsWith(join(UI_SRC, "animations")))
+    // A comment that names a class doesn't wear it.
+    .map((file) =>
+      readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|\/\/ .*/g, ""),
+    );
+  const stem = (file: string) => file.replace(/\.\w+$/, "");
+  const stems = new Set([...near].map(stem));
+  return origins
+    .filter(({ file, uses }) =>
+      file.startsWith(join(UI_SRC, "animations"))
+        ? stems.has(stem(file)) || (uses && text.some((t) => uses.test(t)))
+        : files.includes(file) || (uses && text.some((t) => uses.test(t))),
+    )
+    .map(({ slug }) => slug);
+}
+
 // ========================= BUILD
 
 /** The page whose main file each file is, so a part two pages list belongs to one of them. */
@@ -248,6 +295,7 @@ function build(): Atlas {
       uses: [...(uses.get(slug) ?? [])].sort(),
       usedBy: slugs.filter((other) => uses.get(other)?.has(slug)).sort(),
       motion: mine.flatMap((file) => motionOf(file, rel(file))),
+      motionFrom: layer === "token" ? [] : motionFrom([...own, ...raw]),
       findings: [
         ...upward,
         // shadcn's own code isn't ours to fix, so only the wrapper is judged.

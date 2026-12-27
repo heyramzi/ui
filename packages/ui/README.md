@@ -185,11 +185,15 @@ there, use its page for props and examples:
 ## Credits
 
 Inspired by [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte).
-The reveal, marquee and beam effects are inspired by
-[motion-primitives](https://github.com/ibelick/motion-primitives), and the
-motion vocabulary by [transitions-dev](https://transitions.dev). The agent avatars
-port [bot-avatars](https://github.com/Jakubantalik/Libraries.dev/tree/main/packages/bot-avatars) 0.2.2; its licence is in
-`src/agents/vendor/LICENSE`.
+The motion comes from [transitions.dev](https://transitions.dev) by Jakub Antalík, and so do the
+border beam, the image reveal and the agent avatars, from his
+[Libraries.dev](https://github.com/Jakubantalik/Libraries.dev). The avatars port `bot-avatars` 0.2.2;
+its licence is in `src/agents/vendor/LICENSE`.
+The reveals, the magnetic pull, the progressive blur and the image comparison are ports of
+[motion-primitives](https://github.com/ibelick/motion-primitives). The marquee, the animated beam, the
+magic card and the interactive hover button follow [Magic UI](https://magicui.design), the spotlight
+is [Aceternity UI](https://ui.aceternity.com/components/spotlight)'s, and the shader gradient is
+[ruucm's](https://github.com/ruucm/shadergradient). Each part's page links its original.
 
 ## License
 

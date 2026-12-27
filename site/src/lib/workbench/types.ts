@@ -36,6 +36,8 @@ export type AtlasItem = {
   uses: string[];
   usedBy: string[];
   motion: Motion[];
+  /** The transitions.dev slugs its motion comes from. */
+  motionFrom: string[];
   findings: Finding[];
 };
 
