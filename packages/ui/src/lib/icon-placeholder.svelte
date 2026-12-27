@@ -8,6 +8,7 @@
 		CopyIcon,
 		MagnifyingGlassIcon,
 		MinusIcon,
+		SidebarSimpleIcon,
 	} from "phosphor-svelte";
 
 	/** Each glyph a raw shadcn part asks for by its Phosphor name. */
@@ -20,6 +21,7 @@
 		CopyIcon,
 		MagnifyingGlassIcon,
 		MinusIcon,
+		SidebarIcon: SidebarSimpleIcon,
 	};
 </script>
 

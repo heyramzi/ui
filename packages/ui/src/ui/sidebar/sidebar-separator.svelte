@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Separator } from "$UI$/separator/index.js";
-	import { cn } from "$UTILS$.js";
+	import { Separator } from "#src/ui/separator/index.js";
+	import { cn } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -10,6 +10,7 @@
 	}: ComponentProps<typeof Separator> = $props();
 </script>
 
+<!-- shadcn's is its Separator with a slot, so ours is our Separator with the same slot. -->
 <Separator
 	bind:ref
 	data-slot="sidebar-separator"

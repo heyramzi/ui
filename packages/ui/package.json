@@ -293,6 +293,12 @@
       "node": "./dist/ui/separator/index.js",
       "default": "./src/ui/separator/index.ts"
     },
+    "./shadcn/sidebar": {
+      "svelte": "./src/ui/sidebar/index.ts",
+      "types": "./src/ui/sidebar/index.ts",
+      "node": "./dist/ui/sidebar/index.js",
+      "default": "./src/ui/sidebar/index.ts"
+    },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",
       "types": "./src/ui/textarea/index.ts",

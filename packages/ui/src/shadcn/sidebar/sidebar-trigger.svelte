@@ -1,20 +1,17 @@
 <script lang="ts">
-	import { Button } from "#src/ui/button/index.js";
-	import { SidebarSimple } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
+	import { Button } from "#src/shadcn/button/index.js";
 	import { cn } from "#src/lib/utils.js";
+	import { useSidebar } from "./context.svelte.js";
 	import type { ComponentProps } from "svelte";
-	import { useSidebar } from "#src/shadcn/sidebar/context.svelte.js";
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		onclick,
-		label = "Toggle Sidebar",
 		...restProps
 	}: ComponentProps<typeof Button> & {
 		onclick?: (e: MouseEvent) => void;
-		/** What a screen reader calls the icon-only button, in the app's language. */
-		label?: string;
 	} = $props();
 
 	const sidebar = useSidebar();
@@ -25,18 +22,22 @@
 	data-sidebar="trigger"
 	data-slot="sidebar-trigger"
 	variant="ghost"
-	size="sm"
-	icon
-	class={cn("cn-sidebar-trigger", className)}
+	size="icon-sm"
+	class={cn(className)}
 	type="button"
-	aria-expanded={sidebar.expanded}
-	aria-controls={sidebar.id}
 	onclick={(e) => {
 		onclick?.(e);
 		sidebar.toggle();
 	}}
 	{...restProps}
 >
-	<SidebarSimple aria-hidden="true" size={16} />
-	<span class="sr-only">{label}</span>
+	<IconPlaceholder
+		lucide="PanelLeftIcon"
+		tabler="IconLayoutSidebar"
+		hugeicons="SidebarLeftIcon"
+		phosphor="SidebarIcon"
+		remixicon="RiSideBarLine"
+		class="cn-rtl-flip"
+	/>
+	<span class="sr-only">Toggle Sidebar</span>
 </Button>

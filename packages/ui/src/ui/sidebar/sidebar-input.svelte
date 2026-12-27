@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Input } from "$UI$/input/index.js";
-	import { cn } from "$UTILS$.js";
 	import type { ComponentProps } from "svelte";
+	import { Input } from "#src/ui/input/index.js";
+	import { cn } from "#src/lib/utils.js";
 
 	let {
 		ref = $bindable(null),
@@ -11,6 +11,7 @@
 	}: ComponentProps<typeof Input> = $props();
 </script>
 
+<!-- shadcn's is its Input with a slot, so ours is our Input with the same slot. -->
 <Input
 	bind:ref
 	bind:value

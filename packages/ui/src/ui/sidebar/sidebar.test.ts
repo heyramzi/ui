@@ -1,13 +1,12 @@
 import { flushSync, mount, unmount } from "svelte";
 import { describe, expect, it, vi } from "vite-plus/test";
-import SidebarProvider from "#src/shadcn/sidebar/sidebar-provider.svelte";
-import SidebarTrigger from "#src/shadcn/sidebar/sidebar-trigger.svelte";
+import Fixture from "#src/ui/sidebar/sidebar.test.svelte";
 
 function renderProvider() {
   const onOpenChange = vi.fn();
   const target = document.createElement("div");
   document.body.appendChild(target);
-  const app = mount(SidebarProvider, { target, props: { onOpenChange } });
+  const app = mount(Fixture, { target, props: { onOpenChange } });
   flushSync();
   const press = (key: string, from: EventTarget = document.body) => {
     from.dispatchEvent(new KeyboardEvent("keydown", { key, metaKey: true, bubbles: true }));
@@ -52,18 +51,15 @@ describe("Sidebar shortcut", () => {
 
 describe("SidebarTrigger", () => {
   it("reports whether the sidebar is open and which element it controls", () => {
-    const target = document.createElement("div");
-    document.body.appendChild(target);
-    const sidebar = { expanded: true, id: "sidebar-s1", toggle: vi.fn() };
-    const app = mount(SidebarTrigger, {
-      target,
-      context: new Map([[Symbol.for("scn-sidebar"), sidebar]]),
-    });
-    flushSync();
-    const button = target.querySelector("button");
+    const { target, done } = renderProvider();
+    const button = target.querySelector("button[data-slot=sidebar-trigger]");
+    const root = target.querySelector("[data-slot=sidebar]");
+    expect(root?.id).toBeTruthy();
+    expect(button?.getAttribute("aria-controls")).toBe(root?.id);
     expect(button?.getAttribute("aria-expanded")).toBe("true");
-    expect(button?.getAttribute("aria-controls")).toBe("sidebar-s1");
-    void unmount(app);
-    target.remove();
+    (button as HTMLButtonElement).click();
+    flushSync();
+    expect(button?.getAttribute("aria-expanded")).toBe("false");
+    done();
   });
 });
