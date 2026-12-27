@@ -351,9 +351,8 @@ export const meta: Record<string, Meta> = {
   dialog: {
     title: "Dialog",
     icon: "dialog",
-    description:
-      "Dialog, alert dialog and sheet on one set of parts: header, body and a banded footer.",
-    height: 240,
+    description: "A window over the page, for one short job.",
+    height: 820,
   },
   select: {
     title: "Select",

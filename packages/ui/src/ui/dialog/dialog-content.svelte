@@ -45,6 +45,8 @@
 
 			// Below sm the dialog docks to the bottom edge instead, scrolls inside itself, and clears the home indicator.
 			"right-0 bottom-0 left-0 max-h-[88svh] overflow-y-auto overscroll-contain rounded-t-2xl rounded-b-none",
+			// With a `Dialog.Body` only the fields scroll: the title, the X and the buttons stay put.
+			"has-data-[slot=dialog-body]:flex has-data-[slot=dialog-body]:flex-col",
 			// One `--dialog-pad` for header, close button and footer. A single `p-` class, since a
 			// caller's `p-0` once cancelled only the phone padding of `p-4 sm:p-6`.
 			"[--dialog-pad:1rem] sm:[--dialog-pad:1.5rem] p-(--dialog-pad) pb-[max(var(--dialog-pad),env(safe-area-inset-bottom))]",

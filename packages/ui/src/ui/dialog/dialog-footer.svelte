@@ -31,14 +31,14 @@
 	} = $props();
 </script>
 
-<!-- shadcn's own close button always says "Close", so ours goes in with the children. -->
+<!-- shadcn's own close button always says "Close", so ours goes in with the children. It comes
+     first, like a Cancel: the main button sits at the end, and on top on a phone. -->
 <RawFooter
 	bind:ref
 	data-band={band || undefined}
 	class={["sm:items-center", BAND, className]}
 	{...restProps}
 >
-	{@render children?.()}
 	{#if showCloseButton}
 		<DialogClose data-slot="button">
 			{#snippet child({ props })}
@@ -46,4 +46,5 @@
 			{/snippet}
 		</DialogClose>
 	{/if}
+	{@render children?.()}
 </RawFooter>
