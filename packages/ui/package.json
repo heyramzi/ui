@@ -179,11 +179,23 @@
       "node": "./dist/ui/accordion/index.js",
       "default": "./src/ui/accordion/index.ts"
     },
+    "./shadcn/alert": {
+      "svelte": "./src/ui/alert/index.ts",
+      "types": "./src/ui/alert/index.ts",
+      "node": "./dist/ui/alert/index.js",
+      "default": "./src/ui/alert/index.ts"
+    },
     "./shadcn/badge": {
       "svelte": "./src/ui/badge/index.ts",
       "types": "./src/ui/badge/index.ts",
       "node": "./dist/ui/badge/index.js",
       "default": "./src/ui/badge/index.ts"
+    },
+    "./shadcn/breadcrumb": {
+      "svelte": "./src/ui/breadcrumb/index.ts",
+      "types": "./src/ui/breadcrumb/index.ts",
+      "node": "./dist/ui/breadcrumb/index.js",
+      "default": "./src/ui/breadcrumb/index.ts"
     },
     "./shadcn/button": {
       "svelte": "./src/ui/button/index.ts",
@@ -191,11 +203,29 @@
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
     },
+    "./shadcn/card": {
+      "svelte": "./src/ui/card/index.ts",
+      "types": "./src/ui/card/index.ts",
+      "node": "./dist/ui/card/index.js",
+      "default": "./src/ui/card/index.ts"
+    },
     "./shadcn/collapsible": {
       "svelte": "./src/ui/collapsible/index.ts",
       "types": "./src/ui/collapsible/index.ts",
       "node": "./dist/ui/collapsible/index.js",
       "default": "./src/ui/collapsible/index.ts"
+    },
+    "./shadcn/empty": {
+      "svelte": "./src/ui/empty/index.ts",
+      "types": "./src/ui/empty/index.ts",
+      "node": "./dist/ui/empty/index.js",
+      "default": "./src/ui/empty/index.ts"
+    },
+    "./shadcn/field": {
+      "svelte": "./src/ui/field/index.ts",
+      "types": "./src/ui/field/index.ts",
+      "node": "./dist/ui/field/index.js",
+      "default": "./src/ui/field/index.ts"
     },
     "./shadcn/input": {
       "svelte": "./src/ui/input/index.ts",
@@ -215,6 +245,12 @@
       "node": "./dist/ui/input-otp/index.js",
       "default": "./src/ui/input-otp/index.ts"
     },
+    "./shadcn/item": {
+      "svelte": "./src/ui/item/index.ts",
+      "types": "./src/ui/item/index.ts",
+      "node": "./dist/ui/item/index.js",
+      "default": "./src/ui/item/index.ts"
+    },
     "./shadcn/kbd": {
       "svelte": "./src/ui/kbd/index.ts",
       "types": "./src/ui/kbd/index.ts",
@@ -233,6 +269,12 @@
       "node": "./dist/ui/native-select/index.js",
       "default": "./src/ui/native-select/index.ts"
     },
+    "./shadcn/pagination": {
+      "svelte": "./src/ui/pagination/index.ts",
+      "types": "./src/ui/pagination/index.ts",
+      "node": "./dist/ui/pagination/index.js",
+      "default": "./src/ui/pagination/index.ts"
+    },
     "./shadcn/scroll-area": {
       "svelte": "./src/ui/scroll-area/index.ts",
       "types": "./src/ui/scroll-area/index.ts",
@@ -250,6 +292,18 @@
       "types": "./src/ui/separator/index.ts",
       "node": "./dist/ui/separator/index.js",
       "default": "./src/ui/separator/index.ts"
+    },
+    "./shadcn/table": {
+      "svelte": "./src/ui/table/index.ts",
+      "types": "./src/ui/table/index.ts",
+      "node": "./dist/ui/table/index.js",
+      "default": "./src/ui/table/index.ts"
+    },
+    "./shadcn/tabs": {
+      "svelte": "./src/ui/tabs/index.ts",
+      "types": "./src/ui/tabs/index.ts",
+      "node": "./dist/ui/tabs/index.js",
+      "default": "./src/ui/tabs/index.ts"
     },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",

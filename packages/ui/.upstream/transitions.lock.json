@@ -84,7 +84,7 @@
 		"tabs-sliding": {
 			"name": "Tabs sliding",
 			"sha256": "bad0d8f816d26ea1",
-			"local": "shadcn/tabs/tabs-list.svelte"
+			"local": "ui/tabs/tabs-list.svelte"
 		},
 		"shimmer-text": {
 			"name": "Shimmer text",
@@ -241,7 +241,7 @@
 		"pagination": {
 			"name": "Pagination",
 			"sha256": "270ebb0f56826905",
-			"local": "shadcn/pagination/pagination-content.svelte"
+			"local": "ui/pagination/pagination-content.svelte"
 		},
 		"file-dropzone": {
 			"name": "File dropzone",

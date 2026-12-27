@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { DotsThree } from "phosphor-svelte";
-	import type { HTMLAttributes } from "svelte/elements";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithElementRef, type WithoutChildren } from "#src/lib/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		ref = $bindable(null),
@@ -15,9 +15,15 @@
 	data-slot="breadcrumb-ellipsis"
 	role="presentation"
 	aria-hidden="true"
-	class={cn("flex size-9 items-center justify-center", className)}
+	class={cn("size-5 [&>svg]:size-4 flex items-center justify-center", className)}
 	{...restProps}
 >
-	<DotsThree aria-hidden="true" class="size-4" />
+	<IconPlaceholder
+		lucide="MoreHorizontalIcon"
+		tabler="IconDots"
+		hugeicons="MoreHorizontalCircle01Icon"
+		phosphor="DotsThreeIcon"
+		remixicon="RiMoreLine"
+	/>
 	<span class="sr-only">More</span>
 </span>

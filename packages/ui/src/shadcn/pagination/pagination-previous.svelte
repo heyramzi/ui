@@ -1,18 +1,14 @@
 <script lang="ts">
 	import { Pagination as PaginationPrimitive } from "bits-ui";
-	import { CaretLeft } from "phosphor-svelte";
-	import { buttonVariants } from "#src/ui/button/index.js";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
+	import { buttonVariants } from "#src/shadcn/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 
 	let {
 		ref = $bindable(null),
 		class: className,
-		label = "Previous",
 		...restProps
-	}: PaginationPrimitive.PrevButtonProps & {
-		/** The text beside the arrow from `sm` up. Name the button with `aria-label`. */
-		label?: string;
-	} = $props();
+	}: PaginationPrimitive.PrevButtonProps = $props();
 </script>
 
 <PaginationPrimitive.PrevButton
@@ -25,10 +21,14 @@
 	)}
 	{...restProps}
 >
-	<CaretLeft
-		aria-hidden="true"
+	<IconPlaceholder
+		lucide="ChevronLeftIcon"
+		tabler="IconChevronLeft"
+		hugeicons="ArrowLeft01Icon"
+		phosphor="CaretLeftIcon"
+		remixicon="RiArrowLeftSLine"
 		data-icon="inline-start"
 		class="cn-rtl-flip"
 	/>
-	<span class="hidden sm:block">{label}</span>
+	<span class="hidden sm:block">Previous</span>
 </PaginationPrimitive.PrevButton>

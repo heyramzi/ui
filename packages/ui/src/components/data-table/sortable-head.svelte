@@ -8,7 +8,7 @@
 	import type { Snippet } from "svelte";
 	import { CaretDown, CaretUp, CaretUpDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import * as Table from "#src/shadcn/table/index.js";
+	import * as Table from "#src/ui/table/index.js";
 	import type { SortDirection, SortState } from "#src/components/data-table/data-table.js";
 
 	// ========================= TYPES

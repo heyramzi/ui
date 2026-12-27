@@ -5,7 +5,7 @@
 	import type { Snippet } from "svelte";
 	import { Warning, Info, CheckCircle, XCircle } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Alert } from "#src/shadcn/alert/index.js";
+	import { Alert } from "#src/ui/alert/index.js";
 	import { TONE_CLASS, type Tone as SeverityTone } from "#src/lib/tone.js";
 	import type { PhosphorIcon } from "#src/lib/icon-types.js";
 
