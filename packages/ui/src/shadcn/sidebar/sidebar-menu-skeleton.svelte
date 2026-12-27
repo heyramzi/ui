@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "#src/lib/utils.js";
 	import { Skeleton } from "#src/shadcn/skeleton/index.js";
+	import { cn, type WithElementRef } from "#src/lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { DropdownMenu as DropdownMenuPrimitive } from "bits-ui";
-	import { Check, Minus } from "phosphor-svelte";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithoutChildrenOrChild } from "#src/lib/utils.js";
-	import { menuItemClass, menuMarkClass } from "#src/shadcn/dropdown-menu/menu-item.js";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -11,6 +10,7 @@
 		indeterminate = $bindable(false),
 		class: className,
 		children: childrenProp,
+		closeOnSelect = false,
 		...restProps
 	}: WithoutChildrenOrChild<DropdownMenuPrimitive.CheckboxItemProps> & {
 		children?: Snippet;
@@ -19,21 +19,37 @@
 
 <DropdownMenuPrimitive.CheckboxItem
 	bind:ref
+	{closeOnSelect}
 	bind:checked
 	bind:indeterminate
 	data-slot="dropdown-menu-checkbox-item"
-	class={cn(menuItemClass({ check: true }), className)}
+	class={cn(
+		"focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm data-inset:pl-8 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		className
+	)}
 	{...restProps}
 >
 	{#snippet children({ checked, indeterminate })}
 		<span
-			class={menuMarkClass}
+			class="absolute right-2 flex items-center justify-center pointer-events-none"
 			data-slot="dropdown-menu-checkbox-item-indicator"
 		>
 			{#if indeterminate}
-				<Minus aria-hidden="true" size={16} />
+				<IconPlaceholder
+					lucide="MinusIcon"
+					tabler="IconMinus"
+					hugeicons="MinusSignIcon"
+					phosphor="MinusIcon"
+					remixicon="RiSubtractLine"
+				/>
 			{:else if checked}
-				<Check aria-hidden="true" size={16} />
+				<IconPlaceholder
+					lucide="CheckIcon"
+					tabler="IconCheck"
+					hugeicons="Tick02Icon"
+					phosphor="CheckIcon"
+					remixicon="RiCheckLine"
+				/>
 			{/if}
 		</span>
 		{@render childrenProp?.()}

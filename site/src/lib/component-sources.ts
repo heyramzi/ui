@@ -23,10 +23,10 @@ export const componentSources: Record<string, string[]> = {
   badge: ["packages/ui/src/ui/badge/badge.svelte"],
   kbd: ["packages/ui/src/ui/kbd/kbd.svelte", "packages/ui/src/ui/kbd/kbd-group.svelte"],
   sidebar: [
-    "packages/ui/src/shadcn/sidebar/sidebar-provider.svelte",
-    "packages/ui/src/shadcn/sidebar/sidebar.svelte",
-    "packages/ui/src/shadcn/sidebar/sidebar-menu-button.svelte",
-    "packages/ui/src/shadcn/sidebar/sidebar-inset.svelte",
+    "packages/ui/src/ui/sidebar/sidebar-provider.svelte",
+    "packages/ui/src/ui/sidebar/sidebar.svelte",
+    "packages/ui/src/ui/sidebar/sidebar-menu-button.svelte",
+    "packages/ui/src/ui/sidebar/sidebar-inset.svelte",
   ],
   card: ["packages/ui/src/ui/card/card.svelte"],
   tabs: ["packages/ui/src/ui/tabs/tabs-list.svelte", "packages/ui/src/lib/sliding-pill.ts"],
@@ -80,7 +80,7 @@ export const componentSources: Record<string, string[]> = {
   drawer: ["packages/ui/src/shadcn/drawer/drawer-content.svelte"],
   combobox: [
     "packages/ui/src/shadcn/popover/popover-content.svelte",
-    "packages/ui/src/shadcn/command/command.svelte",
+    "packages/ui/src/ui/command/command.svelte",
   ],
   "date-picker": [
     "packages/ui/src/shadcn/popover/popover-content.svelte",

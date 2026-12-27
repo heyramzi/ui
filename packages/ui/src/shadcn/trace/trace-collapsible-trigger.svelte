@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Collapsible from "#src/ui/collapsible/index.js";
-	import { CaretRight } from "phosphor-svelte";
+	import * as Collapsible from "#src/shadcn/collapsible/index.js";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn, type WithoutChild } from "#src/lib/utils.js";
 	import TraceIcon from "./trace-icon.svelte";
 	import type { Collapsible as CollapsiblePrimitive } from "bits-ui";
@@ -17,13 +17,19 @@
 	bind:ref
 	data-slot="trace-collapsible-trigger"
 	class={cn(
-		"gap-1 rounded-md focus-visible:shadow-(--ring-focus) group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left text-muted-foreground transition-colors outline-none hover:text-foreground has-[[data-status=error]]:text-destructive-ink",
+		"gap-1 rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left text-muted-foreground transition-colors outline-none hover:text-foreground has-[[data-status=error]]:text-destructive",
 		className
 	)}
 	{...restProps}
 >
 	{@render children?.()}
 	<TraceIcon class="transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90">
-		<CaretRight aria-hidden="true" class="size-3.5" />
+		<IconPlaceholder
+			lucide="ChevronRightIcon"
+			tabler="IconChevronRight"
+			hugeicons="ArrowRight01Icon"
+			phosphor="CaretRightIcon"
+			remixicon="RiArrowRightSLine"
+		/>
 	</TraceIcon>
 </Collapsible.Trigger>

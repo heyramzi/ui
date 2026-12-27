@@ -1,0 +1,17 @@
+<script lang="ts" module>
+	const LOOK =
+		"drop:focus-visible:ring-2 focus-visible:shadow-(--ring-focus) hover:bg-sidebar-foreground/4 active:bg-sidebar-foreground/8 transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] any-pointer-coarse:h-11";
+</script>
+
+<script lang="ts">
+	import type { ComponentProps } from "svelte";
+	import { SidebarMenuSubButton as RawSidebarMenuSubButton } from "#src/shadcn/sidebar/index.js";
+
+	let {
+		ref = $bindable(null),
+		class: className,
+		...restProps
+	}: ComponentProps<typeof RawSidebarMenuSubButton> = $props();
+</script>
+
+<RawSidebarMenuSubButton bind:ref class={[LOOK, className]} {...restProps} />

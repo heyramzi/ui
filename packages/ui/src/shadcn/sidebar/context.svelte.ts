@@ -1,77 +1,60 @@
-import { IsMobile } from "#src/shadcn/hooks/is-mobile.svelte.js";
 import { getContext, setContext } from "svelte";
-import { SIDEBAR_KEYBOARD_SHORTCUT } from "#src/shadcn/sidebar/constants.js";
+import { IsMobile } from "#src/shadcn/hooks/is-mobile.svelte.js";
+import { SIDEBAR_KEYBOARD_SHORTCUT } from "./constants.js";
 
 type Getter<T> = () => T;
 
-type SidebarStateProps = {
-  /**
-   * A getter function that returns the current open state of the sidebar.
-   * We use a getter function here to support `bind:open` on the `Sidebar.Provider`
-   * component.
-   */
-  open: Getter<boolean>;
+export type SidebarStateProps = {
+	/**
+	 * A getter function that returns the current open state of the sidebar.
+	 * We use a getter function here to support `bind:open` on the `Sidebar.Provider`
+	 * component.
+	 */
+	open: Getter<boolean>;
 
-  /**
-   * A function that sets the open state of the sidebar.
-   */
-
-  /*
-   * To support `bind:open`, we need a source of truth for changing the open state to ensure it will be synced throughout the sub-components and any `bind:` references.
-   */
-  setOpen: (open: boolean) => void;
-  /** The sidebar element's id, so the trigger can point at it with `aria-controls`. */
-  id: string;
+	/**
+	 * A function that sets the open state of the sidebar. To support `bind:open`, we need
+	 * a source of truth for changing the open state to ensure it will be synced throughout
+	 * the sub-components and any `bind:` references.
+	 */
+	setOpen: (open: boolean) => void;
 };
 
-// Cmd+B in a field means bold, so the shortcut leaves typing alone.
-function isEditable(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return target.closest('input, textarea, [contenteditable]:not([contenteditable="false"])') !== null;
-}
-
 class SidebarState {
-  readonly props: SidebarStateProps;
-  open = $derived.by(() => this.props.open());
-  openMobile = $state(false);
-  setOpen: SidebarStateProps["setOpen"];
-  #isMobile: IsMobile;
-  state = $derived.by(() => (this.open ? "expanded" : "collapsed"));
-  readonly id: string;
+	readonly props: SidebarStateProps;
+	open = $derived.by(() => this.props.open());
+	openMobile = $state(false);
+	setOpen: SidebarStateProps["setOpen"];
+	#isMobile: IsMobile;
+	state = $derived.by(() => (this.open ? "expanded" : "collapsed"));
 
-  constructor(props: SidebarStateProps) {
-    this.setOpen = props.setOpen;
-    this.id = props.id;
-    this.#isMobile = new IsMobile();
-    this.props = props;
-  }
+	constructor(props: SidebarStateProps) {
+		this.setOpen = props.setOpen;
+		this.#isMobile = new IsMobile();
+		this.props = props;
+	}
 
-  // Convenience getter for checking if the sidebar is mobile
-  // without this, we would need to use `sidebar.isMobile.current` everywhere
-  get isMobile() {
-    return this.#isMobile.current;
-  }
+	// Convenience getter for checking if the sidebar is mobile
+	// without this, we would need to use `sidebar.isMobile.current` everywhere
+	get isMobile() {
+		return this.#isMobile.current;
+	}
 
-  /** Whether the sidebar a trigger controls is showing: the sheet on a phone, the panel otherwise. */
-  get expanded() {
-    return this.#isMobile.current ? this.openMobile : this.open;
-  }
+	// Event handler to apply to the `<svelte:window>`
+	handleShortcutKeydown = (e: KeyboardEvent) => {
+		if (e.key === SIDEBAR_KEYBOARD_SHORTCUT && (e.metaKey || e.ctrlKey)) {
+			e.preventDefault();
+			this.toggle();
+		}
+	};
 
-  // Event handler to apply to the `<svelte:window>`
-  handleShortcutKeydown = (e: KeyboardEvent) => {
-    if (e.key === SIDEBAR_KEYBOARD_SHORTCUT && (e.metaKey || e.ctrlKey) && !isEditable(e.target)) {
-      e.preventDefault();
-      this.toggle();
-    }
-  };
+	setOpenMobile = (value: boolean) => {
+		this.openMobile = value;
+	};
 
-  setOpenMobile = (value: boolean) => {
-    this.openMobile = value;
-  };
-
-  toggle = () => {
-    return this.#isMobile.current ? (this.openMobile = !this.openMobile) : this.setOpen(!this.open);
-  };
+	toggle = () => {
+		return this.#isMobile.current ? (this.openMobile = !this.openMobile) : this.setOpen(!this.open);
+	};
 }
 
 const SYMBOL_KEY = "scn-sidebar";
@@ -83,7 +66,7 @@ const SYMBOL_KEY = "scn-sidebar";
  * @returns  The `SidebarState` instance.
  */
 export function setSidebar(props: SidebarStateProps): SidebarState {
-  return setContext(Symbol.for(SYMBOL_KEY), new SidebarState(props));
+	return setContext(Symbol.for(SYMBOL_KEY), new SidebarState(props));
 }
 
 /**
@@ -92,5 +75,5 @@ export function setSidebar(props: SidebarStateProps): SidebarState {
  * @returns The `SidebarState` instance.
  */
 export function useSidebar(): SidebarState {
-  return getContext(Symbol.for(SYMBOL_KEY));
+	return getContext(Symbol.for(SYMBOL_KEY));
 }

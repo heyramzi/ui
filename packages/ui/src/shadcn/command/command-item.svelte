@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { Command as CommandPrimitive } from "bits-ui";
+	import IconPlaceholder from "#src/lib/icon-placeholder.svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { commandRowClass } from "#src/shadcn/command/command-row.js";
-	import { Check } from "phosphor-svelte";
 
 	let {
 		ref = $bindable(null),
@@ -12,17 +11,24 @@
 	}: CommandPrimitive.ItemProps = $props();
 </script>
 
+
 <CommandPrimitive.Item
 	bind:ref
 	data-slot="command-item"
-	class={cn(commandRowClass, className)}
+	class={cn(
+		"data-selected:bg-muted data-selected:text-foreground data-selected:**:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4 group/command-item [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		"data-disabled:pointer-events-none data-disabled:opacity-50",
+		className
+	)}
 	{...restProps}
 >
 	{@render children?.()}
-	<!-- WHY hidden rather than transparent: rendered at zero opacity it still took 16px and the row's `ml-auto` on every list that never sets `data-checked`, -->
-	<!-- which is what pulled the palette's right-hand column out of alignment. -->
-	<Check aria-hidden="true"
-		size={16}
-		class="cn-command-item-indicator group-data-[checked=true]/command-item:block ml-auto hidden"
+	<IconPlaceholder
+		lucide="CheckIcon"
+		tabler="IconCheck"
+		hugeicons="Tick02Icon"
+		phosphor="CheckIcon"
+		remixicon="RiCheckLine"
+		class="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
 	/>
 </CommandPrimitive.Item>

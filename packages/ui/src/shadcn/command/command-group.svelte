@@ -17,22 +17,12 @@
 <CommandPrimitive.Group
 	bind:ref
 	data-slot="command-group"
-	class={cn(
-		"text-foreground overflow-hidden px-1 py-1",
-		// WHY only titled groups: a heading is what makes a group a section, and a section needs a rule above it.
-
-		// One that follows a Separator already has its line. Untitled groups inside a combobox stay seamless, and the ones that want a divider still ask for a Separator.
-		heading &&
-			"[&:not(:first-child,[data-slot=command-separator]+*)]:border-border/50 [&:not(:first-child,[data-slot=command-separator]+*)]:mt-1 [&:not(:first-child,[data-slot=command-separator]+*)]:border-t [&:not(:first-child,[data-slot=command-separator]+*)]:pt-1",
-		className,
-	)}
+	class={cn("text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium", className)}
 	value={value ?? heading ?? `----${useId()}`}
 	{...restProps}
 >
 	{#if heading}
-		<CommandPrimitive.GroupHeading
-			class="text-muted-foreground px-2.5 pt-2.5 pb-1.5 text-xs font-medium"
-		>
+		<CommandPrimitive.GroupHeading class="px-2 py-1.5 text-xs font-medium text-muted-foreground">
 			{heading}
 		</CommandPrimitive.GroupHeading>
 	{/if}

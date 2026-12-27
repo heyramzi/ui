@@ -33,8 +33,11 @@ const VENDOR = `${PKG}/.upstream/shadcn`;
 const LOCK = `${PKG}/.upstream/shadcn.lock.json`;
 const LOCAL = `${PKG}/src/shadcn`;
 
+/** Bubble's parts ship inside Message, one import path for both. */
+const INSIDE = { bubble: "message" };
+
 /** A part with a folder in src/ui is wrapped there, so its src/shadcn files are upstream's own. */
-const isWrapped = (name) => existsSync(`${PKG}/src/ui/${name}`);
+const isWrapped = (name) => existsSync(`${PKG}/src/ui/${INSIDE[name] ?? name}`);
 
 /** Ours by choice, not upstream's: don't report them as drift. */
 const LOCAL_ONLY = new Set(["hooks"]);
@@ -56,12 +59,14 @@ const REROUTE = {
   "highlighter/highlighter.ts": "src/shadcn/hooks/highlighter.ts",
   "use-highlighted-code/use-highlighted-code.svelte.ts":
     "src/shadcn/hooks/use-highlighted-code.svelte.ts",
-  // Bubble's parts ship inside Message, one import path for both.
+  // Its index takes the part's own name, since Message has an index too.
+  "bubble/bubble/index.ts": "src/shadcn/message/bubble.ts",
   "bubble/bubble/bubble.svelte": "src/shadcn/message/bubble.svelte",
   "bubble/bubble/bubble-content.svelte": "src/shadcn/message/bubble-content.svelte",
   "bubble/bubble/bubble-group.svelte": "src/shadcn/message/bubble-group.svelte",
   "bubble/bubble/bubble-reactions.svelte": "src/shadcn/message/bubble-reactions.svelte",
 };
+const REROUTED = new Set(Object.values(REROUTE));
 
 const DOCS = "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs";
 const DEMO_VENDOR = `${PKG}/.upstream/shadcn-demos`;
@@ -263,7 +268,7 @@ for (const { item, payload } of fetched) {
       ...gone.filter((g) => g.ours).map((g) => `${label(g.path)}: edited, gone upstream`),
       ...walk(`${LOCAL}/${item.name}`)
         .map((file) => `${item.name}/${file}`)
-        .filter((target) => !known.has(target))
+        .filter((target) => !known.has(target) && !REROUTED.has(`src/shadcn/${target}`))
         .map((target) => `src/shadcn/${target}: added`),
     ];
     if (edited.length) {

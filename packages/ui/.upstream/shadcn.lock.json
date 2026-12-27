@@ -52,18 +52,18 @@
 			"type": "registry:ui",
 			"files": 10,
 			"sha256": "9ed2c1512cfeaa6e",
-			"adapted": [
-				"attachment/attachment-action.svelte",
-				"attachment/attachment-actions.svelte",
-				"attachment/attachment-content.svelte",
-				"attachment/attachment-description.svelte",
-				"attachment/attachment-group.svelte",
-				"attachment/attachment-media.svelte",
-				"attachment/attachment-title.svelte",
-				"attachment/attachment-trigger.svelte",
-				"attachment/attachment.svelte",
-				"attachment/index.ts"
-			]
+			"raw": {
+				"attachment/attachment-action.svelte": "7714b5109cd1211b",
+				"attachment/attachment-actions.svelte": "14392994539c544d",
+				"attachment/attachment-content.svelte": "dca2a31a4a5c7347",
+				"attachment/attachment-description.svelte": "36f5eed035896d53",
+				"attachment/attachment-group.svelte": "228c71532bb6aded",
+				"attachment/attachment-media.svelte": "971f3d27aa9eb7e9",
+				"attachment/attachment-title.svelte": "4a95caa93b437aad",
+				"attachment/attachment-trigger.svelte": "dcd75256253588bb",
+				"attachment/attachment.svelte": "20f27a323cabf51b",
+				"attachment/index.ts": "3e50bfc6ef0eada3"
+			}
 		},
 		"avatar": {
 			"type": "registry:ui",
@@ -107,13 +107,13 @@
 			"type": "registry:ui",
 			"files": 5,
 			"sha256": "68dddd0b2c9fc812",
-			"adapted": [
-				"bubble/bubble-content.svelte",
-				"bubble/bubble-group.svelte",
-				"bubble/bubble-reactions.svelte",
-				"bubble/bubble.svelte",
-				"bubble/index.ts"
-			]
+			"raw": {
+				"bubble/bubble-content.svelte": "d031b96ac1861e9e",
+				"bubble/bubble-group.svelte": "d769c5fffbe43f8a",
+				"bubble/bubble-reactions.svelte": "302c85cf205f55e9",
+				"bubble/bubble.svelte": "c2fd6d752bde424e",
+				"bubble/index.ts": "bcf51059edb19bbb"
+			}
 		},
 		"button": {
 			"type": "registry:ui",
@@ -189,15 +189,17 @@
 			"type": "registry:ui",
 			"files": 9,
 			"sha256": "25bde10a48b6e372",
-			"adapted": [
-				"code-block/code-block-actions.svelte",
-				"code-block/code-block-content.svelte",
-				"code-block/code-block-copy-button.svelte",
-				"code-block/code-block-header.svelte",
-				"code-block/code-block-line.svelte",
-				"code-block/code-block-title.svelte",
-				"code-block/code-block.svelte"
-			]
+			"raw": {
+				"code-block/code-block-actions.svelte": "7dcbaf4c6c206afa",
+				"code-block/code-block-content.svelte": "28a3c114b77d4209",
+				"code-block/code-block-copy-button.svelte": "fd7ef773117e17b3",
+				"code-block/code-block-footer.svelte": "9358b609ea95f5bd",
+				"code-block/code-block-header.svelte": "dd36f03e16f1a980",
+				"code-block/code-block-line.svelte": "989cdadb76639a2f",
+				"code-block/code-block-title.svelte": "c27d47039f112de8",
+				"code-block/code-block.svelte": "a8b95157fe183051",
+				"code-block/index.ts": "776dfd1ec22bea2b"
+			}
 		},
 		"collapsible": {
 			"type": "registry:ui",
@@ -214,36 +216,44 @@
 			"type": "registry:ui",
 			"files": 12,
 			"sha256": "377385a726fb6142",
-			"adapted": [
-				"command/command-dialog.svelte",
-				"command/command-group.svelte",
-				"command/command-input.svelte",
-				"command/command-item.svelte",
-				"command/command-link-item.svelte",
-				"command/command-list.svelte",
-				"command/command-shortcut.svelte",
-				"command/command.svelte",
-				"command/index.ts"
-			]
+			"raw": {
+				"command/command-dialog.svelte": "014c55a32dcbae06",
+				"command/command-empty.svelte": "cb15d0dc0ae39d2b",
+				"command/command-group.svelte": "a808b85f86c8cb4c",
+				"command/command-input.svelte": "cb2ac6f760e619a2",
+				"command/command-item.svelte": "8beed8ab91acf146",
+				"command/command-link-item.svelte": "2c3f9335c93253db",
+				"command/command-list.svelte": "d176a8be11a07ece",
+				"command/command-loading.svelte": "2d026ddfe19fed01",
+				"command/command-separator.svelte": "e0d3d0b0ea8f89df",
+				"command/command-shortcut.svelte": "c3487795d92d3286",
+				"command/command.svelte": "e68dfd4c46d8aa20",
+				"command/index.ts": "1e501ef1719c6e86"
+			}
 		},
 		"context-menu": {
 			"type": "registry:ui",
 			"files": 17,
 			"sha256": "f675086234318cab",
-			"adapted": [
-				"context-menu/context-menu-checkbox-item.svelte",
-				"context-menu/context-menu-content.svelte",
-				"context-menu/context-menu-group-heading.svelte",
-				"context-menu/context-menu-item.svelte",
-				"context-menu/context-menu-label.svelte",
-				"context-menu/context-menu-radio-item.svelte",
-				"context-menu/context-menu-separator.svelte",
-				"context-menu/context-menu-shortcut.svelte",
-				"context-menu/context-menu-sub-content.svelte",
-				"context-menu/context-menu-sub-trigger.svelte",
-				"context-menu/context-menu-trigger.svelte",
-				"context-menu/index.ts"
-			]
+			"raw": {
+				"context-menu/context-menu-checkbox-item.svelte": "f16d57e6c2aed4e4",
+				"context-menu/context-menu-content.svelte": "84ea8dc6f1261230",
+				"context-menu/context-menu-group-heading.svelte": "9315f1061b9cc5f0",
+				"context-menu/context-menu-group.svelte": "dc4cc980930f9acb",
+				"context-menu/context-menu-item.svelte": "3e3f82edaa9822a2",
+				"context-menu/context-menu-label.svelte": "a620f93c79d638cf",
+				"context-menu/context-menu-portal.svelte": "423b4ebf17dce286",
+				"context-menu/context-menu-radio-group.svelte": "31f1a13055dd1667",
+				"context-menu/context-menu-radio-item.svelte": "5300755bc509142f",
+				"context-menu/context-menu-separator.svelte": "272ecc07bdb5143f",
+				"context-menu/context-menu-shortcut.svelte": "5300460252731604",
+				"context-menu/context-menu-sub-content.svelte": "cad7542862652617",
+				"context-menu/context-menu-sub-trigger.svelte": "fd5c34344a4b8a55",
+				"context-menu/context-menu-sub.svelte": "149654f0396f2a53",
+				"context-menu/context-menu-trigger.svelte": "275f2d673effc935",
+				"context-menu/context-menu.svelte": "dc2d823cf3f49845",
+				"context-menu/index.ts": "e4d7e14f0decec4e"
+			}
 		},
 		"dialog": {
 			"type": "registry:ui",
@@ -271,19 +281,26 @@
 			"type": "registry:ui",
 			"files": 18,
 			"sha256": "b09b3d4a0ad97ee8",
-			"adapted": [
-				"dropdown-menu/dropdown-menu-checkbox-item.svelte",
-				"dropdown-menu/dropdown-menu-content.svelte",
-				"dropdown-menu/dropdown-menu-group-heading.svelte",
-				"dropdown-menu/dropdown-menu-item.svelte",
-				"dropdown-menu/dropdown-menu-label.svelte",
-				"dropdown-menu/dropdown-menu-radio-item.svelte",
-				"dropdown-menu/dropdown-menu-separator.svelte",
-				"dropdown-menu/dropdown-menu-shortcut.svelte",
-				"dropdown-menu/dropdown-menu-sub-content.svelte",
-				"dropdown-menu/dropdown-menu-sub-trigger.svelte",
-				"dropdown-menu/index.ts"
-			]
+			"raw": {
+				"dropdown-menu/dropdown-menu-checkbox-group.svelte": "f47991deb512924d",
+				"dropdown-menu/dropdown-menu-checkbox-item.svelte": "675d5480614cb65e",
+				"dropdown-menu/dropdown-menu-content.svelte": "ff434a11becd54b4",
+				"dropdown-menu/dropdown-menu-group-heading.svelte": "aa17aeae346fe6c0",
+				"dropdown-menu/dropdown-menu-group.svelte": "d76e2d0ce017c4fe",
+				"dropdown-menu/dropdown-menu-item.svelte": "2e22195963a1ab64",
+				"dropdown-menu/dropdown-menu-label.svelte": "17f1d3a9c2f732e9",
+				"dropdown-menu/dropdown-menu-portal.svelte": "c5804b6c2394796f",
+				"dropdown-menu/dropdown-menu-radio-group.svelte": "fd3f30bdaf11c939",
+				"dropdown-menu/dropdown-menu-radio-item.svelte": "a4acd9097862b62b",
+				"dropdown-menu/dropdown-menu-separator.svelte": "d638d5f5fa8bf1ae",
+				"dropdown-menu/dropdown-menu-shortcut.svelte": "7302454c44e03e9f",
+				"dropdown-menu/dropdown-menu-sub-content.svelte": "f7fec8393d87c655",
+				"dropdown-menu/dropdown-menu-sub-trigger.svelte": "33787eb00809ad10",
+				"dropdown-menu/dropdown-menu-sub.svelte": "b7eaff5fa90bf4f4",
+				"dropdown-menu/dropdown-menu-trigger.svelte": "9bd17345a1fbcec4",
+				"dropdown-menu/dropdown-menu.svelte": "934bb22a5ab80a0d",
+				"dropdown-menu/index.ts": "ed5e0864da53db34"
+			}
 		},
 		"empty": {
 			"type": "registry:ui",
@@ -401,35 +418,35 @@
 		"marker": {
 			"type": "registry:ui",
 			"files": 4,
-			"sha256": "8bcb96af8c603ab2",
-			"adapted": [
-				"marker/index.ts",
-				"marker/marker-content.svelte",
-				"marker/marker-icon.svelte",
-				"marker/marker.svelte"
-			]
+			"sha256": "8bcb96af8c603ab2"
 		},
 		"message": {
 			"type": "registry:ui",
 			"files": 7,
 			"sha256": "00cc93d098bd295f",
-			"adapted": [
-				"message/index.ts",
-				"message/message-avatar.svelte",
-				"message/message-content.svelte",
-				"message/message-footer.svelte",
-				"message/message-group.svelte",
-				"message/message-header.svelte",
-				"message/message.svelte"
-			]
+			"raw": {
+				"message/index.ts": "a2d51606ba6c1953",
+				"message/message-avatar.svelte": "e049078a18585e92",
+				"message/message-content.svelte": "50d23c1008526b5c",
+				"message/message-footer.svelte": "c0b7449cabfd621b",
+				"message/message-group.svelte": "78ca380b9d5129f7",
+				"message/message-header.svelte": "3adbe3cba41db34d",
+				"message/message.svelte": "7196ad9e1e74c4ef"
+			}
 		},
 		"message-scroller": {
 			"type": "registry:ui",
 			"files": 7,
 			"sha256": "ae333c7b8b142705",
-			"adapted": [
-				"message-scroller/message-scroller-button.svelte"
-			]
+			"raw": {
+				"message-scroller/index.ts": "6ebb8cc402c5e3fc",
+				"message-scroller/message-scroller-button.svelte": "6dce406f2d5bdc07",
+				"message-scroller/message-scroller-content.svelte": "54a16ee8833656c5",
+				"message-scroller/message-scroller-item.svelte": "411e5456d3f0fb38",
+				"message-scroller/message-scroller-provider.svelte": "1d20ed173491c965",
+				"message-scroller/message-scroller-viewport.svelte": "60aeec52eb816bf7",
+				"message-scroller/message-scroller.svelte": "aeb4a6b7436ed8dd"
+			}
 		},
 		"native-select": {
 			"type": "registry:ui",
@@ -547,29 +564,34 @@
 			"type": "registry:ui",
 			"files": 26,
 			"sha256": "27240770eb7b2cd3",
-			"adapted": [
-				"sidebar/constants.ts",
-				"sidebar/context.svelte.ts",
-				"sidebar/index.ts",
-				"sidebar/sidebar-content.svelte",
-				"sidebar/sidebar-footer.svelte",
-				"sidebar/sidebar-group-action.svelte",
-				"sidebar/sidebar-group-label.svelte",
-				"sidebar/sidebar-group.svelte",
-				"sidebar/sidebar-header.svelte",
-				"sidebar/sidebar-input.svelte",
-				"sidebar/sidebar-inset.svelte",
-				"sidebar/sidebar-menu-action.svelte",
-				"sidebar/sidebar-menu-button.svelte",
-				"sidebar/sidebar-menu-skeleton.svelte",
-				"sidebar/sidebar-menu-sub-button.svelte",
-				"sidebar/sidebar-menu-sub.svelte",
-				"sidebar/sidebar-menu.svelte",
-				"sidebar/sidebar-provider.svelte",
-				"sidebar/sidebar-rail.svelte",
-				"sidebar/sidebar-trigger.svelte",
-				"sidebar/sidebar.svelte"
-			]
+			"raw": {
+				"sidebar/constants.ts": "1de59b15e4c3c849",
+				"sidebar/context.svelte.ts": "63f3afea0e4a0e23",
+				"sidebar/index.ts": "6def46072318758f",
+				"sidebar/sidebar-content.svelte": "7c0f7a437bcef7bb",
+				"sidebar/sidebar-footer.svelte": "88490963aed9caea",
+				"sidebar/sidebar-group-action.svelte": "5596409249b892af",
+				"sidebar/sidebar-group-content.svelte": "c631e78bdd0aecca",
+				"sidebar/sidebar-group-label.svelte": "305fb32445c22b0d",
+				"sidebar/sidebar-group.svelte": "f628784e9bfe3362",
+				"sidebar/sidebar-header.svelte": "e88476741fb5b56d",
+				"sidebar/sidebar-input.svelte": "699bb2a5ae33cbd1",
+				"sidebar/sidebar-inset.svelte": "0070eb5c78c9632f",
+				"sidebar/sidebar-menu-action.svelte": "a533694de9c76d96",
+				"sidebar/sidebar-menu-badge.svelte": "d43f6a0787e94463",
+				"sidebar/sidebar-menu-button.svelte": "5138995dba1db915",
+				"sidebar/sidebar-menu-item.svelte": "0e6810e18050a9d8",
+				"sidebar/sidebar-menu-skeleton.svelte": "83ba5806fc2e7d1a",
+				"sidebar/sidebar-menu-sub-button.svelte": "18810a515cb67680",
+				"sidebar/sidebar-menu-sub-item.svelte": "cb6530bba71409bc",
+				"sidebar/sidebar-menu-sub.svelte": "0e3205bf954de772",
+				"sidebar/sidebar-menu.svelte": "b8f948006aa425c0",
+				"sidebar/sidebar-provider.svelte": "41f946eb48aea9d8",
+				"sidebar/sidebar-rail.svelte": "a589ab84d2695df9",
+				"sidebar/sidebar-separator.svelte": "4f8d8e0ad470e3c9",
+				"sidebar/sidebar-trigger.svelte": "91e5653a8952a6aa",
+				"sidebar/sidebar.svelte": "04dd6758bf9ee511"
+			}
 		},
 		"skeleton": {
 			"type": "registry:ui",
@@ -688,13 +710,17 @@
 			"type": "registry:ui",
 			"files": 9,
 			"sha256": "02b08bd48b6dd88e",
-			"adapted": [
-				"trace/trace-collapsible-content.svelte",
-				"trace/trace-collapsible-trigger.svelte",
-				"trace/trace-description.svelte",
-				"trace/trace-line.svelte",
-				"trace/trace.svelte"
-			]
+			"raw": {
+				"trace/index.ts": "4b152be91fafee9f",
+				"trace/trace-collapsible-content.svelte": "716a181fb2c345b7",
+				"trace/trace-collapsible-trigger.svelte": "976f87503e759bd6",
+				"trace/trace-collapsible.svelte": "4b72c39f5cd90f61",
+				"trace/trace-description.svelte": "3a87b423f82e56ce",
+				"trace/trace-icon.svelte": "d2c412224245bcac",
+				"trace/trace-line.svelte": "5b9590650e34d7db",
+				"trace/trace-title.svelte": "fb12fb89feb44c7f",
+				"trace/trace.svelte": "f2dffb0ab53bf5e5"
+			}
 		},
 		"is-mobile": {
 			"type": "registry:hook",

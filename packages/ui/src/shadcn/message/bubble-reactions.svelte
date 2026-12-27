@@ -2,15 +2,15 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const bubbleReactionsVariants = tv({
-		base: "cn-bubble-reactions absolute z-10 flex w-fit items-center justify-center rounded-full ring-3 ring-card bg-muted shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm",
+		base: "rounded-full ring-3 ring-card bg-muted shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm absolute z-10 flex w-fit items-center justify-center",
 		variants: {
 			side: {
-				top: "cn-bubble-reactions-side-top top-0 -translate-y-3/4",
-				bottom: "cn-bubble-reactions-side-bottom bottom-0 translate-y-3/4",
+				top: "top-0 -translate-y-3/4",
+				bottom: "bottom-0 translate-y-3/4",
 			},
 			align: {
-				start: "cn-bubble-reactions-align-start left-3",
-				end: "cn-bubble-reactions-align-end right-3",
+				start: "left-3",
+				end: "right-3",
 			},
 		},
 		defaultVariants: {

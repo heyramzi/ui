@@ -1,40 +1,37 @@
-import { computeCommandScore } from "bits-ui";
-import Root from "#src/shadcn/command/command.svelte";
-import Loading from "#src/shadcn/command/command-loading.svelte";
-import Dialog from "#src/shadcn/command/command-dialog.svelte";
-import Empty from "#src/shadcn/command/command-empty.svelte";
-import Group from "#src/shadcn/command/command-group.svelte";
-import Item from "#src/shadcn/command/command-item.svelte";
-import Input from "#src/shadcn/command/command-input.svelte";
-import List from "#src/shadcn/command/command-list.svelte";
-import Separator from "#src/shadcn/command/command-separator.svelte";
-import Shortcut from "#src/shadcn/command/command-shortcut.svelte";
-import LinkItem from "#src/shadcn/command/command-link-item.svelte";
+import Dialog from "./command-dialog.svelte";
+import Empty from "./command-empty.svelte";
+import Group from "./command-group.svelte";
+import Input from "./command-input.svelte";
+import Item from "./command-item.svelte";
+import LinkItem from "./command-link-item.svelte";
+import List from "./command-list.svelte";
+import Loading from "./command-loading.svelte";
+import Separator from "./command-separator.svelte";
+import Shortcut from "./command-shortcut.svelte";
+import Root from "./command.svelte";
 
-// The scorer Command uses by default, for a custom `filter` that wants to rank its own words.
 export {
-  computeCommandScore,
-  Root,
-  Dialog,
-  Empty,
-  Group,
-  Item,
-  LinkItem,
-  Input,
-  List,
-  Separator,
-  Shortcut,
-  Loading,
-  //
-  Root as Command,
-  Dialog as CommandDialog,
-  Empty as CommandEmpty,
-  Group as CommandGroup,
-  Item as CommandItem,
-  LinkItem as CommandLinkItem,
-  Input as CommandInput,
-  List as CommandList,
-  Separator as CommandSeparator,
-  Shortcut as CommandShortcut,
-  Loading as CommandLoading,
+	Root,
+	Dialog,
+	Empty,
+	Group,
+	Item,
+	LinkItem,
+	Input,
+	List,
+	Separator,
+	Shortcut,
+	Loading,
+	//
+	Root as Command,
+	Dialog as CommandDialog,
+	Empty as CommandEmpty,
+	Group as CommandGroup,
+	Item as CommandItem,
+	LinkItem as CommandLinkItem,
+	Input as CommandInput,
+	List as CommandList,
+	Separator as CommandSeparator,
+	Shortcut as CommandShortcut,
+	Loading as CommandLoading,
 };
