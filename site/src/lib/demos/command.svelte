@@ -130,9 +130,7 @@
 	<Command.Root class={box} label="Tasks" shouldFilter={false}>
 		<Command.Input placeholder="Search tasks" />
 		<Command.List aria-busy="true">
-			<Command.Loading
-				class="flex items-center justify-center gap-2 py-6 text-(length:--text-control) text-muted-foreground"
-			>
+			<Command.Loading>
 				<Spinner aria-hidden="true" />Loading tasks
 			</Command.Loading>
 		</Command.List>

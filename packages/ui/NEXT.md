@@ -21,6 +21,12 @@
 * `HoverCard.Content` lost its 12px top margin, so remove any `mt-0`. A side card opens below in a narrow window.
 * `Calendar` slides to the next month, and its days are 44px on touch. `initialFocus` works inside a popover.
 * `Command` and submenu rows are 44px on touch.
+* `Command`'s list height moves as you type, and `Command.Empty` is small and grey. `Command.Loading` has the same look, and a screen reader hears both as a row it can't pick.
+* `Tabs` are 44px on touch, and a row too wide for its place scrolls sideways.
+* The marker of `Tabs`, `Segmented` and `Pagination` slides on a click and jumps on a key press.
+* `Drawer` takes focus when it opens, and its backdrop, edge and title match a `Sheet`.
+* `Sheet.Body` scrolls right up to the title and the footer. The close button of a `Sheet` and a `Dialog` sits on the title's line.
+* High contrast mode shows the open tab, the picked `Command` row and the edge of every dialog, sheet and drawer.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.
 * `Select` and `TagsInput` open their list with the same motion as a menu, and the `TagsInput` list lines up with its field.

@@ -3537,10 +3537,6 @@
         {
           "name": "class",
           "type": "string"
-        },
-        {
-          "name": "disableInitialScroll",
-          "default": "!value"
         }
       ],
       "bases": [
@@ -3578,107 +3574,12 @@
         {
           "name": "class",
           "type": "string"
-        },
-        {
-          "name": "disableInitialScroll",
-          "default": "!value"
         }
       ],
       "bases": [
         {
           "kind": "package",
           "label": "Command.Root",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Input",
-      "file": "packages/ui/src/ui/command/command-input.svelte",
-      "props": [
-        {
-          "name": "size",
-          "type": "keyof typeof SIZE",
-          "values": ["\"default\"", "\"lg\""],
-          "default": "\"default\"",
-          "description": "`lg` is the standalone search header; `default` is a combobox popover."
-        },
-        {
-          "name": "trailing",
-          "type": "Snippet",
-          "description": "Right-aligned affordances: a dismiss hint, a close button, a scope chip."
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "default": "\"\"",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Input",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.List",
-      "file": "packages/ui/src/ui/command/command-list.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.List",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Empty",
-      "file": "packages/ui/src/shadcn/command/command-empty.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Empty",
           "from": "bits-ui"
         }
       ]
@@ -3706,63 +3607,6 @@
         {
           "kind": "package",
           "label": "Command.Item",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Group",
-      "file": "packages/ui/src/ui/command/command-group.svelte",
-      "props": [
-        {
-          "name": "heading",
-          "type": "string"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "value"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Group",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Separator",
-      "file": "packages/ui/src/shadcn/command/command-separator.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Separator",
           "from": "bits-ui"
         }
       ]
@@ -3861,6 +3705,181 @@
       ]
     },
     {
+      "name": "Command.Input",
+      "file": "packages/ui/src/ui/command/command-input.svelte",
+      "props": [
+        {
+          "name": "size",
+          "type": "keyof typeof SIZE",
+          "values": ["\"default\"", "\"lg\""],
+          "default": "\"default\"",
+          "description": "`lg` is the standalone search header; `default` is a combobox popover."
+        },
+        {
+          "name": "trailing",
+          "type": "Snippet",
+          "description": "Right-aligned affordances: a dismiss hint, a close button, a scope chip."
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "\"\"",
+          "bindable": true
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Input",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Command.List",
+      "file": "packages/ui/src/ui/command/command-list.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.List",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Command.Empty",
+      "file": "packages/ui/src/ui/command/command-empty.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Empty",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Command.Group",
+      "file": "packages/ui/src/ui/command/command-group.svelte",
+      "props": [
+        {
+          "name": "heading",
+          "type": "string"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
+          "name": "value"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Group",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Command.Loading",
+      "file": "packages/ui/src/ui/command/command-loading.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Loading",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
+      "name": "Command.Separator",
+      "file": "packages/ui/src/shadcn/command/command-separator.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "Command.Separator",
+          "from": "bits-ui"
+        }
+      ]
+    },
+    {
       "name": "Command.LinkItem",
       "file": "packages/ui/src/ui/command/command-link-item.svelte",
       "props": [
@@ -3879,25 +3898,6 @@
         {
           "kind": "package",
           "label": "Command.LinkItem",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Command.Loading",
-      "file": "packages/ui/src/shadcn/command/command-loading.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Command.Loading",
           "from": "bits-ui"
         }
       ]
@@ -12826,6 +12826,33 @@
       ]
     },
     {
+      "name": "Sheet.Body",
+      "file": "packages/ui/src/ui/sheet/sheet-body.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Sheet.Footer",
       "file": "packages/ui/src/ui/sheet/sheet-footer.svelte",
       "props": [
@@ -12909,33 +12936,6 @@
           "kind": "package",
           "label": "Dialog.Overlay",
           "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Sheet.Body",
-      "file": "packages/ui/src/ui/sheet/sheet-body.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
         }
       ]
     }
@@ -15207,7 +15207,7 @@
           "name": "size",
           "type": "\"sm\" | \"default\" | \"lg\"",
           "default": "\"default\"",
-          "description": "Same steps as Button: sm 28, default 32, lg 36."
+          "description": "Same steps as Button: sm 28, default 32, lg 36, and 44 for a finger."
         },
         {
           "name": "ref",

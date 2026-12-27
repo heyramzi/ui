@@ -174,8 +174,6 @@
 /* A floor, not a kill switch: transitions still run at the micro step, so hover
    and focus still answer. Entrance delays, loops and long travel go. */
 
-/* Unlayered so it beats utilities and scoped rules. A component that wants
-   different behaviour writes its own reduced-motion block with `!important`. */
 /* High contrast mode drops shadows, and a dialog, a sheet, a drawer and the palette have no other
    edge. WHY !important: they turn their own outline off. */
 @layer components {
@@ -187,6 +185,8 @@
   }
 }
 
+/* Unlayered so it beats utilities and scoped rules. A component that wants
+   different behaviour writes its own reduced-motion block with `!important`. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
