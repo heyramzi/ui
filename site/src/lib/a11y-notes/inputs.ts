@@ -21,6 +21,8 @@ export const inputNotes: Record<string, A11yNote> = {
       "It's one real input under the boxes, so typing, Backspace and paste work as in any text field.",
       "It asks for a one-time code, so a phone can fill it from a text message.",
       'Give the root an aria-label, like "Verification code". The boxes are drawn, not read.',
+      "Put a wrong code's message in SimpleField or FieldError, and it's read out when it appears.",
+      'success takes the words to read out for a right code, like "Code accepted. Signing you in."',
     ],
   },
   checkbox: {

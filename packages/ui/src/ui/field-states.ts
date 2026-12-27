@@ -105,6 +105,7 @@ export const FIELD_CELL = [
   "data-[active=true]:aria-invalid:outline-destructive data-[active=true]:group-has-[input[aria-invalid=true]]/input-otp:outline-destructive",
   "group-hover/input-otp:[[data-pin-input-root]:not(:focus-within,:has(:disabled,[aria-invalid=true]))_&]:border-foreground/60",
   "group-has-[input[aria-invalid=true]]/input-otp:border-destructive",
+  "group-has-[input[data-success]]/input-otp:border-success group-has-[input[data-success]]/input-otp:bg-success/10 group-has-[input[data-success]]/input-otp:text-success-ink",
   // `!` because the kit's own ring rule in tokens/primitives.css outranks a utility.
   "data-[active=true]:aria-invalid:shadow-(--ring-focus-error) data-[active=true]:group-has-[input[aria-invalid=true]]/input-otp:shadow-(--ring-focus-error)!",
   "[:where([data-pin-input-root]:has(:disabled)_&)]:bg-foreground/8 dark:[:where([data-pin-input-root]:has(:disabled)_&)]:bg-foreground/8",

@@ -24,7 +24,6 @@
      border-width constant across states or the content shifts. */
   .t-input {
     transition: border-color 150ms ease-out;
-    will-change: transform;
   }
 
   .t-input.is-error {
@@ -55,6 +54,7 @@
   /* The %-stops are cumulative fractions of 280ms (80, 60, 80,
      60), so recompute them if any segment's duration changes. */
   .t-input.is-shaking {
+    will-change: transform;
     animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
   }
 

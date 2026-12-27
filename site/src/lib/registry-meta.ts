@@ -259,7 +259,7 @@ export const meta: Record<string, Meta> = {
     title: "Input OTP",
     icon: "form",
     description: "One box for each character of a code, over one real field.",
-    height: 1300,
+    height: 1480,
   },
   checkbox: {
     title: "Checkbox",
