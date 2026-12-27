@@ -7,6 +7,9 @@
 
 	const uid = $props.id();
 
+	/** Under a thumb the rows stand 44px apart, or one box's tap area covers the next. */
+	const LIST = "flex flex-col gap-3 any-pointer-coarse:gap-7";
+
 	const pages = ["Home", "Menu", "Opening hours"];
 	let picked = $state(["Home", "Menu"]);
 	const all = $derived(picked.length === pages.length);
@@ -47,7 +50,7 @@
 {/snippet}
 
 {#snippet group()}
-	<div role="group" aria-label="Pages to publish" class="flex flex-col gap-3">
+	<div role="group" aria-label="Pages to publish" class={LIST}>
 		<div class="flex items-center gap-2">
 			<Checkbox
 				id="{uid}-all"
@@ -112,7 +115,7 @@
 {/snippet}
 
 {#snippet disabled()}
-	<div class="flex flex-col gap-3">
+	<div class={LIST}>
 		<div class="flex items-center gap-2">
 			<Checkbox id="{uid}-sms" disabled />
 			<Label for="{uid}-sms">Text message</Label>
@@ -139,8 +142,8 @@
 		<SectionHeader title="States" />
 		<ul class="flex flex-col gap-8">
 			{@render row(off, "Off", "Hover it and the edge stands out more.")}
-			{@render row(on, "On", "The box fills, so a long list can be read at a glance.")}
-			{@render row(some, "Some", "A dash means part of the list below is ticked.")}
+			{@render row(on, "On", "The box fills. Hover it and the fill softens.")}
+			{@render row(some, "Some", "A dash means only part of a list is ticked.")}
 			{@render row(error, "Missing", "The edge turns red. Tick it and the message goes.")}
 			{@render row(disabled, "Disabled", "The words fade with the box.")}
 		</ul>
