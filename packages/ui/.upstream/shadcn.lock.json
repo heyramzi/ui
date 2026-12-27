@@ -1,7 +1,7 @@
 {
 	"source": "https://github.com/huntabyte/shadcn-svelte",
 	"registry": "https://shadcn-svelte.com/registry/styles/vega/index.json",
-	"fetchedAt": "2026-12-26",
+	"fetchedAt": "2026-12-27",
 	"components": 57,
 	"localOnly": [
 		"hooks"
@@ -69,14 +69,15 @@
 			"type": "registry:ui",
 			"files": 7,
 			"sha256": "62ba9c2d81d6a0a0",
-			"adapted": [
-				"avatar/avatar-badge.svelte",
-				"avatar/avatar-fallback.svelte",
-				"avatar/avatar-group-count.svelte",
-				"avatar/avatar-group.svelte",
-				"avatar/avatar.svelte",
-				"avatar/index.ts"
-			]
+			"raw": {
+				"avatar/avatar-badge.svelte": "b363ef8b19fa87a7",
+				"avatar/avatar-fallback.svelte": "34e27569721782d0",
+				"avatar/avatar-group-count.svelte": "5666dcb5cf8f83b8",
+				"avatar/avatar-group.svelte": "80157b8fc7d3fd21",
+				"avatar/avatar-image.svelte": "9aec1937aaaa28c5",
+				"avatar/avatar.svelte": "3a46c7958c676771",
+				"avatar/index.ts": "2c908fa50725bcb3"
+			}
 		},
 		"badge": {
 			"type": "registry:ui",
@@ -127,11 +128,12 @@
 			"type": "registry:ui",
 			"files": 4,
 			"sha256": "f48c94b5abf10866",
-			"adapted": [
-				"button-group/button-group-separator.svelte",
-				"button-group/button-group-text.svelte",
-				"button-group/button-group.svelte"
-			]
+			"raw": {
+				"button-group/button-group-separator.svelte": "06f1d102c48dffb8",
+				"button-group/button-group-text.svelte": "28d9a4a7ff4d0aeb",
+				"button-group/button-group.svelte": "2fed3690985b797e",
+				"button-group/index.ts": "5b9fbd81d91a2ad4"
+			}
 		},
 		"calendar": {
 			"type": "registry:ui",
@@ -172,10 +174,10 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "7edf7a58852b4214",
-			"adapted": [
-				"checkbox/checkbox.svelte",
-				"checkbox/index.ts"
-			]
+			"raw": {
+				"checkbox/checkbox.svelte": "ed37df8b398ec273",
+				"checkbox/index.ts": "3ab95e0a7e0c1282"
+			}
 		},
 		"code-block": {
 			"type": "registry:ui",
@@ -454,20 +456,20 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "1a4a99d8c279fb5b",
-			"adapted": [
-				"progress/index.ts",
-				"progress/progress.svelte"
-			]
+			"raw": {
+				"progress/index.ts": "86f07d1080eca872",
+				"progress/progress.svelte": "0ea7404f3901072e"
+			}
 		},
 		"radio-group": {
 			"type": "registry:ui",
 			"files": 3,
 			"sha256": "5b64c443cdddef2e",
-			"adapted": [
-				"radio-group/index.ts",
-				"radio-group/radio-group-item.svelte",
-				"radio-group/radio-group.svelte"
-			]
+			"raw": {
+				"radio-group/index.ts": "0ccb9cc491a78371",
+				"radio-group/radio-group-item.svelte": "9a2b1b1db1acc282",
+				"radio-group/radio-group.svelte": "0f8916d8816e8379"
+			}
 		},
 		"scroll-area": {
 			"type": "registry:ui",
@@ -553,19 +555,19 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "b2e08534791653bd",
-			"adapted": [
-				"skeleton/index.ts",
-				"skeleton/skeleton.svelte"
-			]
+			"raw": {
+				"skeleton/index.ts": "f385bdb736845046",
+				"skeleton/skeleton.svelte": "1706000641e43346"
+			}
 		},
 		"slider": {
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "d2acc43ff02de951",
-			"adapted": [
-				"slider/index.ts",
-				"slider/slider.svelte"
-			]
+			"raw": {
+				"slider/index.ts": "a6caa603f97e4224",
+				"slider/slider.svelte": "9139fc4a63a6d1e5"
+			}
 		},
 		"sonner": {
 			"type": "registry:ui",
@@ -580,19 +582,19 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "51deed98e2f5db5b",
-			"adapted": [
-				"spinner/index.ts",
-				"spinner/spinner.svelte"
-			]
+			"raw": {
+				"spinner/index.ts": "1551094e990f94f7",
+				"spinner/spinner.svelte": "c6268e4d9e1ebfc7"
+			}
 		},
 		"switch": {
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "7c12d536a08ac4ca",
-			"adapted": [
-				"switch/index.ts",
-				"switch/switch.svelte"
-			]
+			"raw": {
+				"switch/index.ts": "966eb6c45551b86e",
+				"switch/switch.svelte": "b5f0bf5c87912ae4"
+			}
 		},
 		"table": {
 			"type": "registry:ui",
@@ -632,20 +634,20 @@
 			"type": "registry:ui",
 			"files": 2,
 			"sha256": "3d16d5cb71ed0198",
-			"adapted": [
-				"toggle/index.ts",
-				"toggle/toggle.svelte"
-			]
+			"raw": {
+				"toggle/index.ts": "e4c0ba572c169f83",
+				"toggle/toggle.svelte": "99ae4cda0beb6991"
+			}
 		},
 		"toggle-group": {
 			"type": "registry:ui",
 			"files": 3,
 			"sha256": "9d298ede2b429aaf",
-			"adapted": [
-				"toggle-group/index.ts",
-				"toggle-group/toggle-group-item.svelte",
-				"toggle-group/toggle-group.svelte"
-			]
+			"raw": {
+				"toggle-group/index.ts": "d67c82f2b106de40",
+				"toggle-group/toggle-group-item.svelte": "14b5ca391271ac16",
+				"toggle-group/toggle-group.svelte": "5dfdf3ba8a248bef"
+			}
 		},
 		"tooltip": {
 			"type": "registry:ui",

@@ -8,8 +8,8 @@
 	import { initial } from "#src/lib/initials.js";
 	import { AgentAvatar } from "#src/agents/index.js";
 	import RichRenderer from "#src/editor/renderer.svelte";
-	import * as Avatar from "#src/shadcn/avatar/index.js";
-	import { Skeleton } from "#src/shadcn/skeleton/index.js";
+	import * as Avatar from "#src/ui/avatar/index.js";
+	import { Skeleton } from "#src/ui/skeleton/index.js";
 	import { Button } from "#src/ui/button/index.js";
 	import { Textarea } from "#src/ui/textarea/index.js";
 	import { TagChip } from "#src/components/chip/index.js";

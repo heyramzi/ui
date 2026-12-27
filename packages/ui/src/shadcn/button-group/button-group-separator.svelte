@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Separator } from "#src/ui/separator/index.js";
+	import { Separator } from "#src/shadcn/separator/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
@@ -16,7 +16,7 @@
 	data-slot="button-group-separator"
 	{orientation}
 	class={cn(
-		"bg-border relative self-stretch data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+		"bg-input relative self-stretch data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
 		className
 	)}
 	{...restProps}

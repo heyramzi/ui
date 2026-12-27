@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Input } from "#src/ui/input/index.js";
 	import { Textarea } from "#src/ui/textarea/index.js";
-	import { ToggleGroup, ToggleGroupItem } from "#src/shadcn/toggle-group/index.js";
+	import { ToggleGroup, ToggleGroupItem } from "#src/ui/toggle-group/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import { insetWellClass } from "#src/lib/panel.js";
 	import type { InboxDraft, InboxDraftEdits } from "#src/work/inbox/inbox-types.js";

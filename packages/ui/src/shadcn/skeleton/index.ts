@@ -1,10 +1,7 @@
-import Root from "#src/shadcn/skeleton/skeleton.svelte";
-import Delay from "#src/shadcn/skeleton/skeleton-delay.svelte";
+import Root from "./skeleton.svelte";
 
 export {
-  Root,
-  Delay,
-  //
-  Root as Skeleton,
-  Delay as SkeletonDelay,
+	Root,
+	//
+	Root as Skeleton,
 };

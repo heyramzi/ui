@@ -51,7 +51,7 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/ui/native-select/native-select.svelte",
     "../../../packages/ui/src/ui/accordion/accordion-trigger.svelte",
     "../../../packages/ui/src/ui/accordion/accordion-content.svelte",
-    "../../../packages/ui/src/shadcn/avatar/avatar.svelte",
+    "../../../packages/ui/src/ui/avatar/avatar.svelte",
     "../../../packages/ui/src/effects/marquee/Marquee.svelte",
     "../../../packages/ui/src/effects/border-beam/BorderBeam.svelte",
     "../../../packages/ui/src/effects/reveal/TextEffect.svelte",

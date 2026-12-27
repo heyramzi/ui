@@ -5,47 +5,47 @@
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
-		valueText,
-		thumbLabel,
+		orientation = "horizontal",
 		class: className,
 		...restProps
-	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> & {
-		/** Announced in place of the raw value, for a slider running on stop indices. */
-		valueText?: string;
-		/** Names the thumb, which is the element carrying `role="slider"`. */
-		thumbLabel?: string;
-	} = $props();
+	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
 </script>
 
-<!-- WHY currentColor: the track fill and the thumb ring are one accent, so a surface
-     that needs a different one sets `text-*` on the root once. -->
+<!--
+Discriminated Unions + Destructing (required for bindable) do not
+get along, so we shut typescript up by casting `value` to `never`.
+-->
 <SliderPrimitive.Root
 	bind:ref
 	bind:value={value as never}
 	data-slot="slider"
+	{orientation}
 	class={cn(
-		"text-primary relative flex w-full touch-none items-center py-2 select-none data-disabled:pointer-events-none data-disabled:opacity-50",
-		className,
+		"data-vertical:min-h-40 relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
+		className
 	)}
 	{...restProps}
 >
 	{#snippet children({ thumbItems })}
 		<span
 			data-slot="slider-track"
-			class="bg-muted relative h-1.5 w-full grow overflow-hidden rounded-full"
+			data-orientation={orientation}
+			class={cn(
+				"bg-muted rounded-full data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5 relative grow overflow-hidden data-horizontal:w-full data-vertical:h-full"
+			)}
 		>
 			<SliderPrimitive.Range
 				data-slot="slider-range"
-				class="absolute h-full rounded-full bg-current"
+				class={cn(
+					"bg-primary absolute select-none data-horizontal:h-full data-vertical:w-full"
+				)}
 			/>
 		</span>
 		{#each thumbItems as thumb (thumb.index)}
 			<SliderPrimitive.Thumb
-				index={thumb.index}
 				data-slot="slider-thumb"
-				aria-label={thumbLabel}
-				aria-valuetext={valueText}
-				class="bg-card block size-5 cursor-grab rounded-full border-2 border-current shadow-[var(--elev-btn)] transition-transform duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] outline-none hover:scale-110 focus-visible:shadow-(--ring-focus) active:cursor-grabbing data-active:scale-110 data-active:shadow-[var(--elev-raised)] pointer-coarse:size-6 after:absolute after:top-1/2 after:left-1/2 after:size-8 after:-translate-x-1/2 after:-translate-y-1/2 any-pointer-coarse:after:size-11"
+				index={thumb.index}
+				class="border-primary ring-ring/50 size-4 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
 			/>
 		{/each}
 	{/snippet}

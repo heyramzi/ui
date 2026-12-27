@@ -48,15 +48,15 @@ One behaviour, one implementation. Where a component already did the job, the up
 
 | Upstream | Where it lives instead |
 | --- | --- |
-| `toggle` | `shadcn/switch/switch.svelte` — the thumb slide, on our switch. |
-| `checkbox-check` | `shadcn/checkbox/checkbox.svelte` — the fill and border, on our checkbox. |
+| `toggle` | `ui/switch/switch.svelte` — the thumb slide, on our switch. |
+| `checkbox-check` | `ui/checkbox/checkbox.svelte` — the fill and border, on our checkbox. |
 | `toast-open-close` | `shadcn/sonner` — svelte-sonner owns toast motion. |
 | `banner-stacking` | `shadcn/sonner` — stacking and hover spread are what it does. |
 | `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
 | `tabs-sliding` | `shadcn/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
 | `tooltip-open-close` | `shadcn/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
 | `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
-| `skeleton-loader-and-reveal` | `shadcn/skeleton/skeleton.svelte` — the pulse. |
+| `skeleton-loader-and-reveal` | `ui/skeleton/skeleton.svelte` — the pulse. |
 | `notification-badge` | `ui/badge/badge.svelte` — the badge. |
 | `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |
 | `streaming-text` | `effects/reveal/TextEffect.svelte` — word by word with a blur. |
@@ -69,11 +69,11 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `button-press-and-hover` | `tokens/primitives.css`: `.t-press` moves a button 1px down. |
 | `button-loading` | `ui/button`: the `loading` prop. |
 | `focus-ring` | `tokens/base.css`: `--ring-focus`, instant. |
-| `radio` | `shadcn/radio-group`: the circle fills, then the dot scales in. |
-| `magnetic-slider` | `shadcn/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |
+| `radio` | `ui/radio-group`: the circle fills, then the dot scales in. |
+| `magnetic-slider` | `ui/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |
 | `drawer-sheet` | `animations/drawer.css` on `shadcn/drawer`. |
-| `progress-bar` | `shadcn/progress`: `value={null}` runs the sweep. |
-| `spinner` | `shadcn/spinner`: the ring. `button` owns its delay and its fade. |
+| `progress-bar` | `ui/progress`: `value={null}` runs the sweep. |
+| `spinner` | `ui/spinner`: the ring. `button` owns its delay and its fade. |
 | `pagination` | `shadcn/pagination` with `lib/sliding-pill.ts`. |
 | `file-dropzone` | `components/file-drop-zone`: drag-over, and rows on `list-row.css`. |
 | `rating-stars` | `components/star-rating-input`. |

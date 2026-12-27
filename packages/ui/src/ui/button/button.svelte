@@ -19,7 +19,7 @@
 	import { FEEDBACK_MS } from "#src/lib/motion.js";
 	import { cn } from "#src/lib/utils.js";
 	import { Button as RawButton } from "#src/shadcn/button/index.js";
-	import { Spinner } from "#src/shadcn/spinner/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 	import { buttonChanges, rawVariant } from "#src/ui/button/button-variants.js";
 
 	let {

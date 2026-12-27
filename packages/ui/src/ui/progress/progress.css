@@ -1,0 +1,73 @@
+@layer theme, base, components, utilities;
+
+/* The fill's own motion, and the sweep a bar shows when nobody knows how much is left. shadcn
+   draws the fill and takes nothing for it, so both hang on the root. */
+
+@layer components {
+  .t-progress > [data-slot="progress-indicator"] {
+    border-radius: inherit;
+    /* WHY !important: shadcn sets `transition-all` on the fill. */
+    transition:
+      opacity var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-slow) var(--ease-smooth-out) !important;
+  }
+
+  /* Going unknown, the fill fades where it stands and only then parks at 0. */
+  .t-progress[data-indeterminate] > [data-slot="progress-indicator"] {
+    opacity: 0;
+    transition:
+      opacity var(--duration-quick) var(--ease-smooth-out),
+      transform 0s var(--duration-quick) !important;
+  }
+
+  /* Always there, so it can fade out. Out of sight it's paused, which costs nothing. */
+  .t-progress::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--duration-quick) var(--ease-smooth-out);
+    animation: progress-sweep calc(var(--duration-loop) * 3) var(--ease-linear) infinite paused;
+  }
+
+  .t-progress[data-indeterminate]::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-progress > [data-slot="progress-indicator"],
+    .t-progress[data-indeterminate] > [data-slot="progress-indicator"] {
+      transition: opacity var(--duration-micro) var(--ease-smooth-out) !important;
+    }
+
+    /* Centred, so it can't read as a share done, and breathing in place. `!important`
+       in a layer outranks the kit's reduced-motion floor in tokens/base.css. */
+    .t-progress::before {
+      left: 30%;
+      animation: none;
+    }
+
+    .t-progress[data-indeterminate]::before {
+      animation: progress-breathe calc(var(--duration-loop) * 4) var(--ease-linear) infinite !important;
+    }
+  }
+}
+
+@keyframes progress-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes progress-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}

@@ -22,7 +22,7 @@
 	// =========================
 	import { cn } from "#src/lib/utils.js";
 	import { Sparkle } from "phosphor-svelte";
-	import { Spinner } from "#src/shadcn/spinner/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 	import { Button } from "#src/ui/button/index.js";
 
 	// =========================

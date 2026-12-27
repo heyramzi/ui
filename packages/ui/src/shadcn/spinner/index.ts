@@ -1,1 +1,1 @@
-export { default as Spinner } from "#src/shadcn/spinner/spinner.svelte";
+export { default as Spinner } from "./spinner.svelte";

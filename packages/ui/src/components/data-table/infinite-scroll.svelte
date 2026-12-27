@@ -1,7 +1,7 @@
 <script lang="ts" generics="T">
 	// ========================= IMPORTS
 	import type { Snippet } from "svelte";
-	import { Spinner } from "#src/shadcn/spinner/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 
 	// ========================= TYPES
 	interface Props {

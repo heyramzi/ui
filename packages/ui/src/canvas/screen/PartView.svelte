@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import { tick } from "svelte";
-	import { Toggle } from "#src/shadcn/toggle/index.js";
+	import { Toggle } from "#src/ui/toggle/index.js";
 	import GlyphIcon from "#src/canvas/screen/GlyphIcon.svelte";
 	import { addItem, removeItem, setItem } from "#src/canvas/screen/parts.js";
 	import type { ScreenLabels } from "#src/canvas/screen/labels.js";

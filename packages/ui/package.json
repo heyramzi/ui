@@ -179,6 +179,12 @@
       "node": "./dist/ui/accordion/index.js",
       "default": "./src/ui/accordion/index.ts"
     },
+    "./shadcn/avatar": {
+      "svelte": "./src/ui/avatar/index.ts",
+      "types": "./src/ui/avatar/index.ts",
+      "node": "./dist/ui/avatar/index.js",
+      "default": "./src/ui/avatar/index.ts"
+    },
     "./shadcn/badge": {
       "svelte": "./src/ui/badge/index.ts",
       "types": "./src/ui/badge/index.ts",
@@ -190,6 +196,18 @@
       "types": "./src/ui/button/index.ts",
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
+    },
+    "./shadcn/button-group": {
+      "svelte": "./src/ui/button-group/index.ts",
+      "types": "./src/ui/button-group/index.ts",
+      "node": "./dist/ui/button-group/index.js",
+      "default": "./src/ui/button-group/index.ts"
+    },
+    "./shadcn/checkbox": {
+      "svelte": "./src/ui/checkbox/index.ts",
+      "types": "./src/ui/checkbox/index.ts",
+      "node": "./dist/ui/checkbox/index.js",
+      "default": "./src/ui/checkbox/index.ts"
     },
     "./shadcn/collapsible": {
       "svelte": "./src/ui/collapsible/index.ts",
@@ -233,6 +251,18 @@
       "node": "./dist/ui/native-select/index.js",
       "default": "./src/ui/native-select/index.ts"
     },
+    "./shadcn/progress": {
+      "svelte": "./src/ui/progress/index.ts",
+      "types": "./src/ui/progress/index.ts",
+      "node": "./dist/ui/progress/index.js",
+      "default": "./src/ui/progress/index.ts"
+    },
+    "./shadcn/radio-group": {
+      "svelte": "./src/ui/radio-group/index.ts",
+      "types": "./src/ui/radio-group/index.ts",
+      "node": "./dist/ui/radio-group/index.js",
+      "default": "./src/ui/radio-group/index.ts"
+    },
     "./shadcn/scroll-area": {
       "svelte": "./src/ui/scroll-area/index.ts",
       "types": "./src/ui/scroll-area/index.ts",
@@ -251,11 +281,47 @@
       "node": "./dist/ui/separator/index.js",
       "default": "./src/ui/separator/index.ts"
     },
+    "./shadcn/skeleton": {
+      "svelte": "./src/ui/skeleton/index.ts",
+      "types": "./src/ui/skeleton/index.ts",
+      "node": "./dist/ui/skeleton/index.js",
+      "default": "./src/ui/skeleton/index.ts"
+    },
+    "./shadcn/slider": {
+      "svelte": "./src/ui/slider/index.ts",
+      "types": "./src/ui/slider/index.ts",
+      "node": "./dist/ui/slider/index.js",
+      "default": "./src/ui/slider/index.ts"
+    },
+    "./shadcn/spinner": {
+      "svelte": "./src/ui/spinner/index.ts",
+      "types": "./src/ui/spinner/index.ts",
+      "node": "./dist/ui/spinner/index.js",
+      "default": "./src/ui/spinner/index.ts"
+    },
+    "./shadcn/switch": {
+      "svelte": "./src/ui/switch/index.ts",
+      "types": "./src/ui/switch/index.ts",
+      "node": "./dist/ui/switch/index.js",
+      "default": "./src/ui/switch/index.ts"
+    },
     "./shadcn/textarea": {
       "svelte": "./src/ui/textarea/index.ts",
       "types": "./src/ui/textarea/index.ts",
       "node": "./dist/ui/textarea/index.js",
       "default": "./src/ui/textarea/index.ts"
+    },
+    "./shadcn/toggle": {
+      "svelte": "./src/ui/toggle/index.ts",
+      "types": "./src/ui/toggle/index.ts",
+      "node": "./dist/ui/toggle/index.js",
+      "default": "./src/ui/toggle/index.ts"
+    },
+    "./shadcn/toggle-group": {
+      "svelte": "./src/ui/toggle-group/index.ts",
+      "types": "./src/ui/toggle-group/index.ts",
+      "node": "./dist/ui/toggle-group/index.js",
+      "default": "./src/ui/toggle-group/index.ts"
     },
     "./raw/*": {
       "svelte": "./src/shadcn/*/index.ts",

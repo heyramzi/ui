@@ -4,7 +4,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import StatusPill from "#src/status/status-pill.svelte";
 	import StatusIcon from "#src/status/status-icon.svelte";
-	import { Spinner } from "#src/shadcn/spinner/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 	import { TONE_COLOR, type Tone } from "#src/lib/tone.js";
 	import type { Statuses } from "#src/status/status-types.js";
 

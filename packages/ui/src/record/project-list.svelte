@@ -4,7 +4,7 @@
 	// =========================
 	import { cn } from "#src/lib/utils.js";
 	import { safeHref } from "#src/lib/safe-href.js";
-	import { Progress } from "#src/shadcn/progress/index.js";
+	import { Progress } from "#src/ui/progress/index.js";
 	import { TONE_TEXT } from "#src/lib/tone.js";
 	import StatusBadge from "#src/status/status-badge.svelte";
 	import { todayIso } from "#src/work/dates.js";

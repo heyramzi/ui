@@ -1,7 +1,7 @@
 <script lang="ts">
 	// ========================= IMPORTS
 	import { cn } from "#src/lib/utils.js";
-	import { Skeleton } from "#src/shadcn/skeleton/index.js";
+	import { Skeleton } from "#src/ui/skeleton/index.js";
 
 	// ========================= TYPES
 	type ColumnDef = {

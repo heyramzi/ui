@@ -8,7 +8,7 @@
 	import { Button, buttonVariants } from "#src/ui/button/index.js";
 	import { Input } from "#src/ui/input/index.js";
 	import { Textarea } from "#src/ui/textarea/index.js";
-	import { Spinner } from "#src/shadcn/spinner/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 	import * as Select from "#src/ui/select/index.js";
 	import { Picker } from "#src/components/picker/index.js";
 	import { TagsInput } from "#src/components/tags-input/index.js";

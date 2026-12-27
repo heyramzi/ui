@@ -7,7 +7,7 @@
 	import * as Popover from "#src/shadcn/popover/index.js";
 	import { Button, buttonVariants } from "#src/ui/button/index.js";
 	import { Input } from "#src/ui/input/index.js";
-	import * as Avatar from "#src/shadcn/avatar/index.js";
+	import * as Avatar from "#src/ui/avatar/index.js";
 	import { ganttLooks, workLooks } from "#src/components/work-parts/looks.js";
 	import {
 		budgetTone,

@@ -15,7 +15,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import * as Table from "#src/shadcn/table/index.js";
 	import * as ContextMenu from "#src/shadcn/context-menu/index.js";
-	import { Checkbox } from "#src/shadcn/checkbox/index.js";
+	import { Checkbox } from "#src/ui/checkbox/index.js";
 	import { SortableHead, TableSkeleton, glideRows } from "#src/components/data-table/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { toggleSort, type SortState } from "#src/components/data-table/data-table.js";
