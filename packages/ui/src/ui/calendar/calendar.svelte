@@ -15,11 +15,24 @@
 		// the popover as the reader pages through the year.
 		weekStartsOn = 1,
 		fixedWeeks = true,
+		initialFocus = false,
 		...restProps
 	}: ComponentProps<typeof Raw> & {
 		/** The arrows are always ghosts: calendar.css draws them. */
 		buttonVariant?: never;
 	} = $props();
+
+	// WHY not Bits' own: in a popover it runs too early to land, and the previous arrow got the focus.
+	$effect(() => {
+		if (!initialFocus || !ref) return;
+		const root = ref;
+		const frame = requestAnimationFrame(() =>
+			root
+				.querySelector<HTMLElement>("[data-calendar-day][data-focused]")
+				?.focus({ preventScroll: true }),
+		);
+		return () => cancelAnimationFrame(frame);
+	});
 
 	/** The first day of the month on screen, as yyyy-mm-dd. */
 	const shown = () =>

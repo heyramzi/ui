@@ -128,7 +128,7 @@
 			class={frame}
 		/>
 		<p class="text-sm text-pretty text-muted-foreground">
-			People see both sides of a month end. On a phone the months stack.
+			It shows both sides of a month end. On a phone the months stack.
 		</p>
 	</section>
 

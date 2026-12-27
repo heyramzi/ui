@@ -378,8 +378,8 @@ export const meta: Record<string, Meta> = {
   "date-picker": {
     title: "Date picker",
     icon: "select",
-    description: "A button that opens a Calendar in a Popover and shows the picked date in words.",
-    height: 420,
+    description: "A field that opens a calendar and shows the picked date in words.",
+    height: 920,
   },
   accordion: {
     title: "Accordion",
