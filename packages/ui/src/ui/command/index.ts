@@ -1,11 +1,7 @@
 import { computeCommandScore } from "bits-ui";
-import {
-  CommandEmpty,
-  CommandLoading,
-  CommandSeparator,
-  CommandShortcut,
-} from "#src/shadcn/command/index.js";
+import { CommandLoading, CommandSeparator, CommandShortcut } from "#src/shadcn/command/index.js";
 import Dialog from "#src/ui/command/command-dialog.svelte";
+import Empty from "#src/ui/command/command-empty.svelte";
 import Group from "#src/ui/command/command-group.svelte";
 import Input from "#src/ui/command/command-input.svelte";
 import Item from "#src/ui/command/command-item.svelte";
@@ -18,7 +14,7 @@ export {
   computeCommandScore,
   Root,
   Dialog,
-  CommandEmpty as Empty,
+  Empty,
   Group,
   Item,
   LinkItem,
@@ -30,7 +26,7 @@ export {
   //
   Root as Command,
   Dialog as CommandDialog,
-  CommandEmpty,
+  Empty as CommandEmpty,
   Group as CommandGroup,
   Item as CommandItem,
   LinkItem as CommandLinkItem,

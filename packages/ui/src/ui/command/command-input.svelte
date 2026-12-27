@@ -5,7 +5,7 @@
 	 * No ring: the field has no edge of its own, so one drew a rounded box inside a popover that was
 	 * already the focused surface. The brand caret carries focus instead. */
 	const FIELD =
-		"focus-visible:shadow-none caret-brand placeholder:text-muted-foreground w-full bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50";
+		"focus-visible:shadow-none caret-brand placeholder:text-muted-foreground w-full bg-transparent outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
 	/** A combobox's search line is 36px, and 44px for a finger. On a phone its text is 16px, so iOS
 	 * doesn't zoom in. `lg` is the palette's header, on the dialog title's step. */

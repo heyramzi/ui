@@ -37,12 +37,9 @@
 </script>
 
 <!-- The same 2 parts as shadcn's, our Dialog around our Command. shadcn's own draws its raw ones, and
-     takes no class for the backdrop or for the Command. -->
+     takes no class for the backdrop or for the Command. Its title sits outside the dialog, so a
+     screen reader found that heading on the page while the palette was shut. -->
 <Dialog.Root bind:open {...restProps}>
-	<Dialog.Header class="sr-only">
-		<Dialog.Title>{title}</Dialog.Title>
-		<Dialog.Description>{description}</Dialog.Description>
-	</Dialog.Header>
 	<Dialog.Content
 		class={cn(PLACE, EDGE, PLACE_DESK, className)}
 		data-command-dialog="true"
@@ -50,6 +47,10 @@
 		{showCloseButton}
 		{portalProps}
 	>
+		<Dialog.Header class="sr-only">
+			<Dialog.Title>{title}</Dialog.Title>
+			<Dialog.Description>{description}</Dialog.Description>
+		</Dialog.Header>
 		<Command {...restProps} bind:value bind:ref {children} />
 	</Dialog.Content>
 </Dialog.Root>

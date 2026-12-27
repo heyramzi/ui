@@ -29,10 +29,6 @@
     transform: translateX(calc(-1 * var(--sheet-translate)));
   }
 
-  .t-sheet[data-side="top"] {
-    transform: translateY(calc(-1 * var(--sheet-translate)));
-  }
-
   .t-sheet[data-side="bottom"] {
     transform: translateY(var(--sheet-translate));
   }
@@ -64,10 +60,6 @@
 
     .t-sheet:where([data-state="open"])[data-side="left"] {
       transform: translateX(calc(-1 * var(--sheet-translate)));
-    }
-
-    .t-sheet:where([data-state="open"])[data-side="top"] {
-      transform: translateY(calc(-1 * var(--sheet-translate)));
     }
 
     .t-sheet:where([data-state="open"])[data-side="bottom"] {

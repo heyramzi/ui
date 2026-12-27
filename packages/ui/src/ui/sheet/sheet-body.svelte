@@ -11,12 +11,13 @@
 </script>
 
 <!-- The scrolling middle of a sheet, padded like the header and footer so the three
-     share one left edge. It takes the height the header and footer leave. -->
+     share one left edge. It takes the height the header and footer leave. Each margin only
+     cancels the sheet's 16px gap, so the fields slide under the title and the footer. -->
 <div
 	bind:this={ref}
 	data-slot="sheet-body"
 	class={cn(
-		"flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4",
+		"-mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-4 has-[+[data-slot=sheet-footer]]:-mb-4",
 		className,
 	)}
 	{...restProps}

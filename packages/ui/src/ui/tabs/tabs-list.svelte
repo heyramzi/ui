@@ -10,7 +10,7 @@
 		children,
 		...restProps
 	}: Omit<ComponentProps<typeof Raw>, "variant"> & {
-		/** Same steps as Button: sm 28, default 32, lg 36. */
+		/** Same steps as Button: sm 28, default 32, lg 36, and 44 for a finger. */
 		size?: "sm" | "default" | "lg";
 	} = $props();
 </script>
@@ -20,7 +20,10 @@
 	data-size={size}
 	class={[
 		"drop:group-data-horizontal/tabs:h-9 drop:group-data-vertical/tabs:h-fit drop:group-data-vertical/tabs:flex-col",
-		"relative data-[size=default]:h-8 data-[size=lg]:h-9 data-[size=sm]:h-7",
+		"relative data-[size=default]:h-8 data-[size=lg]:h-9 data-[size=sm]:h-7 any-pointer-coarse:min-h-11",
+		// A row too wide for its place scrolls sideways. It starts at the first tab, since a centred
+		// row puts its start out of reach.
+		"max-w-full justify-start [scrollbar-width:none] group-data-horizontal/tabs:overflow-x-auto",
 		className,
 	]}
 	{...restProps}

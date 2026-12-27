@@ -22,18 +22,32 @@ export const slidingPill: Attachment<HTMLElement> = (pill) => {
   let settled = false;
   let at = "";
 
-  const move = (animate: boolean) => {
+  // A strip wider than its place scrolls, and 32px more shows there is another tab that way.
+  const reveal = (active: HTMLElement, animate: boolean) => {
+    if (list.scrollWidth <= list.clientWidth) return;
+    const start = active.offsetLeft - 32;
+    const end = active.offsetLeft + active.offsetWidth + 32 - list.clientWidth;
+    const left = start < list.scrollLeft ? start : Math.max(end, list.scrollLeft);
+    if (left === list.scrollLeft) return;
+    const still = !animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({ left, behavior: still ? "instant" : "smooth" });
+  };
+
+  const move = (chosen: boolean) => {
     const active = list.querySelector<HTMLElement>(ACTIVE);
     if (!active) {
       pill.style.opacity = "0";
       return;
     }
+    // A key press is answered at once (DESIGN.md rule 6). Only a pointer's choice travels.
+    const animate = chosen && !active.matches(":focus-visible");
     pill.style.opacity = "1";
     // A choice that also resizes the list fires both observers, and the second would snap
     // the pill mid-slide.
     const target = `${active.offsetLeft},${active.offsetTop},${active.offsetWidth},${active.offsetHeight}`;
     if (target === at) return;
     at = target;
+    reveal(active, animate);
     pill.style.setProperty("--pill-top", `${active.offsetTop}px`);
     pill.style.setProperty("--pill-height", `${active.offsetHeight}px`);
     if (animate) {

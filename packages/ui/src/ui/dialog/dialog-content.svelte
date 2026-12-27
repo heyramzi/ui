@@ -59,11 +59,11 @@
 		{#if showCloseButton}
 			<DialogClose>
 				{#snippet child({ props })}
-					<!-- Centred on the title's 24px line, the glyph's right edge on the content edge:
-				     a 32px button sits 4px above and 8px past the padding. -->
+					<!-- Centred on the title's 24px line, the glyph's right edge on the content edge.
+				     The button is 28px, and 40px for a finger. -->
 					<Button
 						variant="ghost"
-						class="absolute top-[calc(var(--dialog-pad)-0.25rem)] right-[calc(var(--dialog-pad)-0.5rem)]"
+						class="absolute top-[calc(var(--dialog-pad)-0.125rem)] right-[calc(var(--dialog-pad)-0.375rem)] any-pointer-coarse:top-[calc(var(--dialog-pad)-0.5rem)] any-pointer-coarse:right-[calc(var(--dialog-pad)-0.75rem)]"
 						size="sm"
 						icon
 						{...props}

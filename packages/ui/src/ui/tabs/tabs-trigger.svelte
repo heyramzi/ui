@@ -10,17 +10,19 @@
 		"drop:group-data-[variant=default]/tabs-list:data-active:shadow-sm drop:data-active:bg-background drop:data-active:text-foreground drop:dark:data-active:border-input drop:dark:data-active:bg-input/30 drop:dark:data-active:text-foreground",
 		"data-[state=active]:bg-card data-[state=active]:shadow-btn dark:data-[state=active]:bg-input/30",
 		"group-data-[pill=on]/tabs-list:data-[state=active]:border-transparent group-data-[pill=on]/tabs-list:data-[state=active]:bg-transparent group-data-[pill=on]/tabs-list:data-[state=active]:shadow-none dark:group-data-[pill=on]/tabs-list:data-[state=active]:bg-transparent",
+		// High contrast mode drops the pill's fill and shadow, so every tab looked shut.
+		"forced-colors:data-[state=active]:forced-color-adjust-none forced-colors:data-[state=active]:bg-[Highlight]! forced-colors:data-[state=active]:text-[HighlightText]! forced-colors:data-[state=active]:*:text-[HighlightText] forced-colors:data-[state=active]:focus-visible:-outline-offset-4! forced-colors:data-[state=active]:focus-visible:outline-[HighlightText]!",
 	];
 
 	const RING = [
 		FOCUS_RING,
-		"drop:focus-visible:border-ring drop:focus-visible:outline-1 drop:focus-visible:outline-ring outline-none focus-visible:data-[state=active]:shadow-(--ring-focus)",
+		"drop:focus-visible:border-ring drop:focus-visible:outline-1 drop:focus-visible:outline-ring focus-visible:data-[state=active]:shadow-(--ring-focus)",
 	];
 
-	/** 32px to click and 44px to touch, whatever the list's height. shadcn's underline goes. */
+	/** A click counts over the list's full height, its 3px padding too. shadcn's underline goes. */
 	const HIT = [
 		"drop:after:bg-foreground drop:after:opacity-0 drop:after:transition-opacity drop:group-data-horizontal/tabs:after:inset-x-0 drop:group-data-horizontal/tabs:after:bottom-[-5px] drop:group-data-horizontal/tabs:after:h-0.5 drop:group-data-vertical/tabs:after:inset-y-0 drop:group-data-vertical/tabs:after:-right-1 drop:group-data-vertical/tabs:after:w-0.5",
-		"after:top-1/2 after:left-0 after:h-[max(100%,2rem)] after:w-full after:-translate-y-1/2 any-pointer-coarse:after:h-[max(100%,2.75rem)]",
+		"after:inset-x-0 after:-inset-y-[3px]",
 	];
 
 	const BOX =
