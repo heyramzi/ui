@@ -19,8 +19,12 @@
 	{isActive}
 	class={[
 		buttonChanges({ size, icon: true, variant: isActive ? "outline" : "ghost" }),
+		"max-w-full",
 		isActive &&
-			"group-data-[pill=on]/pagination:border-transparent! group-data-[pill=on]/pagination:bg-transparent! not-focus-visible:group-data-[pill=on]/pagination:shadow-none!",
+			"group-data-[pill=on]/pagination:border-transparent! not-forced-colors:group-data-[pill=on]/pagination:bg-transparent! not-focus-visible:group-data-[pill=on]/pagination:shadow-none!",
+		// High contrast mode borders every page, so the current one takes the system's selection.
+		isActive &&
+			"forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]! forced-colors:focus-visible:outline-[CanvasText]!",
 		className,
 	]}
 	{...restProps}

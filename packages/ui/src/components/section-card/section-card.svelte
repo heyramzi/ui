@@ -28,11 +28,22 @@
 	// PROPS
 	// =========================
 	let { title, actions, flush = false, class: className, children }: Props = $props();
+
+	// A table's own cells start 8px in and the title 16px, so the words had two left edges.
+	const TABLE_EDGES =
+		"[&_:is([data-slot=table-head],[data-slot=table-cell]):not([colspan]):first-child]:ps-4 [&_:is([data-slot=table-head],[data-slot=table-cell]):not([colspan]):last-child]:pe-4";
 </script>
 
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<Panel label={title} heading={3} {actions} pad={!flush} class={className}>
+<Panel
+	label={title}
+	heading={3}
+	{actions}
+	pad={!flush}
+	bodyClass={flush ? TABLE_EDGES : undefined}
+	class={className}
+>
 	{@render children()}
 </Panel>

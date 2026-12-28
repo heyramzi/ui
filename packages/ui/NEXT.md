@@ -40,6 +40,10 @@
 * `SimpleField` without `for` names its controls as a group, and its hint or error reaches a radio group.
 * A click beside the buttons of an `InputGroup` puts the cursor in its textarea.
 * `TagsInput` shows `labels.failed` when `onValueChange` throws, so translate it. It catches the error, so report it yourself before you throw.
+* `HoldToConfirm` is a `Button`, and its words turn white as the red reaches them, so remove `text-paper` from your `holding` content. A right click no longer confirms.
+* The cross of a `TagChip` has 44px on touch, and its focus shows in high contrast mode.
+* `Breadcrumb` links have the kit's focus ring and 44px on touch. `Breadcrumb.Ellipsis` is 20px, down from 36px.
+* `Pagination` fits a phone, and high contrast mode shows the current page.
 * A `Table` draws its own row lines, so drop `border-b last:border-0` from your rows. Rows are 44px tall under a finger, and a wide table's scrolling box is named by the table's `aria-label` or caption.
 * `TableView` folds a row's details open, shows its empty state when rows are grouped, and tints a pinned cell with its row.
 * `CodeBlock` wraps a long path and keeps its text clear of the copy button.
@@ -47,7 +51,25 @@
 * `Picker` opens on the current value, and Enter on a button in its footer presses that button. `MarkPicker`'s spoken name has its value.
 * `StarRatingInput` has empty stars you can see and no glow. Only the stars a press adds pop.
 * `FileDropZone` keeps the browser from opening a file dropped on a disabled zone, and reads out what was added.
-* A failed `Attachment`'s message is easier to read.
+* `PromptInput` has the same edge, focus and error look as every field, with 16px text on touch. Its `class` lands on the box inside the form. A failed send keeps the send icon, and Stop returns the keyboard to the box.
+* `Suggestions` wrap, and a `Suggestion` has a button's corners in place of the pill.
+* `AiButton` shows a check when `status="done"` and reads its `label` out.
+* `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
+* `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
+* A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
+* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
+* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
+* A scrolling `Table`'s focus ring follows the card's corners.
+* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
+* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
+* A scrolling `Table`'s focus ring follows the card's corners.
+* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* `StatusDot`, `StatusBadge` and `StatusIcon` stay still when they appear and move only when the status changes, so remove `animate={false}` where that's all it was for. High contrast mode shows them.
+* Code reads inside a filled `Message` bubble. A bubble you can press has 44px on touch.
+* The button on a picture `Attachment` is solid, and a failed one's message is easier to read.
+* `MessageScroller.Button` is solid in dark, and the thread shows its focus. Put a "Show earlier" button above `MessageScroller.Content`, or the thread jumps.
+* A waiting step in a `Trace` is easier to read. Rows you can press have 44px on touch, so remove your own `min-h-11`.
 * An `Alert` shows its whole title, where it stopped after one line, and its links are underlined.
 * An `Item` that is a link or a button answers hover, press and keyboard focus, and fades when disabled. Its corners are rounder.
 * High contrast mode shows the edge of a `Card` and of anything with `shadow-card`.

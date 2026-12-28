@@ -38,10 +38,17 @@ const magicUi = (name: string, slug: string): Credit => ({
   by: "Magic UI",
   href: `https://magicui.design/docs/components/${slug}`,
 });
-const bklit = (name: string): Credit => ({
+
+const bklit = (name: string, path: string): Credit => ({
   name,
-  by: "Bklit UI (uixmat)",
-  href: "https://bklit.com",
+  by: "Bklit UI",
+  href: `https://bklit.com/docs/${path}`,
+});
+
+const aiElements = (name: string, slug: string): Credit => ({
+  name,
+  by: "Vercel's AI Elements",
+  href: `https://elements.ai-sdk.dev/components/${slug}`,
 });
 
 /** The parts that started as someone's component, by page. shadcn's are on `originOf`. */
@@ -60,12 +67,18 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "magic-card": magicUi("Magic card", "magic-card"),
   "animated-beam": magicUi("Animated beam", "animated-beam"),
   "interactive-hover-button": magicUi("Interactive hover button", "interactive-hover-button"),
-  "area-chart": bklit("Dither, patterns, backdrop and date pill"),
-  "bar-chart": bklit("Dither, patterns and backdrop"),
-  "ring-chart": bklit("Dither and patterns"),
-  "donut-chart": bklit("Dither and patterns"),
-  "line-chart": bklit("Backdrop and date pill"),
-  "time-series-chart": bklit("Date pill"),
+  "area-chart": bklit("Dither, patterns, backdrop and date pill", "utility/dither"),
+  "bar-chart": bklit("Dither, patterns and backdrop", "utility/dither"),
+  "ring-chart": bklit("Dither and patterns", "utility/dither"),
+  "donut-chart": bklit("Dither and patterns", "utility/dither"),
+  "line-chart": bklit("Backdrop and date pill", "utility/background"),
+  "time-series-chart": bklit("Date pill", "components/line-chart"),
+  "funnel-chart": bklit("Funnel chart", "components/funnel-chart"),
+  "waterfall-chart": bklit("Waterfall chart", "components/waterfall-chart"),
+  "heatmap-chart": bklit("Heatmap chart", "components/heatmap-chart"),
+  "ai-prompt": aiElements("Prompt input", "prompt-input"),
+  suggestion: aiElements("Suggestion", "suggestion"),
+  confirmation: aiElements("Confirmation", "confirmation"),
   spotlight: {
     name: "Spotlight",
     by: "Aceternity UI",

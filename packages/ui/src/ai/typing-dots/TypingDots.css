@@ -23,6 +23,13 @@
     animation-delay: 240ms;
   }
 
+  /* High contrast mode paints every fill the page's colour, and the dots are fills. */
+  @media (forced-colors: active) {
+    .typing-dots .typing-dot {
+      background: CanvasText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .typing-dots .typing-dot {
       animation: none;

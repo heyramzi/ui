@@ -4,6 +4,7 @@
 	export type AiStatus = "idle" | "processing" | "done";
 
 	export interface AiButtonProps {
+		/** `done` swaps the sparkle for a check and reads `label` out, so say what worked in it. */
 		status?: AiStatus;
 		label?: string;
 		/** The button's name while it works. On screen, a spinner takes the label's place. */
@@ -21,8 +22,9 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { Check, Sparkle } from "phosphor-svelte";
+	import LiveRegion from "#src/lib/live-region.svelte";
 	import { cn } from "#src/lib/utils.js";
-	import { Sparkle } from "phosphor-svelte";
 	import { Button } from "#src/ui/button/index.js";
 
 	// =========================
@@ -41,6 +43,8 @@
 	}: AiButtonProps = $props();
 
 	const busy = $derived(status === "processing");
+	const done = $derived(status === "done");
+	const glyph = "col-start-1 row-start-1 transition-[opacity,scale] duration-fast ease-smooth-out";
 </script>
 
 <!-- ===========================
@@ -48,14 +52,27 @@
      =========================== -->
 <Button
 	{variant}
-	size={iconOnly ? "sm" : size}
+	{size}
 	icon={iconOnly}
 	{disabled}
 	loading={busy}
-	aria-label={busy ? processingLabel : iconOnly ? label : undefined}
+	aria-label={busy ? processingLabel : label}
 	{onclick}
-	class={cn(!iconOnly && "gap-1.5", className)}
+	class={className}
 >
-	<Sparkle class={iconOnly ? "size-4" : "size-3.5"} weight="fill" aria-hidden="true" />
+	<!-- The icon swap of `components/copy`: the check grows in, the sparkle only fades. -->
+	<span class="grid place-items-center" data-icon={iconOnly ? undefined : "inline-start"}>
+		<Sparkle class={cn(glyph, done && "opacity-0")} aria-hidden="true" />
+		<Check
+			class={cn(
+				glyph,
+				variant !== "default" && "text-success-ink",
+				!done && "scale-50 opacity-0 motion-reduce:scale-100",
+			)}
+			weight="bold"
+			aria-hidden="true"
+		/>
+	</span>
 	{#if !iconOnly}<span>{label}</span>{/if}
+	<LiveRegion message={done ? label : ""} />
 </Button>

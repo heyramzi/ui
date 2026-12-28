@@ -63,6 +63,7 @@
   :where(
       .hr-area-chart,
       .hr-bar-chart,
+      .hr-waterfall-chart,
       .hr-line-chart,
       .hr-scatter-chart,
       .hr-live-line-chart,
@@ -78,6 +79,7 @@
   :where(
       .hr-area-chart,
       .hr-bar-chart,
+      .hr-waterfall-chart,
       .hr-line-chart,
       .hr-scatter-chart,
       .hr-live-line-chart,
@@ -92,6 +94,7 @@
   :where(
       .hr-area-chart,
       .hr-bar-chart,
+      .hr-waterfall-chart,
       .hr-line-chart,
       .hr-scatter-chart,
       .hr-live-line-chart,
@@ -107,6 +110,7 @@
   :where(
       .hr-area-chart,
       .hr-bar-chart,
+      .hr-waterfall-chart,
       .hr-line-chart,
       .hr-scatter-chart,
       .hr-live-line-chart,
@@ -122,6 +126,7 @@
   :where(
       .hr-area-chart,
       .hr-bar-chart,
+      .hr-waterfall-chart,
       .hr-line-chart,
       .hr-scatter-chart,
       .hr-live-line-chart,

@@ -9,4 +9,4 @@
 	}: ComponentProps<typeof Raw> = $props();
 </script>
 
-<Raw bind:ref class={["size-8 any-pointer-coarse:size-11", className]} {...restProps} />
+<Raw bind:ref class={["size-8 max-w-full any-pointer-coarse:size-11", className]} {...restProps} />

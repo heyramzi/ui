@@ -7,6 +7,11 @@ export type ConfirmationKind = "idle" | "requested" | "accepted" | "rejected" | 
 export interface ConfirmationContextValue {
   readonly kind: ConfirmationKind;
   readonly executing: boolean;
+  /** The title's id. It names the box, once a title has mounted. */
+  readonly titleId: string;
+  titled: boolean;
+  /** The action pressed last, so the spinner shows on that one. */
+  pressed: symbol | null;
 }
 
 export function setConfirmationContext(value: ConfirmationContextValue) {
