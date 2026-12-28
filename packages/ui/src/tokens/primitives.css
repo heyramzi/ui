@@ -158,7 +158,9 @@
     box-shadow: var(--ring-focus);
   }
 
+  /* Rounded like the card a table sits in, whose corners cut a square ring off. */
   [data-slot="table-container"][data-slot]:focus-visible {
+    border-radius: var(--radius-xl);
     box-shadow: var(--ring-focus-inset);
   }
 }
