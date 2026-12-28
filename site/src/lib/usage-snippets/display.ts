@@ -44,29 +44,15 @@ export const display: Record<string, string> = {
   "table-view": `
 <TableView
   columns={[
-    { key: "item", label: "Item" },
-    { key: "hours", label: "Hours", numeric: true, width: "6rem" },
+    { key: "name", label: "Client", sortable: true },
+    { key: "revenue", label: "Revenue", numeric: true, width: "7rem", sortable: true },
   ]}
-  rows={lines}
-  rowKey={(row) => row.id}
-  label="Quote lines"
+  rows={sortRows(clients, sort)}
+  rowKey={(client) => client.id}
+  rowHref={(client) => \`/clients/\${client.id}\`}
+  label="Clients"
+  bind:sort
 />`,
-
-  "data-table": `
-<table {@attach glideRows}>
-  <thead>
-    <tr>
-      <SortableHead key="name" {sort} onSort={(key) => (sort = toggleSort(sort, key))}>Client</SortableHead>
-      <SortableHead key="revenue" {sort} onSort={(key) => (sort = toggleSort(sort, key))} numeric>Revenue</SortableHead>
-    </tr>
-  </thead>
-  <tbody>
-    {#each paginateRows(sortRows(clients, sort), page, pageSize) as row (row.id)}
-      <tr><td>{row.name}</td><td>{row.revenue}</td></tr>
-    {/each}
-  </tbody>
-</table>
-<Pagination {page} {pageSize} total={clients.length} onPageChange={(p) => (page = p)} />`,
 
   card: `
 <Card>

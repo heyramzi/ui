@@ -65,6 +65,13 @@ export const componentSources: Record<string, string[]> = {
   "table-view": [
     "packages/ui/src/components/table-view/table-view.svelte",
     "packages/ui/src/components/table-view/types.ts",
+    "packages/ui/src/components/data-table/data-table.ts",
+    "packages/ui/src/components/data-table/sortable-head.svelte",
+    "packages/ui/src/components/data-table/pagination.svelte",
+    "packages/ui/src/components/data-table/table-skeleton.svelte",
+    "packages/ui/src/components/data-table/row-arrow.svelte",
+    "packages/ui/src/components/data-table/infinite-scroll.svelte",
+    "packages/ui/src/components/data-table/row-context-menu.svelte",
   ],
   "hold-to-confirm": ["packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte"],
   field: [
@@ -187,13 +194,6 @@ export const componentSources: Record<string, string[]> = {
   ],
   "language-flag": ["packages/ui/src/components/language-flag/language-flag.svelte"],
   mark: ["packages/ui/src/components/mark/mark.svelte"],
-  "data-table": [
-    "packages/ui/src/components/data-table/data-table.ts",
-    "packages/ui/src/components/data-table/sortable-head.svelte",
-    "packages/ui/src/components/data-table/pagination.svelte",
-    "packages/ui/src/components/data-table/table-skeleton.svelte",
-    "packages/ui/src/components/data-table/row-arrow.svelte",
-  ],
   "file-drop-zone": [
     "packages/ui/src/components/file-drop-zone/file-drop-zone.svelte",
     "packages/ui/src/components/file-drop-zone/files.ts",

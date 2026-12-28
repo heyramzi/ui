@@ -189,4 +189,35 @@ describe("TableView row actions", () => {
     expect(target.querySelector("tbody td")?.getAttribute("colspan")).toBe("2");
     done();
   });
+
+  it("shows the empty state in a grouped table too", () => {
+    const empty = createRawSnippet(() => ({ render: () => "<p>No lines yet</p>" }));
+    const { target, done } = render({ rows: [], group: () => "A", empty });
+    expect(target.querySelector("tbody")?.textContent).toContain("No lines yet");
+    done();
+  });
+
+  it("says whether a row that shows detail is open", () => {
+    const subRow = createRawSnippet(() => ({ render: () => "<p>Detail</p>" }));
+    const { target, done } = render({
+      onRowClick: () => {},
+      expanded: (row: Row) => row.id === "a",
+      subRow,
+    });
+    const states = [...target.querySelectorAll("tbody button")].map((b) =>
+      b.getAttribute("aria-expanded"),
+    );
+    expect(states).toEqual(["true", "false"]);
+    done();
+  });
+
+  it("hides a loading bar with its column", () => {
+    const { target, done } = render({
+      loading: true,
+      skeletonRows: 1,
+      columns: [{ key: "name", label: "Name", hideBelow: "sm" }],
+    });
+    expect(target.querySelector("tbody td")?.className).toContain("sm:table-cell");
+    done();
+  });
 });

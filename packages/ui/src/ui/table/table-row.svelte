@@ -12,8 +12,8 @@
 <Raw
 	bind:ref
 	class={[
-		"drop:border-b drop:has-aria-expanded:bg-muted/50",
-		"transition-[background-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] hover:bg-muted/20",
+		"drop:has-aria-expanded:bg-muted/50",
+		"border-border/70 transition-[background-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] hover:bg-foreground/3",
 		className,
 	]}
 	{...restProps}

@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 /*
- * Tables by keyboard, as the data-table and table-view entries in site/src/lib/a11y-notes.ts state
- * them: a sortable head holds a real button that sorts on Enter and Space and flips on a second
- * press, the head reports the order, and Shift+F10 or the ContextMenu key opens a row's menu.
+ * Table view by keyboard, as its entry in site/src/lib/a11y-notes.ts states it: a sortable head
+ * holds a real button that sorts on Enter and Space and flips on a second press, the head reports
+ * the order, and Shift+F10 or the ContextMenu key opens a row's menu.
  */
 
 test.beforeEach(() => {
@@ -11,9 +11,9 @@ test.beforeEach(() => {
 });
 test.use({ actionTimeout: 3000 });
 
-test("data table: a sort button sorts on Enter and flips on Space", async ({ page }) => {
-  await page.goto("/components/data-table", { waitUntil: "networkidle" });
-  const table = page.getByRole("table").first();
+test("table view: a sort button sorts on Enter and flips on Space", async ({ page }) => {
+  await page.goto("/components/table-view", { waitUntil: "networkidle" });
+  const table = page.getByRole("table", { name: "Clients", exact: true });
   const head = (name: string) => table.getByRole("columnheader", { name });
   const firstCell = table.getByRole("row").nth(1).getByRole("cell").first();
 

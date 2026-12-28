@@ -46,13 +46,6 @@ export const meta: Record<string, Meta> = {
     description: "A brand logo at glyph size that falls back to the initial.",
     height: 240,
   },
-  "data-table": {
-    title: "Data table",
-    icon: "list",
-    description:
-      "Searchable, sortable client table with pagination, a loading skeleton and row arrows.",
-    height: 420,
-  },
   "file-drop-zone": {
     title: "File drop zone",
     icon: "form",
@@ -709,12 +702,24 @@ export const meta: Record<string, Meta> = {
       "A settings page kit: a panel with a 44px header and a line under it, a section header with a count chip, and a field row whose action sits at the control's height.",
     height: 380,
   },
+  table: {
+    title: "Table",
+    icon: "list",
+    description: "Rows and columns, with a heading, a total and a caption. You write each cell.",
+    height: 2900,
+  },
   "table-view": {
     title: "Table view",
     icon: "list",
     description:
-      "A read-only table from columns and rows: right-aligned tabular figures, a footer row, a custom cell snippet and a sideways scroll below its minimum width.",
-    height: 320,
+      "A whole table from a list of columns and a list of rows. It sorts, picks and groups rows, and has a look for loading and for no rows.",
+    height: 4000,
+  },
+  "code-block": {
+    title: "Code block",
+    icon: "square",
+    description: "Code, terminal output or changes, with a name, line numbers and a copy button.",
+    height: 2900,
   },
   "side-panel": {
     title: "Side panel",

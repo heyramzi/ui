@@ -59,7 +59,6 @@ export const sections: Section[] = [
           "code-block",
           "table",
           "table-view",
-          "data-table",
         ],
       },
       {
