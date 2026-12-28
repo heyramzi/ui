@@ -10,6 +10,7 @@
 		class: className,
 		maxlength = 6,
 		readonly,
+		disabled,
 		success,
 		children: cells,
 		onclick,
@@ -56,6 +57,19 @@
 		if (emptied && isWrong()) shake();
 	});
 
+	/** An app locks the boxes while it checks the code, and the browser drops the focus of a locked
+	 * field. The person who typed a wrong code gets it back, unless they moved somewhere else. */
+	let lockedInHand = false;
+	$effect.pre(() => {
+		if (disabled) lockedInHand ||= inputRef !== null && document.activeElement === inputRef;
+	});
+	$effect(() => {
+		if (disabled || !lockedInHand) return;
+		lockedInHand = false;
+		const { activeElement } = document;
+		if (!activeElement || activeElement === document.body) inputRef?.focus();
+	});
+
 	/** A click picks the box under it. The browser's own click always lands on the last digit,
 	 * because the real field's text is squeezed to its left edge. */
 	const pickBox: typeof onclick = (event) => {
@@ -81,6 +95,7 @@
 	bind:value
 	{maxlength}
 	readonly={readonly || Boolean(success)}
+	{disabled}
 	data-success={success ? "" : undefined}
 	class={[
 		"group/input-otp t-input gap-2 [&_input]:disabled:cursor-not-allowed",

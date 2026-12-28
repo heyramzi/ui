@@ -198,6 +198,17 @@
   }
 }
 
+/* Success and error as text, 40% toward the foreground to clear AA in both themes. Here and not in
+   the palette, because an app with its own colours never loads that, and its errors came out grey. */
+@theme inline {
+  --color-success-ink: color-mix(in oklab, var(--color-success) 60%, var(--color-foreground));
+  --color-destructive-ink: color-mix(
+    in oklab,
+    var(--color-destructive) 60%,
+    var(--color-foreground)
+  );
+}
+
 /* Tailwind utility aliases, so `shadow-card`, `duration-fast` and
    `ease-smooth-out` exist as classes and a component can stay in utilities
    instead of dropping into a style block for one shadow. */
