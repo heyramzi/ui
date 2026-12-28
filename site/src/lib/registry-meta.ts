@@ -644,6 +644,12 @@ export const meta: Record<string, Meta> = {
       "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
     height: 1700,
   },
+  attachment: {
+    title: "Attachment",
+    icon: "conversation",
+    description: "A file or a picture in a chat or a form, with how its upload is going.",
+    height: 1500,
+  },
   "chat-typing": {
     title: "Typing dots",
     icon: "typing",

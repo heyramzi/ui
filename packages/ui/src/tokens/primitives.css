@@ -126,6 +126,13 @@
     box-shadow: var(--ring-focus);
   }
 
+  /* High contrast mode drops the shadow, and the card is all that shows its trigger's focus. */
+  @media (forced-colors: active) {
+    [data-slot="attachment"]:has([data-slot="attachment-trigger"]:focus-visible) {
+      outline: 2px solid;
+    }
+  }
+
   .focus-box .focus-bare:focus-visible,
   [data-slot="attachment"] [data-slot="attachment-trigger"]:focus-visible,
   [data-slot="input-group"] [data-slot="input-group-control"]:focus-visible {
