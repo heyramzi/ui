@@ -19,7 +19,8 @@ type Base = {
 export type Control = Base &
   (
     | { kind: "switch" }
-    | { kind: "choice"; options: Option[] }
+    /** `auto` names the choice that leaves the prop unset, when it has no default. */
+    | { kind: "choice"; options: Option[]; auto: string }
     | { kind: "number"; min: number; max: number; step: number }
     | { kind: "text" }
     /** The options are our tokens. A `#rrggbb` is taken too. */
@@ -108,18 +109,20 @@ function controlOf(prop: ApiProp, override: Override): Control | null {
     default: own,
     start,
   };
-  if (options) {
-    return { ...base, kind: "choice", options: options.map((v) => ({ value: v, label: `${v}` })) };
-  }
+  const says = override.says?.[prop.name] ?? {};
+  const choice = (values: ControlValue[]): Control => ({
+    ...base,
+    kind: "choice",
+    options: values.map((value) => ({ value, label: says[String(value)] ?? String(value) })),
+    auto: says.auto ?? "Auto",
+  });
+  if (options) return choice(options);
 
   const members = membersOf(prop);
   const literals = members.map(literal).filter((value) => value !== undefined);
   if (literals.length && typeof literals[0] !== "boolean") {
-    const choices = literals.map((value) => ({ value, label: String(value) }));
-    if (!members.includes("number")) return { ...base, kind: "choice", options: choices };
-    if (typeof own === "string" || literals.length > 1) {
-      return { ...base, kind: "choice", options: choices };
-    }
+    if (!members.includes("number")) return choice(literals);
+    if (typeof own === "string" || literals.length > 1) return choice(literals);
   }
   if (members.includes("boolean")) return { ...base, default: own ?? false, kind: "switch" };
   if (members.includes("number")) {
@@ -139,11 +142,11 @@ function controlOf(prop: ApiProp, override: Override): Control | null {
   return { ...base, kind: "text" };
 }
 
-function sampleControls({ sample }: Override): Control[] {
+function sampleControls({ sample, labels }: Override): Control[] {
   if (!sample) return [];
   const count = (name: string, label: string, [min, max, start]: Range): Control => ({
     name: `data.${name}`,
-    label,
+    label: labels?.[`data.${name}`] ?? label,
     section: "data",
     kind: "number",
     min,

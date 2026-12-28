@@ -66,6 +66,53 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `Legend`, `Figure`, `EdgeFade` | Legend rows, a captioned figure frame and an edge mask |
 | `ChartContainer`, `ChartTooltip`, `ChartStyle`, `useChart` | The shadcn-style wrapper, for a chart you build yourself on LayerChart |
 
+## Fills and backdrops
+
+| Prop | On | Values |
+| --- | --- | --- |
+| `fill` | `AreaChart`, `BarChart`, `RingChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
+| `backdrop` | `AreaChart`, `LineChart`, `BarChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
+
+```svelte
+<AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
+```
+
+`stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value.
+
+## Other languages
+
+`FunnelChart`, `WaterfallChart` and `HeatmapChart` take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns.
+
+```svelte
+<HeatmapChart
+  {data}
+  locale="fr"
+  label="Tâches terminées"
+  xLabel="Jour"
+  yLabel="Tâches"
+  labels={{ less: "Moins", more: "Plus", noData: "Aucune donnée", total: "Total" }}
+/>
+```
+
+## Hover
+
+`AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
+
+The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
+
+## Entrances
+
+| `reveal` | On | What it does |
+| --- | --- | --- |
+| `"light"` | `AreaChart`, `LineChart` | A glow in the series colours rides the edge of the sweep and leaves a short trail |
+| `"particles"` | `RingChart`, `DonutChart`, `FunnelChart` | Particles gather into the shape and land as it draws |
+
+Leave `reveal` out for the plain sweep. The effect is a canvas over the chart, on the same clock as the plain entrance, so the SVG is always there underneath. The canvas and its WebGL context go when the entrance ends. The code for it loads the first time a chart asks.
+
+A chart enters the plain way with reduced motion, without WebGL2, when it's out of view as it mounts, when the effect's code arrives too late, and when 8 others on the page are playing.
+
+Both effects come from [Bklit UI](https://bklit.com) by uixmat, MIT.
+
 ## Dashboard
 
 `@heyramzi/ui/charts/dashboard` is the page kit around the charts: the parts a reporting page repeats. It sits on the segmented control, the data table pager and the panel label from the rest of `@heyramzi/ui`.

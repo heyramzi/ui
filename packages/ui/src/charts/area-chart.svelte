@@ -8,7 +8,6 @@
 		Area,
 		Axis,
 		Chart,
-		Highlight,
 		LinearGradient,
 		Spline,
 		Svg,
@@ -16,15 +15,21 @@
 		type ChartState,
 	} from "layerchart";
 	import { curveMonotoneX } from "d3-shape";
+	import AreaDither from "#src/charts/area-dither.svelte";
+	import AxisPill from "#src/charts/axis-pill.svelte";
+	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
 	import Figure from "#src/charts/figure.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
+	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
 	import { dualAxis } from "#src/charts/dual-axis.js";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
 	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
@@ -37,6 +42,8 @@
 		ticksForWidth,
 		type Smoothing,
 	} from "#src/charts/smoothing.js";
+	import { pointerMode } from "#src/charts/plot-x.js";
+	import { sinks, stackSeries } from "#src/charts/stack.js";
 
 	// =========================
 	// TYPES
@@ -59,6 +66,10 @@
 		series?: Series[];
 		color?: string;
 		height?: number;
+		/**
+		 * Sits each left-axis series on the one before it, so the top edge is their sum. Negative values
+		 * pile down from zero. The tooltip and the figures keep each series' own value.
+		 */
 		stacked?: boolean;
 		smooth?: boolean;
 		/**
@@ -69,6 +80,12 @@
 		 * `true` fades 8% of the width per side, a number sets the fraction (0-0.45), `false` keeps the hard edges.
 		 */
 		edgeFade?: boolean | number;
+		/** Fills with a dither or a pattern in the series colour, in place of the gradient. */
+		fill?: ChartFill;
+		/** A faded pattern behind the series, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
+		/** `"light"` runs a glow in the series colours along the edge of the entrance. */
+		reveal?: "light";
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
 		xTicks?: number;
@@ -103,6 +120,9 @@
 		stacked = false,
 		smooth = true,
 		edgeFade = true,
+		fill,
+		backdrop,
+		reveal,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		xTicks = 6,
@@ -116,6 +136,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-area-${propsId}`;
 	let active = $state<TData | null>(null);
 	let context = $state<ChartState<TData>>();
 
@@ -146,13 +168,12 @@
 			active = null;
 			return;
 		}
-		context?.tooltip.show({ data: data[i] });
+		context?.tooltip.show({ data: plotData[i] });
 	}
 
 	// =========================
 	// DERIVED
 	// =========================
-	const uid = `hr-area-${Math.random().toString(36).slice(2, 8)}`;
 	const series = $derived(
 		seriesInput && seriesInput.length > 0
 			? seriesInput.map((s, i) => ({
@@ -181,37 +202,50 @@
 	const mode = $derived(smoothed.mode);
 	// The series label in the readout, unless the point is an average of the days before it.
 	const averageLabel = $derived(mode === "rolling" ? averageName(smoothed.window) : null);
-	const dataMax = $derived.by(() => {
-		if (stacked) {
-			return Math.max(
-				0,
-				...data.map((d) => leftSeries.reduce((s, k) => s + Number(d[k.key] ?? 0), 0)),
-			);
-		}
-		return Math.max(0, ...data.flatMap((d) => leftSeries.map((s) => Number(d[s.key] ?? 0))));
-	});
-	// A target above every point would sit off the plot.
-	const yMax = $derived(Math.max(dataMax, reference?.value ?? 0));
+	const stack = $derived(
+		stacked
+			? stackSeries(
+					data,
+					leftSeries.map((s) => s.key),
+				)
+			: null,
+	);
+	const levels = $derived(
+		stack
+			? [stack.low, stack.high]
+			: data.flatMap((d) => leftSeries.map((s) => Number(d[s.key] ?? 0))),
+	);
+	// A target past every point would sit off the plot.
+	const yMax = $derived(Math.max(0, reference?.value ?? 0, ...levels));
+	const yMin = $derived(Math.min(0, reference?.value ?? 0, ...levels));
 	// A right-axis series lives on the chart's one y scale, rescaled so its domain fills the same
 	// height; the right axis labels that height in the series' own unit.
 	const axes = $derived.by(() => {
 		if (rightSeries.length === 0) return null;
-		const rightMax = Math.max(
-			0,
-			...data.flatMap((d) => rightSeries.map((s) => Number(d[s.key] ?? 0))),
-		);
-		return dualAxis(yMax, rightMax);
+		const right = data.flatMap((d) => rightSeries.map((s) => Number(d[s.key] ?? 0)));
+		return dualAxis(yMax, Math.max(0, ...right), {
+			leftMin: yMin,
+			rightMin: Math.min(0, ...right),
+		});
 	});
+	/** The key a series' line is drawn from: its own values, or where they land on the plot. */
 	const plotKey = (s: { key: string; axis: "left" | "right" }) =>
-		s.axis === "right" ? `__hr_right_${s.key}` : s.key;
+		s.axis === "right" ? `__hr_right_${s.key}` : stack ? `__hr_top_${s.key}` : s.key;
+	/** The key an area stands on. */
+	const baseKey = (key: string) => `__hr_base_${key}`;
+	const zero = () => 0;
 	const plotData = $derived.by((): TData[] => {
-		if (!axes) return data;
-		const factor = axes.left.max / axes.right.max;
-		return data.map((d) => {
+		if (!axes && !stack) return data;
+		const factor = axes ? axes.left.max / axes.right.max : 1;
+		return data.map((d, i) => {
 			const row: Record<string, unknown> = { ...d };
 			// A gap stays a gap: null times a factor would draw a 0.
 			for (const s of rightSeries)
 				row[plotKey(s)] = d[s.key] == null ? null : Number(d[s.key]) * factor;
+			for (const [key, band] of Object.entries(stack?.rows[i] ?? {})) {
+				row[`__hr_top_${key}`] = band?.to ?? null;
+				row[baseKey(key)] = band?.from ?? null;
+			}
 			return row as TData;
 		});
 	});
@@ -283,10 +317,10 @@
 				data={plotData}
 				x={xKey}
 				y={series[0] ? plotKey(series[0]) : undefined}
-				yDomain={[0, axes ? axes.left.max : yMax || 1]}
+				yDomain={axes ? [axes.left.min, axes.left.max] : [yMin, yMax || (yMin ? 0 : 1)]}
 				yNice={!axes}
 				padding={{ left: 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
-				tooltipContext={{ mode: "quadtree-x" }}
+				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 				motion={DOMAIN_MOTION}
 				bind:context
 			>
@@ -302,22 +336,26 @@
 						<g class="hr-axis-tone" style:--hr-axis-tone={rightTone}>
 							<Axis
 								placement="right"
-								domain={[0, axes.right.max]}
+								domain={[axes.right.min, axes.right.max]}
 								format={(v) => tick(Number(v))}
 								ticks={axes.right.ticks}
 							/>
 						</g>
 					{/if}
 					<Axis placement="bottom" format={(v) => formatX(v)} ticks={ticksForWidth(xTicks)} />
-					<g class="hr-area-grid">
-						<Axis
-							placement="left"
-							grid
-							rule={false}
-							ticks={axes ? axes.left.ticks : 4}
-							format={() => ""}
-						/>
-					</g>
+					{#if backdrop}
+						<Backdrop pattern={backdrop} />
+					{:else}
+						<g class="hr-area-grid">
+							<Axis
+								placement="left"
+								grid
+								rule={false}
+								ticks={axes ? axes.left.ticks : 4}
+								format={() => ""}
+							/>
+						</g>
+					{/if}
 					{#if fade > 0}
 						<EdgeFade id="{uid}-fade" amount={fade} />
 					{/if}
@@ -326,19 +364,44 @@
 						<ReferenceLine {reference} />
 					{/if}
 					<HoverFocus>
-						<Reveal>
+						<Reveal effect={reveal}>
 							{#each series as s, i (s.key)}
-								<LinearGradient id="{uid}-{i}" vertical>
-									{#snippet stopsContent()}
-										<stop offset="0%" stop-color={s.color} stop-opacity="0.45" />
-										<stop offset="100%" stop-color={s.color} stop-opacity="0.04" />
-									{/snippet}
-								</LinearGradient>
+								{#if !fill}
+									{const under = $derived(sinks(data, s.key))}
+									<LinearGradient id="{uid}-{i}" vertical>
+										{#snippet stopsContent()}
+											<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.04 : 0.45} />
+											<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.45 : 0.04} />
+										{/snippet}
+									</LinearGradient>
+								{:else if fill !== "dither"}
+									<PatternTile
+										id="{uid}-{i}"
+										tile={FILL_TILES[fill]}
+										color={s.color}
+										tint={FILL_TINT}
+									/>
+								{/if}
 								<!-- WHY `y1` and not `y`: layerchart's Area has no `y` prop, so every
 							     series drew the first series' shape and the gradients stacked on
 							     one path. See `Area.shared.svelte.js`. -->
-								{#if s.axis === "left"}
-									<Area y1={s.key} {curve} fill="url(#{uid}-{i})" mask={fadeMask} />
+								{#if s.axis === "left" && fill === "dither"}
+									<AreaDither
+										id="{uid}-{i}"
+										y={plotKey(s)}
+										base={stack ? baseKey(s.key) : undefined}
+										color={s.color}
+										{curve}
+										mask={fadeMask}
+									/>
+								{:else if s.axis === "left"}
+									<Area
+										y0={stack ? baseKey(s.key) : zero}
+										y1={plotKey(s)}
+										{curve}
+										fill="url(#{uid}-{i})"
+										mask={fadeMask}
+									/>
 								{/if}
 								<Spline
 									y={plotKey(s)}
@@ -359,17 +422,11 @@
 							{/each}
 						{/snippet}
 					</HoverFocus>
-					{#if axes}
-						<!-- WHY `data`: without it Highlight places dots from the tooltip's raw values, off the rescaled right series. -->
-						<Highlight lines={{ style: `stroke: url(#${uid}-cross)` }} />
-						{#if context?.tooltip.data}
-							{#each series as s (s.key)}
-								<Highlight data={context.tooltip.data} y={plotKey(s)} points={{ fill: s.color }} />
-							{/each}
-						{/if}
-					{:else}
-						<Highlight points lines={{ style: `stroke: url(#${uid}-cross)` }} />
-					{/if}
+					<HoverDots
+						cross="{uid}-cross"
+						series={series.map((s) => ({ key: plotKey(s), color: s.color }))}
+					/>
+					<AxisPill format={formatX} />
 				</Svg>
 				<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
 					{#snippet children({ data: d })}

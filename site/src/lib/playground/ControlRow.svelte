@@ -39,7 +39,7 @@
 			value: String(i),
 			label: sayOption(control, option),
 		}));
-		return startOf(control) === undefined ? [{ value: AUTO, label: "Auto" }, ...own] : own;
+		return startOf(control) === undefined ? [{ value: AUTO, label: control.auto }, ...own] : own;
 	});
 	const chosen = $derived.by(() => {
 		if (control.kind !== "choice" || value === undefined) return AUTO;

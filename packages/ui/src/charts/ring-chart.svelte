@@ -7,6 +7,11 @@
 	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
 	import AnimatedValue from "#src/charts/animated-value.svelte";
+	import { arcProgress, rampDensity } from "#src/charts/dither.js";
+	import DitherTile from "#src/charts/dither-tile.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
+	import { playOver } from "#src/charts/reveal/enter.js";
 
 	// =========================
 	// TYPES
@@ -30,12 +35,16 @@
 		ringGap?: number;
 		/** Inner radius of the innermost ring in viewBox units. */
 		baseInnerRadius?: number;
+		/** Fills with a dither or a pattern in the series colour, in place of the solid colour. */
+		fill?: ChartFill;
 		lineCap?: "round" | "butt";
 		/** Center label when nothing is hovered. */
 		defaultLabel?: string;
 		formatValue?: (v: number) => string;
 		/** Animate arcs on mount. */
 		animate?: boolean;
+		/** `"particles"` gathers particles into the shape as it enters. */
+		reveal?: "particles";
 		/** Glow the hovered ring. */
 		showGlow?: boolean;
 		/** Hovered ring index, bindable for legend hover-sync. */
@@ -57,10 +66,12 @@
 		strokeWidth = 11,
 		ringGap = 6,
 		baseInnerRadius = 48,
+		fill,
 		lineCap = "round",
 		defaultLabel = "Total",
 		formatValue = (v) => v.toLocaleString(),
 		animate = true,
+		reveal,
 		showGlow = true,
 		hoveredIndex = $bindable(null),
 		onHoveredIndexChange,
@@ -69,6 +80,9 @@
 		children,
 		class: className,
 	}: Props = $props();
+
+	const propsId = $props.id();
+	const uid = `hr-ring-${propsId}`;
 
 	// =========================
 	// DERIVED
@@ -101,6 +115,13 @@
 		hoveredIndex = index;
 		onHoveredIndexChange?.(index);
 	}
+
+	function withParticles(host: HTMLElement) {
+		return playOver(host, async () => {
+			const { ringParticles } = await import("#src/charts/reveal/marks.js");
+			return () => ringParticles(host, { rings, center, strokeWidth, lineCap });
+		});
+	}
 </script>
 
 <!-- =========================== -->
@@ -112,6 +133,7 @@
 	style:min-width="{minWidth}px"
 	role="img"
 	aria-label={ariaLabel ?? `${defaultLabel}: ${formatValue(total)}`}
+	{@attach reveal === "particles" && withParticles}
 >
 	<svg viewBox="0 0 {vb} {vb}" aria-hidden="true">
 		<g transform="rotate(-90 {center} {center})">
@@ -126,6 +148,31 @@
 					stroke-width={strokeWidth}
 				/>
 			{/each}
+			{#if fill}
+				{#each rings as ring (ring.index)}
+					{#if fill === "dither"}
+						<DitherTile
+							id="{uid}-{ring.index}"
+							color={ring.color}
+							width={vb}
+							height={vb}
+							cell={2}
+							density={(x, y) => {
+								const angle = Math.atan2(y - center, x - center);
+								return rampDensity(arcProgress(angle, ring.progress * Math.PI * 2), 0.2, 1);
+							}}
+						/>
+					{:else}
+						<PatternTile
+							id="{uid}-{ring.index}"
+							tile={FILL_TILES[fill]}
+							color={ring.color}
+							tint={FILL_TINT}
+							transform="rotate(90 {center} {center})"
+						/>
+					{/if}
+				{/each}
+			{/if}
 			{#each rings as ring (ring.index)}
 				{const dimmed = $derived(hoveredIndex !== null && hoveredIndex !== ring.index)}
 				<circle
@@ -136,7 +183,7 @@
 					r={ring.radius}
 					pathLength="100"
 					fill="none"
-					stroke={ring.color}
+					stroke={fill ? `url(#${uid}-${ring.index})` : ring.color}
 					stroke-width={strokeWidth}
 					stroke-linecap={lineCap}
 					style:stroke-dashoffset={100 - ring.progress * 100}

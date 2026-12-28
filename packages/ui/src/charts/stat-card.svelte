@@ -14,6 +14,7 @@
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
 	import Figure from "#src/charts/figure.svelte";
 	import GaugeChart from "#src/charts/gauge-chart.svelte";
+	import { pointerMode } from "#src/charts/plot-x.js";
 
 	// =========================
 	// TYPES
@@ -199,7 +200,7 @@
 						x={xKey}
 						y={yKey}
 						padding={{ top: 8, bottom: 0, left: 0, right: 0 }}
-						tooltipContext={{ mode: "quadtree-x" }}
+						tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 					>
 						<Svg>
 							<!-- WHY: bklit fades the stroke to transparent at both ends via a

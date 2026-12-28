@@ -4,12 +4,16 @@
 	// =========================
 	import "#src/charts/chart-tokens.css";
 	import "#src/charts/bar-chart.css";
-	import { Axis, Bars, Chart, Highlight, Svg, Tooltip, type ChartState } from "layerchart";
+	import { Axis, Bar, Bars, Chart, Highlight, Svg, Tooltip, type ChartState } from "layerchart";
+	import Backdrop from "#src/charts/backdrop.svelte";
+	import BarDither from "#src/charts/bar-dither.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { scaleBand, type ScaleBand } from "d3-scale";
 	import Figure from "#src/charts/figure.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 
 	// =========================
@@ -27,6 +31,10 @@
 		color?: string;
 		/** A fill per bar, for bands whose meaning changes along the axis. */
 		colorOf?: (d: TData) => string;
+		/** Fills with a dither or a pattern in the series colour, in place of the solid colour. */
+		fill?: ChartFill;
+		/** A faded pattern behind the series, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
 		/** Body height in px, or "fill" to grow to the parent's height (parent must
 		 * be a flex column that gives the chart a determinate height). Default 240. */
 		height?: number | "fill";
@@ -60,6 +68,8 @@
 		series,
 		color = "var(--chart-series-1)",
 		colorOf,
+		fill,
+		backdrop,
 		height = 240,
 		orientation = "vertical",
 		leftPadding = 80,
@@ -77,6 +87,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-bar-${propsId}`;
 	let active = $state<TData | null>(null);
 	let context = $state<ChartState<TData, ScaleBand<string>, ScaleBand<string>>>();
 
@@ -119,13 +131,20 @@
 		return [0, 0];
 	}
 
+	/** What paints one row's bar: a dither has a pattern per bar, the others share one per layer. */
+	function paint(layer: number, d: TData): string {
+		if (!fill) return layers[layer].color;
+		if (fill !== "dither") return `url(#${uid}-${layer})`;
+		return `url(#${uid}-${layer}-${layers[layer].rows.findIndex((r) => r[xKey] === d[xKey])})`;
+	}
+
 	// =========================
 	// DERIVED
 	// =========================
 	const yMax = $derived(Math.max(0, ...data.map(valueOf)));
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
-	const fill = $derived(height === "fill");
+	const grows = $derived(height === "fill");
 	const horizontal = $derived(orientation === "horizontal");
 	const radius = $derived(horizontal ? "right" : "top");
 	// One Bars layer per fill: a stacked series, a colorOf group, or the single color.
@@ -145,7 +164,12 @@
 		}
 		return [...groups].map(([c, rows]) => ({ key: c, color: c, rows, at: undefined }));
 	});
-	const activeColor = $derived(active && colorOf ? colorOf(active) : color);
+	const activePaint = $derived.by(() => {
+		const d = active;
+		if (!d) return color;
+		const at = layers.findIndex((l) => l.rows.some((r) => r[xKey] === d[xKey]));
+		return at < 0 ? color : paint(at, d);
+	});
 
 	const tick = $derived(valueTick(formatValue));
 	const table = $derived(
@@ -171,7 +195,7 @@
 		`hr-bar-chart ${className ?? ""}`,
 		{
 			"hr-bar-horizontal": horizontal,
-			"hr-bar-fill": fill,
+			"hr-bar-fill": grows,
 			"hr-bar-has-active": active !== null && !series,
 		},
 	]}
@@ -189,7 +213,7 @@
 
 	<ChartPlot
 		class="hr-chart-body"
-		height={fill ? null : `${height}px`}
+		height={grows ? null : `${height}px`}
 		label={label ?? "Bar chart"}
 		{table}
 		onStep={step}
@@ -215,29 +239,59 @@
 					{#if horizontal}
 						<Axis placement="left" format={(v) => (formatTick ?? formatX)(v)} />
 						<Axis placement="bottom" format={(v) => tick(Number(v))} ticks={4} />
-						<g class="hr-bar-grid">
-							<Axis placement="bottom" grid rule={false} ticks={4} format={() => ""} />
-						</g>
+						{#if !backdrop}
+							<g class="hr-bar-grid">
+								<Axis placement="bottom" grid rule={false} ticks={4} format={() => ""} />
+							</g>
+						{/if}
 					{:else}
 						<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
 						<Axis placement="bottom" format={(v) => (formatTick ?? formatX)(v)} />
-						<g class="hr-bar-grid">
-							<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
-						</g>
+						{#if !backdrop}
+							<g class="hr-bar-grid">
+								<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+							</g>
+						{/if}
 					{/if}
-					{#each layers as layer (layer.key)}
-						{#if layer.at && horizontal}
-							<Bars x={layer.at} style="fill: {layer.color}" class="hr-bar-bars" />
-						{:else if layer.at}
-							<Bars y={layer.at} style="fill: {layer.color}" class="hr-bar-bars" />
-						{:else}
-							<Bars
-								data={layer.rows}
-								rounded={radius}
-								radius={4}
-								style="fill: {layer.color}"
-								class="hr-bar-bars"
+					{#if backdrop}
+						<Backdrop pattern={backdrop} />
+					{/if}
+					{#each layers as layer, i (layer.key)}
+						{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
+						{const style = $derived(`fill: ${fill ? `url(#${uid}-${i})` : layer.color}`)}
+						{#if fill && fill !== "dither"}
+							<PatternTile
+								id="{uid}-{i}"
+								tile={FILL_TILES[fill]}
+								color={layer.color}
+								tint={FILL_TINT}
 							/>
+						{/if}
+						{#if fill === "dither"}
+							{#each layer.rows as d, j (j)}
+								<BarDither
+									id="{uid}-{i}-{j}"
+									color={layer.color}
+									span={layer.at?.(d) ?? [0, valueOf(d)]}
+									{horizontal}
+								/>
+							{/each}
+							<Bars data={layer.rows}>
+								{#each layer.rows as d, j (j)}
+									<Bar
+										data={d}
+										{...layer.at ? span : {}}
+										rounded={radius}
+										radius={layer.at ? 0 : 4}
+										style="fill: {paint(i, d)}"
+										class="hr-bar-bars"
+									/>
+								{/each}
+							</Bars>
+						{:else if layer.at}
+							<Bars {...span} {style} class="hr-bar-bars" />
+						{:else}
+							<Bars data={layer.rows} rounded={radius} radius={4} {style} class="hr-bar-bars" />
 						{/if}
 					{/each}
 					<!-- WHY: the band tooltip layer eats pointer events, so bar :hover never
@@ -246,7 +300,7 @@
 					{#if !series}
 						<Highlight
 							motion="none"
-							bar={{ rounded: radius, radius: 4, fill: activeColor, class: "hr-bar-active" }}
+							bar={{ rounded: radius, radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
 					{/if}
 				</Svg>

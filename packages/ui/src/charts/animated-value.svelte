@@ -4,7 +4,7 @@
 	// =========================
 	import "#src/charts/animated-value.css";
 	import { untrack } from "svelte";
-	import { tokenMs } from "#src/charts/motion.js";
+	import { countFrame, tokenMs } from "#src/charts/motion.js";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -98,7 +98,7 @@
 			const tick = (now: number) => {
 				const t = Math.min((now - start) / duration, 1);
 				const eased = 1 - (1 - t) ** 3;
-				displayed = from + (target - from) * eased;
+				displayed = countFrame(from, target, eased);
 				if (t < 1) raf = requestAnimationFrame(tick);
 			};
 			raf = requestAnimationFrame(tick);

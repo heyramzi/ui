@@ -101,6 +101,17 @@
 * A checkbox, radio or switch in a `Field` inside a `Field.Label` now has a name for a screen reader. Chrome gave it none before.
 * A link in an `AlertDialog` description is underlined.
 * `Toaster` adds your `class` to its own, where it used to replace it.
+* `LineChart`'s fill stays on its line where the dashed tail starts.
+* On a text x axis, the charts pick the point under the pointer, where they often picked its neighbour. The bright stretch of a hovered line is centred on that point.
+* `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. Every series gets a dot in its own colour, where only the last one had a dot.
+* `AreaChart` with `stacked` stacks its areas, where it only made room for the sum before. Each line sits on the one below, and the tooltip keeps each series' own value.
+* `AreaChart` shows values below zero, where they ran off the plot. A `reference` below zero shows too.
+* `WaterfallChart` has a tick below zero when a bar goes there, so its plot reaches a little lower.
+* `HeatmapChart`'s lighter shades are stronger, so the lightest no longer passes for zero.
+* `hatch` and `lines` stay upright in `RingChart`, as in `DonutChart`.
+* `FunnelChart` writes its shares in the reader's own locale, like its values: "8,5 %" in French.
+* The arrow keys show the dot of a right-axis series in `AreaChart`, as hover does.
+* A number that counts up keeps the decimals of its final value, where it used to flicker through $8,099.926.
 
 ### Removed, because no app used it
 
@@ -114,6 +125,11 @@
 
 ### New to use
 
+* `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
+* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
+* `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
+* `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.
+* `reveal="particles"` on `RingChart`, `DonutChart` and `FunnelChart` gathers particles into the shape as it enters.
 * `SuccessCheck` from `components/success-check` draws the disc and the tick, and plays when it mounts. It replaces the `.t-success-check` classes, so delete your own disc and SVG. `bare` shows only the tick.
 * `success="Code accepted"` on `InputOTP` turns the boxes green and tells a screen reader.
 * `fieldTriggerClass()` from `shadcn/field` gives a popover's button the same box as a `Select`.

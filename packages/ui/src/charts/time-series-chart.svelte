@@ -11,18 +11,19 @@
 		Axis,
 		Chart,
 		Grid,
-		Highlight,
 		LinearGradient,
 		Spline,
 		Svg,
 		Tooltip,
 		type ChartState,
 	} from "layerchart";
+	import AxisPill from "#src/charts/axis-pill.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
+	import HoverDots from "#src/charts/hover-dots.svelte";
 	import { DOMAIN_MOTION } from "#src/charts/motion.js";
 	import Reveal from "#src/charts/reveal.svelte";
 
@@ -81,6 +82,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const gradientId = `hr-ts-${propsId}`;
 	let context = $state<ChartState<(typeof chartData)[number]>>();
 
 	// =========================
@@ -88,6 +91,11 @@
 	// =========================
 	function day(d: Date): string {
 		return d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" });
+	}
+
+	function tickDay(d: unknown): string {
+		const date = d instanceof Date ? d : new Date(String(d));
+		return date.toLocaleDateString("en", { month: "short", day: "numeric" });
 	}
 
 	function step(i: number | null) {
@@ -98,9 +106,6 @@
 	// =========================
 	// DERIVED
 	// =========================
-	const gradientId = $derived(
-		`time-series-gradient-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-	);
 	const fade = $derived(resolveEdgeFade(edgeFade));
 	const fadeMask = $derived(fade > 0 ? `url(#${gradientId}-fade)` : undefined);
 
@@ -166,13 +171,7 @@
 		>
 			<Svg aria-hidden="true">
 				<Axis placement="left" format={(v) => formatValue(v)} ticks={6} />
-				<Axis
-					placement="bottom"
-					format={(d) => {
-						const date = d instanceof Date ? d : new Date(d);
-						return date.toLocaleDateString("en", { month: "short", day: "numeric" });
-					}}
-				/>
+				<Axis placement="bottom" format={tickDay} />
 				<Grid y class="hr-ts-grid" />
 				<LinearGradient id={gradientId} vertical>
 					{#snippet stopsContent()}
@@ -195,7 +194,11 @@
 						/>
 					{/if}
 				</Reveal>
-				<Highlight points lines={{ style: `stroke: url(#${gradientId}-cross)` }} />
+				<HoverDots
+					cross="{gradientId}-cross"
+					series={[{ key: "value", color }, ...(label2 ? [{ key: "value2", color: color2 }] : [])]}
+				/>
+				<AxisPill format={tickDay} />
 			</Svg>
 			<Tooltip.Root>
 				{#snippet children({ data: d })}

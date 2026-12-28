@@ -18,6 +18,7 @@
 		type HeatmapCell,
 		type HeatmapDay,
 	} from "#src/charts/heatmap.js";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { TOOLTIP_GAP } from "#src/charts/motion.js";
 	import Reveal from "#src/charts/reveal.svelte";
 
@@ -49,6 +50,8 @@
 		showFigure?: boolean;
 		/** Show the shades from less to more under the chart. */
 		showLegend?: boolean;
+		/** Translates the words the chart writes itself, screen reader text included. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -67,6 +70,7 @@
 		yLabel = "Value",
 		showFigure = true,
 		showLegend = true,
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -82,6 +86,8 @@
 	const GAP = 3;
 	/** Room for the names over a calendar or under a grid. */
 	const NAMES = 20;
+	/** The first shade's share of `color`, in percent. Under this a near-black one passes for the grey of zero. */
+	const LIGHTEST = 37;
 	/** A name's average glyph at 11px. */
 	const GLYPH = 6.5;
 
@@ -111,7 +117,8 @@
 	function shade(level: number | null): string | undefined {
 		if (level === null) return undefined;
 		if (level === 0) return "var(--hr-heat-zero)";
-		return `color-mix(in oklab, ${color} ${(level / HEAT_LEVELS) * 100}%, transparent)`;
+		const share = LIGHTEST + ((level - 1) / (HEAT_LEVELS - 1)) * (100 - LIGHTEST);
+		return `color-mix(in oklab, ${color} ${share}%, transparent)`;
 	}
 
 	/** A grid's names thin out until they fit their columns. */
@@ -125,6 +132,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const calendar = $derived(isCalendar(data));
 	const map = $derived(
 		isCalendar(data)
@@ -138,6 +146,7 @@
 	const table = $derived(
 		chartTable(map.cells, (d) => d.name, [{ label: yLabel, value: (d) => d.value }], formatValue, {
 			xLabel: xLabel ?? (calendar ? "Day" : "Cell"),
+			labels: words,
 		}),
 	);
 
@@ -179,9 +188,9 @@
 >
 	{#if showFigure && map.cells.length > 0}
 		<Figure
-			value={active ? (active.value ?? "No data") : total}
+			value={active ? (active.value ?? words.noData) : total}
 			color="var(--chart-series-1)"
-			eyebrow={active?.name ?? "Total"}
+			eyebrow={active?.name ?? words.total}
 			format={formatValue}
 			size="md"
 		/>
@@ -195,7 +204,7 @@
 		onStep={step}
 	>
 		{#if map.cells.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<div class="hr-heat-frame">
 				<div class="hr-heat-rows" aria-hidden="true">
@@ -247,7 +256,7 @@
 										<Tooltip.List>
 											<Tooltip.Item
 												label={yLabel}
-												value={d.value === null ? "No data" : formatValue(d.value)}
+												value={d.value === null ? words.noData : formatValue(d.value)}
 												color={shade(d.level)}
 											/>
 										</Tooltip.List>
@@ -259,13 +268,13 @@
 				</div>
 				{#if showLegend}
 					<div class="hr-heat-legend" aria-hidden="true">
-						<span>Less</span>
+						<span>{words.less}</span>
 						{#each { length: HEAT_LEVELS + 1 }, level (level)}
 							{@render swatch(level)}
 						{/each}
-						<span>More</span>
+						<span>{words.more}</span>
 						{#if gaps}
-							<span class="hr-heat-legend-gap">{@render swatch(null)} No data</span>
+							<span class="hr-heat-legend-gap">{@render swatch(null)} {words.noData}</span>
 						{/if}
 					</div>
 				{/if}

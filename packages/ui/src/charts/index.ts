@@ -8,6 +8,7 @@ export { default as WaterfallChart } from "#src/charts/waterfall-chart.svelte";
 export { type WaterfallStep } from "#src/charts/waterfall.js";
 export { default as HeatmapChart } from "#src/charts/heatmap-chart.svelte";
 export { type HeatmapCell, type HeatmapDay } from "#src/charts/heatmap.js";
+export { DEFAULT_CHART_LABELS, type ChartLabels } from "#src/charts/labels.js";
 export { default as AreaChart } from "#src/charts/area-chart.svelte";
 export { default as LineChart } from "#src/charts/line-chart.svelte";
 export { default as DonutChart } from "#src/charts/donut-chart.svelte";
@@ -22,6 +23,7 @@ export { default as NumberChart, type NumberDirection } from "#src/charts/number
 export { default as Figure } from "#src/charts/figure.svelte";
 export { default as TrendPill } from "#src/charts/trend-pill.svelte";
 export { default as AnimatedValue } from "#src/charts/animated-value.svelte";
+export type { ChartBackdrop, ChartFill } from "#src/charts/fills.js";
 export { default as EdgeFade } from "#src/charts/edge-fade.svelte";
 export { resolveEdgeFade, EDGE_FADE_DEFAULT } from "#src/charts/edge-fade.js";
 

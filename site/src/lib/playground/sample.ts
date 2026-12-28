@@ -2,13 +2,25 @@ import type { Control } from "#lib/playground/controls.js";
 import { overrides } from "#lib/playground/overrides.js";
 import { valueOf, type Values } from "#lib/playground/values.js";
 
-export type Row = Record<string, string | number>;
+export type Row = Record<string, string | number | boolean>;
 /** A chart's rows, and the props that name what's in them. */
 export type Sample = { data: Row[]; props: Record<string, unknown> };
 
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const SERIES = ["revenue", "cost", "profit", "refunds", "fees", "taxes"];
 const SLICES = ["Direct", "Search", "Social", "Email", "Ads", "Partners"];
+const STAGES = ["Leads", "Qualified", "Call", "Audit", "Proposal", "Contract", "Signed"];
+/** What moves a month's cash, and by how much of the opening balance. */
+const CHANGES: [label: string, share: number][] = [
+  ["Retainers", 1.3],
+  ["Payroll", -1.1],
+  ["Projects", 0.6],
+  ["Freelancers", -0.35],
+  ["Tax", -0.5],
+  ["Late invoice", 0.4],
+  ["Software", -0.1],
+  ["Refund", -0.15],
+];
 const RINGS = ["Move", "Exercise", "Stand", "Sleep", "Water", "Focus"];
 
 /** mulberry32: the same seed gives the same numbers in every browser. */
@@ -67,6 +79,41 @@ export function sampleOf(slug: string, controls: Control[], values: Values): Sam
         value: v,
         ...(both && { value2: value2[i] }),
       }));
+      return { data, props: {} };
+    }
+    // A quieter weekend, a tide over the months, and a week off that has no rows.
+    case "days": {
+      const off = Math.floor(points * (0.3 + next() * 0.4));
+      const phase = next() * 6;
+      const data = Array.from({ length: points }, (_, i) => {
+        const weekend = new Date(`${day(i)}T00:00Z`).getUTCDay() % 6 === 0;
+        const tide = 8 + 4 * Math.sin(phase + i / 25);
+        const value = Math.round(tide * (weekend ? next() * 0.25 : 0.3 + next() * 1.2));
+        return { date: day(i), value };
+      });
+      return { data: data.filter((_, i) => i < off || i >= off + 7), props: {} };
+    }
+    // The last stage is always the sale, however many come before it.
+    case "stages": {
+      const names = [...STAGES.slice(0, points - 1), STAGES[STAGES.length - 1]];
+      let value = 200 + Math.round(next() * 300);
+      const data = names.map((label, i) => {
+        if (i > 0) value = Math.round(value * (0.4 + next() * 0.4));
+        return { label, value };
+      });
+      return { data, props: {} };
+    }
+    case "changes": {
+      const opening = 14_000 + Math.round(next() * 100) * 100;
+      const changes = CHANGES.slice(0, points - 2).map(([label, share]) => ({
+        label,
+        value: Math.round((opening * share * (0.7 + next() * 0.6)) / 100) * 100,
+      }));
+      const data: Row[] = [
+        { label: "Opening", value: opening, total: true },
+        ...changes,
+        { label: "Closing", total: true },
+      ];
       return { data, props: {} };
     }
     case "steps":

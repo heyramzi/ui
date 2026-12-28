@@ -39,10 +39,10 @@ const magicUi = (name: string, slug: string): Credit => ({
   href: `https://magicui.design/docs/components/${slug}`,
 });
 
-const bklit = (name: string, slug: string): Credit => ({
+const bklit = (name: string, path: string): Credit => ({
   name,
   by: "Bklit UI",
-  href: `https://bklit.com/docs/components/${slug}`,
+  href: `https://bklit.com/docs/${path}`,
 });
 
 const aiElements = (name: string, slug: string): Credit => ({
@@ -67,9 +67,15 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "magic-card": magicUi("Magic card", "magic-card"),
   "animated-beam": magicUi("Animated beam", "animated-beam"),
   "interactive-hover-button": magicUi("Interactive hover button", "interactive-hover-button"),
-  "funnel-chart": bklit("Funnel chart", "funnel-chart"),
-  "waterfall-chart": bklit("Waterfall chart", "waterfall-chart"),
-  "heatmap-chart": bklit("Heatmap chart", "heatmap-chart"),
+  "area-chart": bklit("Dither, patterns, backdrop, date pill and light entrance", "utility/dither"),
+  "bar-chart": bklit("Dither, patterns and backdrop", "utility/dither"),
+  "ring-chart": bklit("Dither, patterns and particle entrance", "utility/dither"),
+  "donut-chart": bklit("Dither, patterns and particle entrance", "utility/dither"),
+  "line-chart": bklit("Backdrop, date pill and light entrance", "utility/background"),
+  "time-series-chart": bklit("Date pill", "components/line-chart"),
+  "funnel-chart": bklit("Funnel chart and particle entrance", "components/funnel-chart"),
+  "waterfall-chart": bklit("Waterfall chart", "components/waterfall-chart"),
+  "heatmap-chart": bklit("Heatmap chart", "components/heatmap-chart"),
   "ai-prompt": aiElements("Prompt input", "prompt-input"),
   suggestion: aiElements("Suggestion", "suggestion"),
   confirmation: aiElements("Confirmation", "confirmation"),

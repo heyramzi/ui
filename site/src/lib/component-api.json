@@ -1210,7 +1210,8 @@
         {
           "name": "stacked",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "description": "Sits each left-axis series on the one before it, so the top edge is their sum. Negative values pile down from zero. The tooltip and the figures keep each series' own value."
         },
         {
           "name": "smooth",
@@ -1222,6 +1223,23 @@
           "type": "boolean | number",
           "default": "true",
           "description": "Softens the left and right ends of the filled area instead of cutting them off at the plot edge."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the gradient."
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
+        },
+        {
+          "name": "reveal",
+          "type": "\"light\"",
+          "description": "`\"light\"` runs a glow in the series colours along the edge of the entrance."
         },
         {
           "name": "formatValue",
@@ -1837,6 +1855,18 @@
           "name": "colorOf",
           "type": "(d: TData) => string",
           "description": "A fill per bar, for bands whose meaning changes along the axis."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
         },
         {
           "name": "height",
@@ -5623,6 +5653,17 @@
           "default": "100"
         },
         {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
+        },
+        {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
+        },
+        {
           "name": "centerLabel",
           "type": "string",
           "description": "Center label shown when nothing is hovered"
@@ -7020,6 +7061,11 @@
           "description": "The way the stages run. Vertical leaves long labels more room on a phone."
         },
         {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -7040,6 +7086,11 @@
           "type": "string",
           "default": "\"Value\"",
           "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",
@@ -7310,6 +7361,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the shades from less to more under the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",
@@ -8864,6 +8920,17 @@
           "type": "boolean | number",
           "default": "true",
           "description": "Softens the left and right ends of the gradient fill instead of cutting them off at the plot edge."
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
+        },
+        {
+          "name": "reveal",
+          "type": "\"light\"",
+          "description": "`\"light\"` runs a glow in the series colours along the edge of the entrance."
         },
         {
           "name": "showMarkers",
@@ -11450,6 +11517,12 @@
           "description": "Inner radius of the innermost ring in viewBox units."
         },
         {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
+        },
+        {
           "name": "lineCap",
           "type": "\"round\" | \"butt\"",
           "default": "\"round\""
@@ -11470,6 +11543,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Animate arcs on mount."
+        },
+        {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
         },
         {
           "name": "showGlow",
@@ -16958,6 +17036,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",
