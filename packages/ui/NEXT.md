@@ -125,6 +125,10 @@
 
 ### New to use
 
+* `TreemapChart` sizes tiles by value, in a list or in groups. A name shows where it fits, and the tooltip has the value and its share. It takes `labels`.
+* `SankeyChart` draws what flows from where to where. Hovering a node or a link lights its whole path. It takes `labels`.
+* `lines` on `BarChart` draws lines over the bars, on their scale or on a second axis with its own `format`.
+* `format` on a `Figure` series row writes that row in its own unit.
 * `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
 * `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.

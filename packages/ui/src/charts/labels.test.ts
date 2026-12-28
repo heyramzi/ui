@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import FunnelChart from "#src/charts/funnel-chart.svelte";
 import HeatmapChart from "#src/charts/heatmap-chart.svelte";
 import { chartLabels, DEFAULT_CHART_LABELS, type ChartLabels } from "#src/charts/labels.js";
+import SankeyChart from "#src/charts/sankey-chart.svelte";
+import TreemapChart from "#src/charts/treemap-chart.svelte";
 import WaterfallChart from "#src/charts/waterfall-chart.svelte";
 
 const FRENCH: ChartLabels = {
@@ -18,6 +20,9 @@ const FRENCH: ChartLabels = {
   shareOfFirst: "Part du départ",
   keptFrom: (stage) => `Gardés depuis ${stage}`,
   noChange: "aucun",
+  shareOfTotal: "Part du tout",
+  shareOf: (name) => `Part de ${name}`,
+  flow: (source, target) => `${source} vers ${target}`,
 };
 
 let app: object | undefined;
@@ -76,10 +81,27 @@ describe("chart labels", () => {
     expect(text).not.toMatch(ENGLISH);
   });
 
+  it("leaves no English in a treemap", () => {
+    const data = [{ label: "Forfaits", children: [{ label: "Brune", value: 3 }] }];
+    const text = render(TreemapChart, { ...named, data });
+    expect(text).toContain("Part du tout");
+    expect(text).toContain("Brune, Forfaits");
+    expect(text).not.toMatch(ENGLISH);
+  });
+
+  it("leaves no English in a sankey, and reads a node before its links", () => {
+    const data = [{ source: "Pistes", target: "Signés", value: 20 }];
+    const text = render(SankeyChart, { ...named, data });
+    expect(text).toContain("Pistes20Pistes vers Signés20Signés20");
+    expect(text).not.toMatch(ENGLISH);
+  });
+
   it.each([
     ["funnel", () => render(FunnelChart, { ...named, data: [] })],
     ["waterfall", () => render(WaterfallChart, { ...named, data: [] })],
     ["heatmap", () => render(HeatmapChart, { ...named, data: [] })],
+    ["treemap", () => render(TreemapChart, { ...named, data: [] })],
+    ["sankey", () => render(SankeyChart, { ...named, data: [] })],
   ])("says so in an empty %s", (_name, draw) => {
     const text = draw();
     expect(text).toContain("Aucune donnée");

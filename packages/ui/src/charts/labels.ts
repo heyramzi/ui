@@ -2,8 +2,8 @@
 export type SeriesTrend = { name: string; first: string; last: string; low: string; high: string };
 
 /**
- * The words FunnelChart, WaterfallChart and HeatmapChart write themselves, on screen and for a
- * screen reader. Pass a partial `labels` prop to translate. A chart reads only the ones it shows.
+ * The words a chart writes itself, on screen and for a screen reader. Pass a partial `labels` prop
+ * to translate. A chart reads only the ones it shows.
  */
 export type ChartLabels = {
   /** What a screen reader calls the plot, after its name. */
@@ -25,6 +25,12 @@ export type ChartLabels = {
   keptFrom: (stage: string) => string;
   /** The change WaterfallChart's hidden table gives a total. */
   noChange: string;
+  /** TreemapChart's share of everything, and SankeyChart's share of all that flows in. */
+  shareOfTotal: string;
+  /** TreemapChart's share of the tile's group, and SankeyChart's share of the node a link leaves. */
+  shareOf: (name: string) => string;
+  /** SankeyChart's name for a link. */
+  flow: (source: string, target: string) => string;
 };
 
 export const DEFAULT_CHART_LABELS: ChartLabels = {
@@ -40,6 +46,9 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   shareOfFirst: "Share of first",
   keptFrom: (stage) => `Kept from ${stage}`,
   noChange: "none",
+  shareOfTotal: "Share of total",
+  shareOf: (name) => `Share of ${name}`,
+  flow: (source, target) => `${source} to ${target}`,
 };
 
 export const chartLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({

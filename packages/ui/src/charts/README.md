@@ -1,6 +1,6 @@
 # @heyramzi/ui/charts
 
-Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, funnel, waterfall, heatmap, donut, ring, gauge, sparkline, time series and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
+Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, funnel, waterfall, heatmap, treemap, sankey, donut, ring, gauge, sparkline, time series and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
 
 Live demos: [ui.heyramzi.com/charts](https://ui.heyramzi.com/charts).
 
@@ -59,6 +59,8 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `FunnelChart` | Pipeline stages joined by smooth curves, horizontal or vertical, each with its share of the first |
 | `WaterfallChart` | Rises and falls floating between totals, joined by hairlines, above and below zero |
 | `HeatmapChart` | A calendar of days or an x by y grid, in shades of one colour, with empty days apart from zero |
+| `TreemapChart` | Tiles sized by value, in a list or in one level of groups, each named where the name fits |
+| `SankeyChart` | Weighted links between columns of nodes, tinted from their source, with the whole path lit on hover |
 | `TimeSeriesChart` | Dates on the x axis, a comparison line and a tooltip |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |
@@ -79,9 +81,22 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 `stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value.
 
+## Lines over bars
+
+`lines` on `BarChart` draws lines over vertical bars, on the same rows and in the same tooltip. `axis: "right"` gives a line a second axis, and `format` its own unit. With lines, the figure above shows one row's values and names every colour.
+
+```svelte
+<BarChart
+  {data}
+  xKey="month"
+  yKey="revenue"
+  lines={[{ key: "margin", label: "Margin", axis: "right", format: (v) => `${v}%` }]}
+/>
+```
+
 ## Other languages
 
-`FunnelChart`, `WaterfallChart` and `HeatmapChart` take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns.
+`FunnelChart`, `WaterfallChart`, `HeatmapChart`, `TreemapChart` and `SankeyChart` take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns.
 
 ```svelte
 <HeatmapChart
