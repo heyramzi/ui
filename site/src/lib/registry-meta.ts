@@ -347,6 +347,12 @@ export const meta: Record<string, Meta> = {
     description: "A check that draws itself once, when something worked.",
     height: 520,
   },
+  breadcrumb: {
+    title: "Breadcrumb",
+    icon: "move",
+    description: "The path to the page you're on. Each step but the last is a link.",
+    height: 820,
+  },
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",
