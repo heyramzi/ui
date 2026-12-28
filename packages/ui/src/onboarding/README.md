@@ -14,7 +14,8 @@ pnpm add @heyramzi/ui phosphor-svelte
 ## Define the tours
 
 A tour belongs to a SvelteKit route id, so params never matter. `steps` points at elements by CSS selector. `intro`
-is one centred card with no target, for a page's first visit.
+is one centred card with no target, for a page's first visit. A light falls across its title. Give it an `image` and
+the picture takes that place.
 
 ```ts
 import { defineTours } from "@heyramzi/ui/onboarding";
@@ -51,6 +52,10 @@ than 6 steps, every page counted. Past 6, people skip.
 | `href` | The URL that opens `route`. Only a route with params needs one. |
 | `interact` | `true` opens the lit element to clicks and typing, and blocks the 8px margin around it. |
 | `advanceOn` | `"click"` waits for a click on the target. |
+
+The light takes its target's own corner radius, and the card's arrow keeps pointing at the target when the card flips to
+another side. A step with `interact` or `advanceOn` gets the kit's border beam around its target, so it's clear that the
+part itself is the button. The other steps get a plain ring.
 
 A step without `interact` still passes a mouse click through the lit area, margin included.
 
@@ -115,6 +120,9 @@ Pass a `card` snippet to replace the card's body. The frame, the spotlight, focu
 `next` and `back` are null when their button should hide. On the last step `next` closes the tour. Spread
 `titleAttrs` and `bodyAttrs`, or a screen reader has no name for the card. An intro uses the same snippet, with
 `intro: true` and no `step.target`.
+
+The frame's height eases to fit whatever your snippet draws. The success check at the end belongs to the default card, so
+your last button closes the tour at once.
 
 ## Mount it once
 
@@ -189,8 +197,14 @@ If `load` rejects, no tour shows that session.
 
 ## Phones and motion
 
-Under 640px every step is a bottom sheet over the page, and the target scrolls above it. With
-`prefers-reduced-motion` the spotlight and card stop animating.
+Between two steps the light, the card and its arrow travel together, on the same page or across two. The card stays
+open: its words cross over and its height eases to the new text. Scrolling and resizing never animate. The last button
+lifts the dim, draws the success check, then closes the tour.
+
+Under 640px every step is a bottom sheet with no arrow, and the target scrolls above it.
+
+With `prefers-reduced-motion` nothing travels or loops. The card and the light jump to the next step, the beam holds
+still, and only the fades stay.
 
 ## License
 
