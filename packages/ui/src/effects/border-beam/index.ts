@@ -4,7 +4,4 @@ export type {
   BorderBeamColorVariant,
   BorderBeamSize,
   BorderBeamTheme,
-  SizeConfig,
-  ThemeColors,
 } from "#src/effects/border-beam/presets.js";
-export { sizePresets, sizeThemePresets, themeColors } from "#src/effects/border-beam/presets.js";

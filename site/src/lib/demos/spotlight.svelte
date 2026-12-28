@@ -2,14 +2,13 @@
 	import { Spotlight } from "@heyramzi/ui/effects/spotlight";
 </script>
 
+<!-- The panel is dark in both themes, because white light doesn't show on a white page. -->
 <div
-	class="relative flex min-h-56 w-full items-center justify-center overflow-hidden rounded-xl bg-[#050505]"
+	class="relative flex min-h-72 w-full items-center justify-center overflow-hidden rounded-xl bg-[#050505]"
 >
-	<!-- Placed for a tall hero, the beam showed only its tail in this short panel's corner. Start it
-	     further in so it crosses the text. -->
-	<Spotlight class="top-[10%] left-[40%] w-[110%] lg:w-[110%]" fill="white" />
-	<div class="z-[2] px-6 text-center">
-		<p class="font-medium text-[#f5f5f5]">Spotlight</p>
-		<p class="text-xs text-[#a3a3a3]">A soft beam sweeps in on mount.</p>
+	<Spotlight />
+	<div class="relative px-6 text-center text-balance">
+		<p class="text-2xl font-semibold tracking-tight text-[#f5f5f5]">Client portals in a day</p>
+		<p class="mt-2 text-sm text-[#b5b5b5]">Your client sees the ClickUp tasks you pick.</p>
 	</div>
 </div>

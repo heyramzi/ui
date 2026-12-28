@@ -1,49 +1,32 @@
 <script lang="ts">
 	import { ProgressiveBlur } from "@heyramzi/ui/effects/progressive-blur";
+	import { StatusBadge } from "@heyramzi/ui/status";
+
+	const tasks = [
+		["Send the March invoice", "Done"],
+		["Book the photographer", "In progress"],
+		["Fix the menu on phones", "In progress"],
+		["Write the about page", "To do"],
+		["Pick 3 photos for the header", "To do"],
+		["Check the opening hours", "Done"],
+		["Move the domain", "To do"],
+		["Reply to the florist", "In progress"],
+		["Add the wine list", "To do"],
+		["Test the booking form", "To do"],
+	] as const;
+	const tone = { Done: "success", "In progress": "info", "To do": "neutral" } as const;
 </script>
 
-<div class="frame">
-	<div class="grid">
-		{#each Array(48) as _, i (i)}
-			<span class="cell"></span>
+<!-- The blur sits over the list and lets the pointer through, so the list still scrolls. -->
+<div class="relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-card">
+	<ul class="h-72 overflow-y-auto py-10 [scrollbar-width:none]" tabindex="-1">
+		{#each tasks as [name, status] (name)}
+			<li class="flex h-11 items-center justify-between gap-4 px-4 text-sm">
+				<span class="truncate">{name}</span>
+				<StatusBadge tone={tone[status]}>{status}</StatusBadge>
+			</li>
 		{/each}
-	</div>
-	<ProgressiveBlur class="fade" direction="bottom" layers={10} intensity={0.6} />
-	<span class="label">Progressive blur</span>
+	</ul>
+	<ProgressiveBlur direction="top" class="absolute inset-x-0 top-0 h-16 rounded-t-[inherit]" />
+	<ProgressiveBlur class="absolute inset-x-0 bottom-0 h-20 rounded-b-[inherit]" />
 </div>
-
-<style>
-	.frame {
-		position: relative;
-		/* A flex row holds the demo, so without a width the frame shrinks to the label. */
-		width: 100%;
-		height: 9rem;
-		overflow: hidden;
-		border: 1px solid var(--border);
-		border-radius: 0.75rem;
-	}
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(8, 1fr);
-		gap: 0.25rem;
-		padding: 0.5rem;
-	}
-	.cell {
-		height: 1.5rem;
-		background: var(--card);
-		border-radius: 0.25rem;
-	}
-	.frame :global(.fade) {
-		position: absolute;
-		inset-inline: 0;
-		bottom: 0;
-		height: 60%;
-	}
-	.label {
-		position: absolute;
-		bottom: 0.625rem;
-		left: 0.75rem;
-		font-size: 0.75rem;
-		color: var(--foreground);
-	}
-</style>

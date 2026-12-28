@@ -89,11 +89,11 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 
 - `interactive-hover-button` — InteractiveHoverButton, a dot that grows into the fill
 - `animated-beam` — AnimatedBeam, AnimatedBeamProps, AnchorPosition
-- `border-beam` — BorderBeam, sizePresets, sizeThemePresets, themeColors and their types
+- `border-beam` — BorderBeam, BorderBeamProps and its size, colour and theme types
 - `image-comparison` — ImageComparison, ComparisonImage, a before/after wipe with a bindable position, side badges and a hint sweep
 - `image-reveal` — ImageReveal
 - `magnetic` — magnetic
-- `magic-card` — MagicCard. Props: `glow`, `radius`, `class`, `contentClass`; the glow colour is `--magic-card-glow` set on `class`.
+- `magic-card` — MagicCard. Props: `class`, `contentClass`; the glow colour is `--magic-card-glow` set on `class`.
 - `marquee` — Marquee
 - `progressive-blur` — ProgressiveBlur
 - `reveal` — InView, AnimatedGroup, TextEffect, onInView, RevealPreset, RevealPer

@@ -69,8 +69,8 @@ export const meta: Record<string, Meta> = {
   "shader-gradient": {
     title: "Shader gradient",
     icon: "sparkles",
-    description: "An animated WebGL mesh gradient that fills its box.",
-    height: 340,
+    description: "A moving blend of 3 colours that fills its box.",
+    height: 960,
   },
   "interactive-hover-button": {
     title: "Interactive hover button",
@@ -473,7 +473,7 @@ export const meta: Record<string, Meta> = {
     title: "Border beam",
     icon: "sparkles",
     description: "A light that travels around a card's edge.",
-    height: 240,
+    height: 1180,
   },
   "text-effect": {
     title: "Text effect",
@@ -484,14 +484,14 @@ export const meta: Record<string, Meta> = {
   spotlight: {
     title: "Spotlight",
     icon: "spotlight",
-    description: "A soft beam that sweeps in on mount.",
-    height: 220,
+    description: "A soft light that comes on over a dark hero when the page opens.",
+    height: 370,
   },
   "magic-card": {
     title: "Magic card",
     icon: "spotlight",
-    description: "A frosted card with a glow that follows the pointer.",
-    height: 240,
+    description: "A card whose edge lights up under the pointer.",
+    height: 480,
   },
   "theme-toggle": {
     title: "Theme toggle",
@@ -510,8 +510,8 @@ export const meta: Record<string, Meta> = {
   "animated-beam": {
     title: "Animated beam",
     icon: "beam",
-    description: "A gradient pulse that runs between two nodes.",
-    height: 220,
+    description: "A light that runs along a line from one box to another.",
+    height: 450,
   },
   "animated-group": {
     title: "Animated group",
@@ -716,8 +716,8 @@ export const meta: Record<string, Meta> = {
   "progressive-blur": {
     title: "Progressive blur",
     icon: "sparkles",
-    description: "A backdrop blur that ramps up toward one edge, with no runtime.",
-    height: 260,
+    description: "A blur that gets stronger toward one edge, for a list that scrolls under it.",
+    height: 370,
   },
   motion: {
     title: "Motion",

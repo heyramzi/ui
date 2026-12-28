@@ -17,19 +17,28 @@ export const effectNotes: Record<string, A11yNote> = {
     ],
   },
   spotlight: {
-    notes: ["With reduced motion on, the light shows in place without sweeping in."],
+    notes: [
+      "It's hidden from screen readers.",
+      "With reduced motion on, the light fades in where it stands.",
+    ],
   },
   "border-beam": {
-    notes: ["With reduced motion on, the beam doesn't travel around the edge."],
+    notes: [
+      "With reduced motion on, the light stands still. It keeps its fade in and out.",
+      "It also pauses offscreen and in a hidden tab.",
+    ],
   },
   "magic-card": {
     notes: [
       "The glow follows the pointer only. A keyboard user sees the plain card.",
-      "With reduced motion on, the glow moves without easing.",
+      "A finger never triggers it.",
     ],
   },
   "animated-beam": {
-    notes: ["With reduced motion on, the path stays drawn but the light doesn't travel along it."],
+    notes: [
+      "It's hidden from screen readers, so say what connects to what in the text.",
+      "With reduced motion on, the line stays drawn but no light travels along it. It also pauses offscreen.",
+    ],
   },
   "shader-gradient": {
     notes: [
