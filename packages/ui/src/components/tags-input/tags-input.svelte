@@ -6,6 +6,10 @@
 	import { Combobox } from "bits-ui";
 	import { Plus } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { FieldError } from "#src/ui/field/index.js";
+	import { FIELD_BARE } from "#src/ui/field-states.js";
+	import { InputGroup } from "#src/ui/input-group/index.js";
+	import { FOCUS_RING } from "#src/ui/focus-ring.js";
 	import { POPUP_MOTION } from "#src/ui/popup-motion.js";
 	import TagChip from "#src/components/chip/tag-chip.svelte";
 	import {
@@ -32,12 +36,14 @@
 		/** Announced to a screen reader once a tag is saved, and once one is gone. */
 		added: (tag: string) => string;
 		removed: (tag: string) => string;
+		/** Shown and read out when `onValueChange` throws. */
+		failed: string;
 	}
 
 	interface Props {
 		/** The tags. Order is kept. */
 		value: readonly string[];
-		/** Called with the whole next list. Throw to refuse: the list reverts. */
+		/** Called with the whole next list. Throw to refuse: the list goes back, and the field says so. */
 		onValueChange: (next: string[]) => void | Promise<void>;
 		/** The labels people pick from. Picking one stores its exact spelling and case. */
 		options?: readonly string[];
@@ -88,7 +94,10 @@
 	let menu = $state<HTMLElement | null>(null);
 	/** What the live region last said: the tags a save added or removed. */
 	let announcement = $state("");
+	/** The last save was refused. The next change, or a click into the field, clears it. */
+	let failed = $state(false);
 	const listId = $props.id();
+	const errorId = `${listId}-error`;
 
 	// =========================
 	// DERIVED
@@ -101,6 +110,7 @@
 		none: "No match",
 		added: (tag) => `Added ${tag}`,
 		removed: (tag) => `Removed ${tag}`,
+		failed: "That didn't save. Try again.",
 		...labels,
 	});
 	const tags = $derived(pending ?? [...value]);
@@ -129,12 +139,16 @@
 		if (next === tags) return;
 		const before = tags;
 		pending = [...next];
+		failed = false;
 		try {
 			await onValueChange([...next]);
 			announcement = [
 				...next.filter((tag) => !before.includes(tag)).map(text.added),
 				...before.filter((tag) => !next.includes(tag)).map(text.removed),
 			].join(", ");
+		} catch {
+			announcement = "";
+			failed = true;
 		} finally {
 			pending = null;
 		}
@@ -143,6 +157,7 @@
 	function start() {
 		if (disabled) return;
 		editing = true;
+		failed = false;
 		// A full list has no box, so focus lands on the last chip instead.
 		void tick().then(() => (input ?? chipButtons().at(-1))?.focus());
 	}
@@ -261,6 +276,20 @@
 		);
 	}
 
+	// A press between the tags is a press on the field, as on any text field. It used to end the edit.
+	function onFrameDown(event: MouseEvent) {
+		if ((event.target as Element).closest("input, button")) return;
+		event.preventDefault();
+		input?.focus();
+	}
+
+	/** The words in the box, and in its place at rest: 16px under a finger, or iOS zooms the page. */
+	const TEXT = "text-base placeholder:text-muted-foreground md:text-sm";
+
+	/** The field at rest and in edit has one shape, so nothing moves when it opens. */
+	const FRAME =
+		"-ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg border px-1.25 py-0.75 any-pointer-coarse:min-h-11";
+
 	// WHY: Chrome fires focusout from the read-state button as editing removes it, so only the box or a chip leaving counts.
 	function onFocusOut(event: FocusEvent) {
 		const chipLeft = editing && (event.target as Element).closest("[data-slot=tag-chip]");
@@ -272,9 +301,8 @@
 
 <!-- =========================== -->
 <!-- MARKUP -->
-<!-- WHY: the chips are TagChip at --radius-sm (6px); the edit frame is --radius-lg (10px), which
-     is 6 plus its 4px of padding, so the curves stay concentric. -->
-<!-- WHY text-base on the input: below 16px iOS zooms the page when it gets focus. -->
+<!-- WHY: the chips are TagChip at --radius-sm (6px); the frame is --radius-lg (10px), which is 6
+     plus the 4px of its edge and padding, so the curves stay concentric. -->
 <!-- =========================== -->
 {#snippet chip(tag: string, removable: boolean)}
 	<TagChip
@@ -295,13 +323,21 @@
 		bind:this={input}
 		bind:value={query}
 		type="text"
+		data-slot="input-group-control"
 		aria-label={label}
+		aria-invalid={failed || undefined}
+		aria-describedby={failed ? errorId : undefined}
 		autocomplete="off"
 		autocapitalize="off"
 		spellcheck="false"
 		enterkeyhint="done"
 		placeholder={tags.length === 0 ? text.add : ""}
-		class="focus-bare h-5 min-w-16 flex-1 bg-transparent px-1 text-base placeholder:text-muted-foreground sm:text-xs"
+		class={cn(
+			"h-5 min-w-16 flex-1 bg-transparent outline-none",
+			tags.length > 0 && "px-1",
+			TEXT,
+			FIELD_BARE,
+		)}
 	/>
 {/snippet}
 
@@ -320,9 +356,7 @@
 		bind:open={() => open, () => {}}
 	>
 		{#if editing}
-			<div
-				class="focus-box -ml-1.5 flex min-h-7 flex-wrap items-center gap-1 rounded-lg bg-card p-1 ring-1 ring-input"
-			>
+			<InputGroup class={[FRAME, "h-auto w-auto"]} onmousedown={onFrameDown}>
 				{#each tags as tag (tag.toLowerCase())}
 					{@render chip(tag, true)}
 				{/each}
@@ -339,21 +373,27 @@
 						{/snippet}
 					</Combobox.Input>
 				{/if}
-			</div>
+			</InputGroup>
 		{:else}
 			<button
 				type="button"
 				class={cn(
-					"-ml-1.5 flex min-h-7 w-full flex-wrap items-center gap-1 rounded-lg px-1.5 py-1 text-left transition-colors outline-none duration-quick ease-smooth-out hover:bg-foreground/4 focus-visible:shadow-(--ring-focus) disabled:pointer-events-none motion-reduce:transition-none",
+					FRAME,
+					"w-[calc(100%+0.375rem)] border-transparent text-left transition-colors duration-quick ease-smooth-out hover:bg-foreground/4 disabled:pointer-events-none disabled:opacity-50",
+					FOCUS_RING,
+					"focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid focus-visible:duration-0",
+					failed &&
+						"border-destructive focus-visible:shadow-(--ring-focus-error) focus-visible:outline-destructive",
 				)}
 				aria-label={tags.length > 0 ? `${label}: ${tags.join(", ")}` : label}
+				aria-describedby={failed ? errorId : undefined}
 				{disabled}
 				onclick={start}
 			>
 				{#each tags as tag (tag.toLowerCase())}
 					{@render chip(tag, false)}
 				{:else}
-					<span class="text-sm text-muted-foreground">{text.add}</span>
+					<span class={cn(TEXT, FIELD_BARE, "text-muted-foreground")}>{text.add}</span>
 				{/each}
 			</button>
 		{/if}
@@ -380,10 +420,13 @@
 						<Combobox.Item
 							value={row.name}
 							label={row.name}
-							class="flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 text-sm any-pointer-coarse:min-h-11 data-highlighted:bg-foreground/6 data-highlighted:text-foreground"
+							class="flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 text-sm any-pointer-coarse:min-h-11 data-highlighted:bg-foreground/6 data-highlighted:text-foreground forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none"
 						>
 							{#if row.kind === "create"}
-								<Plus class="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+								<Plus
+									class="size-3.5 shrink-0 text-muted-foreground forced-colors:text-current"
+									aria-hidden="true"
+								/>
 								<span class="truncate">{text.create(row.name)}</span>
 							{:else}
 								<span class="truncate">{row.name}</span>
@@ -399,5 +442,8 @@
 			</Combobox.Content>
 		</Combobox.Portal>
 	</Combobox.Root>
+	{#if failed}
+		<FieldError id={errorId} class="mt-1 text-xs">{text.failed}</FieldError>
+	{/if}
 	<span class="sr-only" role="status">{announcement}</span>
 </div>
