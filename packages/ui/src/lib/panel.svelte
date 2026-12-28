@@ -117,7 +117,10 @@
 	<div
 		class={cn(
 			// A table runs edge to edge, and its first and last cells line up with the header above.
-			pad ? "p-4" : "[&_tr>:first-child:not(.p-0)]:pl-4 [&_tr>:last-child:not(.p-0)]:pr-4",
+			// A clickable row ends on an empty `p-0` cell for its link, so the cell before it is the last.
+			pad
+				? "p-4"
+				: "[&_tr>:first-child:not(.p-0)]:pl-4 [&_tr>:last-child:not(.p-0)]:pr-4 [&_tr>:has(+.p-0:last-child)]:pr-4",
 			scroll && "overflow-x-auto",
 			grow && "flex min-h-0 flex-1 flex-col",
 			bodyClass,
