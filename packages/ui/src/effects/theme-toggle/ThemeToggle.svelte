@@ -76,8 +76,10 @@
 	}
 
 	function iconClass(show: boolean, tilt: "rotate-90" | "-rotate-90") {
-		return `absolute size-4 transition-[opacity,scale,rotate] duration-fast ease-smooth-out ${
-			show ? "scale-100 rotate-0 opacity-100" : `scale-90 ${tilt} opacity-0`
+		return `absolute size-4 transition-[opacity,scale,rotate] duration-fast ease-smooth-out motion-reduce:transition-opacity ${
+			show
+				? "scale-100 rotate-0 opacity-100"
+				: `scale-90 ${tilt} opacity-0 motion-reduce:scale-100 motion-reduce:rotate-0`
 		}`;
 	}
 </script>
