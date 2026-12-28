@@ -13,6 +13,7 @@
 	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
 	import { REVEAL_MS } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
+	import { playOver } from "#src/charts/reveal/enter.js";
 
 	// =========================
 	// TYPES
@@ -27,6 +28,8 @@
 		outerRadius?: number;
 		/** Fills with a dither or a pattern in the series colour, in place of the solid colour. */
 		fill?: ChartFill;
+		/** `"particles"` gathers particles into the shape as it enters. */
+		reveal?: "particles";
 		/** Center label shown when nothing is hovered */
 		centerLabel?: string;
 		/** Format the center value */
@@ -46,6 +49,7 @@
 		innerRadius = 60,
 		outerRadius = 100,
 		fill,
+		reveal,
 		centerLabel,
 		formatValue = (v) => v.toLocaleString(),
 		class: className,
@@ -68,6 +72,8 @@
 	const SLICE_DELAY = 100;
 	const SLICE_STEP = 80;
 	const HOVER_OFFSET = 6;
+	const PAD_ANGLE = 0.02;
+	const CORNER = 3;
 
 	function colorAt(d: TData, i: number): string {
 		return colorKey ? String(d[colorKey]) : `var(--chart-series-${(i % 6) + 1})`;
@@ -83,6 +89,23 @@
 		if (swept) return 1;
 		const t = (clock.current - SLICE_DELAY - i * SLICE_STEP) / REVEAL_MS;
 		return expoInOut(Math.min(1, Math.max(0, t)));
+	}
+
+	function withParticles(host: HTMLElement) {
+		return playOver(host, async () => {
+			const { donutParticles } = await import("#src/charts/reveal/marks.js");
+			return () =>
+				donutParticles(host, {
+					slices: filtered.map((d, i) => ({ value: Number(d[valueKey]), color: colorAt(d, i) })),
+					innerRadius,
+					outerRadius,
+					padAngle: PAD_ANGLE,
+					cornerRadius: CORNER,
+					elapsed: clock.current,
+					duration: REVEAL_MS,
+					delayOf: (i) => SLICE_DELAY + i * SLICE_STEP,
+				});
+		});
 	}
 
 	// =========================
@@ -116,6 +139,7 @@
 	style:height="{height}px"
 	role="img"
 	aria-label="{centerLabel ?? 'Donut chart'}: {formatValue(total)} total"
+	{@attach reveal === "particles" && withParticles}
 >
 	{#if filtered.length === 0}
 		<div class="empty">
@@ -154,7 +178,7 @@
 							{/if}
 						{/each}
 					{/if}
-					<Pie {innerRadius} {outerRadius} cornerRadius={3} padAngle={0.02} sort={null}>
+					<Pie {innerRadius} {outerRadius} cornerRadius={CORNER} padAngle={PAD_ANGLE} sort={null}>
 						{#snippet children({ arcs })}
 							{#each arcs as arc, i (i)}
 								{const id = $derived(idAccessor(arc.data as TData))}
@@ -169,7 +193,7 @@
 									padAngle={arc.padAngle}
 									{innerRadius}
 									{outerRadius}
-									cornerRadius={3}
+									cornerRadius={CORNER}
 									fill={fill ? `url(#${uid}-${i})` : colorAt(arc.data as TData, i)}
 									class="hr-donut-arc"
 									data-hovered={isHovered ? "" : undefined}

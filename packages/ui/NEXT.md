@@ -116,6 +116,8 @@
 
 * `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
+* `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.
+* `reveal="particles"` on `RingChart`, `DonutChart` and `FunnelChart` gathers particles into the shape as it enters.
 * `SuccessCheck` from `components/success-check` draws the disc and the tick, and plays when it mounts. It replaces the `.t-success-check` classes, so delete your own disc and SVG. `bare` shows only the tick.
 * `success="Code accepted"` on `InputOTP` turns the boxes green and tells a screen reader.
 * `fieldTriggerClass()` from `shadcn/field` gives a popover's button the same box as a `Select`.

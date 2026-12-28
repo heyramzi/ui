@@ -11,6 +11,7 @@
 	import DitherTile from "#src/charts/dither-tile.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
+	import { playOver } from "#src/charts/reveal/enter.js";
 
 	// =========================
 	// TYPES
@@ -42,6 +43,8 @@
 		formatValue?: (v: number) => string;
 		/** Animate arcs on mount. */
 		animate?: boolean;
+		/** `"particles"` gathers particles into the shape as it enters. */
+		reveal?: "particles";
 		/** Glow the hovered ring. */
 		showGlow?: boolean;
 		/** Hovered ring index, bindable for legend hover-sync. */
@@ -68,6 +71,7 @@
 		defaultLabel = "Total",
 		formatValue = (v) => v.toLocaleString(),
 		animate = true,
+		reveal,
 		showGlow = true,
 		hoveredIndex = $bindable(null),
 		onHoveredIndexChange,
@@ -111,6 +115,13 @@
 		hoveredIndex = index;
 		onHoveredIndexChange?.(index);
 	}
+
+	function withParticles(host: HTMLElement) {
+		return playOver(host, async () => {
+			const { ringParticles } = await import("#src/charts/reveal/marks.js");
+			return () => ringParticles(host, { rings, center, strokeWidth, lineCap });
+		});
+	}
 </script>
 
 <!-- =========================== -->
@@ -122,6 +133,7 @@
 	style:min-width="{minWidth}px"
 	role="img"
 	aria-label={ariaLabel ?? `${defaultLabel}: ${formatValue(total)}`}
+	{@attach reveal === "particles" && withParticles}
 >
 	<svg viewBox="0 0 {vb} {vb}" aria-hidden="true">
 		<g transform="rotate(-90 {center} {center})">

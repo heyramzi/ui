@@ -74,6 +74,8 @@
     .lc-axis-tick-label {
     fill: var(--chart-label);
     font-size: 11px;
+    /* Layerchart outlines each label in white, which smears it on a dark card. */
+    stroke: none;
   }
 
   :where(

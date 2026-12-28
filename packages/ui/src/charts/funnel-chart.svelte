@@ -10,6 +10,7 @@
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { funnelJoin, funnelStages, shareText, type FunnelStage } from "#src/charts/funnel.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
+	import { playOver } from "#src/charts/reveal/enter.js";
 
 	// =========================
 	// TYPES
@@ -23,6 +24,8 @@
 		height?: number | "fill";
 		/** The way the stages run. Vertical leaves long labels more room on a phone. */
 		orientation?: "horizontal" | "vertical";
+		/** `"particles"` gathers particles into the shape as it enters. */
+		reveal?: "particles";
 		formatValue?: (v: number) => string;
 		/** The chart's accessible name and the hidden data table's caption. */
 		label?: string;
@@ -41,6 +44,7 @@
 		color = "var(--chart-series-1)",
 		height = 240,
 		orientation = "horizontal",
+		reveal,
 		formatValue = (v) => v.toLocaleString(),
 		label,
 		xLabel = "Stage",
@@ -63,6 +67,13 @@
 	function step(i: number | null) {
 		if (i === null) context?.tooltip.hide();
 		else context?.tooltip.show({ data: rows[i] });
+	}
+
+	function withParticles(host: HTMLElement) {
+		return playOver(host, async () => {
+			const { funnelParticles } = await import("#src/charts/reveal/marks.js");
+			return () => funnelParticles(host, vertical);
+		});
 	}
 
 	/** A stage's thickness across a plot `size` px deep. A small stage still shows. */
@@ -133,7 +144,10 @@
 <!-- =========================== -->
 <!-- FUNNEL CHART -->
 <!-- =========================== -->
-<div class={["hr-funnel-chart", className, { "hr-funnel-fill": fill }]}>
+<div
+	class={["hr-funnel-chart", className, { "hr-funnel-fill": fill }]}
+	{@attach reveal === "particles" && withParticles}
+>
 	<ChartPlot
 		class="hr-chart-body"
 		height={fill ? null : `${height}px`}

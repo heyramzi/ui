@@ -79,6 +79,8 @@
 		fill?: ChartFill;
 		/** A faded pattern behind the series, in place of the grid lines. */
 		backdrop?: ChartBackdrop;
+		/** `"light"` runs a glow in the series colours along the edge of the entrance. */
+		reveal?: "light";
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
 		xTicks?: number;
@@ -115,6 +117,7 @@
 		edgeFade = true,
 		fill,
 		backdrop,
+		reveal,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		xTicks = 6,
@@ -343,7 +346,7 @@
 						<ReferenceLine {reference} />
 					{/if}
 					<HoverFocus>
-						<Reveal>
+						<Reveal effect={reveal}>
 							{#each series as s, i (s.key)}
 								{#if !fill}
 									<LinearGradient id="{uid}-{i}" vertical>

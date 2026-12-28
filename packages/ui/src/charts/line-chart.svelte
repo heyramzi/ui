@@ -60,6 +60,8 @@
 		edgeFade?: boolean | number;
 		/** A faded pattern behind the series, in place of the grid lines. */
 		backdrop?: ChartBackdrop;
+		/** `"light"` runs a glow in the series colours along the edge of the entrance. */
+		reveal?: "light";
 		/** Draw a ring marker at every data point. */
 		showMarkers?: boolean;
 		/** Inclusive index where a dashed "in progress" tail begins (e.g. the latest, still-open period). */
@@ -86,6 +88,7 @@
 		smooth = true,
 		edgeFade = true,
 		backdrop,
+		reveal,
 		showMarkers = false,
 		dashFromIndex,
 		dashArray = "5 4",
@@ -236,7 +239,7 @@
 					{/if}
 					<Crosshair id="{uid}-cross" />
 					<HoverFocus>
-						<Reveal>
+						<Reveal effect={reveal}>
 							{#each series as s, i (s.key)}
 								<LinearGradient id="{uid}-{i}" vertical>
 									{#snippet stopsContent()}

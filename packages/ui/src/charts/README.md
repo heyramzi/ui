@@ -81,6 +81,19 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
 
+## Entrances
+
+| `reveal` | On | What it does |
+| --- | --- | --- |
+| `"light"` | `AreaChart`, `LineChart` | A glow in the series colours rides the edge of the sweep and leaves a short trail |
+| `"particles"` | `RingChart`, `DonutChart`, `FunnelChart` | Particles gather into the shape and land as it draws |
+
+Leave `reveal` out for the plain sweep. The effect is a canvas over the chart, on the same clock as the plain entrance, so the SVG is always there underneath. The canvas and its WebGL context go when the entrance ends. The code for it loads the first time a chart asks.
+
+A chart enters the plain way with reduced motion, without WebGL2, when it's out of view as it mounts, when the effect's code arrives too late, and when 8 others on the page are playing.
+
+Both effects come from [Bklit UI](https://bklit.com) by uixmat, MIT.
+
 ## Dashboard
 
 `@heyramzi/ui/charts/dashboard` is the page kit around the charts: the parts a reporting page repeats. It sits on the segmented control, the data table pager and the panel label from the rest of `@heyramzi/ui`.
