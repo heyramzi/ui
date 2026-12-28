@@ -2,7 +2,7 @@
 	import { CaretDown } from "phosphor-svelte";
 	import { SectionLabel } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
-	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
+	import * as Collapsible from "@heyramzi/ui/shadcn/collapsible";
 	import { Progress } from "@heyramzi/ui/shadcn/progress";
 	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
 	import { TONE_TEXT } from "@heyramzi/ui/lib/tone.js";
@@ -46,6 +46,8 @@
 	}).filter((group) => group.rules.length);
 
 	const flagged = $derived(items.find((item) => verdicts.stateOf(item) === "flagged"));
+	// The phone folds the rules, so the map under them is one swipe away.
+	const sidebar = Sidebar.useSidebar();
 	let open = $state(false);
 </script>
 
@@ -80,57 +82,64 @@
 		</div>
 	</Sidebar.Header>
 
-	<Sidebar.Content class="pt-4">
-		<section aria-labelledby="breaks">
-			<div class="flex items-center justify-between px-2">
-				<h2 id="breaks" class="text-sm font-semibold tabular-nums">
-					{plural(findings.length, "rule break")}
-				</h2>
-				<Button
-					variant="ghost"
-					size="sm"
-					icon
-					class="lg:hidden"
-					aria-label="Rules"
-					aria-expanded={open}
-					aria-controls="rules"
-					onclick={() => (open = !open)}
-				>
-					<CaretDown
-						aria-hidden="true"
-						class="transition-transform duration-quick ease-smooth-out motion-reduce:transition-none {open
-							? 'rotate-180'
-							: ''}"
-					/>
-				</Button>
-			</div>
-			<div id="rules" class={["pb-4", !open && "max-lg:hidden"]}>
-				{#each groups as { severity, rules } (severity)}
-					<h3 class="px-2 pt-4 pb-1"><SectionLabel>{SEVERITY[severity].title}</SectionLabel></h3>
-					<ul>
-						{#each rules as [id, count] (id)}
-							<li>
-								<Button
-									variant="ghost"
-									class="w-full justify-between px-2 font-normal aria-pressed:bg-foreground/10 any-pointer-coarse:px-2"
-									aria-pressed={rule === id}
-									onclick={() => (rule = rule === id ? undefined : id)}
-									onpointerenter={() => onhover(id)}
-									onpointerleave={() => onhover(undefined)}
-									onfocus={() => onhover(id)}
-									onblur={() => onhover(undefined)}
-								>
-									{ruleTitle(id)}
-									<span class="font-medium tabular-nums {TONE_TEXT[SEVERITY[severity].tone]}">
+	<Sidebar.Content class="pt-2">
+		<Sidebar.Group class="px-0">
+			<Collapsible.Root bind:open={() => open || !sidebar.isMobile, (next) => (open = next)}>
+				<div class="flex h-8 items-center justify-between px-2">
+					<h2 class="text-sm font-semibold text-foreground tabular-nums">
+						{plural(findings.length, "rule break")}
+					</h2>
+					<Collapsible.Trigger>
+						{#snippet child({ props })}
+							<Button
+								{...props}
+								variant="ghost"
+								size="sm"
+								icon
+								class="group/rules lg:hidden"
+								aria-label="Rules"
+							>
+								<CaretDown
+									aria-hidden="true"
+									class="transition-transform duration-quick ease-smooth-out group-data-[state=open]/rules:rotate-180 motion-reduce:transition-none"
+								/>
+							</Button>
+						{/snippet}
+					</Collapsible.Trigger>
+				</div>
+				<Collapsible.Content>
+					{#each groups as { severity, rules } (severity)}
+						<Sidebar.GroupLabel class="mt-2">
+							{#snippet child({ props })}
+								<h3 {...props}><SectionLabel>{SEVERITY[severity].title}</SectionLabel></h3>
+							{/snippet}
+						</Sidebar.GroupLabel>
+						<Sidebar.Menu>
+							{#each rules as [id, count] (id)}
+								<Sidebar.MenuItem>
+									<Sidebar.MenuButton
+										isActive={rule === id}
+										aria-pressed={rule === id}
+										onclick={() => (rule = rule === id ? undefined : id)}
+										onpointerenter={() => onhover(id)}
+										onpointerleave={() => onhover(undefined)}
+										onfocus={() => onhover(id)}
+										onblur={() => onhover(undefined)}
+									>
+										<span>
+											{ruleTitle(id)}<span class="sr-only">, {plural(count, "break")}</span>
+										</span>
+									</Sidebar.MenuButton>
+									<Sidebar.MenuBadge aria-hidden="true" class={TONE_TEXT[SEVERITY[severity].tone]}>
 										{count}
-									</span>
-								</Button>
-							</li>
-						{/each}
-					</ul>
-				{/each}
-			</div>
-		</section>
+									</Sidebar.MenuBadge>
+								</Sidebar.MenuItem>
+							{/each}
+						</Sidebar.Menu>
+					{/each}
+				</Collapsible.Content>
+			</Collapsible.Root>
+		</Sidebar.Group>
 	</Sidebar.Content>
 	<Sidebar.Footer><CopyNotes {verdicts} /></Sidebar.Footer>
 </Sidebar.Root>

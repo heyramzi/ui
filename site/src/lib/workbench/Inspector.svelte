@@ -4,6 +4,7 @@
 	import { ArrowSquareOut } from "phosphor-svelte";
 	import { Badge, type BadgeVariant } from "@heyramzi/ui/shadcn/badge";
 	import { Button } from "@heyramzi/ui/shadcn/button";
+	import * as Item from "@heyramzi/ui/shadcn/item";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { StatusDot } from "@heyramzi/ui/status";
 	import { TONE_COLOR } from "@heyramzi/ui/lib/tone.js";
@@ -200,39 +201,51 @@
 
 	<section class="space-y-3">
 		<SectionHeader title="Rules it breaks" count={item.findings.length} countLabel="breaks" />
-		{#each rules as group (group[0].rule + group[0].fix)}
-			{const first = $derived(group[0])}
-			<div class="flex gap-2">
-				<StatusDot
-					variant="filled"
-					color={TONE_COLOR[SEVERITY[first.severity].tone]}
-					size={8}
-					animate={false}
-					class="mt-1.5"
-				/>
-				<div class="min-w-0 flex-1">
-					<h4 class="text-(length:--text-control) font-medium">
-						{ruleTitle(first.rule)}<span class="sr-only">, {SEVERITY[first.severity].title}</span>
-					</h4>
-					<p class="text-xs text-pretty wrap-anywhere text-muted-foreground">{first.fix}</p>
-					<ul class="mt-1.5">
-						{#each group as finding, i (i)}
-							<li>
-								<a
-									href={sourceUrl(finding.file, finding.line)}
-									target="_blank"
-									rel="noreferrer"
-									title={finding.found}
-									class={PATH}
-								>
-									<span class="truncate">{fileName(finding.file)}</span>:{finding.line}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</div>
-		{/each}
+		{#if rules.length}
+			<ul class="-mx-2.5">
+				{#each rules as group (group[0].rule + group[0].fix)}
+					{const first = $derived(group[0])}
+					<li>
+						<Item.Root size="xs">
+							<Item.Media>
+								<StatusDot
+									variant="filled"
+									color={TONE_COLOR[SEVERITY[first.severity].tone]}
+									size={8}
+									animate={false}
+									class="mt-1"
+								/>
+							</Item.Media>
+							<Item.Content>
+								<Item.Title>
+									<h3>
+										{ruleTitle(first.rule)}<span class="sr-only">
+											, {SEVERITY[first.severity].title}
+										</span>
+									</h3>
+								</Item.Title>
+								<Item.Description class="line-clamp-none">{first.fix}</Item.Description>
+								<ul class="mt-1.5">
+									{#each group as finding, i (i)}
+										<li>
+											<a
+												href={sourceUrl(finding.file, finding.line)}
+												target="_blank"
+												rel="noreferrer"
+												title={finding.found}
+												class={PATH}
+											>
+												<span class="truncate">{fileName(finding.file)}</span>:{finding.line}
+											</a>
+										</li>
+									{/each}
+								</ul>
+							</Item.Content>
+						</Item.Root>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</section>
 
 	<section class="space-y-2">

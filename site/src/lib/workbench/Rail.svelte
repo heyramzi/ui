@@ -153,7 +153,7 @@
 		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />
 	</Sidebar.Header>
 	<Sidebar.Content class="mask-y-from-[calc(100%-0.75rem)] py-2">
-		<nav aria-label="Components">
+		<nav aria-label="Components" data-sveltekit-reset="false">
 			{#each groups as { layer, own } (layer)}
 				<Sidebar.Group class="not-first:mt-3">
 					<Sidebar.GroupLabel class="gap-1.5 tabular-nums">
