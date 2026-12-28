@@ -1,3 +1,4 @@
+import { guideHref, guides } from "#lib/guides/index.js";
 import { SITE, textFile } from "#lib/llms.js";
 import { cards, sections } from "#lib/nav.js";
 
@@ -34,6 +35,7 @@ function isPrerendered(page: string): boolean {
 /** The values a dynamic route is prerendered with, matching each route's own `entries()`. */
 const expansions: Record<string, () => string[]> = {
   "/[section]": () => sections.map((s) => `/${s.id}`),
+  "/docs/[[guide]]": () => guides.map((g) => guideHref(g.slug)),
   "/components/[slug]": () => cards.map((c) => `/components/${c.slug}`),
 };
 

@@ -3,6 +3,7 @@
 	import * as Command from "@heyramzi/ui/shadcn/command";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import { ArrowRight, BookOpen, MagnifyingGlass, SquaresFour } from "phosphor-svelte";
+	import { guideHref, guides } from "#lib/guides/index.js";
 	import { itemLink, sections } from "#lib/nav.js";
 	import { recipeGroups, recipesTitle } from "#lib/recipes/groups.js";
 
@@ -15,9 +16,12 @@
 			id: "docs",
 			heading: "Get started",
 			rows: [
-				{ title: "Introduction", href: "/docs", hint: "Docs", keywords: ["start", "overview"] },
-				{ title: "Installation", href: "/docs#install", hint: "Docs", keywords: ["pnpm", "setup"] },
-				{ title: "Theming", href: "/docs#theming", hint: "Docs", keywords: ["brand", "dark"] },
+				...guides.map((g) => ({
+					title: g.title,
+					href: guideHref(g.slug),
+					hint: "Docs",
+					keywords: g.keywords,
+				})),
 				{ title: "Changelog", href: "/changelog", hint: "Docs", keywords: ["release", "version"] },
 			],
 		},

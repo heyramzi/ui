@@ -137,7 +137,7 @@ Rules:
 - Leave out any prop that isn't listed above, so it keeps its default.
 - Svelte 5 only: runes, callback props and snippets.
 - Colours come from the kit's tokens, such as \`var(--chart-1)\`, so dark mode works.
-- If the project doesn't have \`@heyramzi/ui\` yet, set it up first: ${SITE}/docs.md
+- If the project doesn't have \`@heyramzi/ui\` yet, set it up first: ${SITE}/docs/installation.md
 - Swap the sample text and data for the project's own.
 
 Every prop: ${SITE}/components/${slug}.md

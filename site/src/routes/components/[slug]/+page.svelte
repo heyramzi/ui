@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { buildAiContext } from "#lib/ai-context.js";
-	import { cards, categoryId } from "#lib/nav.js";
+	import { cards, categoryId, itemLink } from "#lib/nav.js";
 	import { importLinesOf } from "#lib/registry.js";
 	import { a11yNotes } from "#lib/a11y-notes.js";
 	import { usageSnippets } from "#lib/usage-snippets/index.js";
@@ -9,13 +9,13 @@
 	import DocHeading from "#lib/DocHeading.svelte";
 	import ExampleViewer from "#lib/ExampleViewer.svelte";
 	import InstallCommand from "#lib/InstallCommand.svelte";
+	import KeyTable from "#lib/KeyTable.svelte";
 	import OnThisPage, { type TocItem } from "#lib/OnThisPage.svelte";
 	import PageActions, { type PageLink } from "#lib/PageActions.svelte";
 	import PageHeading from "#lib/PageHeading.svelte";
+	import Pager from "#lib/Pager.svelte";
 	import Viewer from "#lib/Viewer.svelte";
-	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
-	import * as Table from "@heyramzi/ui/shadcn/table";
-	import { ArrowLeft, ArrowRight, ArrowSquareOut, GithubLogo, MarkdownLogo } from "phosphor-svelte";
+	import { ArrowSquareOut, GithubLogo, MarkdownLogo } from "phosphor-svelte";
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
@@ -83,26 +83,11 @@
 	]);
 
 	const exampleAnchor = (name: string) => `example-${name}`;
-
-	const glyphs: Record<string, string> = {
-		ArrowRight: "→",
-		ArrowLeft: "←",
-		ArrowUp: "↑",
-		ArrowDown: "↓",
-	};
 </script>
 
 <svelte:head>
 	<title>{entry.title} | heyramzi/ui</title><meta name="description" content={entry.description} />
 </svelte:head>
-
-{#snippet key(name: string)}
-	<Kbd class="h-6 min-w-6 border border-border bg-card px-1.5 font-mono text-foreground">
-		{#if glyphs[name]}<span aria-hidden="true">{glyphs[name]}</span><span class="sr-only">
-				{name.replace("Arrow", "Arrow ")}
-			</span>{:else}{name}{/if}
-	</Kbd>
-{/snippet}
 
 <!-- At least one viewport tall less the nav band, so a short page's pager sits at the bottom. -->
 <div>
@@ -170,39 +155,7 @@
 			<section aria-labelledby="accessibility" class="mt-16">
 				<DocHeading id="accessibility">Keyboard and accessibility</DocHeading>
 				{#if a11y.keys?.length}
-					<div class="mt-4 overflow-hidden rounded-(--radius-xl) border border-border">
-						<Table.Root class="min-w-0">
-							<Table.Header class="border-b border-border bg-muted/40">
-								<Table.Row class="hover:bg-transparent">
-									<Table.Head class="w-[40%] pl-4 sm:w-[36%]">Key</Table.Head>
-									<Table.Head class="pr-4">Does</Table.Head>
-								</Table.Row>
-							</Table.Header>
-							<Table.Body>
-								{#each a11y.keys as row (row.keys.join())}
-									<Table.Row class="border-b border-border last:border-0">
-										<Table.Cell wrap class="py-3 pl-4 align-top">
-											<span class="flex flex-wrap items-center gap-1.5">
-												{#each row.keys as alt (alt)}
-													<span class="flex items-center gap-1">
-														{#each alt.split("+") as part, i (part)}
-															{#if i}<span aria-hidden="true" class="text-xs text-muted-foreground">
-																	+
-																</span>{/if}
-															{@render key(part)}
-														{/each}
-													</span>
-												{/each}
-											</span>
-										</Table.Cell>
-										<Table.Cell wrap class="py-3 pr-4 align-top text-sm text-muted-foreground">
-											{row.does}
-										</Table.Cell>
-									</Table.Row>
-								{/each}
-							</Table.Body>
-						</Table.Root>
-					</div>
+					<div class="mt-4"><KeyTable rows={a11y.keys} /></div>
 				{/if}
 				{#if a11y.notes?.length}
 					<ul
@@ -220,36 +173,7 @@
 
 		<!-- mt-auto takes the slack on a short page, pt-12 is the floor on a long one. -->
 		<div class="mt-auto pt-12">
-			<nav aria-label="Pager" class="grid grid-cols-2 gap-3 border-t border-border pt-6">
-				{#if prev}
-					<a
-						href="/components/{prev.slug}"
-						class="group flex min-w-0 flex-col gap-0.5 rounded-(--radius-xl) border border-border px-4 py-3 transition-[border-color] duration-(--duration-quick) hover:border-foreground/20"
-					>
-						<span class="flex items-center gap-1 text-xs text-muted-foreground">
-							<ArrowLeft
-								class="size-3.5 transition-transform duration-(--duration-quick) group-hover:-translate-x-0.5 motion-reduce:transition-none"
-								aria-hidden="true"
-							/> Previous
-						</span>
-						<span class="truncate text-sm font-medium">{prev.title}</span>
-					</a>
-				{:else}<span></span>{/if}
-				{#if next}
-					<a
-						href="/components/{next.slug}"
-						class="group flex min-w-0 flex-col items-end gap-0.5 rounded-(--radius-xl) border border-border px-4 py-3 text-right transition-[border-color] duration-(--duration-quick) hover:border-foreground/20"
-					>
-						<span class="flex items-center gap-1 text-xs text-muted-foreground">
-							Next <ArrowRight
-								class="size-3.5 transition-transform duration-(--duration-quick) group-hover:translate-x-0.5 motion-reduce:transition-none"
-								aria-hidden="true"
-							/>
-						</span>
-						<span class="max-w-full truncate text-sm font-medium">{next.title}</span>
-					</a>
-				{/if}
-			</nav>
+			<Pager prev={prev && itemLink(prev.slug)} next={next && itemLink(next.slug)} />
 		</div>
 	</article>
 

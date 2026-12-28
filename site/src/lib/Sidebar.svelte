@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
+	import { guideHref, guides } from "#lib/guides/index.js";
 	import { itemLink, sections } from "#lib/nav.js";
 	import { revealInScroller } from "@heyramzi/ui/lib/reveal-in-scroller.js";
 
@@ -15,9 +16,7 @@
 				{
 					title: "",
 					items: [
-						{ title: "Introduction", href: "/docs" },
-						{ title: "Installation", href: "/docs#install" },
-						{ title: "Theming", href: "/docs#theming" },
+						...guides.map((g) => ({ title: g.title, href: guideHref(g.slug) })),
 						{ title: "Recipes", href: "/recipes" },
 					],
 				},

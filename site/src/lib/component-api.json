@@ -1278,6 +1278,16 @@
           "description": "The chart's accessible name. Its data range and values are read after it."
         },
         {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the x values in the hidden table. Defaults to xKey."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
+        },
+        {
           "name": "class",
           "type": "string"
         }
@@ -1919,6 +1929,11 @@
           "name": "yLabel",
           "type": "string",
           "description": "Column header for the y values in the sr-only table, and the tooltip's label."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
         },
         {
           "name": "details",
@@ -5674,6 +5689,11 @@
           "description": "Center label shown when nothing is hovered"
         },
         {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()",
@@ -8979,6 +8999,16 @@
           "type": "string",
           "default": "\"Line chart\"",
           "description": "The chart's accessible name. Its data range and values are read after it."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the x values in the hidden table. Defaults to xKey."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
         },
         {
           "name": "class",
@@ -14360,6 +14390,21 @@
           "description": "The accessible name. Its range and values are read after it. Unused when bare."
         },
         {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the x values in the hidden table. Defaults to xKey."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "description": "Column header for the values in the hidden table, and the tooltip's label. Defaults to yKey."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
+        },
+        {
           "name": "class",
           "type": "string"
         }
@@ -16553,6 +16598,11 @@
           "type": "string",
           "default": "label",
           "description": "The chart's accessible name. Its date range and values are read after it."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
         }
       ],
       "bases": []
