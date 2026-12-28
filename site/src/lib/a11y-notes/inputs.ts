@@ -90,9 +90,10 @@ export const inputNotes: Record<string, A11yNote> = {
     ],
     notes: [
       "The zone is a label over a visually hidden input type=file, so a screen reader announces a file field, and an outside label with for={id} names it.",
-      "Refusals (wrong format, too heavy, too many) sit in a polite live region tied to the input by aria-describedby.",
+      "A refusal (wrong format, too heavy, too many) is read out at once, and again when the same file is tried twice. It's tied to the input by aria-describedby.",
+      "A screen reader hears the name of each file a drop or a paste adds.",
       "Each remove button is named for its file, so a list of them reads apart.",
-      "With one file and no multiple, the file takes the zone's place, and removing it puts focus back on the zone.",
+      "With one file and no multiple, the file takes the zone's place. Focus goes to its remove button, and back to the zone when it's removed.",
     ],
   },
   "tags-input": {

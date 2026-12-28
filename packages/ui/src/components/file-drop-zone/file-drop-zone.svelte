@@ -2,6 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { tick } from "svelte";
 	import {
 		File as FileIcon,
 		FileCsv,
@@ -102,6 +103,10 @@
 	// dragenter and dragleave fire for every child the pointer crosses, so the zone counts them.
 	let depth = $state(0);
 	let rejected = $state<Rejection[]>([]);
+	// Counts the tries, so the same refusal twice is a new message: shown again and read again.
+	let tries = $state(0);
+	// The names a drop or a paste just added, for a screen reader. Nothing else would say them.
+	let added = $state("");
 
 	// =========================
 	// DERIVED
@@ -167,8 +172,15 @@
 	function take(incoming: File[]) {
 		if (disabled || incoming.length === 0) return;
 		const next = checkFiles(incoming, files, { accept, maxFileSize, maxFiles, multiple });
+		tries += 1;
 		rejected = next.rejected;
 		files = next.files;
+		added = next.accepted.map((file) => file.name).join(", ");
+		// One file takes the place of the zone or of the file before it, and the focus went with them.
+		const held = document.activeElement;
+		if (!multiple && next.accepted.length > 0 && (held === input || list?.contains(held))) {
+			void tick().then(() => list?.querySelector<HTMLElement>("li:not([inert]) button")?.focus());
+		}
 		if (next.accepted.length > 0) onUpload?.(next.accepted);
 		if (next.rejected.length > 0) onFileRejected?.(next.rejected);
 	}
@@ -178,6 +190,7 @@
 		focusNeighbour([...buttons], input);
 		files = removeFile(files, file);
 		rejected = [];
+		added = "";
 		if (files.length === 0 && !multiple) queueMicrotask(() => input?.focus());
 	}
 
@@ -189,10 +202,11 @@
 		depth += 1;
 	}
 
+	// A disabled zone answers too: left alone, the browser opens the dropped file over the page.
 	function onDragOver(event: DragEvent) {
-		if (disabled || !hasFiles(event)) return;
+		if (!hasFiles(event)) return;
 		event.preventDefault();
-		if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+		if (event.dataTransfer) event.dataTransfer.dropEffect = disabled ? "none" : "copy";
 	}
 
 	function onDragLeave(event: DragEvent) {
@@ -202,8 +216,8 @@
 
 	function onDrop(event: DragEvent) {
 		depth = 0;
+		if (hasFiles(event)) event.preventDefault();
 		if (disabled) return;
-		event.preventDefault();
 		take([...(event.dataTransfer?.files ?? [])]);
 	}
 
@@ -278,6 +292,7 @@
 		{required}
 		{disabled}
 		tabindex={showZone ? undefined : -1}
+		aria-label={showZone || id ? undefined : text.title}
 		aria-describedby={messages.length > 0 ? `${uid}-errors` : undefined}
 		onchange={onChange}
 		onkeydown={onKey}
@@ -291,14 +306,16 @@
 				"group/zone flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-muted/40 px-6 py-7 text-center",
 				"transition-[border-color,background-color] duration-quick ease-smooth-out motion-reduce:transition-none",
 				"hover:border-foreground/60 hover:bg-muted/70",
-				"peer-focus-visible:border-ring peer-focus-visible:shadow-[var(--ring-focus)]",
+				"peer-focus-visible:border-ring peer-focus-visible:shadow-[var(--ring-focus)] peer-focus-visible:duration-0",
+				// As on a field: the edge and the ring as one line, and the only focus left in high contrast.
+				"peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-1 peer-focus-visible:outline-ring peer-focus-visible:outline-solid",
 				"data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary/6",
 				disabled && "pointer-events-none cursor-not-allowed opacity-50",
 			)}
 		>
 			<span
 				aria-hidden="true"
-				class="mb-3 grid size-10 place-items-center rounded-lg bg-background text-muted-foreground shadow-[var(--elev-hairline)] transition-[translate,color] duration-fast ease-smooth-out group-hover/zone:text-foreground group-data-dragging/zone:-translate-y-0.5 group-data-dragging/zone:text-primary motion-reduce:transition-none motion-reduce:group-data-dragging/zone:translate-y-0"
+				class="mb-3 grid size-10 place-items-center rounded-lg bg-card text-muted-foreground dark:bg-foreground/8 shadow-[var(--elev-hairline)] transition-[translate,color] duration-fast ease-smooth-out group-hover/zone:text-foreground group-data-dragging/zone:-translate-y-0.5 group-data-dragging/zone:text-primary motion-reduce:transition-none motion-reduce:group-data-dragging/zone:translate-y-0"
 			>
 				<UploadSimple class="size-5" weight="regular" aria-hidden="true" />
 			</span>
@@ -318,7 +335,11 @@
 		{#each files as file (file)}
 			<li class="t-row" in:rowIn={{ live: multiple }} out:rowOut={{ live: multiple }}>
 				<div>
-					<Attachment.Root class="mt-2 w-full" data-file-name={file.name}>
+					<!-- With no zone on show, the file itself answers a drag: a drop replaces it. -->
+					<Attachment.Root
+						class={cn("mt-2 w-full", dragging && !multiple && "border-primary bg-primary/6")}
+						data-file-name={file.name}
+					>
 						{#if canPreview && fileKind(file) === "image"}
 							<Attachment.Media variant="image">
 								<img alt="" src={thumb(file)} />
@@ -339,7 +360,7 @@
 								{disabled}
 								onclick={() => remove(file)}
 							>
-								<X weight="bold" aria-hidden="true" />
+								<X aria-hidden="true" />
 							</Attachment.Action>
 						</Attachment.Actions>
 					</Attachment.Root>
@@ -349,11 +370,14 @@
 	</ul>
 
 	<div id="{uid}-errors" class="empty:hidden">
-		{#each messages as message (message)}
-			<FieldError class="flex items-start gap-1.5">
-				<XCircle class="mt-0.5 size-4 shrink-0" weight="regular" aria-hidden="true" />
-				<span class="min-w-0 break-words">{message}</span>
-			</FieldError>
-		{/each}
+		{#key tries}
+			{#each messages as message (message)}
+				<FieldError class="flex items-start gap-1.5">
+					<XCircle class="mt-0.5 size-4 shrink-0" weight="regular" aria-hidden="true" />
+					<span class="min-w-0 break-words">{message}</span>
+				</FieldError>
+			{/each}
+		{/key}
 	</div>
+	<p class="sr-only" role="status">{added}</p>
 </div>

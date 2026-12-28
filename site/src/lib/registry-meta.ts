@@ -56,9 +56,8 @@ export const meta: Record<string, Meta> = {
   "file-drop-zone": {
     title: "File drop zone",
     icon: "form",
-    description:
-      "Drop, click or paste files into a real file input, so a plain form post sends them. Limits on type, size and count, a list with thumbnails, and French words out of the box.",
-    height: 420,
+    description: "A box to drop, paste or choose files. It says which ones it can't take, and why.",
+    height: 2100,
   },
   "star-rating-input": {
     title: "Star rating input",
