@@ -3,6 +3,11 @@
 
 	// `:where`, so a class an app sets on the fill still wins.
 	const FILL = "before:bg-(--fill) [&>:where([data-slot=progress-indicator])]:bg-(--fill)";
+
+	// High contrast mode paints every fill the page's colour, so the bar vanished. It keeps
+	// system colours, and an outlined track tells the empty part from the fill in any theme.
+	const HIGH_CONTRAST =
+		"forced-colors:outline forced-colors:before:bg-[Highlight]! forced-colors:*:data-[slot=progress-indicator]:bg-[Highlight]!";
 </script>
 
 <script lang="ts">
@@ -43,6 +48,13 @@
 	bind:ref
 	value={done}
 	max={top}
-	class={["t-progress bg-foreground/8", FILL, progressToneClass(tone), HEIGHT[size], className]}
+	class={[
+		"t-progress bg-foreground/8",
+		FILL,
+		HIGH_CONTRAST,
+		progressToneClass(tone),
+		HEIGHT[size],
+		className,
+	]}
 	{...restProps}
 />

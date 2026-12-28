@@ -39,7 +39,7 @@
 		     drops both fills, so they take its own colours there. -->
 		<span
 			data-slot="slider-track"
-			class="bg-foreground/8 forced-colors:bg-[GrayText] relative h-1.5 w-full grow overflow-hidden rounded-full"
+			class="bg-foreground/8 forced-colors:outline relative h-1.5 w-full grow overflow-hidden rounded-full"
 		>
 			<SliderPrimitive.Range
 				data-slot="slider-range"

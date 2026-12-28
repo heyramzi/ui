@@ -27,6 +27,7 @@
 * `Drawer` takes focus when it opens, and its backdrop, edge and title match a `Sheet`.
 * `Sheet.Body` scrolls right up to the title and the footer. The close button of a `Sheet` and a `Dialog` sits on the title's line.
 * High contrast mode shows the open tab, the picked `Command` row and the edge of every dialog, sheet and drawer.
+* `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.
 * `Select` and `TagsInput` open their list with the same motion as a menu, and the `TagsInput` list lines up with its field.
