@@ -1,78 +1,60 @@
 <script lang="ts">
+	import { ArrowCounterClockwise, Shuffle } from "phosphor-svelte";
+	import { SectionHeader } from "@heyramzi/ui/components/section-header";
+	import { Button } from "@heyramzi/ui/shadcn/button";
+	import ControlRow from "#lib/playground/ControlRow.svelte";
+	import { groupsOf } from "#lib/playground/groups.js";
 	import type { Playground } from "#lib/playground/playground.svelte.js";
 
-	// Plain inputs on purpose: the workbench and the docs page each draw their own.
+	// Every setting of one part. One column in a side panel, two where there's room.
 	let { playground }: { playground: Playground } = $props();
 
-	const uid = $props.id();
+	const groups = $derived(groupsOf(playground.controls));
+	const moved = $derived(playground.changed.length);
+	const inCode = $derived(playground.inCode.map((prop) => prop.name));
 </script>
 
-<div class="flex flex-col gap-2 text-sm">
-	{#each playground.controls as control (control.name)}
-		{const id = $derived(`${uid}-${control.name}`)}
-		{const value = $derived(playground.valueOf(control))}
-		<div class="flex items-center gap-2" title={control.description}>
-			<label for={id} class="w-36 shrink-0">{control.label}</label>
-			{#if control.kind === "switch"}
-				<input
-					{id}
-					type="checkbox"
-					checked={value === true}
-					onchange={(event) => playground.set(control.name, event.currentTarget.checked)}
-				/>
-			{:else if control.kind === "number"}
-				<input
-					{id}
-					type="range"
-					class="min-w-0 flex-1"
-					min={control.min}
-					max={control.max}
-					step={control.step}
-					value={value ?? control.min}
-					oninput={(event) => playground.set(control.name, event.currentTarget.valueAsNumber)}
-				/>
-				<output for={id} class="w-12 text-right tabular-nums">{value ?? "auto"}</output>
-			{:else if control.kind === "text"}
-				<input
-					{id}
-					type="text"
-					class="min-w-0 flex-1 border border-border px-1"
-					value={value ?? ""}
-					oninput={(event) => playground.set(control.name, event.currentTarget.value)}
-				/>
-			{:else}
-				<select
-					{id}
-					class="min-w-0 flex-1 border border-border"
-					value={value === undefined ? "" : String(value)}
-					onchange={(event) => {
-						const picked = event.currentTarget.selectedIndex - (value === undefined ? 1 : 0);
-						const option = control.options[picked];
-						if (option) playground.set(control.name, option.value);
-					}}
-				>
-					{#if value === undefined}<option value="">auto</option>{/if}
-					{#each control.options as option (option.value)}
-						<option value={String(option.value)}>{option.label}</option>
-					{/each}
-				</select>
-			{/if}
-		</div>
-	{/each}
-	<div class="flex gap-2">
+<div class="@container">
+	<header class="flex min-h-7 items-center gap-1">
+		<h2 class="flex-1 text-(length:--text-control) font-semibold">Settings</h2>
 		{#if playground.sample}
-			<button type="button" class="underline" onclick={playground.newData}>New data</button>
+			<Button variant="ghost" size="sm" onclick={playground.newData}>
+				<Shuffle aria-hidden="true" />
+				New data
+			</Button>
 		{/if}
-		<button
-			type="button"
-			class="underline disabled:opacity-50"
-			disabled={!playground.changed.length}
+		<Button
+			variant="ghost"
+			size="sm"
+			class="-mr-2.5"
+			disabled={!moved}
 			onclick={() => playground.reset()}
 		>
+			<ArrowCounterClockwise aria-hidden="true" />
 			Reset
-		</button>
-	</div>
-	{#if playground.inCode.length}
-		<p>Set in code: {playground.inCode.map((prop) => prop.name).join(", ")}</p>
+		</Button>
+	</header>
+
+	{#each groups as group (group.title)}
+		<section class="mt-3 not-first-of-type:mt-6">
+			{#if group.title}
+				<div class="mb-1"><SectionHeader title={group.title} level={3} /></div>
+			{/if}
+			<div class="@2xl:grid @2xl:grid-cols-2 @2xl:gap-x-12">
+				{#each group.controls as control (control.name)}
+					<ControlRow {playground} {control} />
+				{/each}
+			</div>
+		</section>
+	{:else}
+		<p class="mt-3 text-(length:--text-control) text-muted-foreground">
+			This part has no setting to turn.
+		</p>
+	{/each}
+
+	{#if inCode.length}
+		<p class="mt-6 text-xs text-pretty text-muted-foreground">
+			Set in code: <span class="font-mono text-2xs">{inCode.join(", ")}</span>
+		</p>
 	{/if}
 </div>

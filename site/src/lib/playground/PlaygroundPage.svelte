@@ -1,33 +1,21 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { page } from "$app/state";
-	import api from "#lib/component-api.json";
-	import type { ApiPart } from "#lib/ComponentApi.svelte";
-	import { cardBySlug } from "#lib/nav.js";
 	import Controls from "#lib/playground/Controls.svelte";
 	import { keepInUrl } from "#lib/playground/link.svelte.js";
-	import { loadPlay, playable } from "#lib/playground/play.js";
-	import { Playground } from "#lib/playground/playground.svelte.js";
+	import { openPlayground } from "#lib/playground/open.js";
+	import { playable } from "#lib/playground/play.js";
+	import type { Playground } from "#lib/playground/playground.svelte.js";
 	import Stage from "#lib/workbench/Stage.svelte";
 	import { StageSettings } from "#lib/workbench/stage.svelte.js";
 
 	// The engine with no design on it, to try a part: `/workbench/playground?c=<slug>`.
-	const parts: Record<string, ApiPart[]> = api;
 	const settings = new StageSettings();
 	let playground = $state.raw<Playground>();
 
 	onMount(async () => {
 		const slug = page.url.searchParams.get("c") ?? "button";
-		const play = await loadPlay(slug);
-		if (!play) return;
-		const next = new Playground({
-			slug,
-			title: cardBySlug(slug)?.title ?? slug,
-			parts: parts[slug] ?? [],
-			play,
-		});
-		next.read(page.url.searchParams);
-		playground = next;
+		playground = (await openPlayground(slug, page.url.searchParams)) ?? undefined;
 	});
 
 	keepInUrl(() => playground);
