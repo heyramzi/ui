@@ -10,7 +10,7 @@
 
 	/** One padding for joined and spaced items, as plain classes a caller's `px-4` can beat. */
 	const WIDTH =
-		"drop:group-data-[spacing=0]/toggle-group:px-2 drop:group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 drop:group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 w-auto min-w-0 px-3";
+		"drop:group-data-[spacing=0]/toggle-group:px-2 drop:group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 drop:group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 min-w-0 px-3";
 </script>
 
 <script lang="ts">
