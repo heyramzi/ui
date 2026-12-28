@@ -38,6 +38,8 @@
 	class={[
 		"drop:data-[size=lg]:size-10 drop:data-[size=sm]:size-6 @container/avatar",
 		SIZE[size],
+		// The edge blends with what's under it. On a dark contrast theme that hid it in a light app.
+		"forced-colors:after:mix-blend-normal!",
 		className,
 	]}
 	{...restProps}

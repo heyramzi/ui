@@ -38,6 +38,13 @@
     transition: grid-template-rows var(--fold-close-dur) var(--fold-ease) !important;
   }
 
+  /* One answer closes as another opens: both take the open's time. With the shorter close, the page
+     below rose past its place and came back down. bits-ui sets the attribute as the open starts, and
+     a running transition keeps the time it started with. */
+  [data-slot="accordion"]:has([data-t-fold][data-starting-style]) {
+    --fold-close-dur: var(--fold-open-dur);
+  }
+
   .t-fold > *,
   [data-t-fold] > * {
     min-height: 0;

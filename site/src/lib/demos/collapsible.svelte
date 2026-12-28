@@ -13,7 +13,7 @@
 	let showAll = $state(false);
 
 	const rowTrigger =
-		"group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm outline-none transition-colors duration-(--duration-quick) hover:bg-accent focus-visible:shadow-(--ring-focus) disabled:pointer-events-none disabled:opacity-50";
+		"group flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition-colors duration-(--duration-quick) hover:bg-accent focus-visible:shadow-(--ring-focus) focus-visible:outline-hidden any-pointer-coarse:min-h-11 disabled:pointer-events-none disabled:opacity-50";
 	const turn =
 		"size-3.5 shrink-0 text-muted-foreground transition-transform duration-(--duration-fast) ease-(--ease-smooth-out) motion-reduce:transition-none";
 </script>
@@ -132,11 +132,15 @@
 {#snippet accordion()}
 	<Accordion.Root type="single" class="px-2">
 		<Accordion.Item value="time">
-			<Accordion.Trigger class="py-2">How long does it take?</Accordion.Trigger>
+			<Accordion.Trigger class="py-2 any-pointer-coarse:py-3">
+				How long does it take?
+			</Accordion.Trigger>
 			<Accordion.Content>Six weeks for most clients.</Accordion.Content>
 		</Accordion.Item>
 		<Accordion.Item value="files">
-			<Accordion.Trigger class="py-2">Do I own the files?</Accordion.Trigger>
+			<Accordion.Trigger class="py-2 any-pointer-coarse:py-3">
+				Do I own the files?
+			</Accordion.Trigger>
 			<Accordion.Content>Yes, once the last invoice is paid.</Accordion.Content>
 		</Accordion.Item>
 	</Accordion.Root>
