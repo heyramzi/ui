@@ -644,6 +644,13 @@ export const meta: Record<string, Meta> = {
       "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
     height: 1700,
   },
+  "message-scroller": {
+    title: "Message scroller",
+    icon: "conversation",
+    description:
+      "The box a chat scrolls in. It follows new messages, and stays put when you scroll up to read.",
+    height: 1900,
+  },
   attachment: {
     title: "Attachment",
     icon: "conversation",

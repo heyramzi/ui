@@ -47,7 +47,9 @@ export const chatNotes: Record<string, A11yNote> = {
     notes: [
       'The thread is a region named "Messages" that takes focus. Rename it with `aria-label` on the viewport.',
       "The message list is a log, so new messages are read out as they arrive.",
-      'The scroll button is named "Scroll to end" or "Scroll to start", or whatever its `label` says.',
+      'The scroll button is named "Scroll to end" or "Scroll to start", or by the words you put in it.',
+      "With reduced motion on, it jumps there instead of gliding.",
+      "Put a Show earlier button above the content, not in it, or the thread can't hold its place when they load.",
       "After the jump the button hides and focus moves to the thread.",
     ],
   },
