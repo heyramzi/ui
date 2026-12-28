@@ -93,6 +93,39 @@
 			],
 		},
 		{
+			id: "demo:picture",
+			route: "/demo/picture",
+			kind: "steps",
+			steps: [
+				{
+					target: '[data-tour="demo-new"]',
+					title: "Plan it together",
+					body: "Sketch the work first. Add the project when the shape is clear.",
+					image: "/demos/workspace.webp",
+					placement: "left",
+				},
+				{
+					target: '[data-tour="demo-filter"]',
+					title: "Narrow it down",
+					body: "Late shows what slipped.",
+					placement: "right",
+				},
+			],
+		},
+		{
+			id: "demo:last",
+			route: "/demo/last",
+			kind: "steps",
+			steps: [
+				{
+					target: '[data-tour="demo-list"]',
+					title: "Open a row",
+					body: "Click a project to see its tasks, files and notes.",
+					placement: "top",
+				},
+			],
+		},
+		{
 			id: "demo:card",
 			route: "/demo/card",
 			kind: "steps",
@@ -138,6 +171,15 @@
 		{ route: PROJECTS, label: "Projects", tour: "demo-projects-tab" },
 		{ route: TEAM, label: "Team", tour: undefined },
 		{ route: FILES, label: "Files", tour: undefined },
+	];
+
+	const shows = [
+		{ route: "/demo/intro", label: "Show the intro card" },
+		{ route: "/demo/board", label: "Show the page tour" },
+		{ route: PROJECTS, label: "Show the two-page tour" },
+		{ route: "/demo/picture", label: "Show a picture" },
+		{ route: "/demo/last", label: "Show the last step" },
+		{ route: "/demo/card", label: "Show a custom card" },
 	];
 
 	// The three tabs stand in for real pages, so the route a reload lands on is kept here.
@@ -191,18 +233,9 @@
 
 <div class="flex flex-col gap-4">
 	<div class="flex flex-wrap gap-2">
-		<Button variant="outline" size="sm" onclick={() => start("/demo/board")}>
-			Show the page tour
-		</Button>
-		<Button variant="outline" size="sm" onclick={() => start(PROJECTS)}>
-			Show the two-page tour
-		</Button>
-		<Button variant="outline" size="sm" onclick={() => start("/demo/card")}>
-			Show a custom card
-		</Button>
-		<Button variant="outline" size="sm" onclick={() => start("/demo/intro")}>
-			Show the intro card
-		</Button>
+		{#each shows as show (show.route)}
+			<Button variant="outline" size="sm" onclick={() => start(show.route)}>{show.label}</Button>
+		{/each}
 	</div>
 
 	<div class="bg-card ring-foreground/10 flex flex-col gap-4 rounded-xl p-4 ring-1">
