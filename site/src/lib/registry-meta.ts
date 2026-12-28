@@ -565,8 +565,9 @@ export const meta: Record<string, Meta> = {
   "status-badge": {
     title: "Status badge",
     icon: "tag",
-    description: "Chips from one status config, with a tone dot and a busy spinner.",
-    height: 200,
+    description:
+      "One chip for a status: a word, a colour, and a shape or an icon that reads without the colour.",
+    height: 820,
   },
   "status-dot": {
     title: "Status dot",
