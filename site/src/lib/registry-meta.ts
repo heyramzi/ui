@@ -353,6 +353,12 @@ export const meta: Record<string, Meta> = {
     description: "The path to the page you're on. Each step but the last is a link.",
     height: 820,
   },
+  pagination: {
+    title: "Pagination",
+    icon: "hash",
+    description: "The numbers under a long list, to go from one page to the next.",
+    height: 820,
+  },
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",

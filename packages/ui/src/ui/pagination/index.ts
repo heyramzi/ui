@@ -1,10 +1,10 @@
 import {
   Pagination,
-  PaginationItem,
   PaginationPrevButton,
   PaginationNextButton,
 } from "#src/shadcn/pagination/index.js";
 import Content from "#src/ui/pagination/pagination-content.svelte";
+import Item from "#src/ui/pagination/pagination-item.svelte";
 import Link from "#src/ui/pagination/pagination-link.svelte";
 import Ellipsis from "#src/ui/pagination/pagination-ellipsis.svelte";
 import Previous from "#src/ui/pagination/pagination-previous.svelte";
@@ -13,7 +13,7 @@ import Next from "#src/ui/pagination/pagination-next.svelte";
 export {
   Pagination as Root,
   Content,
-  PaginationItem as Item,
+  Item,
   Link,
   PaginationPrevButton as PrevButton,
   PaginationNextButton as NextButton,
@@ -23,7 +23,7 @@ export {
   //
   Pagination,
   Content as PaginationContent,
-  PaginationItem,
+  Item as PaginationItem,
   Link as PaginationLink,
   PaginationPrevButton,
   PaginationNextButton,

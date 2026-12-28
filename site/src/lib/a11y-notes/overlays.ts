@@ -175,6 +175,18 @@ export const overlayNotes: Record<string, A11yNote> = {
       'Breadcrumb.Ellipsis is hidden too. A trigger it sits in needs its own name, like the demo\'s "Toggle menu".',
     ],
   },
+  pagination: {
+    keys: [
+      { keys: ["Space", "Enter"], does: "Goes to the focused page." },
+      { keys: ["ArrowLeft", "ArrowRight"], does: "Moves focus along the arrows and the pages." },
+      { keys: ["Home", "End"], does: "Moves focus to the first or the last one." },
+    ],
+    notes: [
+      'It\'s a nav named "pagination". Give it a name of its own when a page has two.',
+      "The current page reports itself as the current page. The dots are hidden from screen readers.",
+      "Picked with a key, the box jumps to the new page. With reduced motion on, it fades there.",
+    ],
+  },
   toolbar: {
     keys: [
       { keys: ["Tab"], does: "Moves to the next control. The controls are separate stops." },
