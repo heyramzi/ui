@@ -57,10 +57,7 @@
 * `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
-* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
-* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
-* A scrolling `Table`'s focus ring follows the card's corners.
-* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
 * A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
 * `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
 * A scrolling `Table`'s focus ring follows the card's corners.

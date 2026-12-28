@@ -12935,7 +12935,7 @@
     },
     {
       "name": "Sidebar.MenuBadge",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-badge.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-badge.svelte",
       "props": [
         {
           "name": "ref",
