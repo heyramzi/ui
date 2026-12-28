@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { sendTo } from "#lib/playground/link.svelte.js";
+	import type { Playground } from "#lib/playground/playground.svelte.js";
 	import Frame from "#lib/workbench/Frame.svelte";
 	import { titleOf } from "#lib/workbench/kit.js";
 	import type { Played } from "#lib/workbench/recorder.js";
@@ -9,11 +11,14 @@
 		settings,
 		onkeydown,
 		onplayed,
+		playground,
 	}: {
 		slug: string;
 		settings: StageSettings;
 		onkeydown: (event: KeyboardEvent) => void;
 		onplayed: (played: Played[]) => void;
+		/** Draws the slug's live instance on these values, in place of its demo. */
+		playground?: Playground;
 	} = $props();
 
 	/** The tallest a sized frame gets: an iPhone's window, then an iPad's. */
@@ -33,7 +38,10 @@
 		settings.viewport = Math.round(frame.w);
 	});
 
-	const src = $derived(`/workbench/frame?c=${slug}${settings.examples ? "&examples=1" : ""}`);
+	const src = $derived(
+		`/workbench/frame?c=${slug}${settings.examples ? "&examples=1" : ""}${playground ? "&play=1" : ""}`,
+	);
+	const link = $derived(playground && sendTo(playground));
 
 	let view = $state<Frame>();
 	export const clear = () => view?.clear();
@@ -63,6 +71,7 @@
 					speed={Number(settings.speed)}
 					{onkeydown}
 					{onplayed}
+					{link}
 				/>
 			{/key}
 		</div>

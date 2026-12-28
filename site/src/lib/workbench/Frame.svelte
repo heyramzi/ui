@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { untrack } from "svelte";
+	import type { Attachment } from "svelte/attachments";
 	import { Spinner } from "@heyramzi/ui/shadcn/spinner";
 	import { record, type Played, type Recorder } from "#lib/workbench/recorder.js";
 	import type { Theme } from "#lib/workbench/stage.svelte.js";
 
-	// One load of one component. The stage keys it, because giving a live iframe a new `src` adds a
-	// history entry and Back would then rewind the frame, not the workbench.
+	// One load of one component. The stage keys it, because a new `src` on a live iframe adds
+	// a history entry, and Back would then rewind the frame.
 	let {
 		src,
 		title,
@@ -13,6 +14,7 @@
 		speed,
 		onkeydown,
 		onplayed,
+		link,
 	}: {
 		src: string;
 		title: string;
@@ -21,6 +23,8 @@
 		/** A key pressed inside the frame, once the component has had its turn at it. */
 		onkeydown: (event: KeyboardEvent) => void;
 		onplayed: (played: Played[]) => void;
+		/** Keeps the page inside on a playground's values. */
+		link?: Attachment<HTMLIFrameElement>;
 	} = $props();
 
 	let ready = $state(false);
@@ -104,4 +108,5 @@
 	</div>
 {/if}
 <!-- Shown at once: a fade would sit over the component's own entrance, the thing being judged. -->
-<iframe {@attach watch} {src} {title} class={["size-full", !ready && "opacity-0"]}></iframe>
+<iframe {@attach watch} {@attach link} {src} {title} class={["size-full", !ready && "opacity-0"]}
+></iframe>
