@@ -15,6 +15,8 @@
 		label?: string;
 		/** Announced when the write lands; see `announce`. */
 		copiedLabel?: string;
+		/** Announced when the browser refuses the write or `value` throws; see `announce`. */
+		failedLabel?: string;
 		/** The chip's visible text. Its presence is what makes this a chip. */
 		text?: string;
 		/** Marks the payload as an instruction for an AI rather than a raw string. */
@@ -30,14 +32,18 @@
 		 */
 		variant?: "ghost" | "outline" | "inline";
 		/**
-		 * `region` announces `copiedLabel` in a live region; `name` swaps the button's
-		 * name to it (write it in full), for a page rendering hundreds of these.
+		 * `region` announces `copiedLabel` or `failedLabel` in a live region; `name` swaps the
+		 * button's name to it (write it in full), for a page rendering hundreds of these.
 		 */
 		announce?: "region" | "name";
 		/** Runs after a write that landed, for a toast the call site owns. */
 		onCopied?: () => void;
 		class?: string;
 	}
+
+	/** Drawn 20px tall. The hit area is 24px, and 44px under a thumb. */
+	const SMALL =
+		"relative rounded-sm hover:bg-foreground/6 disabled:pointer-events-none disabled:opacity-50 after:absolute after:top-1/2 after:left-1/2 after:h-[max(100%,1.5rem)] after:w-[max(100%,1.5rem)] after:-translate-x-1/2 after:-translate-y-1/2 any-pointer-coarse:after:h-[max(100%,2.75rem)] any-pointer-coarse:after:w-[max(100%,2.75rem)]";
 </script>
 
 <script lang="ts">
@@ -49,10 +55,11 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Check, Copy, Sparkle } from "phosphor-svelte";
+	import { Check, Copy, Sparkle, X } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { buttonVariants } from "#src/ui/button/index.js";
+	import { FOCUS_RING } from "#src/ui/focus-ring.js";
 	import { copyText } from "#src/components/copy/clipboard.js";
 
 	// =========================
@@ -62,6 +69,7 @@
 		value,
 		label = "Copy",
 		copiedLabel = "Copied",
+		failedLabel = "Couldn't copy",
 		text,
 		agent = false,
 		size = "default",
@@ -75,8 +83,9 @@
 	// =========================
 	// STATE
 	// =========================
-	let copied = $state(false);
+	let result = $state<"copied" | "failed" | null>(null);
 	let resetAt: ReturnType<typeof setTimeout> | undefined;
+	let live: LiveRegion | undefined = $state();
 
 	// =========================
 	// DERIVED
@@ -89,6 +98,9 @@
 			? label
 			: `${label} ${text}`,
 	);
+	const outcome = $derived(
+		result === "copied" ? copiedLabel : result === "failed" ? failedLabel : "",
+	);
 
 	// =========================
 	// FUNCTIONS
@@ -98,13 +110,34 @@
 		// open the record it belongs to.
 		event.stopPropagation();
 		event.preventDefault();
-		const payload = typeof value === "function" ? await value() : value;
-		if (!(await copyText(payload))) return;
-		copied = true;
+		const landed = await write();
+		show(landed ? "copied" : "failed");
 		clearTimeout(resetAt);
-		resetAt = setTimeout(() => (copied = false), 1400);
-		onCopied?.();
+		resetAt = setTimeout(() => show(null), 1400);
+		if (landed) onCopied?.();
 	}
+
+	/** A `value` that throws is a failed copy too. */
+	async function write(): Promise<boolean> {
+		try {
+			return await copyText(typeof value === "function" ? await value() : value);
+		} catch {
+			return false;
+		}
+	}
+
+	/** `announce` clears the region first, so a second copy is read out again. */
+	function show(next: typeof result) {
+		result = next;
+		void live?.announce(outcome);
+	}
+
+	const markClass = (shown: boolean, tone: string) =>
+		cn(
+			"col-start-1 row-start-1 size-full transition-[opacity,scale] duration-fast ease-smooth-out motion-reduce:transition-opacity",
+			tone,
+			shown ? "scale-100 opacity-100" : "scale-50 opacity-0 motion-reduce:scale-100",
+		);
 </script>
 
 <!-- =========================== -->
@@ -115,39 +148,45 @@
 	type="button"
 	onclick={copy}
 	title={label}
-	aria-label={announce === "name" && copied ? copiedLabel : restingName}
+	aria-label={announce === "name" && outcome ? outcome : restingName}
 	class={cn(
-		"group/copy t-press shrink-0 outline-none focus-visible:shadow-(--ring-focus)",
+		"group/copy t-press shrink-0",
 		text === undefined
 			? size === "sm"
-				? "grid size-5 place-items-center rounded-sm hover:bg-foreground/6"
+				? [FOCUS_RING, SMALL, "grid size-5 place-items-center"]
 				: buttonVariants({
 						variant: variant === "outline" ? "outline" : "ghost",
 						size: size === "md" ? "sm" : "default",
 						icon: true,
 					})
 			: inline
-				? "inline-flex cursor-copy items-baseline gap-1.5 hover:text-foreground"
-				: "flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground hover:bg-foreground/6 hover:text-foreground",
+				? [FOCUS_RING, "inline-flex cursor-copy items-baseline gap-1.5 hover:text-foreground"]
+				: [
+						FOCUS_RING,
+						SMALL,
+						"flex items-center gap-1 px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground hover:text-foreground",
+					],
 		className,
 	)}
 >
-	<!-- One slot, two glyphs, per the transitions-dev icon-swap: the check
-	     grows in from half size, the copy glyph only fades. Reduced motion keeps the fade. -->
+	<!-- One slot, per the transitions-dev icon-swap: the check or the cross grows in from half
+	     size, the copy glyph only fades. Reduced motion keeps the fade. -->
 	<span
 		class={cn(
 			"relative grid place-items-center",
 			text !== undefined || size === "sm" ? "size-3" : size === "md" ? "size-3.5" : "size-4",
 			inline &&
-				"order-last self-center opacity-60 transition-opacity duration-quick ease-smooth-out group-hover/copy:opacity-100",
+				"order-last self-center transition-opacity duration-quick ease-smooth-out group-hover/copy:opacity-100",
+			inline && !result && "opacity-60",
 		)}
 	>
 		<Check
-			class={cn(
-				"col-start-1 row-start-1 size-full transition-[opacity,transform] duration-fast ease-smooth-out motion-reduce:transition-opacity",
-				inline ? "text-current" : "text-success-800 dark:text-success-400",
-				copied ? "scale-100 opacity-100" : "scale-50 opacity-0 motion-reduce:scale-100",
-			)}
+			class={markClass(result === "copied", inline ? "text-current" : "text-success-ink")}
+			weight="bold"
+			aria-hidden="true"
+		/>
+		<X
+			class={markClass(result === "failed", "text-destructive-ink")}
 			weight="bold"
 			aria-hidden="true"
 		/>
@@ -155,7 +194,7 @@
 			<Sparkle
 				class={cn(
 					"col-start-1 row-start-1 size-full text-brand/70 transition-[opacity,color] duration-fast ease-smooth-out motion-reduce:transition-opacity group-hover/copy:text-brand",
-					copied ? "opacity-0" : "opacity-100",
+					result ? "opacity-0" : "opacity-100",
 				)}
 				weight="bold"
 				aria-hidden="true"
@@ -165,7 +204,7 @@
 				class={cn(
 					"col-start-1 row-start-1 size-full transition-[opacity,color] duration-fast ease-smooth-out motion-reduce:transition-opacity",
 					inline ? "text-current" : "text-muted-foreground group-hover/copy:text-foreground",
-					copied ? "opacity-0" : "opacity-100",
+					result ? "opacity-0" : "opacity-100",
 				)}
 				weight={text === undefined && size !== "sm" ? "regular" : "bold"}
 				aria-hidden="true"
@@ -179,6 +218,6 @@
 
 	<!-- The swap is invisible to a reader who cannot see it. -->
 	{#if announce === "region"}
-		<LiveRegion message={copied ? copiedLabel : ""} />
+		<LiveRegion bind:this={live} />
 	{/if}
 </button>

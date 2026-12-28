@@ -14,7 +14,7 @@ export const componentNotes: Record<string, A11yNote> = {
     keys: [{ keys: ["Space", "Enter"], does: "Copies the value." }],
     notes: [
       'The button\'s name comes from label, and it\'s "Copy" by default. Say what gets copied, like "Copy invite link".',
-      "When the copy lands, a polite live region reads out copiedLabel.",
+      "When the copy lands, a polite live region reads out copiedLabel. When it fails, the region reads out failedLabel.",
       'In a long list of these, announce="name" swaps the button\'s name to copiedLabel and skips the live region.',
       "Inside a clickable row or card, the press copies and doesn't open the row.",
     ],
