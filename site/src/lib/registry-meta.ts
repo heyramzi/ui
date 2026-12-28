@@ -489,7 +489,7 @@ export const meta: Record<string, Meta> = {
     icon: "compare",
     description:
       "A wipe handle between before and after, with a bindable position, badges over each side, picture sources and an opening hint sweep.",
-    height: 340,
+    height: 2200,
   },
   "animated-beam": {
     title: "Animated beam",

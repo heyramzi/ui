@@ -19,6 +19,7 @@
 	// =========================
 	import "#src/effects/image-comparison/ImageComparison.css";
 	import { cn } from "#src/lib/utils.js";
+	import { CaretLeft, CaretRight } from "phosphor-svelte";
 	import { untrack } from "svelte";
 	import { positionAt } from "#src/effects/image-comparison/compare.js";
 
@@ -74,7 +75,11 @@
 	// =========================
 	// WHY: the handle's first position is where `hover` and `hint` bring it back to.
 	const rest = untrack(() => position);
-	let dragging = $state(false);
+	let range: HTMLInputElement;
+	let dragging = false;
+	let start = { x: 0, y: 0 };
+	/** The handle sits right under the finger or the keys. Every other move glides. */
+	let direct = $state(false);
 	let hinting = $state(false);
 	let touched = $state(false);
 
@@ -122,12 +127,47 @@
 		touched = true;
 	}
 
-	function trackPointer(event: PointerEvent) {
-		if (!hover && !dragging) return;
-		const rect =
-			event.currentTarget instanceof HTMLElement && event.currentTarget.getBoundingClientRect();
-		if (!rect) return;
+	function moveTo(event: PointerEvent & { currentTarget: HTMLElement }) {
+		touch();
+		const rect = event.currentTarget.getBoundingClientRect();
 		position = positionAt(event.clientX, rect.left, rect.width);
+	}
+
+	function press(event: PointerEvent & { currentTarget: HTMLElement }) {
+		if (event.button !== 0 || !event.isPrimary) return;
+		// WHY capture: a drag that leaves the frame keeps going, and ends wherever it's let go.
+		event.currentTarget.setPointerCapture(event.pointerId);
+		start = { x: event.clientX, y: event.clientY };
+		dragging = true;
+		direct = false;
+		// WHY a finger waits: this may be the start of a page scroll, which must not move the
+		// handle. A sideways move takes it, and a tap lands on release.
+		if (event.pointerType !== "touch") moveTo(event);
+	}
+
+	function move(event: PointerEvent & { currentTarget: HTMLElement }) {
+		if (dragging) {
+			const across = Math.abs(event.clientX - start.x);
+			const down = Math.abs(event.clientY - start.y);
+			if (event.pointerType === "touch" && !direct && across <= down) return;
+			direct = true;
+		}
+		if (dragging || hover) moveTo(event);
+	}
+
+	function drop(event: PointerEvent & { currentTarget: HTMLElement }) {
+		if (!dragging) return;
+		moveTo(event);
+		dragging = false;
+		// On release, since the press itself takes focus away. Now the arrow keys pick up from here.
+		range.focus({ preventScroll: true });
+	}
+
+	function leave() {
+		dragging = false;
+		if (!hover) return;
+		direct = false;
+		position = rest;
 	}
 </script>
 
@@ -161,27 +201,22 @@
 {/snippet}
 
 <!-- The range input inside takes the keyboard; these handlers only follow the pointer. -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	role="group"
-	aria-label={label}
 	class={cn("hr-compare", className)}
 	style="--hr-compare-pos:{position}"
-	data-eased={dragging ? undefined : ""}
+	data-eased={direct ? undefined : ""}
 	data-hinting={hinting ? "" : undefined}
 	data-badges={badgeEdge}
-	onpointermove={trackPointer}
-	onpointerdown={() => {
-		dragging = true;
-		touch();
-	}}
-	onpointerup={() => (dragging = false)}
+	onpointerdown={press}
+	onpointermove={move}
+	onpointerup={drop}
 	onpointercancel={() => (dragging = false)}
-	onpointerleave={() => {
-		dragging = false;
-		if (hover) position = rest;
+	onpointerleave={leave}
+	onkeydown={() => {
+		touch();
+		direct = true;
 	}}
-	onkeydown={touch}
 >
 	{@render picture(before, "hr-compare__img")}
 	{@render picture(after, "hr-compare__img hr-compare__img--after")}
@@ -191,31 +226,23 @@
 	{#if afterBadge}
 		<div class="hr-compare__badge hr-compare__badge--after">{@render afterBadge()}</div>
 	{/if}
+	<!-- WHY ltr: the first image is always on the left, so the right arrow key has to go right. -->
 	<input
+		bind:this={range}
 		class="hr-compare__range"
 		type="range"
+		dir="ltr"
 		min="0"
 		max="100"
 		step="1"
 		aria-label={label}
+		aria-valuetext="{Math.round(position)}%"
 		bind:value={position}
 	/>
 	<div class="hr-compare__handle">
-		<span class="hr-compare__grip">
-			<svg
-				viewBox="0 0 24 24"
-				width="16"
-				height="16"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<polyline points="10 6 4 12 10 18"></polyline>
-				<polyline points="14 6 20 12 14 18"></polyline>
-			</svg>
+		<span class="hr-compare__grip" aria-hidden="true">
+			<CaretLeft weight="bold" />
+			<CaretRight weight="bold" />
 		</span>
 	</div>
 </div>
