@@ -70,9 +70,7 @@ export const chatNotes: Record<string, A11yNote> = {
       { keys: ["Tab"], does: "Moves focus to the next suggestion." },
       { keys: ["Space", "Enter"], does: "Picks the focused suggestion." },
     ],
-    notes: [
-      'The row is a group named "Suggestions". Pass label to say more, like "Suggested prompts".',
-    ],
+    notes: ['The group is named "Suggestions". Pass label to say more, like "Suggested prompts".'],
   },
   "ai-prompt": {
     keys: [
@@ -88,16 +86,18 @@ export const chatNotes: Record<string, A11yNote> = {
       "Enter does nothing while an input method is still composing, or while the submit button is disabled.",
       'The submit button is named "Submit", then "Stop" while a reply runs. submitLabel and stopLabel change them.',
       "Enter in the box while a reply runs does nothing, and the text stays. Use the Stop button.",
+      "When Stop leaves the box empty, the send button turns off and focus goes to the box.",
       'The box is named "Message" by default. label changes it.',
-      "A send error shows as an alert, so it's read out right away.",
+      "A send error is an alert, so it's read out right away. It describes the box until it's cleared.",
     ],
   },
   "ai-button": {
     keys: [{ keys: ["Space", "Enter"], does: "Runs the action." }],
     notes: [
-      "The icon button is named by label, then by processingLabel while it works.",
+      "The button is named by label, then by processingLabel while it works.",
       "While it works it reports disabled and ignores presses, and focus stays on it.",
-      "Nothing is read out when the work finishes. Change the label, as the demo does, or announce it yourself.",
+      'With status "done" the label is read out, so change it to say what\'s ready.',
+      "A failure has no status. Show it beside the button, where it can stay.",
     ],
   },
   reasoning: {
@@ -115,9 +115,10 @@ export const chatNotes: Record<string, A11yNote> = {
       { keys: ["Space", "Enter"], does: "Runs the focused action." },
     ],
     notes: [
-      'The box is a region named "Confirmation". It reports busy while the action runs.',
+      'The box is a region named by its title, or "Confirmation" without one. It reports busy while the action runs.',
       "It's a polite live region from the moment it shows, so the result is read out.",
       "While the action runs the buttons report disabled and focus stays put. Once it resolves the buttons go away and focus moves to the box.",
+      "After a failure the actions stay. Put them outside the states, and focus stays on the one that was pressed.",
       "With reduced motion on, the state swap doesn't animate.",
     ],
   },

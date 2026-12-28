@@ -18,6 +18,8 @@
 
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
+	import { InputGroupTextarea } from "#src/ui/input-group/index.js";
+	import { getPromptContext } from "#src/ai/prompt-input/prompt-context.js";
 
 	let {
 		class: className,
@@ -29,7 +31,13 @@
 		...rest
 	}: PromptInputTextareaProps = $props();
 
+	const prompt = getPromptContext();
+
 	function handleKeyDown(event: KeyboardEvent) {
+		// Enter that confirms a character never sends. Safari ends the composition before this event,
+		// so there only the key code still says so.
+		if (event.isComposing || event.keyCode === 229) return;
+
 		// WHY: Cmd/Ctrl+Enter always submits regardless of `enterSubmits`. Power
 		// users expect this even when plain Enter inserts a newline.
 		if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
@@ -40,7 +48,6 @@
 
 		if (!enterSubmits) return;
 		if (event.key !== "Enter") return;
-		if (event.isComposing) return;
 		if (event.shiftKey) return;
 
 		event.preventDefault();
@@ -63,15 +70,14 @@
 	}
 </script>
 
-<textarea
-	class={cn(
-		"focus-bare field-sizing-content max-h-48 min-h-10 w-full resize-none border-0 bg-transparent p-3 text-sm",
-		"placeholder:text-[color:var(--muted-foreground,inherit)]",
-		className,
-	)}
+<InputGroupTextarea
+	class={cn("drop:md:text-sm max-h-48 min-h-10 p-3 text-sm", className)}
 	{name}
 	bind:value
 	onkeydown={handleKeyDown}
 	{placeholder}
 	aria-label={label}
-	{...rest}></textarea>
+	aria-invalid={prompt?.errorId ? true : undefined}
+	aria-describedby={prompt?.errorId}
+	{...rest}
+/>

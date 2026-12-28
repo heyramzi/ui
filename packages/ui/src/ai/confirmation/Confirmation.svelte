@@ -13,6 +13,7 @@
 
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
+	import { FOCUS_RING } from "#src/ui/focus-ring.js";
 	import { setConfirmationContext } from "#src/ai/confirmation/confirmation-context.svelte.js";
 
 	let {
@@ -23,6 +24,10 @@
 		...rest
 	}: ConfirmationProps = $props();
 
+	const uid = $props.id();
+	let titled = $state(false);
+	let pressed = $state.raw<symbol | null>(null);
+
 	// WHY getters: setContext runs once on mount, so the parts read the props through these and rerun their $derived when a prop changes.
 	setConfirmationContext({
 		get kind() {
@@ -30,6 +35,19 @@
 		},
 		get executing() {
 			return executing;
+		},
+		titleId: `${uid}-title`,
+		get titled() {
+			return titled;
+		},
+		set titled(value) {
+			titled = value;
+		},
+		get pressed() {
+			return pressed;
+		},
+		set pressed(value) {
+			pressed = value;
 		},
 	});
 
@@ -55,10 +73,13 @@
 		bind:this={section}
 		tabindex="-1"
 		class={cn(
-			"t-enter flex flex-col gap-2 rounded-xl bg-card p-3 shadow-card outline-none",
+			// High contrast mode drops the shadow, which is the card's only edge.
+			"t-enter flex flex-col gap-2 rounded-xl bg-card p-3 text-sm shadow-card forced-colors:border",
+			FOCUS_RING,
 			className,
 		)}
 		aria-label="Confirmation"
+		aria-labelledby={titled && !rest["aria-label"] ? `${uid}-title` : undefined}
 		aria-busy={executing ? "true" : undefined}
 		aria-live="polite"
 		data-state={kind}

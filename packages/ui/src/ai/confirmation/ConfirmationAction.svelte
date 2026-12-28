@@ -4,19 +4,18 @@
 	export interface ConfirmationActionProps extends ButtonProps {
 		/** The button's name while it works. On screen, a spinner takes the label's place. */
 		busyLabel?: string;
+		/** `default` spins the action that was pressed, or the main one when no press started it. */
 		busyWhen?: "always" | "default" | "never";
 	}
 </script>
 
 <script lang="ts">
-	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";
 	import { getConfirmationContext } from "#src/ai/confirmation/confirmation-context.svelte.js";
 
 	let {
-		class: className,
 		variant = "default",
-		size = "sm",
+		size = "default",
 		disabled,
 		children,
 		busyLabel,
@@ -25,19 +24,25 @@
 	}: ConfirmationActionProps = $props();
 
 	const ctx = getConfirmationContext();
-	// WHY: by default the primary action shows the busy spinner during execute,
-	// while the cancel/secondary action stays clickable until disabled. Consumers
-	// can override per-button with busyWhen="always"/"never".
-	const showBusy = $derived(
-		busyWhen === "always"
-			? ctx.executing
-			: busyWhen === "never"
-				? false
-				: ctx.executing && variant === "default",
+	const self = Symbol();
+	const started = $derived(
+		ctx.pressed ? ctx.pressed === self : variant === "default" || variant === "destructive",
 	);
+	const showBusy = $derived(
+		busyWhen === "always" ? ctx.executing : busyWhen === "never" ? false : ctx.executing && started,
+	);
+
+	// An action that leaves the box can't be the one running.
+	$effect(() => () => {
+		if (ctx.pressed === self) ctx.pressed = null;
+	});
+
 	// A disabled button drops focus to the page, so while the action runs it's aria-disabled and stops presses here.
-	function blockWhileRunning(event: MouseEvent) {
-		if (!ctx.executing) return;
+	function press(event: MouseEvent) {
+		if (!ctx.executing) {
+			ctx.pressed = self;
+			return;
+		}
 		event.preventDefault();
 		event.stopImmediatePropagation();
 	}
@@ -52,12 +57,7 @@
 	loading={showBusy}
 	aria-label={showBusy && busyLabel ? busyLabel : rest["aria-label"]}
 	aria-disabled={ctx.executing || undefined}
-	onclickcapture={blockWhileRunning}
-	class={cn(
-		"h-8 px-3 text-sm",
-		ctx.executing && !showBusy && "pointer-events-none opacity-50",
-		className,
-	)}
+	onclickcapture={press}
 >
 	{@render children?.()}
 </Button>

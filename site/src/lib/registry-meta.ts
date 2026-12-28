@@ -73,14 +73,14 @@ export const meta: Record<string, Meta> = {
   suggestion: {
     title: "Suggestion",
     icon: "prompt",
-    description: "Prompt chips that fill the input when you click one.",
-    height: 200,
+    description: "Ready-made questions that fill the box when you click one.",
+    height: 900,
   },
   "ai-button": {
     title: "AI button",
     icon: "sparkles",
-    description: "A sparkle button that shows a spinner while the model works.",
-    height: 160,
+    description: "A button that asks a model, waits for it and says when it's done.",
+    height: 700,
   },
   "generation-progress": {
     title: "Generation progress",
@@ -651,8 +651,8 @@ export const meta: Record<string, Meta> = {
   "ai-prompt": {
     title: "Prompt input",
     icon: "prompt",
-    description: "Ask box with suggestions and send states.",
-    height: 300,
+    description: "The box you write to an agent in, with its send and stop button.",
+    height: 1900,
   },
   "chatgpt-window": {
     title: "ChatGPT window",
@@ -801,7 +801,7 @@ export const meta: Record<string, Meta> = {
     title: "Confirmation",
     icon: "dialog",
     description: "An agent asks before a risky step, then shows what was decided.",
-    height: 300,
+    height: 1200,
   },
   "loading-state": {
     title: "Pixel loader",
