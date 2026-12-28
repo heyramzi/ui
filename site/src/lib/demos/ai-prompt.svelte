@@ -15,7 +15,7 @@
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 
 	const LONG =
-		"Write the follow-up for the Northwind call. They liked the new menu and the painted sign, but the budget worries them. Offer to split the work in two: the menu now, the sign in spring. Keep it under 150 words, and don't mention the discount until they ask. Then add the 3 dates we have left in March and ask which one suits them.";
+		"Write the follow-up for the Northwind call. They liked the new menu and the painted sign, but they worry about the budget. Offer to split the work in two: the menu now, the sign in spring. Keep it under 150 words, and don't mention the discount until they ask. Then add the 3 dates we have left in March and ask which one suits them.";
 
 	let value = $state("");
 	let status = $state<PromptInputStatus>("ready");

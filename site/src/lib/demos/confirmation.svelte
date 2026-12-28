@@ -70,7 +70,7 @@
 		<ConfirmationTitle>Delete 3 old views?</ConfirmationTitle>
 		<ConfirmationState when="requested">
 			<p class="text-pretty text-muted-foreground">
-				Nobody has opened them since March. You can't get them back.
+				They were last opened in March. You can't get them back.
 			</p>
 		</ConfirmationState>
 		<ConfirmationState when="failed">
