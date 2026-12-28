@@ -12,6 +12,9 @@
 <!-- `shadow-card` draws its own hairline, so shadcn's ring on top made a 2px edge. -->
 <Raw
 	bind:ref
-	class={["drop:shadow-xs drop:ring-1 drop:ring-foreground/10 shadow-card", className]}
+	class={[
+		"drop:shadow-xs drop:ring-1 drop:ring-foreground/10 shadow-card *:data-[slot=card-header]:wrap-anywhere",
+		className,
+	]}
 	{...restProps}
 />

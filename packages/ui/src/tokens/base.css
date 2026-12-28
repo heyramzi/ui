@@ -184,6 +184,12 @@
       outline-offset: -1px;
     }
 
+    /* A card's hairline is a shadow too. A focused one keeps the thicker focus outline. */
+    .shadow-card:not(:focus-visible) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+
     /* shadcn's `outline-hidden` boxed every row of a menu here, and the picked row lost its fill.
        Now only the picked one stands out, in the system's own highlight. */
     :is([role^="menuitem"], [data-slot="select-item"]) {

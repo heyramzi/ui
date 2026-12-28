@@ -294,8 +294,8 @@ export const meta: Record<string, Meta> = {
   card: {
     title: "Card",
     icon: "square",
-    description: "A surface with a header, content and footer.",
-    height: 300,
+    description: "A surface that holds one thing, with a title, content and buttons.",
+    height: 1700,
   },
   tabs: {
     title: "Tabs",
