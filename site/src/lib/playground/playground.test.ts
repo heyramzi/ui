@@ -56,6 +56,17 @@ describe("controls", () => {
     expect(named("shader-gradient", "color1")).toMatchObject({ kind: "color" });
   });
 
+  it("gives a fill and a backdrop a plain name for unset", () => {
+    for (const slug of ["area-chart", "bar-chart", "ring-chart", "donut-chart"])
+      expect(named(slug, "fill")).toMatchObject({
+        kind: "choice",
+        default: undefined,
+        auto: slug === "area-chart" ? "Gradient" : "Solid",
+      });
+    for (const slug of ["area-chart", "line-chart", "bar-chart"])
+      expect(named(slug, "backdrop")).toMatchObject({ kind: "choice", auto: "None" });
+  });
+
   it("reads a union behind an alias or another part's props", () => {
     const values = (slug: string, name: string) => {
       const control = named(slug, name);
@@ -102,8 +113,10 @@ describe("controls", () => {
       const { controls: made, inCode: rest } = controlsOf(slug, pages[slug] ?? []);
       const have = new Set(made.map((control) => control.name));
       const hidden = new Set(rest.map((prop) => prop.name));
-      const { start, range, options, order = [], when, labels, hide = [] } = override;
-      for (const name of [start, range, options, when, labels].flatMap((o) => Object.keys(o ?? {})))
+      const { start, range, options, order = [], when, labels, says, hide = [] } = override;
+      for (const name of [start, range, options, when, labels, says].flatMap((o) =>
+        Object.keys(o ?? {}),
+      ))
         if (!have.has(name)) wrong.push(`${slug}.${name}`);
       for (const name of order) if (!have.has(name)) wrong.push(`${slug}.${name}`);
       for (const name of hide) if (!hidden.has(name)) wrong.push(`${slug}.${name}`);
@@ -158,6 +171,39 @@ describe("sample data", () => {
       data: { length: 20 },
       props: { series: { length: 3 } },
     });
+  });
+});
+
+describe("a chart's own shape of sample", () => {
+  const seeds = Array.from({ length: 40 }, (_, i) => i + 1);
+  const data = (slug: string, values: Values) => sampleOf(slug, controls(slug), values)?.data ?? [];
+
+  it("falls at every stage of a funnel and ends on the sale", () => {
+    for (const seed of seeds) {
+      const rows = data("funnel-chart", { "data.seed": seed, "data.points": 7 });
+      const values = rows.map((row) => Number(row.value));
+      expect(values.every((v, i) => v > 0 && (i === 0 || v < values[i - 1]))).toBe(true);
+      expect(rows.at(-1)?.label).toBe("Signed");
+      expect(new Set(rows.map((row) => row.label)).size).toBe(7);
+    }
+  });
+
+  it("goes up and down between a waterfall's 2 totals", () => {
+    for (const seed of seeds) {
+      const rows = data("waterfall-chart", { "data.seed": seed });
+      const changes = rows.slice(1, -1).map((row) => Number(row.value));
+      expect([rows[0].total, rows.at(-1)?.total]).toEqual([true, true]);
+      expect(changes.some((v) => v > 0) && changes.some((v) => v < 0)).toBe(true);
+    }
+  });
+
+  it("gives a heatmap a day off, a zero and no negative", () => {
+    for (const seed of seeds) {
+      const rows = data("heatmap-chart", { "data.seed": seed });
+      expect(rows).toHaveLength(182 - 7);
+      const values = rows.map((row) => Number(row.value));
+      expect(Math.min(...values)).toBe(0);
+    }
   });
 });
 
