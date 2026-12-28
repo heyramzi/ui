@@ -9,6 +9,7 @@
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { funnelJoin, funnelStages, shareText, type FunnelStage } from "#src/charts/funnel.js";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 
 	// =========================
@@ -30,6 +31,8 @@
 		xLabel?: string;
 		/** Column header for the values in the hidden table, and the tooltip's label. */
 		yLabel?: string;
+		/** Translates the words the chart writes itself, screen reader text included. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -45,6 +48,7 @@
 		label,
 		xLabel = "Stage",
 		yLabel = "Value",
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -73,6 +77,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const rows = $derived(funnelStages(data));
 	const max = $derived(Math.max(...rows.map((d) => d.value)) || 1);
 	const fill = $derived(height === "fill");
@@ -89,10 +94,10 @@
 			(d) => d.label,
 			[
 				{ label: yLabel, value: (d) => d.value },
-				{ label: "Share of first", value: (d) => d.share, format: shareText },
+				{ label: words.shareOfFirst, value: (d) => d.share, format: shareText },
 			],
 			formatValue,
-			{ xLabel },
+			{ xLabel, labels: words },
 		),
 	);
 </script>
@@ -142,7 +147,7 @@
 		onStep={step}
 	>
 		{#if rows.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<div
 				class={["hr-funnel-grid", { vertical, "hr-funnel-has-active": active !== null }]}
@@ -213,10 +218,10 @@
 											value={formatValue(d.value)}
 											color={d.color ?? color}
 										/>
-										<Tooltip.Item label="Share of first" value={shareText(d.share)} />
+										<Tooltip.Item label={words.shareOfFirst} value={shareText(d.share)} />
 										{#if d.kept !== null}
 											<Tooltip.Item
-												label="Kept from {rows[d.i - 1].label}"
+												label={words.keptFrom(rows[d.i - 1].label)}
 												value={shareText(d.kept)}
 											/>
 										{/if}

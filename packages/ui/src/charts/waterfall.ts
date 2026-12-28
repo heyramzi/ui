@@ -1,3 +1,5 @@
+import { scaleLinear } from "d3-scale";
+
 /**
  * One bar. `value` is the change, up or down. On a `total` row it sets the running total, like an
  * opening balance; leave it out to show the total so far, like a closing one.
@@ -41,6 +43,24 @@ export function waterfallDomain(rows: WaterfallRow[]): [number, number] {
   const low = Math.min(0, ...levels);
   const high = Math.max(0, ...levels);
   return low === high ? [0, 1] : [low, high];
+}
+
+/** The value axis. When a bar goes under zero, a tick does too, so its depth can be read. */
+export function waterfallScale(
+  rows: WaterfallRow[],
+  count = 4,
+): { domain: [number, number]; ticks: number[] } {
+  let [low, high] = waterfallDomain(rows);
+  let ticks = scaleLinear().domain([low, high]).ticks(count);
+  if (low < 0) {
+    if (ticks[0] >= 0) {
+      ticks = [ticks[0] - (ticks[1] - ticks[0]), ...ticks];
+      low = ticks[0];
+    }
+    // Keeps the lowest bar off the names under the plot.
+    low = Math.min(low, Math.min(...rows.map((d) => d.end)) - (high - low) * 0.05);
+  }
+  return { domain: [low, high], ticks };
 }
 
 /** Whether a line joins row `i` to the next: they share a level unless a total resets it. */

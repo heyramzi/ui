@@ -1,0 +1,48 @@
+/** What a series' spoken summary is made from. The figures are already formatted. */
+export type SeriesTrend = { name: string; first: string; last: string; low: string; high: string };
+
+/**
+ * The words FunnelChart, WaterfallChart and HeatmapChart write themselves, on screen and for a
+ * screen reader. Pass a partial `labels` prop to translate. A chart reads only the ones it shows.
+ */
+export type ChartLabels = {
+  /** What a screen reader calls the plot, after its name. */
+  chart: string;
+  noData: string;
+  /** The summary's opening, from the first point to the last. */
+  range: (first: string, last: string) => string;
+  trend: (series: SeriesTrend) => string;
+  /** The summary of a series with no value at all. */
+  emptySeries: (name: string) => string;
+  /** HeatmapChart's figure while no cell is hovered. */
+  total: string;
+  /** The two ends of HeatmapChart's legend. */
+  less: string;
+  more: string;
+  /** FunnelChart's share of the first stage. */
+  shareOfFirst: string;
+  /** FunnelChart's share of the stage before. */
+  keptFrom: (stage: string) => string;
+  /** The change WaterfallChart's hidden table gives a total. */
+  noChange: string;
+};
+
+export const DEFAULT_CHART_LABELS: ChartLabels = {
+  chart: "chart",
+  noData: "No data",
+  range: (first, last) => `${first} to ${last}`,
+  trend: ({ name, first, last, low, high }) =>
+    `${name}: first ${first}, last ${last}, low ${low}, high ${high}.`,
+  emptySeries: (name) => `${name}: no data.`,
+  total: "Total",
+  less: "Less",
+  more: "More",
+  shareOfFirst: "Share of first",
+  keptFrom: (stage) => `Kept from ${stage}`,
+  noChange: "none",
+};
+
+export const chartLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({
+  ...DEFAULT_CHART_LABELS,
+  ...labels,
+});

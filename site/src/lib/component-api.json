@@ -1210,7 +1210,8 @@
         {
           "name": "stacked",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "description": "Sits each left-axis series on the one before it, so the top edge is their sum. Negative values pile down from zero. The tooltip and the figures keep each series' own value."
         },
         {
           "name": "smooth",
@@ -7072,6 +7073,11 @@
           "description": "Column header for the values in the hidden table, and the tooltip's label."
         },
         {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
+        },
+        {
           "name": "class",
           "type": "string"
         }
@@ -7340,6 +7346,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the shades from less to more under the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",
@@ -16987,6 +16998,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",

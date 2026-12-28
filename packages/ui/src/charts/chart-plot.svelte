@@ -70,7 +70,7 @@
 	class={cn("hr-chart-plot", className)}
 	style:height
 	role={shown ? (count > 0 ? "application" : "img") : undefined}
-	aria-roledescription={count > 0 ? "chart" : undefined}
+	aria-roledescription={count > 0 ? table.roleDescription : undefined}
 	aria-label={shown ? label : undefined}
 	aria-describedby={shown ? `${uid}-summary` : undefined}
 	tabindex={count > 0 ? 0 : undefined}

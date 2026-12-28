@@ -77,6 +77,25 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 <AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
 ```
 
+`stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value.
+
+## Other languages
+
+`FunnelChart`, `WaterfallChart` and `HeatmapChart` take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns.
+
+```svelte
+<HeatmapChart
+  {data}
+  locale="fr"
+  label="Tâches terminées"
+  xLabel="Jour"
+  yLabel="Tâches"
+  labels={{ less: "Moins", more: "Plus", noData: "Aucune donnée", total: "Total" }}
+/>
+```
+
+## Hover
+
 `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
 
 The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
