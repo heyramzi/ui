@@ -9,7 +9,7 @@
 		type IconComponentProps,
 	} from "phosphor-svelte";
 	import type { Component } from "svelte";
-	import { LANGUAGE_FLAGS } from "@heyramzi/ui/components/language-flag";
+	import { LANGUAGE_FLAGS } from "@heyramzi/ui/components/flag";
 	import { MarkPicker, Picker, pickerTriggerClass } from "@heyramzi/ui/components/picker";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";

@@ -10,15 +10,6 @@ import gptShare from "#src/ai/chat-window/icons/chatgpt-share.svg";
 import gptSidebar from "#src/ai/chat-window/icons/chatgpt-sidebar.svg";
 import gptThumb from "#src/ai/chat-window/icons/chatgpt-thumb.svg";
 import gptVoice from "#src/ai/chat-window/icons/chatgpt-voice.svg";
-import claudeChevron from "#src/ai/chat-window/icons/claude-chevron.svg";
-import claudeCopy from "#src/ai/chat-window/icons/claude-copy.svg";
-import claudePlus from "#src/ai/chat-window/icons/claude-plus.svg";
-import claudeRetry from "#src/ai/chat-window/icons/claude-retry.svg";
-import claudeSend from "#src/ai/chat-window/icons/claude-send.svg";
-import claudeSidebar from "#src/ai/chat-window/icons/claude-sidebar.svg";
-import claudeSliders from "#src/ai/chat-window/icons/claude-sliders.svg";
-import claudeSpark from "#src/ai/chat-window/icons/claude-spark.svg";
-import claudeThumb from "#src/ai/chat-window/icons/claude-thumb.svg";
 
 export const CHATGPT_ICONS = {
   chevron: gptChevron,
@@ -31,16 +22,4 @@ export const CHATGPT_ICONS = {
   sidebar: gptSidebar,
   thumb: gptThumb,
   voice: gptVoice,
-} as const;
-
-export const CLAUDE_ICONS = {
-  chevron: claudeChevron,
-  copy: claudeCopy,
-  plus: claudePlus,
-  retry: claudeRetry,
-  send: claudeSend,
-  sidebar: claudeSidebar,
-  sliders: claudeSliders,
-  spark: claudeSpark,
-  thumb: claudeThumb,
 } as const;

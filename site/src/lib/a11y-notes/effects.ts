@@ -1,13 +1,6 @@
 import type { A11yNote } from "#lib/a11y-notes.js";
 
 export const effectNotes: Record<string, A11yNote> = {
-  // Effects
-  "text-effect": {
-    notes: [
-      "A screen reader hears the whole line once. The split pieces that animate are hidden from it.",
-      "With reduced motion on, the text shows at once.",
-    ],
-  },
   marquee: {
     notes: [
       "The repeated copies are inert and hidden from screen readers, so the content is read once and its links take focus once.",
@@ -40,32 +33,10 @@ export const effectNotes: Record<string, A11yNote> = {
       "With reduced motion on, the line stays drawn but no light travels along it. It also pauses offscreen.",
     ],
   },
-  "shader-gradient": {
-    notes: [
-      "It's hidden from screen readers.",
-      "With reduced motion on, it draws a still frame. It also pauses offscreen and in a hidden tab.",
-    ],
-  },
   "in-view": {
     notes: [
       "With reduced motion on, the content shows at once with no fade or blur.",
       "With no script, or before it loads, the content is there to read.",
-    ],
-  },
-  "animated-group": {
-    notes: ["With reduced motion on, every child shows at once and nothing staggers."],
-  },
-  "image-reveal": {
-    notes: [
-      "The photo is a real image, so a screen reader hears its alt text. The tiles are hidden from it.",
-      "While there's no photo yet, nothing is read. Say what's coming in text nearby.",
-      "With reduced motion on, the photo shows at once.",
-    ],
-  },
-  magnetic: {
-    notes: [
-      "The pull follows a mouse or a pen. Keyboard focus and a finger don't move the element.",
-      "With reduced motion on, there's no pull at all.",
     ],
   },
   "interactive-hover-button": {

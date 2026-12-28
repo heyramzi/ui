@@ -54,14 +54,8 @@ const aiElements = (name: string, slug: string): Credit => ({
 /** The parts that started as someone's component, by page. shadcn's are on `originOf`. */
 export const PART_CREDIT: Record<string, Credit | undefined> = {
   "border-beam": jakub("Border beam", "border-beam"),
-  "image-reveal": jakub("img-fx", "img-fx"),
   "agent-avatar": jakub("Bot avatars", "bot-avatars"),
-  "agent-cast": jakub("Bot avatars", "bot-avatars"),
-  "text-effect": motionPrimitives("Text effect", "text-effect"),
   "in-view": motionPrimitives("In view", "in-view"),
-  "animated-group": motionPrimitives("Animated group", "animated-group"),
-  magnetic: motionPrimitives("Magnetic", "magnetic"),
-  "progressive-blur": motionPrimitives("Progressive blur", "progressive-blur"),
   "image-comparison": motionPrimitives("Image comparison", "image-comparison"),
   marquee: magicUi("Marquee", "marquee"),
   "magic-card": magicUi("Magic card", "magic-card"),
@@ -72,7 +66,6 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "ring-chart": bklit("Dither, patterns and particle entrance", "utility/dither"),
   "donut-chart": bklit("Dither, patterns and particle entrance", "utility/dither"),
   "line-chart": bklit("Backdrop, date pill and light entrance", "utility/background"),
-  "time-series-chart": bklit("Date pill", "components/line-chart"),
   "funnel-chart": bklit("Funnel chart and particle entrance", "components/funnel-chart"),
   "waterfall-chart": bklit("Waterfall chart", "components/waterfall-chart"),
   "heatmap-chart": bklit("Heatmap chart", "components/heatmap-chart"),
@@ -88,11 +81,6 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
     name: "Spotlight",
     by: "Aceternity UI",
     href: "https://ui.aceternity.com/components/spotlight",
-  },
-  "shader-gradient": {
-    name: "Shader gradient",
-    by: "ruucm",
-    href: "https://github.com/ruucm/shadergradient",
   },
 };
 

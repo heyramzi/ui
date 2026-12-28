@@ -7,7 +7,6 @@
 <script lang="ts">
 	import CopyPrompt from "#lib/CopyPrompt.svelte";
 	import { Button } from "@heyramzi/ui/shadcn/button";
-	import * as ButtonGroup from "@heyramzi/ui/shadcn/button-group";
 	import * as DropdownMenu from "@heyramzi/ui/shadcn/dropdown-menu";
 	import { CaretDown } from "phosphor-svelte";
 
@@ -19,7 +18,7 @@
 	}: { value: () => string | Promise<string>; what: string; links: PageLink[] } = $props();
 </script>
 
-<ButtonGroup.Root aria-label="Page actions">
+<div role="group" aria-label="Page actions" class="flex items-center gap-1.5">
 	<CopyPrompt {value} {what} />
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
@@ -39,4 +38,4 @@
 			{/each}
 		</DropdownMenu.Content>
 	</DropdownMenu.Root>
-</ButtonGroup.Root>
+</div>

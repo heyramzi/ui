@@ -73,29 +73,11 @@
       "node": "./dist/effects/marquee/index.js",
       "default": "./src/effects/marquee/index.ts"
     },
-    "./effects/image-reveal": {
-      "svelte": "./src/effects/image-reveal/index.ts",
-      "types": "./src/effects/image-reveal/index.ts",
-      "node": "./dist/effects/image-reveal/index.js",
-      "default": "./src/effects/image-reveal/index.ts"
-    },
-    "./effects/shader-gradient": {
-      "svelte": "./src/effects/shader-gradient/index.ts",
-      "types": "./src/effects/shader-gradient/index.ts",
-      "node": "./dist/effects/shader-gradient/index.js",
-      "default": "./src/effects/shader-gradient/index.ts"
-    },
     "./effects/reveal": {
       "svelte": "./src/effects/reveal/index.ts",
       "types": "./src/effects/reveal/index.ts",
       "node": "./dist/effects/reveal/index.js",
       "default": "./src/effects/reveal/index.ts"
-    },
-    "./effects/progressive-blur": {
-      "svelte": "./src/effects/progressive-blur/index.ts",
-      "types": "./src/effects/progressive-blur/index.ts",
-      "node": "./dist/effects/progressive-blur/index.js",
-      "default": "./src/effects/progressive-blur/index.ts"
     },
     "./effects/interactive-hover-button": {
       "svelte": "./src/effects/interactive-hover-button/index.ts",
@@ -108,12 +90,6 @@
       "types": "./src/effects/image-comparison/index.ts",
       "node": "./dist/effects/image-comparison/index.js",
       "default": "./src/effects/image-comparison/index.ts"
-    },
-    "./effects/magnetic": {
-      "svelte": "./src/effects/magnetic/magnetic.ts",
-      "types": "./src/effects/magnetic/magnetic.ts",
-      "node": "./dist/effects/magnetic/magnetic.js",
-      "default": "./src/effects/magnetic/magnetic.ts"
     },
     "./vite": {
       "types": "./src/vite/flags.ts",
@@ -221,12 +197,6 @@
       "node": "./dist/ui/button/index.js",
       "default": "./src/ui/button/index.ts"
     },
-    "./shadcn/button-group": {
-      "svelte": "./src/ui/button-group/index.ts",
-      "types": "./src/ui/button-group/index.ts",
-      "node": "./dist/ui/button-group/index.js",
-      "default": "./src/ui/button-group/index.ts"
-    },
     "./shadcn/calendar": {
       "svelte": "./src/ui/calendar/index.ts",
       "types": "./src/ui/calendar/index.ts",
@@ -275,12 +245,6 @@
       "node": "./dist/ui/dialog/index.js",
       "default": "./src/ui/dialog/index.ts"
     },
-    "./shadcn/drawer": {
-      "svelte": "./src/ui/drawer/index.ts",
-      "types": "./src/ui/drawer/index.ts",
-      "node": "./dist/ui/drawer/index.js",
-      "default": "./src/ui/drawer/index.ts"
-    },
     "./shadcn/dropdown-menu": {
       "svelte": "./src/ui/dropdown-menu/index.ts",
       "types": "./src/ui/dropdown-menu/index.ts",
@@ -323,12 +287,6 @@
       "node": "./dist/ui/input-otp/index.js",
       "default": "./src/ui/input-otp/index.ts"
     },
-    "./shadcn/item": {
-      "svelte": "./src/ui/item/index.ts",
-      "types": "./src/ui/item/index.ts",
-      "node": "./dist/ui/item/index.js",
-      "default": "./src/ui/item/index.ts"
-    },
     "./shadcn/kbd": {
       "svelte": "./src/ui/kbd/index.ts",
       "types": "./src/ui/kbd/index.ts",
@@ -358,12 +316,6 @@
       "types": "./src/ui/native-select/index.ts",
       "node": "./dist/ui/native-select/index.js",
       "default": "./src/ui/native-select/index.ts"
-    },
-    "./shadcn/pagination": {
-      "svelte": "./src/ui/pagination/index.ts",
-      "types": "./src/ui/pagination/index.ts",
-      "node": "./dist/ui/pagination/index.js",
-      "default": "./src/ui/pagination/index.ts"
     },
     "./shadcn/popover": {
       "svelte": "./src/ui/popover/index.ts",
@@ -549,12 +501,6 @@
       "node": "./dist/inbox/index.js",
       "default": "./src/inbox/index.ts"
     },
-    "./triage": {
-      "svelte": "./src/triage/index.ts",
-      "types": "./src/triage/index.ts",
-      "node": "./dist/triage/index.js",
-      "default": "./src/triage/index.ts"
-    },
     "./work": {
       "svelte": "./src/work/index.ts",
       "types": "./src/work/index.ts",
@@ -566,12 +512,6 @@
       "types": "./src/work/inbox/index.ts",
       "node": "./dist/work/inbox/index.js",
       "default": "./src/work/inbox/index.ts"
-    },
-    "./work/docs": {
-      "svelte": "./src/work/docs/index.ts",
-      "types": "./src/work/docs/index.ts",
-      "node": "./dist/work/docs/index.js",
-      "default": "./src/work/docs/index.ts"
     },
     "./charts": {
       "svelte": "./src/charts/index.ts",
@@ -717,7 +657,6 @@
     "svelte-sonner": "^1.2.3",
     "svelte2tsx": "^0.7.68",
     "typescript": "^7.1.2",
-    "vaul-svelte": "1.0.0-next.7",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
@@ -726,8 +665,7 @@
     "bits-ui": "^2.19.5",
     "mode-watcher": "^1.1.0",
     "svelte": "^5.57.2",
-    "svelte-sonner": "^1.2.1",
-    "vaul-svelte": "^1.0.0-next.7"
+    "svelte-sonner": "^1.2.1"
   },
   "peerDependenciesMeta": {
     "mode-watcher": {
@@ -740,9 +678,6 @@
       "optional": true
     },
     "@xyflow/svelte": {
-      "optional": true
-    },
-    "vaul-svelte": {
       "optional": true
     }
   }

@@ -1,6 +1,6 @@
 # @heyramzi/ui/work
 
-Svelte 5 work views: tasks and the docs that sit beside them. One array of
+Svelte 5 work views for tasks. One array of
 tasks shows as a drag-and-drop board, a grouped list or a gantt timeline, and
 the same column config drives all three. Status badges, dots and icons come
 from one map too. Live at [ui.heyramzi.com/work](https://ui.heyramzi.com/work).
@@ -273,9 +273,7 @@ and fetches nothing. You pass entries in and persist what it hands back.
 Alt+S starts and stops the timer. A screen reader hears the start, one update a
 minute and the stop. Import it from `@heyramzi/ui/work`.
 
-For boards and lists: `TimeChip` (`minutes`, `estimate?`, `running?`) shows the
-logged total, with a pulsing dot while a timer runs and a small ring against an
-estimate. `TimeRing` and `TimeDot` are the pieces under it.
+`TimeDot` is the pulsing dot it shows while a timer runs.
 `parseMinutes`, `formatMinutes`, `formatClock`, `budgetTone` and `localDay` are
 exported helpers.
 

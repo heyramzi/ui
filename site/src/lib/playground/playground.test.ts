@@ -53,7 +53,6 @@ describe("controls", () => {
     expect(named("line-chart", "edgeFade")).toMatchObject({ kind: "switch", default: true });
     expect(named("line-chart", "color")).toMatchObject({ kind: "color" });
     expect(named("line-chart", "label")).toMatchObject({ kind: "text" });
-    expect(named("shader-gradient", "color1")).toMatchObject({ kind: "color" });
   });
 
   it("gives a fill and a backdrop a plain name for unset", () => {
@@ -146,7 +145,6 @@ describe("values in a link", () => {
     ["button", "p.variant=nope&p.size=&p.loading=yes&p.gone=1&p.__proto__=1&p.constructor=x"],
     ["line-chart", "p.height=abc&p.data.points=NaN&p.color=url(x)&p.data.series="],
     ["gauge-chart", "p.value=Infinity&p.locale=not_a_locale&p.color=%23zzzzzz"],
-    ["text-effect", "p.as=script&p.per=line"],
   ])("%s drops what it can't read", (slug, query) => {
     expect(decode(controls(slug), new URLSearchParams(query))).toEqual({});
   });
@@ -286,8 +284,8 @@ describe("code", () => {
     const text = codeOf("border-beam", { bloom: false, duration: 4 });
     expect(text).toContain("bloom={false}");
     expect(text).toContain("duration={4}");
-    expect(codeOf("text-effect", { text: 'Say "hi" {now}' })).toContain(
-      'text={"Say \\"hi\\" {now}"}',
+    expect(codeOf("line-chart", { label: 'Say "hi" {now}' })).toContain(
+      'label={"Say \\"hi\\" {now}"}',
     );
   });
 

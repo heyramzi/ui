@@ -5,7 +5,6 @@ import { describe, expect, it } from "vite-plus/test";
 import * as record from "#src/record/index.js";
 import * as inbox from "#src/inbox/index.js";
 import * as thread from "#src/thread/index.js";
-import * as triage from "#src/triage/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
@@ -100,8 +99,8 @@ function publicModules(): Map<string, string> {
 }
 
 describe("module split", () => {
-  it("holds the record page's names", () => {
-    expect(record.RecordShell).toBeDefined();
+  it("holds the record names", () => {
+    expect(record.InfoList).toBeDefined();
     expect(record.DEFAULT_RECORD_LABELS).toBeDefined();
   });
 
@@ -110,9 +109,6 @@ describe("module split", () => {
     expect(inbox.ThreadInbox).toBeDefined();
     expect(inbox.InboxCard).toBeDefined();
     expect(inbox.threadsOf).toBeTypeOf("function");
-    expect(triage.TriagePlan).toBeDefined();
-    expect(triage.TriageTask).toBeDefined();
-    expect(triage.TriageQueue).toBeDefined();
   });
 
   it("resolves every export path to a file", () => {
@@ -126,15 +122,7 @@ describe("module split", () => {
   });
 
   it("exports each module once, under its own name", () => {
-    for (const name of [
-      "./work",
-      "./status",
-      "./panel",
-      "./record",
-      "./thread",
-      "./inbox",
-      "./triage",
-    ]) {
+    for (const name of ["./work", "./status", "./panel", "./record", "./thread", "./inbox"]) {
       expect(pkg.exports[name], name).toBeDefined();
     }
     expect(Object.keys(pkg.exports).filter((name) => name.startsWith("./tasks"))).toEqual([]);

@@ -1,6 +1,6 @@
 @layer theme, base, components, utilities;
 
-/* Reveal engine shared by InView, AnimatedGroup and TextEffect. */
+/* Reveal engine behind InView. */
 /* The entrances come from motion-primitives (MIT); the values are the kit's motion tokens. */
 
 /* An item plays as soon as it's painted, with no script. `revealOnScroll` then marks a root that is
@@ -76,28 +76,6 @@
   }
   .hr-reveal--group > :nth-child(n + 12) {
     --i: 11;
-  }
-
-  /* A transform needs a box, and a word's letters must not break across lines. */
-  .hr-reveal__word,
-  .hr-reveal__unit {
-    display: inline-block;
-  }
-
-  .hr-reveal__word {
-    white-space: nowrap;
-  }
-
-  .hr-reveal__sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border-width: 0;
   }
 
   @media print, (prefers-reduced-motion: reduce) {

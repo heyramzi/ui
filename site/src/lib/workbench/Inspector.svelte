@@ -4,7 +4,6 @@
 	import { ArrowSquareOut } from "phosphor-svelte";
 	import { Badge, type BadgeVariant } from "@heyramzi/ui/shadcn/badge";
 	import { Button } from "@heyramzi/ui/shadcn/button";
-	import * as Item from "@heyramzi/ui/shadcn/item";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { StatusDot } from "@heyramzi/ui/status";
 	import { TONE_COLOR } from "@heyramzi/ui/lib/tone.js";
@@ -206,25 +205,21 @@
 				{#each rules as group (group[0].rule + group[0].fix)}
 					{const first = $derived(group[0])}
 					<li>
-						<Item.Root size="xs">
-							<Item.Media>
-								<StatusDot
-									variant="filled"
-									color={TONE_COLOR[SEVERITY[first.severity].tone]}
-									size={8}
-									animate={false}
-									class="mt-1"
-								/>
-							</Item.Media>
-							<Item.Content>
-								<Item.Title>
-									<h3>
-										{ruleTitle(first.rule)}<span class="sr-only">
-											, {SEVERITY[first.severity].title}
-										</span>
-									</h3>
-								</Item.Title>
-								<Item.Description class="line-clamp-none">{first.fix}</Item.Description>
+						<div class="flex items-start gap-2 px-2.5 py-2">
+							<StatusDot
+								variant="filled"
+								color={TONE_COLOR[SEVERITY[first.severity].tone]}
+								size={8}
+								animate={false}
+								class="mt-1.5 shrink-0"
+							/>
+							<div class="min-w-0 flex-1 wrap-anywhere">
+								<h3 class="text-sm leading-snug font-medium">
+									{ruleTitle(first.rule)}<span class="sr-only">
+										, {SEVERITY[first.severity].title}
+									</span>
+								</h3>
+								<p class="text-xs leading-normal text-muted-foreground">{first.fix}</p>
 								<ul class="mt-1.5">
 									{#each group as finding, i (i)}
 										<li>
@@ -240,8 +235,8 @@
 										</li>
 									{/each}
 								</ul>
-							</Item.Content>
-						</Item.Root>
+							</div>
+						</div>
 					</li>
 				{/each}
 			</ul>

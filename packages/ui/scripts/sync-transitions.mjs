@@ -67,7 +67,6 @@ const PORTED = {
   "error-state-shake": "animations/input-shake.css",
   "input-clear-with-dissolve": "animations/input-clear-dissolve.css",
   "skeleton-loader-and-reveal": "ui/skeleton/skeleton.svelte",
-  "texts-reveal": "effects/reveal/TextEffect.svelte",
   "tabs-sliding": "ui/tabs/tabs-list.svelte",
   "shimmer-text": "animations/shimmer-text.css",
   "tooltip-open-close": "ui/tooltip/tooltip-content.svelte",
@@ -78,8 +77,7 @@ const PORTED = {
   "learn-more-hover": "animations/learn-more-hover.css",
   "spinning-counter": "animations/spinning-counter.css",
   "thinking-states": "animations/thinking-states.css",
-  "reasoning-stream": "ai/reasoning/ReasoningContent.svelte",
-  "streaming-text": "effects/reveal/TextEffect.svelte",
+  "reasoning-stream": "ui/collapsible/fold.css",
   toggle: "ui/switch/switch.svelte",
   "checkbox-check": "ui/checkbox/checkbox.svelte",
   "toast-open-close": "ui/sonner/sonner.svelte",
@@ -95,10 +93,10 @@ const PORTED = {
   "focus-ring": "tokens/base.css",
   radio: "ui/radio-group/radio-group-item.svelte",
   "magnetic-slider": "ui/slider/slider.svelte",
-  "drawer-sheet": "animations/drawer.css",
+  "drawer-sheet": "ui/sheet/sheet.css",
   "progress-bar": "ui/progress/progress.svelte",
   spinner: "ui/spinner/spinner.svelte",
-  pagination: "ui/pagination/pagination-content.svelte",
+  pagination: "components/data-table/pagination.svelte",
   "file-dropzone": "components/file-drop-zone/file-drop-zone.svelte",
   "rating-stars": "components/star-rating-input/star-rating-input.svelte",
   "copy-to-clipboard": "components/copy/copy-button.svelte",
@@ -106,6 +104,8 @@ const PORTED = {
 
 /** Free upstream, and not ours on purpose. The reason lands in the lockfile. */
 const DECLINED = {
+  "texts-reveal": "No product staggers a line of text.",
+  "streaming-text": "No product streams text word by word.",
   carousel: "The kit has no carousel component.",
   "floating-label": "Our fields keep their label above the box, where it stays readable.",
 };

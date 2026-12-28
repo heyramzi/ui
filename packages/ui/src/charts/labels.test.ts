@@ -10,7 +10,6 @@ import LineChart from "#src/charts/line-chart.svelte";
 import RingChart from "#src/charts/ring-chart.svelte";
 import SankeyChart from "#src/charts/sankey-chart.svelte";
 import Sparkline from "#src/charts/sparkline.svelte";
-import TimeSeriesChart from "#src/charts/time-series-chart.svelte";
 import TreemapChart from "#src/charts/treemap-chart.svelte";
 import RadarChart from "#src/charts/radar-chart.svelte";
 import RadialBarChart from "#src/charts/radial-bar-chart.svelte";
@@ -36,7 +35,6 @@ const FRENCH: ChartLabels = {
   flow: (source, target) => `${source} vers ${target}`,
   point: (n) => `Projet ${n}`,
   latest: "Dernier",
-  date: "Jour",
   average: (days) => `Moyenne sur ${days} j`,
   averageTo: (end, days) => `Moyenne sur ${days} j au ${end}`,
   weekOf: (start) => `Semaine du ${start}`,
@@ -225,7 +223,6 @@ describe("chart labels", () => {
     ["area", () => render(AreaChart, { ...keyed, data: [] })],
     ["line", () => render(LineChart, { ...keyed, data: [] })],
     ["bar", () => render(BarChart, { ...keyed, data: [] })],
-    ["time series", () => render(TimeSeriesChart, { label: "Ventes", labels: FRENCH, data: [] })],
     [
       "donut",
       () =>

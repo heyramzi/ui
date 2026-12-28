@@ -18,22 +18,3 @@ export const CHATGPT_LABELS: ChatGptLabels = {
   userSaid: "You said:",
   assistantSaid: "ChatGPT said:",
 };
-
-/** Every string the Claude window prints itself. `{name}` is the connector's name. */
-export interface ClaudeLabels {
-  running: string;
-  done: string;
-  share: string;
-  disclaimer: string;
-  userSaid: string;
-  assistantSaid: string;
-}
-
-export const CLAUDE_LABELS: ClaudeLabels = {
-  running: "Using {name}",
-  done: "Used {name}",
-  share: "Share",
-  disclaimer: "Claude can make mistakes. Please double-check responses.",
-  userSaid: "You said:",
-  assistantSaid: "Claude said:",
-};

@@ -32,7 +32,6 @@ The style layer lives in [`src/tokens`](./src/tokens) and the motion CSS in
 - `input` — Input
 - `input-otp` — InputOtp
 - `label` — Label
-- `marker` — Marker
 - `message` — Message
 - `message-scroller` — MessageScroller, the chat transcript scroller: follows a streamed reply, anchors each turn, keeps place on prepend
 - `popover` — Popover
@@ -62,13 +61,11 @@ Generic pieces built on the primitives, imported from `@heyramzi/ui/components/<
 
 - `copy` — CopyButton, copyText, copyRichText, htmlToPlainText, Copied
 - `data-table` — SortableHead, Pagination, InfiniteScroll, RowContextMenu, TableSkeleton, and the sort, page and filter helpers
-- `flag` — Flag, FLAG_CODES, flagCode: a country flag from an ISO 3166-1 alpha-2 code (plus XK for Kosovo), 1em tall at 3:2, one lazy `<img>` of `/flags/<CODE>.svg` each. Add `flagAssets()` from `@heyramzi/ui/vite` to the app's Vite plugins to serve the 250 SVGs (country-flag-icons, MIT, licence beside them). Decorative unless `label` is set. An unknown code renders nothing; to keep a row's layout, wrap it in `<span class="inline-block aspect-[3/2] h-[1em]">`
+- `flag` — Flag, FLAG_CODES, flagCode, languageCode, LANGUAGE_FLAGS (a SegmentedFilter option's `image`): a country flag from an ISO 3166-1 alpha-2 `code` (plus XK for Kosovo) or a `language` like `fr`, 1em tall at 3:2, one lazy `<img>` of `/flags/<CODE>.svg` each. Add `flagAssets()` from `@heyramzi/ui/vite` to the app's Vite plugins to serve the 250 SVGs (country-flag-icons, MIT, licence beside them). Decorative unless `label` is set. An unknown code renders nothing; to keep a row's layout, wrap it in `<span class="inline-block aspect-[3/2] h-[1em]">`
 - `@heyramzi/ui/icons` — ICON_SIZES, ICON_WEIGHTS, ICON_MEANINGS: the five icon sizes, the three weights and one Phosphor glyph per meaning
 - `hold-to-confirm` — HoldToConfirm, press and hold to confirm
-- `language-flag` — LanguageFlag, LANGUAGE_FLAGS (code to `/flags/*.svg`, also a SegmentedFilter option's `image`)
 - `list-page` — ListPageShell, MasterDetail, GroupedList, RailRow and the rest of the master-detail page kit, DetailPanel, ToolbarSearch, toolbarTriggerClass, NoticeBar, EmptyState, FilterPopover, setSectionHost
 - `toolbar` — Toolbar: `ListPageShell`'s toolbar row with search, tabs and the view switch wired in. It folds by measured width like the shell: tabs and views into a Picker, then search into an icon. Its search box is `list-page`'s ToolbarSearch
-- `mark` — Mark, a logo or photo glyph with an initial fallback
 - `open-in` — OpenIn, a link out to a tool that takes the tool's name, label and mark as a prop
 - `picker` — Picker, MarkPicker, pickerTriggerClass, a command palette at popover scale
 - `docs` — DocPage, OnThisPage, ScrollSpy: one page anatomy for documentation, an icon, title and summary header, a reading column and a contents rail that becomes a bar on a narrow pane
@@ -91,13 +88,9 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 - `animated-beam` — AnimatedBeam, AnimatedBeamProps, AnchorPosition
 - `border-beam` — BorderBeam, BorderBeamProps and its size, colour and theme types
 - `image-comparison` — ImageComparison, ComparisonImage, a before/after wipe with a bindable position, side badges and a hint sweep
-- `image-reveal` — ImageReveal
-- `magnetic` — magnetic
 - `magic-card` — MagicCard. Props: `class`, `contentClass`; the glow colour is `--magic-card-glow` set on `class`.
 - `marquee` — Marquee
-- `progressive-blur` — ProgressiveBlur
-- `reveal` — InView, AnimatedGroup, TextEffect, onInView, RevealPreset, RevealPer
-- `shader-gradient` — ShaderGradient, ShaderGradientProps, ShaderGradientUniforms
+- `reveal` — InView, onInView, RevealPreset
 - `spotlight` — Spotlight
 - `theme-toggle` — ThemeToggle. Props: `isDark`, `mode` (`light`, `dark`, `system`; swaps in the Monitor icon), `onToggle`, `variant` (`outline`, `ghost`, `inverted`, `slide`; `inverted` boolean is an alias; `slide` is a pill with a moving thumb, coloured by `--theme-toggle-thumb-light`, `--theme-toggle-thumb-dark`, `--theme-toggle-track`, `--theme-toggle-glow` and friends set on `class`), `size`, `label`, `title`, `skipTransition`, `class`. `revealTheme(event, apply, { skip, duration, easing })` is the circular wipe on its own: `import { revealTheme } from "@heyramzi/ui/lib/theme-transition.js"` (every `./lib` subpath ends in `.js`, though the source is `.ts`).
 
@@ -128,12 +121,11 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 Imported from `@heyramzi/ui/ai/<name>`, e.g. `import { AiButton } from "@heyramzi/ui/ai/ai-button"`.
 
 - `ai-button` — AiButton
-- `chat-window` — ChatGptWindow, ClaudeWindow: still or playing pictures of a ChatGPT or Claude conversation for a marketing page, with a connector call row. `messages` takes user text, assistant text or a snippet, and tool steps; every printed string is a prop
+- `chat-window` — ChatGptWindow: a still or playing picture of a ChatGPT conversation for a marketing page, with a connector call row. `messages` takes user text, assistant text or a snippet, and tool steps; every printed string is a prop
 - `confirmation` — Confirmation, ConfirmationTitle, ConfirmationState (`when` names the kind it shows), ConfirmationActions, ConfirmationAction, type ConfirmationKind
 - `generation-progress` — GenerationProgress
 - `loading-state` — PixelLoader
 - `prompt-input` — PromptInput, PromptInputBody, PromptInputToolbar, PromptInputTextarea, PromptInputSubmit
-- `reasoning` — Reasoning, ReasoningTrigger, ReasoningContent
 - `response` — Response
 - `suggestion` — Suggestion, Suggestions
 - `typing-dots` — TypingDots. A `label` makes it a `role="status"` line

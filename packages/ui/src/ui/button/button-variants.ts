@@ -16,7 +16,7 @@ export const buttonChanges = tv(
     // `t-press` moves the key and names what fades, so shadcn's own press and `transition-all` go.
     base: [
       FOCUS_RING,
-      "drop:focus-visible:border-ring drop:active:not-aria-[haspopup]:translate-y-px drop:in-data-[slot=button-group]:rounded-md drop:bg-clip-padding",
+      "drop:focus-visible:border-ring drop:active:not-aria-[haspopup]:translate-y-px drop:bg-clip-padding",
       "drop:transition-all",
       // An error is a red edge. shadcn's halo goes, because a halo means focus.
       "drop:aria-invalid:ring-3 drop:aria-invalid:ring-destructive/20 drop:dark:aria-invalid:ring-destructive/40 drop:dark:aria-invalid:border-destructive/50",

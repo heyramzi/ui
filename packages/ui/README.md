@@ -13,14 +13,13 @@ only a convenience.
 - `src/shadcn` shadcn-svelte primitives.
 - `src/ui` ours, wrapped around a primitive: `@heyramzi/ui/shadcn/button` is this one, and `@heyramzi/ui/raw/button` is shadcn's own.
 - `src/components` generic pieces on the primitives: segmented control, picker, copy button, data table, list page, hold to confirm and more.
-- `src/effects` animated borders, beams, marquee, spotlight, image reveal,
+- `src/effects` animated borders, beams, marquee, spotlight,
   image comparison, shimmer gradients and a theme toggle.
 - `src/animations` keyframe CSS for dropdowns, modals, tooltips, text swaps,
   success checks and the rest of the motion vocabulary.
-- `src/ai` chat and AI surfaces: prompt input, response, reasoning, confirmation and loaders.
-- `src/agents` bot avatars and a cast grid, imported from `@heyramzi/ui/agents`:
-  `AgentAvatar` draws an eyes-only face from a name, role, shape and colour, and
-  `AgentCast` lays a list of agents out as cards you can pick from.
+- `src/ai` chat and AI surfaces: prompt input, response, traces, confirmation and loaders.
+- `src/agents` bot avatars, imported from `@heyramzi/ui/agents`:
+  `AgentAvatar` draws an eyes-only face from a name, role, shape and colour.
 
 See [COMPONENTS.md](./COMPONENTS.md) for the full list, one line each.
 
@@ -164,7 +163,6 @@ there, use its page for props and examples:
 | `input` | https://shadcn-svelte.com/docs/components/input |
 | `input-otp` | https://shadcn-svelte.com/docs/components/input-otp |
 | `label` | https://shadcn-svelte.com/docs/components/label |
-| `marker` | https://shadcn-svelte.com/docs/components/marker |
 | `message` | https://shadcn-svelte.com/docs/components/message |
 | `popover` | https://shadcn-svelte.com/docs/components/popover |
 | `progress` | https://shadcn-svelte.com/docs/components/progress |
@@ -190,14 +188,13 @@ there, use its page for props and examples:
 
 Inspired by [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte).
 The motion comes from [transitions.dev](https://transitions.dev) by Jakub Antalík, and so do the
-border beam, the image reveal and the agent avatars, from his
+border beam and the agent avatars, from his
 [Libraries.dev](https://github.com/Jakubantalik/Libraries.dev). The avatars port `bot-avatars` 0.2.2;
 its licence is in `src/agents/vendor/LICENSE`.
-The reveals, the magnetic pull, the progressive blur and the image comparison are ports of
+The scroll reveal and the image comparison are ports of
 [motion-primitives](https://github.com/ibelick/motion-primitives). The marquee, the animated beam, the
-magic card and the interactive hover button follow [Magic UI](https://magicui.design), the spotlight
-is [Aceternity UI](https://ui.aceternity.com/components/spotlight)'s, and the shader gradient is
-[ruucm's](https://github.com/ruucm/shadergradient). Each part's page links its original.
+magic card and the interactive hover button follow [Magic UI](https://magicui.design), and the spotlight
+is [Aceternity UI](https://ui.aceternity.com/components/spotlight)'s. Each part's page links its original.
 
 ## License
 

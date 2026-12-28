@@ -154,19 +154,4 @@ export const workNotes: Record<string, A11yNote> = {
       "The key hints under the inbox are hidden on a phone.",
     ],
   },
-  "triage-queue": {
-    keys: [
-      { keys: ["Tab"], does: "Moves through each card's buttons." },
-      { keys: ["Enter"], does: "In the task field, runs the task you typed." },
-      { keys: ["Esc"], does: "In the task field, cancels it." },
-    ],
-    notes: [
-      "The actions are plain buttons, with no shortcuts.",
-      "A plan card is named by its heading, the sender and subject.",
-      "Errors are alerts, so they're read out as soon as they show.",
-      "While the call runs, Approve, Dismiss and Use task report unavailable and ignore presses. Focus stays on the one you pressed.",
-      "Pick another task puts focus in its field. Cancel and Esc put it back on Pick another task.",
-      "When a card leaves the queue, focus goes to the card now in its place, or to the empty message.",
-    ],
-  },
 };

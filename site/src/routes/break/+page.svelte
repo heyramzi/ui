@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { Mark } from "@heyramzi/ui/components/mark";
 	import { SectionCard } from "@heyramzi/ui/components/section-card";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { FieldRow } from "@heyramzi/ui/components/field-row";
@@ -69,11 +68,11 @@
 		<h1 class="text-2xl font-semibold">Break UI</h1>
 
 		<section class="flex flex-col gap-3">
-			<h2 class="text-sm font-medium text-muted-foreground">Mark, Avatar, Badge in a 160px box</h2>
+			<h2 class="text-sm font-medium text-muted-foreground">Avatar, Badge in a 160px box</h2>
 			<div class="flex w-40 flex-col gap-2 rounded-lg border p-3">
 				{#each sample.slice(0, 5) as p (p.id)}
 					<div class="flex items-center gap-2">
-						<Mark src={p.avatar} label={p.name} shape="circle" />
+						<Avatar.Root src={p.avatar} name={p.name} size="2xs" />
 						<Avatar.Root size="sm">
 							<Avatar.Fallback>{initials(p.name)}</Avatar.Fallback>
 						</Avatar.Root>
@@ -127,12 +126,7 @@
 							meta={[p.email, `${p.count.toLocaleString()} members`]}
 							onclick={() => {}}
 						>
-							{#snippet leading()}<Mark
-									src={p.avatar}
-									label={p.name}
-									shape="circle"
-									class="size-8"
-								/>{/snippet}
+							{#snippet leading()}<Avatar.Root src={p.avatar} name={p.name} />{/snippet}
 							{#snippet trailing()}<StatusBadge tone="info" capitalize={false}>
 									{p.status}
 								</StatusBadge>{/snippet}

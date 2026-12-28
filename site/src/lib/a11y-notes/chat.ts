@@ -25,13 +25,6 @@ export const chatNotes: Record<string, A11yNote> = {
       "Upload and error states are colour and shimmer only. Say the state in Attachment.Description so a screen reader hears it.",
     ],
   },
-  marker: {
-    notes: [
-      'Marker has no role. Add role="status" to one that changes live, like "Thinking...", so it\'s read out.',
-      "Marker.Icon is hidden from screen readers. The text carries the meaning.",
-      "With reduced motion on, the shimmer stops.",
-    ],
-  },
   "message-scroller": {
     keys: [
       {
@@ -100,15 +93,6 @@ export const chatNotes: Record<string, A11yNote> = {
       "A failure has no status. Show it beside the button, where it can stay.",
     ],
   },
-  reasoning: {
-    keys: [{ keys: ["Space", "Enter"], does: "Opens or closes the reasoning." }],
-    notes: [
-      "The trigger is a button that reports open or closed.",
-      "It opens by itself when streaming starts and closes when it ends. Focus doesn't move.",
-      'The label changes from "Thinking..." to "Thought for 4s", but that change isn\'t read out.',
-      "With reduced motion on, the open animation and the pulsing icon stop.",
-    ],
-  },
   confirmation: {
     keys: [
       { keys: ["Tab"], does: "Moves focus between the action buttons." },
@@ -123,13 +107,6 @@ export const chatNotes: Record<string, A11yNote> = {
     ],
   },
   "chatgpt-window": {
-    notes: [
-      "The window is a figure named after the conversation. A screen reader gets the messages as text, each opened by who said it, and skips the bar, the composer and the icons.",
-      "Nothing in it takes focus or answers a click: every control is a drawing.",
-      "With reduced motion on, the reveal doesn't play and the finished conversation shows.",
-    ],
-  },
-  "claude-window": {
     notes: [
       "The window is a figure named after the conversation. A screen reader gets the messages as text, each opened by who said it, and skips the bar, the composer and the icons.",
       "Nothing in it takes focus or answers a click: every control is a drawing.",
@@ -174,18 +151,6 @@ export const chatNotes: Record<string, A11yNote> = {
       "A click makes it jump. That's decoration, so it stays an image and takes no focus.",
       "With onclick set, it's a button named the same way, so the action takes focus, Enter and Space.",
       "With reduced motion on, it draws one still frame.",
-    ],
-  },
-  "agent-cast": {
-    keys: [
-      { keys: ["Tab"], does: "Moves focus to the next card." },
-      { keys: ["Space", "Enter"], does: "Selects the focused agent." },
-    ],
-    notes: [
-      "The cards are buttons in a list, under a heading when agents have a group.",
-      "With onSelect set, the selected card reports pressed.",
-      "The avatar inside is hidden, so the card is named by the agent's name and role.",
-      "Focus wakes an avatar the same way hover does.",
     ],
   },
 };

@@ -2,6 +2,7 @@
 	import { Flag } from "@heyramzi/ui/components/flag";
 
 	const names = new Intl.DisplayNames(["en"], { type: "region" });
+	const languages = new Intl.DisplayNames(["en"], { type: "language" });
 	const countries = ["JP", "PL", "FR", "DE", "BR", "IN", "KE", "CA", "MX", "NZ"];
 </script>
 
@@ -28,6 +29,17 @@
 			<span class="ml-auto font-mono text-xs text-muted-foreground">ZZ</span>
 		</li>
 	</ul>
+
+	<!-- A language picks its country: English shows the US flag, and pt-BR keeps Brazil. -->
+	<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-foreground">
+		{#each ["en", "fr", "pt-BR"] as language (language)}
+			<span class="inline-flex items-center gap-1.5">
+				<Flag {language} />
+				{languages.of(language)}
+			</span>
+		{/each}
+		<Flag language="fr" showCode />
+	</div>
 
 	<div class="flex items-center gap-4">
 		<Flag code="jp" label="Japan" class="h-8" />

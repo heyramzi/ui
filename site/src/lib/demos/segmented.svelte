@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { CalendarBlank, Kanban, ListBullets } from "phosphor-svelte";
-	import { LANGUAGE_FLAGS } from "@heyramzi/ui/components/language-flag";
+	import { LANGUAGE_FLAGS } from "@heyramzi/ui/components/flag";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import {
 		AnimatedTabs,

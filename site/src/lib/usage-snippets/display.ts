@@ -1,10 +1,8 @@
 /** Usage snippets for Data display and Layout pages, by slug. */
 export const display: Record<string, string> = {
   avatar: `
-<Avatar.Root>
-  <Avatar.Image src="/avatars/10.png" alt="Ada Okafor" />
-  <Avatar.Fallback>AO</Avatar.Fallback>
-</Avatar.Root>`,
+<Avatar.Root src="/avatars/10.png" name="Ada Okafor" />
+<Avatar.Root src="/logos/atelier.svg" name="Atelier Morel" shape="square" />`,
 
   kbd: `
 <KbdGroup>
@@ -95,12 +93,4 @@ export const display: Record<string, string> = {
     <div>{tag}</div>
   {/each}
 </ScrollArea>`,
-
-  item: `
-<Item.Root variant="outline">
-  <Item.Content>
-    <Item.Title>Two-factor sign-in</Item.Title>
-    <Item.Description>Your phone gets a code at each new sign-in.</Item.Description>
-  </Item.Content>
-</Item.Root>`,
 };

@@ -90,12 +90,19 @@ const DEMO_ALIASES = [
 /* Registry primitives this package does not ship: no product imports them. Skipped, so a sync does not bring them back. */
 const NOT_SHIPPED = new Set([
   "aspect-ratio",
+  "button-group",
   "carousel",
   "chart",
   "data-table",
+  // Our Sheet with side="bottom".
+  "drawer",
   "form",
+  "item",
+  "marker",
   "menubar",
   "navigation-menu",
+  // components/data-table has ours.
+  "pagination",
   "range-calendar",
   "resizable",
   // Its `pascalToKebab` has no importer, in the registry or here.

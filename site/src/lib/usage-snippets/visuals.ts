@@ -9,9 +9,6 @@ export const visuals: Record<string, string> = {
 <button onclick={() => (paused = !paused)}>{paused ? "Play" : "Pause"}</button>
 <Marquee overflowOnly class="max-w-56 whitespace-nowrap">{title}</Marquee>`,
 
-  "text-effect": `
-<TextEffect text="Ship the thing." per="char" preset="blur-slide" as="h1" />`,
-
   "animated-beam": `
 <div bind:this={container} class="relative">
   <div bind:this={from}>A</div>
@@ -31,16 +28,6 @@ export const visuals: Record<string, string> = {
 </InView>
 <p {@attach fromAction(onInView, () => ({ amount: 0.6, onEnter: () => (seen = true) }))}>Keep scrolling.</p>`,
 
-  "animated-group": `
-<AnimatedGroup as="ul" preset="blur-slide" stagger={70}>
-  {#each rows as row (row)}
-    <li>{row}</li>
-  {/each}
-</AnimatedGroup>`,
-
-  "image-reveal": `
-<ImageReveal src={photo?.url} alt="Pink chairs around a meeting table" class="aspect-video rounded-xl" />`,
-
   "image-comparison": `
 <ImageComparison
   class="aspect-video"
@@ -48,13 +35,6 @@ export const visuals: Record<string, string> = {
   before={{ src: "/before.png", alt: "The page before the redesign" }}
   after={{ src: "/after.png", alt: "The page after the redesign" }}
 />`,
-
-  magnetic: `
-<script lang="ts">
-  import { fromAction } from "svelte/attachments";
-</script>
-
-<button {@attach fromAction(magnetic, () => ({ intensity: 0.5, range: 130 }))}>Book a call</button>`,
 
   "area-chart": `
 <AreaChart
@@ -85,14 +65,6 @@ export const visuals: Record<string, string> = {
   yKey="users"
   yLabel="Users"
   height={260}
-/>`,
-
-  "time-series-chart": `
-<TimeSeriesChart
-  data={[{ date: "2026-07-01", value: 1200, value2: 900 }]}
-  label="This period"
-  label2="Previous"
-  height={280}
 />`,
 
   "funnel-chart": `

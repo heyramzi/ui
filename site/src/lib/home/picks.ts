@@ -29,12 +29,6 @@ const chosen: Pick[] = [
     span: "lg:col-span-2",
   },
   {
-    slug: "magnetic",
-    load: () => import("#lib/home/MagneticTile.svelte"),
-    height: 240,
-    span: "lg:col-span-2",
-  },
-  {
     slug: "ai-prompt",
     load: () => import("#lib/home/PromptTile.svelte"),
     height: 240,

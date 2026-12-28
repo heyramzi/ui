@@ -523,58 +523,6 @@
       "bases": []
     }
   ],
-  "agent-cast": [
-    {
-      "name": "AgentCast",
-      "file": "packages/ui/src/agents/agent-cast.svelte",
-      "props": [
-        {
-          "name": "agents",
-          "type": "Agent[]",
-          "required": true,
-          "description": "The cast to lay out."
-        },
-        {
-          "name": "selectedId",
-          "type": "string | null",
-          "default": "null",
-          "description": "Selected agent id, when the cast is a picker."
-        },
-        {
-          "name": "onSelect",
-          "type": "(agent: Agent) => void",
-          "description": "Called with the agent that was picked."
-        },
-        {
-          "name": "showRole",
-          "type": "boolean",
-          "default": "true",
-          "description": "Hide the role line under each name."
-        },
-        {
-          "name": "avatarProps",
-          "type": "Record<string, unknown>",
-          "default": "{}",
-          "description": "Extra props forwarded to every `<AgentAvatar>`."
-        },
-        {
-          "name": "minColumn",
-          "type": "string",
-          "default": "\"8.5rem\"",
-          "description": "Minimum card width, any CSS length. Controls the column count."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "style",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
   "ai-button": [
     {
       "name": "AiButton",
@@ -1132,48 +1080,6 @@
       "bases": []
     }
   ],
-  "animated-group": [
-    {
-      "name": "AnimatedGroup",
-      "file": "packages/ui/src/effects/reveal/AnimatedGroup.svelte",
-      "props": [
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true,
-          "description": "Each direct child arrives in turn."
-        },
-        {
-          "name": "as",
-          "type": "string",
-          "default": "\"div\"",
-          "description": "Tag to render. Default `div`."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "preset",
-          "type": "RevealPreset",
-          "values": ["\"fade\"", "\"slide\"", "\"blur-slide\""],
-          "default": "\"fade\"",
-          "description": "How each child arrives. Default `fade`."
-        },
-        {
-          "name": "delay",
-          "type": "number",
-          "description": "Wait before the first child starts, in ms."
-        },
-        {
-          "name": "stagger",
-          "type": "number",
-          "description": "Gap between two children, in ms. Defaults to `--duration-stagger`."
-        }
-      ],
-      "bases": []
-    }
-  ],
   "area-chart": [
     {
       "name": "AreaChart",
@@ -1615,9 +1521,24 @@
         {
           "name": "size",
           "type": "AvatarSize",
-          "values": ["\"xs\"", "\"sm\"", "\"default\"", "\"lg\""],
+          "values": ["\"2xs\"", "\"xs\"", "\"sm\"", "\"default\"", "\"lg\""],
           "default": "\"default\"",
-          "description": "`xs` is 20px, `sm` 24px, `default` 32px, `lg` 40px. A `size-*` class sets any other size, and the initials follow it."
+          "description": "`2xs` is 16px, `xs` 20px, `sm` 24px, `default` 32px, `lg` 40px. A `size-*` class sets any other size, and the letters follow it."
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "default": "\"circle\"",
+          "description": "`circle` crops a face, `square` fits a logo whole."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Draws the whole avatar with no parts inside: `src`, or the name's letters when there's no file or it's broken. It's hidden from screen readers, because the name sits beside it."
+        },
+        {
+          "name": "src",
+          "type": "string | null"
         },
         {
           "name": "ref",
@@ -1634,6 +1555,10 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
         }
       ],
       "bases": [
@@ -2322,94 +2247,6 @@
       ]
     }
   ],
-  "button-group": [
-    {
-      "name": "ButtonGroup.Root",
-      "file": "packages/ui/src/ui/button-group/button-group.svelte",
-      "props": [
-        {
-          "name": "orientation",
-          "type": "ButtonGroupOrientation",
-          "values": ["\"horizontal\"", "\"vertical\""],
-          "default": "\"horizontal\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "ButtonGroup.Text",
-      "file": "packages/ui/src/ui/button-group/button-group-text.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "ButtonGroup.Separator",
-      "file": "packages/ui/src/ui/button-group/button-group-separator.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "orientation",
-          "type": "string",
-          "default": "\"vertical\""
-        }
-      ],
-      "bases": [
-        {
-          "kind": "component",
-          "label": "Separator"
-        }
-      ]
-    }
-  ],
   "calendar": [
     {
       "name": "Calendar",
@@ -3045,81 +2882,6 @@
           "omit": ["child", "children"]
         }
       ]
-    }
-  ],
-  "claude-window": [
-    {
-      "name": "ClaudeWindow",
-      "file": "packages/ui/src/ai/chat-window/ClaudeWindow.svelte",
-      "props": [
-        {
-          "name": "title",
-          "type": "string",
-          "required": true,
-          "description": "The conversation's name, shown in the bar and read out as the picture's label."
-        },
-        {
-          "name": "messages",
-          "type": "ChatMessage[]",
-          "required": true
-        },
-        {
-          "name": "model",
-          "type": "string",
-          "default": "\"Opus 5.6\"",
-          "description": "The model picker in the composer."
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "default": "\"Reply to Claude…\""
-        },
-        {
-          "name": "theme",
-          "type": "ChatTheme",
-          "values": ["\"light\"", "\"dark\"", "\"auto\""],
-          "default": "\"auto\""
-        },
-        {
-          "name": "reveal",
-          "type": "boolean",
-          "default": "false",
-          "description": "Plays the messages in once the window is on screen. Off, it is a still."
-        },
-        {
-          "name": "active",
-          "type": "boolean",
-          "default": "true",
-          "description": "With `reveal`, plays each time this turns on, for a rotator."
-        },
-        {
-          "name": "ondone",
-          "type": "() => void",
-          "description": "Called after the reveal ends and `hold` ms have passed."
-        },
-        {
-          "name": "hold",
-          "type": "number",
-          "default": "4000"
-        },
-        {
-          "name": "frame",
-          "type": "boolean",
-          "default": "true",
-          "description": "Draws macOS's traffic lights, as the desktop app."
-        },
-        {
-          "name": "labels",
-          "type": "Partial<ClaudeLabels>",
-          "default": "{}"
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "default": "\"\""
-        }
-      ],
-      "bases": []
     }
   ],
   "code-block": [
@@ -5722,270 +5484,6 @@
       "bases": []
     }
   ],
-  "drawer": [
-    {
-      "name": "Drawer.Content",
-      "file": "packages/ui/src/shadcn/drawer/drawer-content.svelte",
-      "props": [
-        {
-          "name": "portalProps",
-          "type": "WithoutChildrenOrChild<ComponentProps<typeof DrawerPortal>>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Content",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Root",
-      "file": "packages/ui/src/shadcn/drawer/drawer.svelte",
-      "props": [
-        {
-          "name": "shouldScaleBackground",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "default": "false",
-          "bindable": true
-        },
-        {
-          "name": "activeSnapPoint",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Root",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Trigger",
-      "file": "packages/ui/src/shadcn/drawer/drawer-trigger.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Trigger",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Header",
-      "file": "packages/ui/src/shadcn/drawer/drawer-header.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Title",
-      "file": "packages/ui/src/shadcn/drawer/drawer-title.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Title",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Description",
-      "file": "packages/ui/src/shadcn/drawer/drawer-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Description",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Footer",
-      "file": "packages/ui/src/shadcn/drawer/drawer-footer.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Close",
-      "file": "packages/ui/src/shadcn/drawer/drawer-close.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Close",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.NestedRoot",
-      "file": "packages/ui/src/shadcn/drawer/drawer-nested.svelte",
-      "props": [
-        {
-          "name": "shouldScaleBackground",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "default": "false",
-          "bindable": true
-        },
-        {
-          "name": "activeSnapPoint",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Root",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Overlay",
-      "file": "packages/ui/src/shadcn/drawer/drawer-overlay.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Overlay",
-          "from": "vaul-svelte"
-        }
-      ]
-    },
-    {
-      "name": "Drawer.Portal",
-      "file": "packages/ui/src/shadcn/drawer/drawer-portal.svelte",
-      "props": [],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Drawer.Portal",
-          "from": "vaul-svelte"
-        }
-      ]
-    }
-  ],
   "dropdown-menu": [
     {
       "name": "DropdownMenu.DropdownMenu",
@@ -7049,14 +6547,24 @@
       "props": [
         {
           "name": "code",
-          "type": "string | null | undefined",
-          "required": true,
+          "type": "string | null",
           "description": "ISO 3166-1 alpha-2 code, or XK for Kosovo, any case. Unknown or empty renders nothing."
+        },
+        {
+          "name": "language",
+          "type": "string | null",
+          "description": "A language like `fr` or `pt-BR` in place of `code`. English shows the US flag."
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Names the flag for a reader. Leave it out when the country name sits beside it."
+          "description": "Names the flag for a reader. Leave it out when the name sits beside it."
+        },
+        {
+          "name": "showCode",
+          "type": "boolean",
+          "default": "false",
+          "description": "Writes the code beside the flag, and alone when there is no flag for it."
         },
         {
           "name": "base",
@@ -7696,31 +7204,6 @@
       "bases": []
     }
   ],
-  "image-reveal": [
-    {
-      "name": "ImageReveal",
-      "file": "packages/ui/src/effects/image-reveal/ImageReveal.svelte",
-      "props": [
-        {
-          "name": "src",
-          "type": "string",
-          "description": "The picture. While there's none, the tiles wait for it, then resolve into it."
-        },
-        {
-          "name": "alt",
-          "type": "string",
-          "required": true,
-          "description": "What the picture shows, for a screen reader."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "description": "Gives the picture its shape, such as `aspect-video rounded-xl`."
-        }
-      ],
-      "bases": []
-    }
-  ],
   "in-view": [
     {
       "name": "InView",
@@ -7752,6 +7235,12 @@
           "name": "delay",
           "type": "number",
           "description": "Wait before it starts, in ms."
+        },
+        {
+          "name": "stagger",
+          "type": "boolean | number",
+          "default": "false",
+          "description": "Each direct child arrives in turn. A number sets the gap between two, in ms."
         }
       ],
       "bases": []
@@ -8320,288 +7809,6 @@
       ]
     }
   ],
-  "item": [
-    {
-      "name": "Item.Root",
-      "file": "packages/ui/src/ui/item/item.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "variant",
-          "type": "ItemVariant",
-          "values": ["\"default\"", "\"outline\"", "\"muted\""]
-        },
-        {
-          "name": "size",
-          "type": "ItemSize",
-          "values": ["\"default\"", "\"sm\"", "\"xs\""]
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Media",
-      "file": "packages/ui/src/shadcn/item/item-media.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "ItemMediaVariant",
-          "values": ["\"default\"", "\"icon\"", "\"image\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Content",
-      "file": "packages/ui/src/shadcn/item/item-content.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Title",
-      "file": "packages/ui/src/shadcn/item/item-title.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Description",
-      "file": "packages/ui/src/shadcn/item/item-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLParagraphElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLParagraphElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Actions",
-      "file": "packages/ui/src/shadcn/item/item-actions.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Group",
-      "file": "packages/ui/src/shadcn/item/item-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Separator",
-      "file": "packages/ui/src/ui/item/item-separator.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "component",
-          "label": "Separator"
-        }
-      ]
-    },
-    {
-      "name": "Item.Header",
-      "file": "packages/ui/src/shadcn/item/item-header.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Item.Footer",
-      "file": "packages/ui/src/shadcn/item/item-footer.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    }
-  ],
   "kanban-board": [
     {
       "name": "KanbanBoard",
@@ -8777,7 +7984,7 @@
         {
           "name": "dropAtTop",
           "type": "(columnId: string) => boolean",
-          "description": "A capped column is one whose tail is hidden, so its empty space drops on top. Overrides `limit`."
+          "description": "Columns where a drop past the last card lands on top instead, for a list you cut short yourself."
         },
         {
           "name": "isDroppable",
@@ -8893,40 +8100,6 @@
       ]
     }
   ],
-  "language-flag": [
-    {
-      "name": "LanguageFlag",
-      "file": "packages/ui/src/components/language-flag/language-flag.svelte",
-      "props": [
-        {
-          "name": "language",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "flags",
-          "type": "Record<string, string>",
-          "default": "LANGUAGE_FLAGS",
-          "description": "Language code to image URL, for another set or path."
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"md\"",
-          "default": "\"sm\""
-        },
-        {
-          "name": "showLabel",
-          "type": "boolean",
-          "default": "false"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
   "line-chart": [
     {
       "name": "LineChart",
@@ -9004,6 +8177,17 @@
           "type": "string",
           "default": "\"5 4\"",
           "description": "Dash pattern for the tail segment."
+        },
+        {
+          "name": "softMax",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sets the scale on the usual values, so one outlier runs off the top and doesn't flatten the rest."
+        },
+        {
+          "name": "yMin",
+          "type": "number",
+          "description": "Where the value axis starts. Raise it to look closer at values far from zero."
         },
         {
           "name": "formatValue",
@@ -9843,125 +9027,6 @@
       "bases": []
     }
   ],
-  "mark": [
-    {
-      "name": "Mark",
-      "file": "packages/ui/src/components/mark/mark.svelte",
-      "props": [
-        {
-          "name": "src",
-          "type": "string",
-          "description": "The file. A missing or broken one falls back to the label's initial."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": true,
-          "description": "Read for the fallback letter. The mark itself is decorative."
-        },
-        {
-          "name": "shape",
-          "type": "\"square\" | \"circle\"",
-          "default": "\"square\"",
-          "description": "`circle` crops a photograph to a disc, `square` fits a logo whole."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
-  "marker": [
-    {
-      "name": "Marker.Root",
-      "file": "packages/ui/src/shadcn/marker/marker.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "MarkerVariant",
-          "values": ["\"default\"", "\"separator\"", "\"border\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Marker.Icon",
-      "file": "packages/ui/src/shadcn/marker/marker-icon.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Marker.Content",
-      "file": "packages/ui/src/shadcn/marker/marker-content.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    }
-  ],
   "marquee": [
     {
       "name": "Marquee",
@@ -10648,271 +9713,6 @@
       "bases": []
     }
   ],
-  "pagination": [
-    {
-      "name": "Pagination.Content",
-      "file": "packages/ui/src/ui/pagination/pagination-content.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLUListElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLUListElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Root",
-      "file": "packages/ui/src/shadcn/pagination/pagination.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "count",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "perPage",
-          "type": "number",
-          "default": "10"
-        },
-        {
-          "name": "page",
-          "type": "number",
-          "default": "1",
-          "bindable": true
-        },
-        {
-          "name": "siblingCount",
-          "type": "number",
-          "default": "1"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.Root",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Item",
-      "file": "packages/ui/src/ui/pagination/pagination-item.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLLiElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLLiAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Previous",
-      "file": "packages/ui/src/ui/pagination/pagination-previous.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.PrevButton",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Ellipsis",
-      "file": "packages/ui/src/ui/pagination/pagination-ellipsis.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements",
-          "omit": ["children"]
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Link",
-      "file": "packages/ui/src/ui/pagination/pagination-link.svelte",
-      "props": [
-        {
-          "name": "isActive",
-          "type": "boolean",
-          "required": true
-        },
-        {
-          "name": "size",
-          "type": "ButtonSize",
-          "values": ["\"sm\"", "\"default\"", "\"lg\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "page"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.Page",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.Next",
-      "file": "packages/ui/src/ui/pagination/pagination-next.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.NextButton",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.PrevButton",
-      "file": "packages/ui/src/shadcn/pagination/pagination-prev-button.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.PrevButton",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Pagination.NextButton",
-      "file": "packages/ui/src/shadcn/pagination/pagination-next-button.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Pagination.NextButton",
-          "from": "bits-ui"
-        }
-      ]
-    }
-  ],
   "picker": [
     {
       "name": "Picker",
@@ -11316,32 +10116,6 @@
       ]
     }
   ],
-  "progressive-blur": [
-    {
-      "name": "ProgressiveBlur",
-      "file": "packages/ui/src/effects/progressive-blur/ProgressiveBlur.svelte",
-      "props": [
-        {
-          "name": "direction",
-          "type": "Direction",
-          "values": ["\"top\"", "\"right\"", "\"bottom\"", "\"left\""],
-          "default": "\"bottom\"",
-          "description": "Edge the blur builds towards. Default `bottom`."
-        },
-        {
-          "name": "intensity",
-          "type": "number",
-          "default": "8",
-          "description": "The blur at the edge itself, in px."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
   "radar-chart": [
     {
       "name": "RadarChart",
@@ -11558,87 +10332,6 @@
           "label": "RadioGroup.Item",
           "from": "bits-ui",
           "omit": ["child", "children"]
-        }
-      ]
-    }
-  ],
-  "reasoning": [
-    {
-      "name": "Reasoning.Reasoning",
-      "file": "packages/ui/src/ai/reasoning/Reasoning.svelte",
-      "props": [
-        {
-          "name": "isStreaming",
-          "type": "boolean",
-          "default": "false"
-        },
-        {
-          "name": "duration",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "default": "false",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Collapsible.Root",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Reasoning.Trigger",
-      "file": "packages/ui/src/ai/reasoning/ReasoningTrigger.svelte",
-      "props": [
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Collapsible.Trigger",
-          "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "Reasoning.Content",
-      "file": "packages/ui/src/ai/reasoning/ReasoningContent.svelte",
-      "props": [
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Collapsible.Content",
-          "from": "bits-ui"
         }
       ]
     }
@@ -12813,73 +11506,6 @@
           "from": "bits-ui"
         }
       ]
-    }
-  ],
-  "shader-gradient": [
-    {
-      "name": "ShaderGradient",
-      "file": "packages/ui/src/effects/shader-gradient/ShaderGradient.svelte",
-      "props": [
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "color1",
-          "type": "string",
-          "default": "\"#ff5005\"",
-          "description": "Warm stop. Any CSS color, including `var(--token)`. Read at the left edge of the plane."
-        },
-        {
-          "name": "color2",
-          "type": "string",
-          "default": "\"#dbba95\"",
-          "description": "Middle stop. Read at the right edge of the plane."
-        },
-        {
-          "name": "color3",
-          "type": "string",
-          "default": "\"#d0bce1\"",
-          "description": "Cool stop. Mixed in by the noise displacement, so it rides the crests and troughs."
-        },
-        {
-          "name": "animate",
-          "type": "boolean",
-          "default": "true",
-          "description": "false freezes the field at `uTime`. Forced false when the visitor asks for reduced motion."
-        },
-        {
-          "name": "cDistance",
-          "type": "number",
-          "default": "3.6",
-          "description": "How much of the sheet you see. Higher shows more folds, and each one is smaller."
-        },
-        {
-          "name": "rotationZ",
-          "type": "number",
-          "default": "50",
-          "description": "Direction of the folds, in degrees."
-        },
-        {
-          "name": "uSpeed",
-          "type": "number",
-          "default": "0.4",
-          "description": "Noise travel speed."
-        },
-        {
-          "name": "uStrength",
-          "type": "number",
-          "default": "4",
-          "description": "Displacement amplitude. Drives how far color3 pushes into the mix."
-        },
-        {
-          "name": "uTime",
-          "type": "number",
-          "default": "0",
-          "description": "Starting time offset in seconds. Two instances with different offsets never sit on the same frame."
-        }
-      ],
-      "bases": []
     }
   ],
   "sheet": [
@@ -16038,7 +14664,7 @@
           "name": "flat",
           "type": "boolean",
           "default": "false",
-          "description": "Drops the card chrome (border, radius, fill) so the chart sits flat on the page."
+          "description": "Drops the grey well and its white card, so the chart sits flat on a page that is already a panel."
         },
         {
           "name": "class",
@@ -16198,50 +14824,6 @@
         {
           "name": "class",
           "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
-  "text-effect": [
-    {
-      "name": "TextEffect",
-      "file": "packages/ui/src/effects/reveal/TextEffect.svelte",
-      "props": [
-        {
-          "name": "text",
-          "type": "string",
-          "required": true,
-          "description": "The line to reveal. Plain text only."
-        },
-        {
-          "name": "per",
-          "type": "RevealPer",
-          "values": ["\"char\"", "\"word\""],
-          "default": "\"word\"",
-          "description": "What arrives one at a time. Default `word`."
-        },
-        {
-          "name": "as",
-          "type": "string",
-          "default": "\"p\"",
-          "description": "Tag to render. Default `p`."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "preset",
-          "type": "RevealPreset",
-          "values": ["\"fade\"", "\"slide\"", "\"blur-slide\""],
-          "default": "\"fade\"",
-          "description": "How each word or letter arrives. Default `fade`."
-        },
-        {
-          "name": "delay",
-          "type": "number",
-          "description": "Wait before the first one starts, in ms."
         }
       ],
       "bases": []
@@ -16570,87 +15152,6 @@
         {
           "name": "class",
           "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
-  "time-series-chart": [
-    {
-      "name": "TimeSeriesChart",
-      "file": "packages/ui/src/charts/time-series-chart.svelte",
-      "props": [
-        {
-          "name": "data",
-          "type": "DataPoint[]",
-          "required": true
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Value\""
-        },
-        {
-          "name": "label2",
-          "type": "string"
-        },
-        {
-          "name": "color",
-          "type": "string",
-          "default": "\"var(--chart-series-1)\""
-        },
-        {
-          "name": "color2",
-          "type": "string",
-          "default": "\"var(--chart-series-2)\""
-        },
-        {
-          "name": "formatValue",
-          "type": "(v: number) => string",
-          "default": "(v) => v.toLocaleString()"
-        },
-        {
-          "name": "formatValue2",
-          "type": "(v: number) => string"
-        },
-        {
-          "name": "height",
-          "type": "number",
-          "default": "280"
-        },
-        {
-          "name": "softMax",
-          "type": "boolean",
-          "default": "false",
-          "description": "Clamp Y-axis to 95th percentile so outlier spikes don't flatten normal data"
-        },
-        {
-          "name": "yMin",
-          "type": "number",
-          "description": "Y-axis floor. Raise above 0 to frame variation around a baseline. Defaults to 0, or lower to fit values below it."
-        },
-        {
-          "name": "edgeFade",
-          "type": "boolean | number",
-          "default": "true",
-          "description": "Softens the left and right ends of the filled area instead of cutting them off at the plot edge."
-        },
-        {
-          "name": "backdrop",
-          "type": "ChartBackdrop",
-          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
-          "description": "Puts a faded pattern behind the plot, in place of the grid lines."
-        },
-        {
-          "name": "ariaLabel",
-          "type": "string",
-          "default": "label",
-          "description": "The chart's accessible name. Its date range and values are read after it."
-        },
-        {
-          "name": "labels",
-          "type": "Partial<ChartLabels>",
-          "description": "Translates the words the chart writes itself."
         }
       ],
       "bases": []
@@ -17132,8 +15633,14 @@
     },
     {
       "name": "Trace.Collapsible",
-      "file": "packages/ui/src/shadcn/trace/trace-collapsible.svelte",
+      "file": "packages/ui/src/ui/trace/trace-collapsible.svelte",
       "props": [
+        {
+          "name": "running",
+          "type": "boolean",
+          "default": "false",
+          "description": "Opens the step when it starts and folds it when it ends. In between it stays as the person left it."
+        },
         {
           "name": "ref",
           "type": "HTMLElement | null",
@@ -17265,187 +15772,6 @@
           "name": "labels",
           "type": "Partial<ChartLabels>",
           "description": "Translates the words the chart writes itself, screen reader text included."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
-  "triage-queue": [
-    {
-      "name": "TriageQueue",
-      "file": "packages/ui/src/triage/triage-queue.svelte",
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly T[]",
-          "required": true
-        },
-        {
-          "name": "key",
-          "type": "(item: T) => string",
-          "required": true,
-          "description": "The key a row is tracked by."
-        },
-        {
-          "name": "kind",
-          "type": "\"plans\" | \"tasks\"",
-          "default": "\"plans\"",
-          "description": "`plans` stacks cards that need a decision. `tasks` is one divided list of what was decided."
-        },
-        {
-          "name": "row",
-          "type": "Snippet<[T]>",
-          "required": true,
-          "description": "One row: a `TriagePlan` for `plans`, a `TriageTask` for `tasks`."
-        },
-        {
-          "name": "empty",
-          "type": "string",
-          "required": true,
-          "description": "What the person reads when nothing is waiting."
-        },
-        {
-          "name": "icon",
-          "type": "Snippet",
-          "description": "The glyph above the empty text."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "TriagePlan",
-      "file": "packages/ui/src/triage/triage-plan.svelte",
-      "props": [
-        {
-          "name": "sender",
-          "type": "string",
-          "required": true,
-          "description": "Who sent the email."
-        },
-        {
-          "name": "subject",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "snippet",
-          "type": "string",
-          "description": "The first lines of the body."
-        },
-        {
-          "name": "received",
-          "type": "string | null",
-          "description": "When it arrived, as text the host already formatted."
-        },
-        {
-          "name": "receivedAt",
-          "type": "string | null",
-          "description": "The ISO time behind `received`, for the `time` element."
-        },
-        {
-          "name": "plan",
-          "type": "string | null",
-          "default": "null",
-          "description": "What the plan will do, as one sentence. Without it the card only offers to dismiss."
-        },
-        {
-          "name": "reason",
-          "type": "string | null",
-          "description": "Why the model wasn't sure."
-        },
-        {
-          "name": "error",
-          "type": "string | null",
-          "description": "A failed attempt, shown on the card."
-        },
-        {
-          "name": "labels",
-          "type": "Partial<TriagePlanLabels>"
-        },
-        {
-          "name": "onApprove",
-          "type": "() => void | Promise<void>",
-          "required": true,
-          "description": "Run the plan. The buttons stay unavailable until it settles."
-        },
-        {
-          "name": "onPick",
-          "type": "(task: string) => void | Promise<void>",
-          "required": true,
-          "description": "Run a task the person typed instead of the plan."
-        },
-        {
-          "name": "onDismiss",
-          "type": "() => void | Promise<void>",
-          "required": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "TriageTask",
-      "file": "packages/ui/src/triage/triage-task.svelte",
-      "props": [
-        {
-          "name": "sender",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "subject",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "outcome",
-          "type": "TriageOutcome",
-          "required": true,
-          "description": "What happened to the email."
-        },
-        {
-          "name": "task",
-          "type": "TriageTaskLink | null",
-          "description": "The task it became."
-        },
-        {
-          "name": "when",
-          "type": "string",
-          "required": true,
-          "description": "When it settled, as text the host already formatted."
-        },
-        {
-          "name": "whenAt",
-          "type": "string | null"
-        },
-        {
-          "name": "detail",
-          "type": "string | null",
-          "description": "Why it failed."
-        },
-        {
-          "name": "error",
-          "type": "string | null"
-        },
-        {
-          "name": "labels",
-          "type": "Partial<TriageTaskLabels>"
-        },
-        {
-          "name": "onUndo",
-          "type": "() => void | Promise<void>",
-          "description": "Takes the change back. The button shows only when this is passed."
         },
         {
           "name": "class",

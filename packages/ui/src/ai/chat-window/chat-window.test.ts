@@ -1,7 +1,6 @@
 import { flushSync, mount, unmount } from "svelte";
 import { describe, expect, it } from "vite-plus/test";
 import ChatGptWindow from "#src/ai/chat-window/ChatGptWindow.svelte";
-import ClaudeWindow from "#src/ai/chat-window/ClaudeWindow.svelte";
 import { REVEAL_BEATS, revealSchedule } from "#src/ai/chat-window/reveal.svelte.js";
 import type { ChatMessage } from "#src/ai/chat-window/types.js";
 
@@ -11,7 +10,7 @@ const messages: ChatMessage[] = [
   { role: "assistant", text: "The team logged 132 hours." },
 ];
 
-function render(Component: typeof ChatGptWindow | typeof ClaudeWindow, props: object) {
+function render(Component: typeof ChatGptWindow, props: object) {
   const target = document.createElement("div");
   const app = mount(Component, { target, props: { title: "Hours", messages, ...props } });
   flushSync();
@@ -40,41 +39,41 @@ describe("revealSchedule", () => {
   });
 });
 
-describe.each([
-  ["ChatGptWindow", ChatGptWindow, "ChatGPT: Hours", "ChatGPT said:"],
-  ["ClaudeWindow", ClaudeWindow, "Claude: Hours", "Claude said:"],
-] as const)("%s", (_, Component, label, said) => {
-  it("is a labelled figure a reader gets as text, with no focusable part", () => {
-    const { root, done } = render(Component, {});
-    expect(root.tagName).toBe("FIGURE");
-    expect(root.getAttribute("aria-label")).toBe(label);
-    const thread = root.querySelector("ol")?.textContent ?? "";
-    expect(thread).toContain("You said:");
-    expect(thread).toContain(said);
-    expect(thread).toContain("The team logged 132 hours.");
-    expect(root.querySelectorAll("button, a, input, textarea, [tabindex]")).toHaveLength(0);
-    done();
-  });
-
-  it("names the connector call with its label, finished when nothing plays", () => {
-    const { root, done } = render(Component, {});
-    const call = root.querySelector(".call")?.textContent ?? "";
-    expect(call).toContain("Used Timesheet");
-    expect(call).toContain("Read week 45");
-    expect(root.querySelectorAll('[data-phase="done"]')).toHaveLength(3);
-    done();
-  });
-
-  it("prints a site's own strings and theme", () => {
-    const { root, done } = render(Component, {
-      theme: "dark",
-      placeholder: "Posez votre question",
-      labels: { done: "{name} utilisé", userSaid: "Vous avez dit :" },
+describe.each([["ChatGptWindow", ChatGptWindow, "ChatGPT: Hours", "ChatGPT said:"]] as const)(
+  "%s",
+  (_, Component, label, said) => {
+    it("is a labelled figure a reader gets as text, with no focusable part", () => {
+      const { root, done } = render(Component, {});
+      expect(root.tagName).toBe("FIGURE");
+      expect(root.getAttribute("aria-label")).toBe(label);
+      const thread = root.querySelector("ol")?.textContent ?? "";
+      expect(thread).toContain("You said:");
+      expect(thread).toContain(said);
+      expect(thread).toContain("The team logged 132 hours.");
+      expect(root.querySelectorAll("button, a, input, textarea, [tabindex]")).toHaveLength(0);
+      done();
     });
-    expect(root.dataset.mode).toBe("dark");
-    expect(root.textContent).toContain("Posez votre question");
-    expect(root.querySelector(".call")?.textContent).toContain("Timesheet utilisé");
-    expect(root.querySelector("ol")?.textContent).toContain("Vous avez dit :");
-    done();
-  });
-});
+
+    it("names the connector call with its label, finished when nothing plays", () => {
+      const { root, done } = render(Component, {});
+      const call = root.querySelector(".call")?.textContent ?? "";
+      expect(call).toContain("Used Timesheet");
+      expect(call).toContain("Read week 45");
+      expect(root.querySelectorAll('[data-phase="done"]')).toHaveLength(3);
+      done();
+    });
+
+    it("prints a site's own strings and theme", () => {
+      const { root, done } = render(Component, {
+        theme: "dark",
+        placeholder: "Posez votre question",
+        labels: { done: "{name} utilisé", userSaid: "Vous avez dit :" },
+      });
+      expect(root.dataset.mode).toBe("dark");
+      expect(root.textContent).toContain("Posez votre question");
+      expect(root.querySelector(".call")?.textContent).toContain("Timesheet utilisé");
+      expect(root.querySelector("ol")?.textContent).toContain("Vous avez dit :");
+      done();
+    });
+  },
+);

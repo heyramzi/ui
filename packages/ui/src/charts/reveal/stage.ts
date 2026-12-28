@@ -1,4 +1,4 @@
-import { resolveColor } from "#src/effects/shader-gradient/color.js";
+import { resolveColor } from "#src/charts/reveal/color.js";
 import { roomAround } from "#src/charts/reveal/room.js";
 
 /** Chrome drops the oldest of about 16 contexts, so charts past this many enter the plain way. */

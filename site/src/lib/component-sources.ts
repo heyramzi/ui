@@ -17,7 +17,6 @@ export const componentSources: Record<string, string[]> = {
   sparkline: ["packages/ui/src/charts/sparkline.svelte"],
   "stat-card": ["packages/ui/src/charts/stat-card.svelte"],
   "number-chart": ["packages/ui/src/charts/number-chart.svelte"],
-  "time-series-chart": ["packages/ui/src/charts/time-series-chart.svelte"],
   "chart-variants": ["packages/ui/src/charts/legend.svelte"],
   dashboard: [
     "packages/ui/src/charts/dashboard/dashboard-section.svelte",
@@ -101,10 +100,6 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/select/select-item.svelte",
   ],
   "native-select": ["packages/ui/src/ui/native-select/native-select.svelte"],
-  drawer: [
-    "packages/ui/src/shadcn/drawer/drawer-content.svelte",
-    "packages/ui/src/animations/drawer.css",
-  ],
   sonner: ["packages/ui/src/ui/sonner/sonner.svelte"],
   combobox: [
     "packages/ui/src/ui/field/field-trigger.ts",
@@ -121,13 +116,10 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/popover/popover-content.svelte",
     "packages/ui/src/ui/calendar/calendar.svelte",
   ],
-  "button-group": ["packages/ui/src/ui/button-group/button-group.svelte"],
   "input-group": [
     "packages/ui/src/ui/input-group/input-group.svelte",
     "packages/ui/src/ui/input-group/input-group-addon.svelte",
   ],
-  item: ["packages/ui/src/ui/item/item.svelte"],
-  pagination: ["packages/ui/src/ui/pagination/pagination-content.svelte"],
   accordion: [
     "packages/ui/src/ui/accordion/accordion-trigger.svelte",
     "packages/ui/src/ui/accordion/accordion-content.svelte",
@@ -135,7 +127,6 @@ export const componentSources: Record<string, string[]> = {
   avatar: ["packages/ui/src/ui/avatar/avatar.svelte"],
   marquee: ["packages/ui/src/effects/marquee/Marquee.svelte"],
   "border-beam": ["packages/ui/src/effects/border-beam/BorderBeam.svelte"],
-  "text-effect": ["packages/ui/src/effects/reveal/TextEffect.svelte"],
   spotlight: ["packages/ui/src/effects/spotlight/Spotlight.svelte"],
   "magic-card": ["packages/ui/src/effects/magic-card/MagicCard.svelte"],
   "theme-toggle": [
@@ -144,8 +135,6 @@ export const componentSources: Record<string, string[]> = {
   ],
   "image-comparison": ["packages/ui/src/effects/image-comparison/ImageComparison.svelte"],
   "animated-beam": ["packages/ui/src/effects/animated-beam/AnimatedBeam.svelte"],
-  "animated-group": ["packages/ui/src/effects/reveal/AnimatedGroup.svelte"],
-  "image-reveal": ["packages/ui/src/effects/image-reveal/ImageReveal.svelte"],
   "kanban-board": ["packages/ui/src/work/kanban-board.svelte"],
   "task-list": ["packages/ui/src/work/task-list.svelte"],
   "task-gantt": ["packages/ui/src/work/task-gantt.svelte"],
@@ -162,14 +151,7 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/inbox/logic.ts",
     "packages/ui/src/inbox/types.ts",
   ],
-  "triage-queue": [
-    "packages/ui/src/triage/triage-queue.svelte",
-    "packages/ui/src/triage/triage-plan.svelte",
-    "packages/ui/src/triage/triage-task.svelte",
-    "packages/ui/src/triage/types.ts",
-  ],
   "agent-avatar": ["packages/ui/src/agents/agent-avatar.svelte"],
-  "agent-cast": ["packages/ui/src/agents/agent-cast.svelte"],
   canvas: [
     "packages/ui/src/canvas/ui/CanvasToolbar.svelte",
     "packages/ui/src/canvas/ui/PenLayer.svelte",
@@ -186,11 +168,6 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ai/chat-window/reveal.svelte.ts",
     "packages/ui/src/ai/chat-window/types.ts",
   ],
-  "claude-window": [
-    "packages/ui/src/ai/chat-window/ClaudeWindow.svelte",
-    "packages/ui/src/ai/chat-window/reveal.svelte.ts",
-    "packages/ui/src/ai/chat-window/types.ts",
-  ],
   "chat-typing": ["packages/ui/src/ai/typing-dots/TypingDots.svelte"],
   colors: ["packages/ui/src/tokens/palette.css", "packages/ui/src/tokens/chart-series.css"],
   theming: ["packages/ui/src/brand/index.ts"],
@@ -200,14 +177,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/components/flag/codes.ts",
     "packages/ui/src/vite/flags.ts",
   ],
-  "language-flag": ["packages/ui/src/components/language-flag/language-flag.svelte"],
-  mark: ["packages/ui/src/components/mark/mark.svelte"],
   "file-drop-zone": [
     "packages/ui/src/components/file-drop-zone/file-drop-zone.svelte",
     "packages/ui/src/components/file-drop-zone/files.ts",
   ],
   "star-rating-input": ["packages/ui/src/components/star-rating-input/star-rating-input.svelte"],
-  "shader-gradient": ["packages/ui/src/effects/shader-gradient/ShaderGradient.svelte"],
   "interactive-hover-button": [
     "packages/ui/src/effects/interactive-hover-button/InteractiveHoverButton.svelte",
   ],
@@ -230,11 +204,8 @@ export const componentSources: Record<string, string[]> = {
   "side-panel": ["packages/ui/src/panel/side-panel.svelte"],
   "rich-editor": ["packages/ui/src/editor/editor.svelte"],
   "in-view": ["packages/ui/src/effects/reveal/InView.svelte"],
-  magnetic: ["packages/ui/src/effects/magnetic/magnetic.ts"],
-  "progressive-blur": ["packages/ui/src/effects/progressive-blur/ProgressiveBlur.svelte"],
   confirmation: ["packages/ui/src/ai/confirmation/Confirmation.svelte"],
   "loading-state": ["packages/ui/src/ai/loading-state/PixelLoader.svelte"],
-  reasoning: ["packages/ui/src/ai/reasoning/Reasoning.svelte"],
   "voice-waveform": ["packages/ui/src/ai/voice-waveform/VoiceWaveform.svelte"],
   motion: ["packages/ui/src/animations/text-swap.ts"],
 };

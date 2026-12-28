@@ -212,9 +212,7 @@
     /* It also paints every fill the page's colour, and these lines are fills, so they vanished.
        By name, because a breadcrumb's or a code field's separator is an icon. */
     [data-slot="separator"],
-    [data-slot="item-separator"],
     [data-slot="sidebar-separator"],
-    [data-slot="button-group-separator"],
     [data-slot="dropdown-menu-separator"],
     [data-slot="context-menu-separator"],
     [data-slot="select-separator"],

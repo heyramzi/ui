@@ -120,7 +120,6 @@ export default {
             rows: [
               ["`mode-watcher`", "The theme provider and [toasts](/components/sonner)"],
               ["`svelte-sonner`", "[Toasts](/components/sonner)"],
-              ["`vaul-svelte@next`", "The [drawer](/components/drawer)"],
               [
                 "`@internationalized/date`",
                 "The [calendar](/components/calendar) and the date picker",
@@ -129,7 +128,6 @@ export default {
             ],
           },
         },
-        "Keep the `@next` on `vaul-svelte`. Without it you get an old release that the drawer can't use.",
         "The [message](/components/message) and [attachment](/components/attachment) parts need no package, but they do need one more line in your stylesheet.",
         { code: '@import "@heyramzi/ui/shadcn/utilities.css";', lang: "css" },
       ],

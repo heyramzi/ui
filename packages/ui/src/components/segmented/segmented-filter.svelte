@@ -17,7 +17,7 @@
 		segmentedTriggerClass,
 		type SegmentedVariant,
 	} from "#src/components/segmented/segmented.js";
-	import { Mark } from "#src/components/mark/index.js";
+	import { Avatar } from "#src/ui/avatar/index.js";
 	import { CaretDown } from "phosphor-svelte";
 	import { Picker } from "#src/components/picker/index.js";
 	import { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
@@ -171,9 +171,11 @@
 					<!-- WHY the mark is drawn here, not by `Segment`: `Segment` always
 				     writes the label, and a count or dot beside a bare mark reads as noise. -->
 					{#if markOnly && option.image}
-						<Mark
+						<Avatar
 							src={option.image}
-							label={option.label}
+							name={option.label}
+							shape="square"
+							size="2xs"
 							class={cn(
 								"opacity-75 transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover/segment:opacity-100",
 								active && "opacity-100",

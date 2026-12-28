@@ -46,7 +46,7 @@ export const recipeGroups: RecipeGroup[] = [
         id: "daily-hours-with-one-spike",
         title: "Daily hours with one spike",
         note: "Use it when one wild day would flatten every normal day around it.",
-        variants: one("daily-outlier", "Time series", "time-series-chart"),
+        variants: one("daily-outlier", "Line", "line-chart"),
       },
       {
         id: "sign-ups-around-a-launch",

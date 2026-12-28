@@ -41,14 +41,6 @@ export const blocks: Record<string, string> = {
   </Attachment.Actions>
 </Attachment.Root>`,
 
-  marker: `
-<Marker.Root>
-  <Marker.Content>Switched to a new branch</Marker.Content>
-</Marker.Root>
-<Marker.Root variant="separator">
-  <Marker.Content>Conversation compacted</Marker.Content>
-</Marker.Root>`,
-
   "message-scroller": `
 <MessageScroller.Provider>
   <MessageScroller.Root>
@@ -107,12 +99,6 @@ export const blocks: Record<string, string> = {
 />
 <AiButton iconOnly {status} label="Suggest a title" onclick={suggest} />`,
 
-  reasoning: `
-<Reasoning duration={4}>
-  <ReasoningTrigger />
-  <ReasoningContent>The model's reasoning, as text.</ReasoningContent>
-</Reasoning>`,
-
   confirmation: `
 <Confirmation {kind} {executing}>
   <ConfirmationTitle>Delete 3 old views?</ConfirmationTitle>
@@ -138,13 +124,6 @@ export const blocks: Record<string, string> = {
 
   "agent-avatar": `
 <AgentAvatar name="Ada" role="Researcher" shape="clover" color="#41C4FF" state="working" />`,
-
-  "agent-cast": `
-<AgentCast
-  agents={[{ id: "ada", name: "Ada", role: "Researcher", shape: "clover", group: "Research" }]}
-  selectedId={selected}
-  onSelect={(agent) => (selected = agent.id ?? agent.name)}
-/>`,
 
   "status-badge": `
 <StatusBadge {statuses} status="proposal" />
@@ -232,20 +211,6 @@ export const blocks: Record<string, string> = {
   unreadFirst
   onRead={(thread, read) => markThread(thread.key, read)}
 />`,
-
-  "triage-queue": `
-<TriageQueue {items} key={(mail) => mail.id} empty="Nothing waiting for you.">
-  {#snippet row(mail)}
-    <TriagePlan
-      sender={mail.from}
-      subject={mail.subject}
-      plan={mail.plan}
-      onApprove={() => approve(mail.id)}
-      onPick={() => pick(mail.id)}
-      onDismiss={() => dismiss(mail.id)}
-    />
-  {/snippet}
-</TriageQueue>`,
 
   "inline-editor": `
 <InlineEditor

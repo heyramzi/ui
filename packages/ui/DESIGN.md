@@ -13,7 +13,7 @@ layer only styles through the layer below it, so one token edit moves every scre
 | Tokens | `src/tokens` (`palette.css`, `craft.css`, `primitives.css`, `base.css`; `design.css` is craft and primitives alone), `src/animations` | every colour, radius, shadow, duration and easing |
 | Atoms | `src/shadcn`, `src/ui` (ours, each around the `src/shadcn` part of its name), `src/effects`, `src/components/copy` | one control or one effect: button, input, menu, dialog, tooltip, sheet, copy button |
 | Molecules | `src/components`, `src/status`, `src/charts`, `src/ai`, `src/agents`, and the `src/shadcn` parts that arrange several controls or a block of content (`GROUPS` in `atlas.ts`) | small patterns: chip, pill, property row, card, segmented, table, button group, field |
-| Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel`, `src/editor`, `src/canvas`, `src/slides`, `src/onboarding`, `src/triage`, and `components/list-page`, `components/docs`, `charts/dashboard`, `ai/chat-window`, `shadcn/sidebar` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel, editor, list page, dashboard |
+| Organisms | `src/work`, `src/inbox`, `src/thread`, `src/record`, `src/panel`, `src/editor`, `src/canvas`, `src/slides`, `src/onboarding`, and `components/list-page`, `components/docs`, `charts/dashboard`, `ai/chat-window`, `shadcn/sidebar` | whole surfaces: kanban, task list, gantt, detail, inbox, thread, record, side panel, editor, list page, dashboard |
 
 `site/scripts/atlas.ts` holds this table as code. It fails on a component with no layer and lists every
 part that imports upward, types out a value or copies a look. `/workbench` shows the result, on the local dev server only.
@@ -63,7 +63,7 @@ above, and no `transition: all`.
 
 An atom is one control and owns its states: rest, hover, focus, active, disabled, loading.
 What it's built from doesn't count: `ThemeToggle` stands on a switch and on Button, and it's still
-one control with one job. A molecule arranges several controls, like `ButtonGroup`.
+one control with one job. A molecule arranges several controls, like `Toolbar`.
 
 **Must:** move with a recipe from `src/animations` when it opens, closes, changes view, succeeds or
 fails. It stays still only where a rule above says so (Ramzi, 27 Dec 2026).

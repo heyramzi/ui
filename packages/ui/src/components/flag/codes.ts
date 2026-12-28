@@ -23,3 +23,30 @@ export function flagCode(code: string | null | undefined): string | null {
   const upper = code?.trim().toUpperCase() ?? "";
   return KNOWN.has(upper) ? upper : null;
 }
+
+/** The country whose flag stands for a language: a code like `ar` or `sv` names another country as a flag. */
+const LANGUAGE_COUNTRY: Readonly<Record<string, string>> = {
+  de: "DE",
+  en: "US",
+  es: "ES",
+  fr: "FR",
+  it: "IT",
+  ja: "JP",
+  nl: "NL",
+  pl: "PL",
+  pt: "PT",
+};
+
+/** The country code for a language like `fr` or `pt-BR`, which keeps its own region. Null when there's none. */
+export function languageCode(language: string | null | undefined): string | null {
+  const [base = "", region] = (language ?? "").trim().toLowerCase().split(/[-_]/);
+  return flagCode(region) ?? LANGUAGE_COUNTRY[base] ?? null;
+}
+
+/** Language code to flag file, for a `SegmentedFilter` or `Picker` option's `image`. */
+export const LANGUAGE_FLAGS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(LANGUAGE_COUNTRY).map(([language, code]) => [
+    language,
+    `${FLAG_BASE}/${code}.svg`,
+  ]),
+);

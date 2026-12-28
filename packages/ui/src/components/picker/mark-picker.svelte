@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import { CaretDown } from "phosphor-svelte";
-	import { Mark } from "#src/components/mark/index.js";
+	import { Avatar } from "#src/ui/avatar/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import Picker from "#src/components/picker/picker.svelte";
 	import { pickerTriggerClass } from "#src/components/picker/trigger.js";
@@ -68,7 +68,7 @@
 >
 	{#snippet trigger()}
 		{#if selected?.image}
-			<Mark src={selected.image} label={selected.label} {shape} />
+			<Avatar src={selected.image} name={selected.label} {shape} size="2xs" />
 		{:else if selected?.icon}
 			{const Icon = $derived(selected.icon)}
 			<Icon aria-hidden="true" class="text-muted-foreground size-4" />
@@ -82,6 +82,6 @@
 	<!-- A row with an icon of its own is drawn by `Picker`; this is every other
 	     row, the ones that carry a mark. -->
 	{#snippet lead(option)}
-		<Mark src={option.image} label={option.label} {shape} />
+		<Avatar src={option.image} name={option.label} {shape} size="2xs" />
 	{/snippet}
 </Picker>

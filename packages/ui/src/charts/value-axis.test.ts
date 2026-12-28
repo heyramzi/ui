@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { labelAtEnd, valueAxis } from "#src/charts/value-axis.js";
+import { labelAtEnd, softTop, valueAxis } from "#src/charts/value-axis.js";
 
 describe("valueAxis", () => {
   it("leaves positive data on zero, for the scale to round", () => {
@@ -30,5 +30,19 @@ describe("labelAtEnd", () => {
     expect(labelAtEnd(30, [34], [21])).toBe(true);
     expect(labelAtEnd(42, [31], [52])).toBe(false);
     expect(labelAtEnd(30, [10], [20])).toBe(false);
+  });
+});
+
+describe("softTop", () => {
+  const usual = Array.from({ length: 29 }, (_, i) => 50 + (i % 10));
+
+  it("stops over the usual values when one is far above them", () => {
+    expect(softTop([...usual, 176])).toBeCloseTo(59 * 1.3);
+  });
+
+  it("keeps the real top with no outlier, or too few values to know", () => {
+    expect(softTop(usual)).toBe(59);
+    expect(softTop([5, 6, 90])).toBe(90);
+    expect(softTop([-4, -9])).toBe(0);
   });
 });

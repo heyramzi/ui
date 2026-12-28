@@ -56,9 +56,7 @@ const bool = (name: string, description?: string): ApiProp => ({
   description,
 });
 const DISABLED = bool("disabled");
-const TAG = ["div", "p", "h1", "h2", "h3", "span"];
 const alone = (now: Record<string, ControlValue | undefined>) => now["data.series"] === 1;
-const paired = (now: Record<string, ControlValue | undefined>) => now["data.series"] === 2;
 
 // ========================= CHARTS
 
@@ -180,24 +178,6 @@ const charts: Record<string, Override> = {
     says: { backdrop: { auto: "None" } },
     when: { color: alone, showLegend: (now) => !alone(now) },
   },
-  "time-series-chart": {
-    sample: { kind: "dates", points: [7, 180, 60], series: [1, 2, 2] },
-    start: { label: "This period", label2: "Previous" },
-    range: { height: [120, 600, 10], yMin: [0, 1000, 50] },
-    order: [
-      "label",
-      "label2",
-      "backdrop",
-      "color",
-      "color2",
-      "edgeFade",
-      "softMax",
-      "yMin",
-      "height",
-    ],
-    says: { backdrop: { auto: "None" } },
-    when: { label2: paired, color2: paired },
-  },
   "donut-chart": {
     sample: { kind: "slices", points: [2, 6, 4] },
     start: { centerLabel: "Visits" },
@@ -285,12 +265,6 @@ const charts: Record<string, Override> = {
 // ========================= EFFECTS
 
 const effects: Record<string, Override> = {
-  "text-effect": {
-    start: { text: "Every client in one calm place." },
-    options: { as: TAG },
-    range: { delay: [0, 2000, 50] },
-    replays: true,
-  },
   marquee: {
     start: { gap: "2.5rem", speed: 30, fade: "12%" },
     add: [bool("paused")],
@@ -317,60 +291,11 @@ const effects: Record<string, Override> = {
     start: { fromAnchor: "right", toAnchor: "left" },
     range: { pathWidth: [1, 12, 0.5], delay: [0, 5, 0.1], duration: [0.5, 12, 0.1] },
   },
-  "progressive-blur": { range: { intensity: [0, 40, 1] } },
-  "shader-gradient": {
-    range: {
-      cDistance: [1, 10, 0.1],
-      rotationZ: [0, 360, 5],
-      uSpeed: [0, 2, 0.05],
-      uStrength: [0, 10, 0.1],
-      uTime: [0, 60, 1],
-    },
-    labels: {
-      cDistance: "Camera distance",
-      rotationZ: "Rotation",
-      uSpeed: "Speed",
-      uStrength: "Wave strength",
-      uTime: "Start time",
-    },
-  },
   "in-view": {
     start: { preset: "slide" },
     options: { as: ["div", "section", "article", "li"] },
     range: { delay: [0, 2000, 50] },
     replays: true,
-  },
-  "animated-group": {
-    start: { preset: "blur-slide", stagger: 70 },
-    range: { delay: [0, 2000, 50], stagger: [0, 500, 10] },
-    hide: ["as"],
-    replays: true,
-  },
-  "image-reveal": { hide: ["alt"] },
-  // An attachment, so it has no props in the API table.
-  magnetic: {
-    add: [
-      {
-        name: "intensity",
-        type: "number",
-        default: "0.6",
-        description: "How far the element travels, as a fraction of the pointer offset.",
-      },
-      {
-        name: "range",
-        type: "number",
-        default: "100",
-        description: "Radius the pointer has to be inside, in px.",
-      },
-      {
-        name: "from",
-        type: '"self" | "parent"',
-        default: '"self"',
-        description: "What arms the pull: the element itself, or its parent.",
-      },
-      { name: "duration", type: "number", description: "Return time, in ms." },
-    ],
-    range: { intensity: [0, 1, 0.05], range: [20, 400, 10], duration: [0, 2000, 50] },
   },
   "interactive-hover-button": {},
   "image-comparison": {
@@ -445,10 +370,6 @@ const atoms: Record<string, Override> = {
     hide: ["status"],
     range: { progress: [0, 1, 0.05], size: [8, 64, 1] },
     when: { progress: (now) => now.variant === "progress" },
-  },
-  "language-flag": {
-    start: { language: "fr" },
-    options: { language: ["en", "fr", "de", "es", "it", "pt"] },
   },
   "loading-state": { range: { startSeconds: [0, 600, 5] } },
   "voice-waveform": { start: { active: true } },

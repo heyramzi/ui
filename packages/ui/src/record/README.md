@@ -1,3 +1,3 @@
 # @heyramzi/ui/record
 
-The page shell for a project or a client record: header, where-we-are, next up, stats, steps rail, timeline, project list and field sections.
+Three parts for one record: `InfoList` (label and value rows, edited in place), `RecordStats` (a row of figures) and `RecordRail` (tabs in the side column).

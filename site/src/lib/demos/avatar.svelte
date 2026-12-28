@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { Mark } from "@heyramzi/ui/components/mark";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import * as Avatar from "@heyramzi/ui/shadcn/avatar";
 	import type { AvatarSize } from "@heyramzi/ui/shadcn/avatar";
@@ -9,7 +8,11 @@
 
 	// Keyed by the kit's own names, so a new size fails the typecheck until it's drawn here.
 	const sizes: Record<AvatarSize, { name: string; use: string }> = {
-		xs: { name: "Extra small, 20px", use: "In a chip or on a line of small text." },
+		"2xs": { name: "Tiny, 16px", use: "In a picker row or a segment." },
+		xs: {
+			name: "Extra small, 20px",
+			use: "In a chip or on a line of small text. It shows one letter.",
+		},
 		sm: { name: "Small, 24px", use: "In a list row or beside a comment." },
 		default: { name: "Default, 32px", use: "In a menu or a list of members." },
 		lg: { name: "Large, 40px", use: "In the header of a person's page." },
@@ -120,12 +123,15 @@
 
 {#snippet company()}
 	<span class="flex items-center gap-2 text-sm">
-		<Mark
-			src={atelier}
-			label="Atelier Morel"
-			class="size-6 rounded-md outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-		/>
+		<Avatar.Root src={atelier} name="Atelier Morel" shape="square" size="sm" />
 		Atelier Morel
+	</span>
+{/snippet}
+
+{#snippet noLogo()}
+	<span class="flex items-center gap-2 text-sm">
+		<Avatar.Root src={broken} name="Harbor Dental" shape="square" size="sm" />
+		Harbor Dental
 	</span>
 {/snippet}
 
@@ -140,7 +146,7 @@
 						<Avatar.Image src="/avatars/02.png" alt="Julien Morel" />
 						<Avatar.Fallback>JM</Avatar.Fallback>
 					</Avatar.Root>
-					<Avatar.Root {size}><Avatar.Fallback>BW</Avatar.Fallback></Avatar.Root>
+					<Avatar.Root {size} name="Bruno Weiss" />
 				{/snippet}
 				{@render row(part, name, use)}
 			{/each}
@@ -179,7 +185,8 @@
 		<SectionHeader title="Avatar or logo?" />
 		<ul class="flex flex-col gap-5">
 			{@render row(person, "Avatar", "A person is round.")}
-			{@render row(company, "Mark", "A company is a square with a thin outline.")}
+			{@render row(company, "Logo", "A company is a square, and its logo is never cropped.")}
+			{@render row(noLogo, "No logo", "One letter stands in when the file is missing or broken.")}
 		</ul>
 	</section>
 </div>

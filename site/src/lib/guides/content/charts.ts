@@ -107,7 +107,7 @@ export default {
             rows: [
               [
                 "How did it move?",
-                "Use a [line chart](/components/line-chart), or an [area chart](/components/area-chart) when the amount matters. Use a [time series chart](/components/time-series-chart) for real dates.",
+                "Use a [line chart](/components/line-chart), or an [area chart](/components/area-chart) when the amount matters.",
               ],
               [
                 "Which is biggest?",

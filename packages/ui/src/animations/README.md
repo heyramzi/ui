@@ -28,7 +28,7 @@ The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don
 | `learn-more-hover.css` | `.t-learn`, `.t-learn-chevron` | standalone |
 | `leaving.css` | `[data-state="closed"]` on the surfaces above | dialogs, sheets, drawers, popups: a closing one lets clicks through to the page |
 | `like-button.css` | `.t-like`, `.t-like-particles` | standalone |
-| `list-row.css` + `list-row.ts` | `.t-row`, with `rowIn` and `rowOut` | `components/file-drop-zone`, `NoticeBar`, `triage`, `thread`, `inbox`: rows, and blocks an `{#if}` swaps |
+| `list-row.css` + `list-row.ts` | `.t-row`, with `rowIn` and `rowOut` | `components/file-drop-zone`, `NoticeBar`, `thread`, `inbox`: rows, and blocks an `{#if}` swaps |
 | `modal.css` | `.t-modal`, `.t-modal-backdrop` | `shadcn/dialog`, `shadcn/alert-dialog` |
 | `number-subtle-change.css` + `.ts` | `.t-number`, through `changeNumber` | standalone |
 | `page-side-by-side.css` + `.ts` | `.t-page`, or `slidePages` for pages a click replaces | `shadcn/calendar` |
@@ -58,9 +58,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
 | `skeleton-loader-and-reveal` | `ui/skeleton/skeleton.svelte` — the pulse. `SkeletonDelay` fades the content in. |
 | `notification-badge` | `ui/badge/badge.svelte` — the badge. |
-| `reasoning-stream` | `ai/reasoning/ReasoningContent.svelte` — the reasoning body. |
-| `streaming-text` | `effects/reveal/TextEffect.svelte` — word by word with a blur. |
-| `texts-reveal` | `effects/reveal/TextEffect.svelte` — the staggered rise. |
+| `reasoning-stream` | `ui/collapsible/fold.css`: a `Trace` step folds open on `.t-fold`. |
 | `panel-reveal` | `ui/sheet/sheet.css` — the sheet slide, imported by the sheet itself. |
 | `icon-swap` | `effects/theme-toggle/ThemeToggle.svelte` — the sun, moon and monitor icons cross-fade. `components/copy` and `SecretInput` do the same. |
 | `chip-add-and-remove` | `components/chip/tag-chip.svelte`: a chip with `onRemove` fades in, and its gap folds when it goes. |
@@ -71,15 +69,15 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `focus-ring` | `tokens/base.css`: `--ring-focus`, instant. |
 | `radio` | `ui/radio-group`: the circle fills, then the dot scales in. |
 | `magnetic-slider` | `ui/slider`: `step` snaps the thumb while it drags, so it never rests between stops. |
-| `drawer-sheet` | `animations/drawer.css` on `ui/drawer`. |
+| `drawer-sheet` | `ui/sheet/sheet.css`, with `side="bottom"`. |
 | `progress-bar` | `ui/progress`: `value={null}` runs the sweep. |
 | `spinner` | `ui/spinner`: the ring. `button` owns its delay and its fade. |
-| `pagination` | `ui/pagination` with `lib/sliding-pill.ts`. |
+| `pagination` | `components/data-table`: `Pagination`. |
 | `file-dropzone` | `components/file-drop-zone`: drag-over, and rows on `list-row.css`. |
 | `rating-stars` | `components/star-rating-input`. |
 | `copy-to-clipboard` | `components/copy`. |
 
-Two have no home on purpose. `carousel`: the kit has no carousel. `floating-label`: our fields keep their label above the box, where it stays readable.
+Four have no home on purpose. `carousel`: the kit has no carousel. `texts-reveal` and `streaming-text`: no product moves text word by word. `floating-label`: our fields keep their label above the box, where it stays readable.
 
 Three files move a number, and each has its own job. `number-subtle-change` is the quiet default, `digit-pop-in` answers a change the user made, and `spinning-counter` rolls a number as an event. Upstream rebuilt the last two on a bouncing 3D drum in December 2026. Ours keep the flat version, since the kit has no bounce.
 

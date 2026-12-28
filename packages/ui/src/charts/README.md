@@ -64,7 +64,6 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `ScatterChart` | Points on 2 number axes, coloured by group, with a bubble size for a third value |
 | `RadarChart` | One to about 4 shapes over 3 to 10 axes, with names that wrap to fit |
 | `RadialBarChart` | One bar per category round a centre, all on one scale. For 2 to 5 measures that each have a goal of their own, take `RingChart` |
-| `TimeSeriesChart` | Dates on the x axis, a comparison line and a tooltip |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |
 | `StatCard`, `NumberChart`, `TrendPill`, `AnimatedValue` | A headline number that counts up, with a delta that knows whether up is good news |
@@ -76,7 +75,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | Prop | On | Values |
 | --- | --- | --- |
 | `fill` | `AreaChart`, `BarChart`, `FunnelChart`, `WaterfallChart`, `RingChart`, `RadialBarChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
-| `backdrop` | `AreaChart`, `LineChart`, `BarChart`, `TimeSeriesChart`, `ScatterChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
+| `backdrop` | `AreaChart`, `LineChart`, `BarChart`, `ScatterChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
 
 ```svelte
 <AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
@@ -114,7 +113,7 @@ The charts take `labels`, a partial `ChartLabels`. It holds every word they writ
 
 ## Hover
 
-`AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
+`AreaChart` and `LineChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
 
 The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
 

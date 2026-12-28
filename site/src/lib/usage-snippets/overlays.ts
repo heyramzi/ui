@@ -1,38 +1,5 @@
 /** Usage snippets for Overlays and Navigation pages, by slug. */
 export const overlays: Record<string, string> = {
-  drawer: `
-<Drawer.Root direction="bottom">
-  <Drawer.Trigger>Snooze</Drawer.Trigger>
-  <Drawer.Content>
-    <Drawer.Header>
-      <Drawer.Title>Snooze until</Drawer.Title>
-      <Drawer.Description>The thread comes back then.</Drawer.Description>
-    </Drawer.Header>
-    <Drawer.Footer>
-      <Drawer.Close>Cancel</Drawer.Close>
-    </Drawer.Footer>
-  </Drawer.Content>
-</Drawer.Root>`,
-
-  pagination: `
-<Pagination.Root count={100} perPage={10}>
-  {#snippet children({ pages, currentPage })}
-    <Pagination.Content>
-      <Pagination.Item><Pagination.Previous /></Pagination.Item>
-      {#each pages as page (page.key)}
-        <Pagination.Item>
-          {#if page.type === "ellipsis"}
-            <Pagination.Ellipsis />
-          {:else}
-            <Pagination.Link {page} isActive={currentPage === page.value}>{page.value}</Pagination.Link>
-          {/if}
-        </Pagination.Item>
-      {/each}
-      <Pagination.Item><Pagination.Next /></Pagination.Item>
-    </Pagination.Content>
-  {/snippet}
-</Pagination.Root>`,
-
   tooltip: `
 <Tooltip.Provider>
   <Tooltip.Root>

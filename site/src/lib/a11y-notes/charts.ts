@@ -42,14 +42,6 @@ export const chartNotes: Record<string, A11yNote> = {
       "With reduced motion on, the bars show without growing in.",
     ],
   },
-  "time-series-chart": {
-    keys: chartKeys,
-    notes: [
-      "The plot is named by ariaLabel, or by label without one. A summary follows the name: the date range, then each line's first, last, low and high value.",
-      "The keys read out the day they land on and show the same tooltip as hover.",
-      "A hidden table lists every day for a screen reader to browse.",
-    ],
-  },
   "funnel-chart": {
     keys: chartKeys,
     notes: [

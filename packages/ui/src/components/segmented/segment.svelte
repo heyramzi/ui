@@ -30,7 +30,7 @@
 	// IMPORTS
 	// =========================
 	import { cn } from "#src/lib/utils.js";
-	import { Mark } from "#src/components/mark/index.js";
+	import { Avatar } from "#src/ui/avatar/index.js";
 
 	// =========================
 	// TYPES
@@ -59,9 +59,11 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 {#if image}
-	<Mark
+	<Avatar
 		src={image}
-		{label}
+		name={label}
+		shape="square"
+		size="2xs"
 		class={cn(
 			"opacity-75 transition-opacity duration-fast ease-smooth-out motion-reduce:transition-none group-hover/segment:opacity-100",
 			on && "opacity-100",

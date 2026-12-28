@@ -20,12 +20,21 @@
 		preset?: RevealPreset;
 		/** Wait before it starts, in ms. */
 		delay?: number;
+		/** Each direct child arrives in turn. A number sets the gap between two, in ms. */
+		stagger?: boolean | number;
 	}
 
 	// =========================
 	// PROPS
 	// =========================
-	let { children, as = "div", class: className, preset = "fade", delay }: InViewProps = $props();
+	let {
+		children,
+		as = "div",
+		class: className,
+		preset = "fade",
+		delay,
+		stagger = false,
+	}: InViewProps = $props();
 </script>
 
 <!-- =========================== -->
@@ -33,8 +42,9 @@
 <!-- =========================== -->
 <svelte:element
 	this={as}
-	class={cn("hr-reveal hr-reveal__item", className)}
+	class={cn("hr-reveal", stagger === false ? "hr-reveal__item" : "hr-reveal--group", className)}
 	style:--hr-reveal-delay={delay === undefined ? undefined : `${delay}ms`}
+	style:--hr-reveal-stagger={typeof stagger === "number" ? `${stagger}ms` : undefined}
 	data-preset={preset}
 	{@attach revealOnScroll}
 >

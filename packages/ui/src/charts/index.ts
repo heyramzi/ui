@@ -21,7 +21,6 @@ export { default as AreaChart } from "#src/charts/area-chart.svelte";
 export { default as LineChart } from "#src/charts/line-chart.svelte";
 export { default as DonutChart } from "#src/charts/donut-chart.svelte";
 export { default as Sparkline } from "#src/charts/sparkline.svelte";
-export { default as TimeSeriesChart } from "#src/charts/time-series-chart.svelte";
 export { default as GaugeChart } from "#src/charts/gauge-chart.svelte";
 export { default as RingChart } from "#src/charts/ring-chart.svelte";
 export { default as Legend } from "#src/charts/legend.svelte";

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	/** Trace and Reasoning put the fold on themselves, with a box of their own inside. */
+	/** Trace puts the fold on itself, with a box of their own inside. */
 	const OWN_FOLD = /(?:^|\s)t-fold(?!\S)/;
 </script>
 

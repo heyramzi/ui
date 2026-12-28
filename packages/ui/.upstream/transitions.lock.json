@@ -79,7 +79,8 @@
 		"texts-reveal": {
 			"name": "Texts reveal",
 			"sha256": "ed37b7cad22a4503",
-			"local": "effects/reveal/TextEffect.svelte"
+			"local": null,
+			"declined": "No product staggers a line of text."
 		},
 		"tabs-sliding": {
 			"name": "Tabs sliding",
@@ -154,12 +155,13 @@
 		"reasoning-stream": {
 			"name": "Reasoning stream",
 			"sha256": "601178b114ae5845",
-			"local": "ai/reasoning/ReasoningContent.svelte"
+			"local": "ui/collapsible/fold.css"
 		},
 		"streaming-text": {
 			"name": "Streaming text",
 			"sha256": "2cdcf74e756868cd",
-			"local": "effects/reveal/TextEffect.svelte"
+			"local": null,
+			"declined": "No product streams text word by word."
 		},
 		"matrix-dot-loader": {
 			"name": "Matrix dot loader",
@@ -210,7 +212,7 @@
 		"drawer-sheet": {
 			"name": "Drawer / sheet",
 			"sha256": "7390b6fe0a5622ad",
-			"local": "animations/drawer.css"
+			"local": "ui/sheet/sheet.css"
 		},
 		"progress-bar": {
 			"name": "Progress bar",
@@ -241,7 +243,7 @@
 		"pagination": {
 			"name": "Pagination",
 			"sha256": "270ebb0f56826905",
-			"local": "ui/pagination/pagination-content.svelte"
+			"local": "components/data-table/pagination.svelte"
 		},
 		"file-dropzone": {
 			"name": "File dropzone",

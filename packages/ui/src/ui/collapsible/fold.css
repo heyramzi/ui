@@ -1,6 +1,6 @@
 @layer theme, base, components, utilities;
 
-/* A body that folds to any height: collapsible, accordion, trace and reasoning. It moves on a
+/* A body that folds to any height: collapsible, accordion and trace. It moves on a
    transition, since the height keyframes it replaces started over from 0 or full height on every
    click (TSK-5090). Collapsible and Accordion add it themselves. By hand, put the class on the
    bits-ui content and one plain wrapper inside it. Padding, margin and borders go on a box inside

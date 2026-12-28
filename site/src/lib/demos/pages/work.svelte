@@ -3,7 +3,7 @@
 		KanbanBoard,
 		TaskGantt,
 		TaskList,
-		TimeChip,
+		formatMinutes,
 		TimeTracker,
 		addDays,
 		dayNumber,
@@ -319,6 +319,12 @@
 		"grid grid-cols-[minmax(0,1fr)_7rem_5.5rem_4.5rem] items-center gap-3 max-sm:grid-cols-[minmax(0,1fr)_4.5rem]";
 </script>
 
+{#snippet time(id: string)}
+	<span class="text-xs text-muted-foreground tabular-nums">
+		{formatMinutes(minutesByTask[id] ?? 0)} of {formatMinutes(estimates[id] ?? 0)}
+	</span>
+{/snippet}
+
 {#snippet priority(level: Priority)}
 	{const Icon = $derived(priorityIcon[level])}
 	<StatusPill tone={priorityTone[level]} class="capitalize">
@@ -403,11 +409,7 @@
 									     line on some cards and not others. The line under it is the same on every card. -->
 									{#if tracking}
 										<span class="flex basis-full">
-											<TimeChip
-												minutes={minutesByTask[task.id] ?? 0}
-												estimate={estimates[task.id]}
-												running={timer?.taskId === task.id}
-											/>
+											{@render time(task.id)}
 										</span>
 									{/if}
 									<span
@@ -464,11 +466,7 @@
 										{task.title}
 									</span>
 									{#if tracking}
-										<TimeChip
-											minutes={minutesByTask[task.id] ?? 0}
-											estimate={estimates[task.id]}
-											running={timer?.taskId === task.id}
-										/>
+										{@render time(task.id)}
 									{/if}
 								</span>
 								<span class="flex min-w-0 items-center gap-2 text-muted-foreground max-sm:hidden">

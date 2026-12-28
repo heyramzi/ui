@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { TimeSeriesChart } from "@heyramzi/ui/charts";
+	import { LineChart } from "@heyramzi/ui/charts";
 
 	// 6 weeks of working days. On 18 November the whole team worked on one launch.
 	const hours = [
@@ -7,17 +7,20 @@
 		51, 64, 69, 65, 70, 55,
 	];
 	const data = hours.map((value, i) => ({
-		date: new Date(Date.UTC(2026, 9, 26 + i + Math.floor(i / 5) * 2)).toISOString().slice(0, 10),
+		date: new Date(Date.UTC(2026, 9, 26 + i + Math.floor(i / 5) * 2)),
 		value,
 	}));
+	const day = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
 </script>
 
 <div class="w-full max-w-2xl">
 	<!-- softMax sets the scale on the usual days, and yMin starts it near them. -->
-	<TimeSeriesChart
+	<LineChart
 		{data}
+		xKey="date"
+		series={[{ key: "value", label: "Hours tracked", color: "var(--chart-4)" }]}
 		label="Hours tracked"
-		color="var(--chart-4)"
+		formatX={(d) => day.format(d as Date)}
 		softMax
 		yMin={40}
 		formatValue={(v) => `${Math.round(v)} h`}

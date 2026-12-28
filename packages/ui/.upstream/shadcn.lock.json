@@ -127,17 +127,6 @@
 				"button/index.ts": "48fdf0d234424432"
 			}
 		},
-		"button-group": {
-			"type": "registry:ui",
-			"files": 4,
-			"sha256": "f48c94b5abf10866",
-			"raw": {
-				"button-group/button-group-separator.svelte": "06f1d102c48dffb8",
-				"button-group/button-group-text.svelte": "28d9a4a7ff4d0aeb",
-				"button-group/button-group.svelte": "2fed3690985b797e",
-				"button-group/index.ts": "5b9fbd81d91a2ad4"
-			}
-		},
 		"calendar": {
 			"type": "registry:ui",
 			"files": 19,
@@ -276,25 +265,6 @@
 				"dialog/index.ts": "86cbb06b1ee7bf91"
 			}
 		},
-		"drawer": {
-			"type": "registry:ui",
-			"files": 12,
-			"sha256": "c7918bfa9fca7c47",
-			"raw": {
-				"drawer/drawer-close.svelte": "b40f55f558271a73",
-				"drawer/drawer-content.svelte": "355753e951961032",
-				"drawer/drawer-description.svelte": "db9c57fb3accc243",
-				"drawer/drawer-footer.svelte": "73113e8e640467a0",
-				"drawer/drawer-header.svelte": "212b56e23b06b973",
-				"drawer/drawer-nested.svelte": "23ed6a0e78874029",
-				"drawer/drawer-overlay.svelte": "102ded4641678549",
-				"drawer/drawer-portal.svelte": "83f86d21d23ee2b3",
-				"drawer/drawer-title.svelte": "7d411cccfb203583",
-				"drawer/drawer-trigger.svelte": "28c8c95033e2dfe0",
-				"drawer/drawer.svelte": "01c35fb5f5da8940",
-				"drawer/index.ts": "180b5f89f9861270"
-			}
-		},
 		"dropdown-menu": {
 			"type": "registry:ui",
 			"files": 18,
@@ -399,24 +369,6 @@
 				"input-otp/input-otp.svelte": "fe2d04af7bad7d13"
 			}
 		},
-		"item": {
-			"type": "registry:ui",
-			"files": 11,
-			"sha256": "74074bb57a3156e3",
-			"raw": {
-				"item/index.ts": "4e025e2589f83b08",
-				"item/item-actions.svelte": "c8fba5fa809bb61b",
-				"item/item-content.svelte": "7b75c1d3398f058c",
-				"item/item-description.svelte": "ec6054be0bde24e6",
-				"item/item-footer.svelte": "9a8b48c893e34915",
-				"item/item-group.svelte": "b3bb629a89262272",
-				"item/item-header.svelte": "d27bbe2f1b92efd7",
-				"item/item-media.svelte": "853fbec2bb3ca45d",
-				"item/item-separator.svelte": "4e807ad3e311886e",
-				"item/item-title.svelte": "340dade9dc443760",
-				"item/item.svelte": "47fc58db3789ce4f"
-			}
-		},
 		"kbd": {
 			"type": "registry:ui",
 			"files": 3,
@@ -435,11 +387,6 @@
 				"label/index.ts": "02ab811af1131bca",
 				"label/label.svelte": "86d0c09afd6adc1c"
 			}
-		},
-		"marker": {
-			"type": "registry:ui",
-			"files": 4,
-			"sha256": "8bcb96af8c603ab2"
 		},
 		"message": {
 			"type": "registry:ui",
@@ -478,23 +425,6 @@
 				"native-select/native-select-opt-group.svelte": "f50464359bb84d56",
 				"native-select/native-select-option.svelte": "ea4bb35be8764833",
 				"native-select/native-select.svelte": "fc8f307f2ea8e269"
-			}
-		},
-		"pagination": {
-			"type": "registry:ui",
-			"files": 10,
-			"sha256": "004d3f3083594150",
-			"raw": {
-				"pagination/index.ts": "cf60dd6eaa9d2fb1",
-				"pagination/pagination-content.svelte": "0cf4f749ef574a33",
-				"pagination/pagination-ellipsis.svelte": "4b0cdd05ce2d0af3",
-				"pagination/pagination-item.svelte": "44945d102fd3ff12",
-				"pagination/pagination-link.svelte": "7a5464c64fb90c3c",
-				"pagination/pagination-next-button.svelte": "c785514e250215b1",
-				"pagination/pagination-next.svelte": "6d9002286f38c4a5",
-				"pagination/pagination-prev-button.svelte": "e1b5685e1b622e59",
-				"pagination/pagination-previous.svelte": "a48ed74c7a9a4781",
-				"pagination/pagination.svelte": "67410a211e8b1a77"
 			}
 		},
 		"popover": {

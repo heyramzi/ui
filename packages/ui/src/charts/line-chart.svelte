@@ -36,7 +36,7 @@
 	import TailClip from "#src/charts/tail-clip.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks } from "#src/charts/stack.js";
-	import { labelAtEnd, valueAxis } from "#src/charts/value-axis.js";
+	import { labelAtEnd, softTop, valueAxis } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
@@ -76,6 +76,10 @@
 		dashFromIndex?: number;
 		/** Dash pattern for the tail segment. */
 		dashArray?: string;
+		/** Sets the scale on the usual values, so one outlier runs off the top and doesn't flatten the rest. */
+		softMax?: boolean;
+		/** Where the value axis starts. Raise it to look closer at values far from zero. */
+		yMin?: number;
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
 		/** A dashed line at a target, budget or limit. The value axis always reaches it. */
@@ -107,6 +111,8 @@
 		showMarkers = false,
 		dashFromIndex,
 		dashArray = "5 4",
+		softMax = false,
+		yMin,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		reference,
@@ -162,8 +168,14 @@
 		reference?.value ?? 0,
 		...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))),
 	]);
-	const axis = $derived(valueAxis(Math.min(0, ...levels), Math.max(0, ...levels)));
-	const zero = () => 0;
+	const top = $derived(softMax ? softTop(levels) : Math.max(0, ...levels));
+	const axis = $derived(
+		yMin === undefined || yMin <= 0
+			? valueAxis(Math.min(yMin ?? 0, ...levels), top)
+			: { domain: [yMin, top] as [number, number], nice: true, ticks: 4 },
+	);
+	/** The fill stands on zero, or on the axis when it starts above zero. */
+	const base = () => Math.max(0, axis.domain[0]);
 	const ends = (d: TData) => series.map((s) => Number(d[s.key] ?? 0));
 	const curve = $derived(smooth ? curveMonotoneX : undefined);
 	const fade = $derived(resolveEdgeFade(edgeFade));
@@ -279,7 +291,7 @@
 										{/snippet}
 									</LinearGradient>
 									<Area
-										y0={zero}
+										y0={base}
 										y1={s.key}
 										{curve}
 										fill="url(#{uid}-{i})"

@@ -31,20 +31,8 @@ export const meta: Record<string, Meta> = {
   flag: {
     title: "Flag",
     icon: "tag",
-    description: "A country's flag from its ISO code, sized to the text beside it.",
-    height: 520,
-  },
-  "language-flag": {
-    title: "Language flag",
-    icon: "tag",
-    description: "A small flag for a language code, with an optional label.",
-    height: 160,
-  },
-  mark: {
-    title: "Mark",
-    icon: "brand",
-    description: "A brand logo at glyph size that falls back to the initial.",
-    height: 240,
+    description: "A country's flag from its ISO code or a language, sized to the text beside it.",
+    height: 560,
   },
   "file-drop-zone": {
     title: "File drop zone",
@@ -57,12 +45,6 @@ export const meta: Record<string, Meta> = {
     icon: "form",
     description: "Five stars to give a rating, or to read one back.",
     height: 820,
-  },
-  "shader-gradient": {
-    title: "Shader gradient",
-    icon: "sparkles",
-    description: "A moving blend of 3 colours that fills its box.",
-    height: 960,
   },
   "interactive-hover-button": {
     title: "Interactive hover button",
@@ -219,12 +201,6 @@ export const meta: Record<string, Meta> = {
       "The legend, the sparkline, number and stat card variants, the center-value gauge and the five chart tokens.",
     height: 1200,
   },
-  "time-series-chart": {
-    title: "Time series chart",
-    icon: "spline",
-    description: "Dates on the x axis, a comparison line and a crosshair tooltip.",
-    height: 420,
-  },
   button: {
     title: "Button",
     icon: "click",
@@ -351,12 +327,6 @@ export const meta: Record<string, Meta> = {
     description: "What a list or a page shows when there is nothing in it yet.",
     height: 1900,
   },
-  item: {
-    title: "Item",
-    icon: "list",
-    description: "A row with a picture, a title, a text and buttons, or one big link.",
-    height: 1500,
-  },
   tabs: {
     title: "Tabs",
     icon: "tabs",
@@ -410,12 +380,6 @@ export const meta: Record<string, Meta> = {
     title: "Breadcrumb",
     icon: "move",
     description: "The path to the page you're on. Each step but the last is a link.",
-    height: 820,
-  },
-  pagination: {
-    title: "Pagination",
-    icon: "hash",
-    description: "The numbers under a long list, to go from one page to the next.",
     height: 820,
   },
   "hold-to-confirm": {
@@ -491,12 +455,6 @@ export const meta: Record<string, Meta> = {
     description: "A list of actions a button opens. The arrow keys move and Enter picks.",
     height: 1300,
   },
-  drawer: {
-    title: "Drawer",
-    icon: "sidepanel",
-    description: "A panel for a phone that a thumb can drag shut.",
-    height: 560,
-  },
   sheet: {
     title: "Sheet",
     icon: "sidepanel",
@@ -548,8 +506,8 @@ export const meta: Record<string, Meta> = {
   avatar: {
     title: "Avatar",
     icon: "avataricon",
-    description: "A person's photo or initials, at 4 sizes, alone or in a group.",
-    height: 1200,
+    description: "A person's photo, a company's logo, or letters when there's no file.",
+    height: 1300,
   },
   marquee: {
     title: "Marquee",
@@ -563,12 +521,6 @@ export const meta: Record<string, Meta> = {
     icon: "sparkles",
     description: "A light that travels around a card's edge.",
     height: 1180,
-  },
-  "text-effect": {
-    title: "Text effect",
-    icon: "type",
-    description: "A line of text whose words arrive one after another.",
-    height: 560,
   },
   spotlight: {
     title: "Spotlight",
@@ -601,18 +553,6 @@ export const meta: Record<string, Meta> = {
     icon: "beam",
     description: "A light that runs along a line from one box to another.",
     height: 450,
-  },
-  "animated-group": {
-    title: "Animated group",
-    icon: "animate",
-    description: "A list or a grid whose items arrive one after another.",
-    height: 320,
-  },
-  "image-reveal": {
-    title: "Image reveal",
-    icon: "reveal",
-    description: "A photo that comes through a wave of tiles as it arrives.",
-    height: 620,
   },
   "kanban-board": {
     title: "Kanban board",
@@ -667,24 +607,11 @@ export const meta: Record<string, Meta> = {
       "One thread per task, project or doc, with filters, j and k to move, u to read, h to snooze and the agent's ask pinned on top.",
     height: 640,
   },
-  "triage-queue": {
-    title: "Triage queue",
-    icon: "inbox",
-    description:
-      "Plan, Task and Queue: an email with the plan the model proposes, the task a settled email became, and the list around them.",
-    height: 640,
-  },
   "agent-avatar": {
     title: "Agent avatar",
     icon: "avatar",
     description: "A bot face in 18 shapes, with hats and glasses.",
     height: 260,
-  },
-  "agent-cast": {
-    title: "Agent cast",
-    icon: "cast",
-    description: "The full cast on one card, ready to pick.",
-    height: 300,
   },
   canvas: {
     title: "Canvas",
@@ -709,13 +636,6 @@ export const meta: Record<string, Meta> = {
     icon: "prompt",
     description:
       "A picture of a ChatGPT conversation that calls your connector, for a product page.",
-    height: 620,
-  },
-  "claude-window": {
-    title: "Claude window",
-    icon: "prompt",
-    description:
-      "A picture of a Claude conversation that calls your connector, for a product page.",
     height: 620,
   },
   message: {
@@ -824,24 +744,6 @@ export const meta: Record<string, Meta> = {
     description: "A block that rises into place the first time it scrolls into view.",
     height: 380,
   },
-  magnetic: {
-    title: "Magnetic",
-    icon: "click",
-    description: "A button that leans toward the pointer.",
-    height: 900,
-  },
-  marker: {
-    title: "Marker",
-    icon: "square",
-    description: "A quiet line in a conversation: a note, a date, a link or work in progress.",
-    height: 640,
-  },
-  "progressive-blur": {
-    title: "Progressive blur",
-    icon: "sparkles",
-    description: "A blur that gets stronger toward one edge, for a list that scrolls under it.",
-    height: 370,
-  },
   motion: {
     title: "Motion",
     icon: "animate",
@@ -859,12 +761,6 @@ export const meta: Record<string, Meta> = {
     icon: "thinking",
     description: "A pixel spinner with a label and a running clock.",
     height: 220,
-  },
-  reasoning: {
-    title: "Reasoning",
-    icon: "conversation",
-    description: "A collapsible thought trail with how long it took.",
-    height: 240,
   },
   "voice-waveform": {
     title: "Voice waveform",

@@ -39,8 +39,6 @@ export type ChartLabels = {
   point: (n: number) => string;
   /** AreaChart's and LineChart's figure while there's no point to read. */
   latest: string;
-  /** The first column of TimeSeriesChart's hidden table. */
-  date: string;
   /** A smoothed line's name, the point a trailing average ends on, and the week a point opens. */
   average: (days: number) => string;
   averageTo: (end: string, days: number) => string;
@@ -66,7 +64,6 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   flow: (source, target) => `${source} to ${target}`,
   point: (n) => `Point ${n}`,
   latest: "Latest",
-  date: "Date",
   average: averageLabel,
   averageTo,
   weekOf,

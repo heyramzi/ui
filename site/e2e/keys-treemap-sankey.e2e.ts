@@ -78,7 +78,6 @@ test.describe("on touch", () => {
     "area-chart",
     "line-chart",
     "bar-chart",
-    "time-series-chart",
     "waterfall-chart",
     "heatmap-chart",
     "scatter-chart",
