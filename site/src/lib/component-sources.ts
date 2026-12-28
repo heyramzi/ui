@@ -67,6 +67,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/components/table-view/types.ts",
   ],
   "hold-to-confirm": ["packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte"],
+  field: [
+    "packages/ui/src/ui/field/field.svelte",
+    "packages/ui/src/ui/field/field-label.svelte",
+    "packages/ui/src/ui/field/field-error.svelte",
+  ],
   "simple-field": ["packages/ui/src/ui/field/simple-field.svelte"],
   dialog: [
     "packages/ui/src/ui/dialog/dialog-content.svelte",
@@ -102,7 +107,10 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/calendar/calendar.svelte",
   ],
   "button-group": ["packages/ui/src/ui/button-group/button-group.svelte"],
-  "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],
+  "input-group": [
+    "packages/ui/src/ui/input-group/input-group.svelte",
+    "packages/ui/src/ui/input-group/input-group-addon.svelte",
+  ],
   item: ["packages/ui/src/ui/item/item.svelte"],
   pagination: ["packages/ui/src/ui/pagination/pagination-content.svelte"],
   accordion: [

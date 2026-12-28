@@ -253,7 +253,7 @@ export const meta: Record<string, Meta> = {
     title: "Input group",
     icon: "form",
     description: "A field with an icon, a unit or a button inside its edge.",
-    height: 1500,
+    height: 1700,
   },
   "input-otp": {
     title: "Input OTP",
@@ -371,11 +371,17 @@ export const meta: Record<string, Meta> = {
     description: "Press and hold to confirm a destructive action.",
     height: 200,
   },
+  field: {
+    title: "Field",
+    icon: "form",
+    description: "The parts of a form row: a label, a control, a hint, an error, a group.",
+    height: 2300,
+  },
   "simple-field": {
     title: "Simple field",
     icon: "form",
     description: "A label, a hint or an error, and the control, with the message linked to it.",
-    height: 280,
+    height: 1500,
   },
   "context-menu": {
     title: "Context menu",
@@ -696,7 +702,7 @@ export const meta: Record<string, Meta> = {
     icon: "form",
     description:
       "Labels picked from the values already used. Typing filters them, a near miss puts the fix first, and a new label takes the Create row.",
-    height: 260,
+    height: 1200,
   },
   "section-card": {
     title: "Section card",

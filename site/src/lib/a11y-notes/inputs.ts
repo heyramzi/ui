@@ -5,15 +5,23 @@ export const inputNotes: Record<string, A11yNote> = {
   field: {
     notes: [
       "Field is a group. A FieldSet with a FieldLegend names a whole set of controls.",
+      "A label or a title fades once every control in its field is disabled. The hint stays readable.",
       'FieldError has role="alert", so it\'s read out when it appears.',
       "Field doesn't link the description or error to the control. Set aria-describedby yourself, or use SimpleField, which does.",
     ],
   },
   "simple-field": {
     notes: [
-      "label is tied to the control through for, which has to match the control's id.",
+      "label is tied to the control through for, which has to match the control's id. Without for, it names the group around the controls.",
       "The description or error is linked to the control with aria-describedby, so it's read after the label.",
       "An error also marks the control invalid and is read out as soon as it appears.",
+    ],
+  },
+  "input-group": {
+    notes: [
+      "A click on an icon, a unit or the space under a textarea puts the cursor in the field.",
+      "A prefix or a unit isn't part of the field's name. Point the field's aria-describedby at it, so it's read too.",
+      "Each button is its own Tab stop. An icon button needs an aria-label.",
     ],
   },
   "input-otp": {
@@ -128,7 +136,7 @@ export const inputNotes: Record<string, A11yNote> = {
       "With free set the box is a plain text field with no suggestions: Enter, comma, Space or Tab adds what's typed.",
       "Pasting a comma-separated list adds each known label at once.",
       'A tag\'s remove button is named "Remove" plus the tag. It stays out of the Tab order; the arrows reach it.',
-      'A polite status says "Added Make" or "Removed Make" once the change saves. labels.added and labels.removed change the words.',
+      'A polite status says "Added Make" or "Removed Make" once the change saves. labels.added and labels.removed change the words. A refused save shows labels.failed, tied to the field and read out.',
       'At rest the field is named by label and its tags, like "Tools: Docusign, SharePoint".',
     ],
   },

@@ -9,4 +9,4 @@
 	}: ComponentProps<typeof Raw> = $props();
 </script>
 
-<Raw bind:ref class={["drop:text-left", className]} {...restProps} />
+<Raw bind:ref class={["drop:text-left text-pretty", className]} {...restProps} />
