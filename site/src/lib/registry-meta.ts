@@ -691,7 +691,7 @@ export const meta: Record<string, Meta> = {
     icon: "form",
     description:
       "A settings page kit: a panel with a 44px header and a line under it, a section header with a count chip, and a field row whose action sits at the control's height.",
-    height: 380,
+    height: 1900,
   },
   "table-view": {
     title: "Table view",
