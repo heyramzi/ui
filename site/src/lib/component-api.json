@@ -164,6 +164,7 @@
         {
           "name": "shading",
           "type": "BotAvatarShading | boolean",
+          "values": ["\"crisp\"", "\"smooth\"", "\"plastic\"", "\"flat\"", "\"fabric\"", "boolean"],
           "default": "\"fabric\"",
           "description": "How the body is lit: `fabric` (default), `plastic`, `crisp`, `smooth` or `flat`. `true` and `false` mean crisp and flat."
         },
@@ -599,11 +600,20 @@
         {
           "name": "variant",
           "type": "ButtonProps[\"variant\"]",
+          "values": [
+            "\"default\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"destructive\"",
+            "\"text\"",
+            "\"dashed\""
+          ],
           "default": "\"outline\""
         },
         {
           "name": "size",
           "type": "ButtonProps[\"size\"]",
+          "values": ["\"sm\"", "\"default\"", "\"lg\""],
           "default": "\"sm\""
         },
         {
@@ -7586,6 +7596,7 @@
         {
           "name": "size",
           "type": "InputSize | number | null",
+          "values": ["\"default\"", "\"sm\"", "number"],
           "default": "\"default\"",
           "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px. A number is HTML's own `size`, a width in characters."
         },

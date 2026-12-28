@@ -1,5 +1,5 @@
 import { basename, dirname, join } from "node:path";
-import { literalValues, propOf, variantConfig, variantValues } from "./literals.ts";
+import { literalValues, mixedValues, propOf, variantConfig, variantValues } from "./literals.ts";
 import {
   entityName,
   keyName,
@@ -241,6 +241,17 @@ export function collect(
   addBase(baseOf(rec, node.typeName, text(rec, node)));
 }
 
+/** A prop's allowed values, through an alias, a mixed union or another part's `Props["size"]`. */
+function valuesOf(rec: Rec, node: Node | undefined): string[] | null {
+  const found = literalValues(rec, node) ?? mixedValues(rec, node);
+  if (found || node?.type !== "TSIndexedAccessType") return found;
+  const key = node.indexType?.literal?.value;
+  if (typeof key !== "string") return null;
+  const acc: Acc = { members: new Map(), bases: [], retyped: new Set() };
+  collect(rec, node.objectType, acc);
+  return acc.members.get(key)?.values ?? null;
+}
+
 /** One member of a type literal or interface, as a row; nothing for index signatures. */
 export function signature(rec: Rec, m: Node): Member[] {
   if (m.type !== "TSPropertySignature" && m.type !== "TSMethodSignature") return [];
@@ -253,7 +264,7 @@ export function signature(rec: Rec, m: Node): Member[] {
       : annotation
         ? text(rec, annotation)
         : "any";
-  const values = m.type === "TSPropertySignature" ? literalValues(rec, annotation) : null;
+  const values = m.type === "TSPropertySignature" ? valuesOf(rec, annotation) : null;
   const written = values?.join(" | ") === type.replace(/^\| /, "");
   return [
     {
