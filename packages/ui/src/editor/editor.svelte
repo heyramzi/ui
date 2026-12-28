@@ -12,6 +12,8 @@
 	import { SLASH_WINDOW, slashQueryAt } from "#src/editor/slash-query.js";
 	import { parseYoutubeUrl } from "#src/editor/youtube-url.js";
 	import { safeImageUrl } from "#src/editor/safe-url.js";
+	import { EDITOR_LABELS, type EditorLabels } from "#src/editor/editor-labels.js";
+	import SelectionToolbar from "#src/editor/selection-toolbar.svelte";
 	import EditorToolbar from "#src/editor/editor-toolbar.svelte";
 	import SlashMenu from "#src/editor/slash-menu.svelte";
 	import ImageToolbar from "#src/editor/image-toolbar.svelte";
@@ -40,6 +42,8 @@
 		instance?: Editor | null;
 		/** The editable region's accessible name. */
 		label?: string;
+		/** The words in the selection toolbar, the block menu and the slash menu, for an app that translates. */
+		labels?: Partial<EditorLabels>;
 	}
 
 	// =========================
@@ -57,12 +61,14 @@
 		onCopyLink,
 		instance = $bindable(null),
 		label = "Text editor",
+		labels,
 	}: Props = $props();
 
 	// =========================
 	// STATE
 	// =========================
 	let editorElement: HTMLDivElement | undefined = $state();
+	let frame: HTMLDivElement | undefined = $state();
 	let editorInstance = $state<Editor | null>(null);
 	let tick = $state(0);
 
@@ -75,6 +81,11 @@
 	const uid = $props.id();
 	const slashMenuId = `${uid}-slash`;
 	let toolbar: EditorToolbar | undefined = $state();
+
+	// Selection toolbar
+	const barId = `${uid}-bar`;
+	let bar: SelectionToolbar | undefined = $state();
+	let showBar = $state(false);
 
 	// Insert dialogs
 	let showImageDialog = $state(false);
@@ -89,6 +100,7 @@
 	// =========================
 	let editor: Editor | null = $derived(tick >= 0 ? editorInstance : null);
 	let isPage = $derived(variant === "page");
+	let words = $derived<EditorLabels>({ ...EDITOR_LABELS, ...labels });
 
 	$effect(() => {
 		instance = editorInstance;
@@ -114,6 +126,8 @@
 	});
 
 	// Focus stays in the text while the menu is open, so the text points at the highlighted command.
+	// It points at the selection toolbar too: a host that ends editing on Escape reads
+	// `aria-controls` to leave that Escape to whatever is open.
 	$effect(() => {
 		const dom = editor?.view.dom;
 		if (!dom) return;
@@ -121,7 +135,8 @@
 			dom.setAttribute("aria-controls", slashMenuId);
 			dom.setAttribute("aria-activedescendant", `${slashMenuId}-${slashSelectedIndex}`);
 		} else {
-			dom.removeAttribute("aria-controls");
+			if (showBar) dom.setAttribute("aria-controls", barId);
+			else dom.removeAttribute("aria-controls");
 			dom.removeAttribute("aria-activedescendant");
 		}
 	});
@@ -275,10 +290,23 @@
 						!event.altKey &&
 						!event.shiftKey &&
 						event.key.toLowerCase() === "k" &&
-						toolbar
+						(showBar || toolbar)
 					) {
 						event.preventDefault();
-						toolbar.toggleLink();
+						// Beside the words when some are selected, in the top toolbar when none are.
+						if (showBar) void bar?.openLink();
+						else toolbar?.toggleLink();
+						return true;
+					}
+					if (event.altKey && event.key === "F10" && (showBar || toolbar)) {
+						event.preventDefault();
+						if (showBar) bar?.focusFirst();
+						else toolbar?.focusFirst();
+						return true;
+					}
+					if (showBar && event.key === "Escape") {
+						event.preventDefault();
+						bar?.dismiss();
 						return true;
 					}
 					// No items means no menu on screen, so Enter and the arrows stay the editor's.
@@ -383,6 +411,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div
+	bind:this={frame}
 	class={["editor-wrapper", { "focus-box": !isPage, page: isPage, "doc-surface": isPage }]}
 	style="--editor-min-height: {minHeight};"
 >
@@ -398,6 +427,18 @@
 
 	<!-- Editor surface -->
 	<div bind:this={editorElement} class="editor-surface tiptap-content"></div>
+
+	{#if editorInstance && frame}
+		<SelectionToolbar
+			bind:this={bar}
+			bind:open={showBar}
+			id={barId}
+			editor={editorInstance}
+			{tick}
+			labels={words}
+			{frame}
+		/>
+	{/if}
 
 	<!-- Slash command menu -->
 	{#if showSlashMenu && slashItems.length > 0}
