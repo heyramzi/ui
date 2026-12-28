@@ -7226,6 +7226,82 @@
       "bases": []
     }
   ],
+  "heatmap-chart": [
+    {
+      "name": "HeatmapChart",
+      "file": "packages/ui/src/charts/heatmap-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "HeatmapDay[] | HeatmapCell[]",
+          "required": true,
+          "description": "Rows with a `date` draw a calendar, weeks across and weekdays down. Rows with an `x` and a `y` draw a grid, in the order the data names them."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\"",
+          "description": "The darkest shade. The lighter ones are mixed from it."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). A calendar's cells are square, so there it is the most it takes. Default 240."
+        },
+        {
+          "name": "weekStart",
+          "type": "0 | 1",
+          "default": "1",
+          "description": "The calendar's first weekday: 0 for Sunday, 1 for Monday."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "\"en\"",
+          "description": "Language of the calendar's days and months."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the cells in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the shades from less to more under the chart."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "hold-to-confirm": [
     {
       "name": "HoldToConfirm",

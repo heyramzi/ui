@@ -65,6 +65,27 @@ export const chartNotes: Record<string, A11yNote> = {
       "With reduced motion on, the bars show without growing in.",
     ],
   },
+  "heatmap-chart": {
+    keys: [
+      { keys: ["Tab"], does: "Moves focus to the plot." },
+      {
+        keys: ["ArrowDown", "ArrowUp"],
+        does: "Shows the next or previous day, or the cell below or above.",
+      },
+      {
+        keys: ["ArrowRight", "ArrowLeft"],
+        does: "Shows the same weekday a week on or back, or the cell beside.",
+      },
+      { keys: ["Home", "End"], does: "Shows the first or last cell." },
+      { keys: ["Esc"], does: "Hides the tooltip." },
+    ],
+    notes: [
+      'The plot is named by label, "Calendar heatmap" or "Heatmap" by default. A summary follows the name: the range, then the first, last, low and high value.',
+      'The keys read out the cell they land on and show the same tooltip as hover. A cell with no row reads "No data", and a zero reads as 0.',
+      "A hidden table lists every cell for a screen reader to browse. xLabel and yLabel name its columns.",
+      "With reduced motion on, the cells show without the reveal.",
+    ],
+  },
   "donut-chart": {
     notes: [
       'The chart is an image named by centerLabel and the total, like "Revenue: 12,400 total". The slices aren\'t in the name, so list them in text or a legend.',

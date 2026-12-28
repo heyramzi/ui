@@ -118,6 +118,17 @@ export const visuals: Record<string, string> = {
   formatValue={(v) => \`$\${v.toLocaleString()}\`}
 />`,
 
+  "heatmap-chart": `
+<HeatmapChart
+  data={[
+    { date: "2026-06-01", value: 6 },
+    { date: "2026-06-02", value: 0 },
+    { date: "2026-06-04", value: 11 },
+  ]}
+  yLabel="Tasks"
+/>
+<HeatmapChart data={[{ x: "9:00", y: "Mon", value: 12 }]} yLabel="Messages" height={220} />`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

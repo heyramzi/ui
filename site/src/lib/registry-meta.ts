@@ -131,6 +131,12 @@ export const meta: Record<string, Meta> = {
     description: "How one total becomes the next, a bar for each rise and fall in between.",
     height: 450,
   },
+  "heatmap-chart": {
+    title: "Heatmap chart",
+    icon: "heatmap",
+    description: "A year of days or an x by y grid, in shades mixed from one colour.",
+    height: 640,
+  },
   "donut-chart": {
     title: "Donut chart",
     icon: "pie",
