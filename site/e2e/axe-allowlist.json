@@ -4,5 +4,8 @@
   },
   "/components/rich-editor": {
     "scrollable-region-focusable": ["390-dark", "390-light"]
+  },
+  "/work/docs": {
+    "scrollable-region-focusable": ["390-dark", "390-light"]
   }
 }

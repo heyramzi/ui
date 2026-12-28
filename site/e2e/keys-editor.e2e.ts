@@ -35,7 +35,9 @@ async function openEditor(page: Page) {
       return { empty, text: parent.textContent, atEnd: $from.parentOffset === parent.content.size };
     });
   await expect(async () => {
-    await line.click();
+    // The last line of the text, since a narrow page wraps it and the key only goes to a line's end.
+    const height = (await line.boundingBox())?.height ?? 0;
+    await line.click({ position: { x: 8, y: Math.max(height - 8, 1) } });
     await page.keyboard.press(process.platform === "darwin" ? "Meta+ArrowRight" : "End");
     const now = await caret();
     expect(now.empty && now.atEnd && now.text.startsWith("She likes the new home page")).toBe(true);

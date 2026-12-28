@@ -42,9 +42,16 @@ for (const key of ["Space", "Enter"]) {
 
 test("focus leaving the button mid-hold cancels", async ({ page }) => {
   const button = await open(page);
+  // The page itself takes the focus away, because a slow machine finished the hold before the test could.
+  await button.evaluate((el) => {
+    new MutationObserver((_, watcher) => {
+      if (el.getAttribute("data-holding") !== "true") return;
+      watcher.disconnect();
+      el.blur();
+    }).observe(el, { attributeFilter: ["data-holding"] });
+  });
   await page.keyboard.down("Space");
-  await expect(button).toHaveAttribute("data-holding", "true");
-  await button.evaluate((el) => el.blur());
+  await expect(button).not.toBeFocused();
   await expect(button).toHaveAttribute("data-holding", "false");
   await page.waitForTimeout(1000);
   await page.keyboard.up("Space");
