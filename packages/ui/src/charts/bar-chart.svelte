@@ -140,10 +140,18 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const horizontal = $derived(orientation === "horizontal");
 	const seriesKeys = $derived((series ?? []).map((s) => s.key));
 	const stack = $derived(series ? stackSeries(data, seriesKeys) : null);
 	const levels = $derived(stack ? [stack.low, stack.high] : data.map(valueOf));
-	const axis = $derived(valueAxis(Math.min(0, ...levels), Math.max(0, ...levels)));
+	const low = $derived(Math.min(0, ...levels));
+	// Below zero the ticks spread both ways, so on a narrow plot 4 of them run into each other.
+	const tickCount = $derived(
+		horizontal && low < 0 && context
+			? Math.max(2, Math.min(4, Math.floor(context.width / 72)))
+			: undefined,
+	);
+	const axis = $derived(valueAxis(low, Math.max(0, ...levels), tickCount));
 	/** Where zero sits in px once bars go under it, for them to grow from. */
 	const zeroAt = $derived.by(() => {
 		if (axis.domain[0] >= 0 || !context) return undefined;
@@ -152,7 +160,6 @@
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
 	const grows = $derived(height === "fill");
-	const horizontal = $derived(orientation === "horizontal");
 	// One Bars layer per fill: a stacked series, a colorOf group, or the single color.
 	const layers = $derived.by(() => {
 		if (series) {
