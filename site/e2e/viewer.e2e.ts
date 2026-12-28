@@ -30,6 +30,8 @@ test("a variant changes the preview, the prompt and what gets copied", async ({ 
 });
 
 test("a section's cards hold their loops until one is pointed at", async ({ page }) => {
+  // The suite asks for reduced motion, where the beam never runs.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/effects", { waitUntil: "networkidle" });
   const running = () =>
     page.evaluate(
