@@ -107,6 +107,7 @@
 		fitView
 		{fitViewOptions}
 		deleteKey={["Backspace", "Delete"]}
+		proOptions={{ hideAttribution: true }}
 	>
 		<Background />
 		{#if isDrawingTool(tool)}
