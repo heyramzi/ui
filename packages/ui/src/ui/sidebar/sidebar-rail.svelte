@@ -12,7 +12,7 @@
 <RawSidebarRail
 	bind:ref
 	class={[
-		"transition-[background-color,transform,inset] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]",
+		"visible transition-[background-color,transform,inset] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]",
 		className,
 	]}
 	{...restProps}

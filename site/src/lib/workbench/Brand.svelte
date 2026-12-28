@@ -3,7 +3,8 @@
 	import { mode, toggleMode } from "@heyramzi/ui/components/theme";
 </script>
 
-<div class="flex h-12 shrink-0 items-center gap-2 pr-2 pl-4">
+<!-- The toggle's glyph, not its box, sits on the column's edge. -->
+<div class="-mr-2 flex h-8 shrink-0 items-center gap-2">
 	<a
 		href="/"
 		aria-label="heyramzi/ui"
@@ -13,7 +14,7 @@
 	</a>
 	<a
 		href="/workbench"
-		class="mr-auto rounded-md px-1 py-1 text-sm font-semibold tracking-tight outline-none focus-visible:shadow-(--ring-focus)"
+		class="mr-auto rounded-md px-1 py-1 text-sm font-semibold tracking-tight text-foreground outline-none focus-visible:shadow-(--ring-focus)"
 	>
 		Workbench
 	</a>

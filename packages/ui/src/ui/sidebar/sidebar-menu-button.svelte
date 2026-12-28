@@ -1,4 +1,7 @@
 <script lang="ts" module>
+	/** A long name stops short of the badge at the row's end, where it ran under it. */
+	const BADGE = "group-has-data-[sidebar=menu-badge]/menu-item:pr-8";
+
 	const LOOK =
 		"drop:focus-visible:ring-2 focus-visible:shadow-(--ring-focus) active:bg-sidebar-foreground/8 transition-[width,height,padding,background-color,color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]";
 
@@ -10,7 +13,8 @@
 <script lang="ts">
 	import { mergeProps } from "bits-ui";
 	import type { ComponentProps } from "svelte";
-	import { SidebarMenuButton as RawMenuButton, useSidebar } from "#src/shadcn/sidebar/index.js";
+	import { SidebarMenuButton as RawMenuButton } from "#src/shadcn/sidebar/index.js";
+	import { useSidebar } from "#src/ui/sidebar/sidebar-state.svelte.js";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
 
 	let {
@@ -31,7 +35,13 @@
 		bind:ref
 		{variant}
 		{size}
-		class={[LOOK, TOUCH[size], variant === "default" && "hover:bg-sidebar-foreground/4", className]}
+		class={[
+			LOOK,
+			BADGE,
+			TOUCH[size],
+			variant === "default" && "hover:bg-sidebar-foreground/4",
+			className,
+		]}
 		{...mergeProps(restProps, props)}
 	/>
 {/snippet}

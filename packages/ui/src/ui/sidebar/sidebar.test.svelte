@@ -1,10 +1,14 @@
 <script lang="ts">
+	import type { ComponentProps } from "svelte";
 	import * as Sidebar from "#src/ui/sidebar/index.js";
 
-	let { onOpenChange }: { onOpenChange?: (open: boolean) => void } = $props();
+	let {
+		onOpenChange,
+		...root
+	}: { onOpenChange?: (open: boolean) => void } & ComponentProps<typeof Sidebar.Root> = $props();
 </script>
 
 <Sidebar.Provider {onOpenChange}>
-	<Sidebar.Root />
+	<Sidebar.Root {...root} />
 	<Sidebar.Trigger />
 </Sidebar.Provider>
