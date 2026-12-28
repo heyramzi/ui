@@ -2007,33 +2007,6 @@
       ]
     },
     {
-      "name": "Breadcrumb.List",
-      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-list.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOlElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOlAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Breadcrumb.Item",
       "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-item.svelte",
       "props": [
@@ -2062,7 +2035,7 @@
     },
     {
       "name": "Breadcrumb.Link",
-      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-link.svelte",
+      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-link.svelte",
       "props": [
         {
           "name": "child",
@@ -2124,26 +2097,29 @@
       ]
     },
     {
-      "name": "Breadcrumb.Ellipsis",
-      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-ellipsis.svelte",
+      "name": "Breadcrumb.List",
+      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-list.svelte",
       "props": [
         {
           "name": "ref",
-          "type": "HTMLSpanElement | null",
+          "type": "HTMLOlElement | null",
           "default": "null",
           "bindable": true
         },
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
         }
       ],
       "bases": [
         {
           "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements",
-          "omit": ["children"]
+          "label": "HTMLOlAttributes",
+          "from": "svelte/elements"
         }
       ]
     },
@@ -2171,6 +2147,30 @@
           "kind": "package",
           "label": "HTMLAttributes<HTMLSpanElement>",
           "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumb.Ellipsis",
+      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-ellipsis.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLSpanElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLSpanElement>",
+          "from": "svelte/elements",
+          "omit": ["children"]
         }
       ]
     }
@@ -7200,7 +7200,7 @@
             "\"dashed\""
           ],
           "default": "\"destructive\"",
-          "description": "Uses the button recipe so call sites stop drawing their own. `variant: null` opts out, for a caller that really is a menu row."
+          "description": "The Button variant it wears. `null` draws none, for a full-width menu row that brings its own classes."
         },
         {
           "name": "size",
@@ -10430,7 +10430,7 @@
     },
     {
       "name": "Pagination.Item",
-      "file": "packages/ui/src/shadcn/pagination/pagination-item.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -10441,6 +10441,10 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "class",
+          "type": "string"
         }
       ],
       "bases": [

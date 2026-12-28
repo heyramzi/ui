@@ -40,6 +40,10 @@
 * `SimpleField` without `for` names its controls as a group, and its hint or error reaches a radio group.
 * A click beside the buttons of an `InputGroup` puts the cursor in its textarea.
 * `TagsInput` shows `labels.failed` when `onValueChange` throws, so translate it. It catches the error, so report it yourself before you throw.
+* `HoldToConfirm` is a `Button`, and its words turn white as the red reaches them, so remove `text-paper` from your `holding` content. A right click no longer confirms.
+* The cross of a `TagChip` has 44px on touch, and its focus shows in high contrast mode.
+* `Breadcrumb` links have the kit's focus ring and 44px on touch. `Breadcrumb.Ellipsis` is 20px, down from 36px.
+* `Pagination` fits a phone, and high contrast mode shows the current page.
 * A `Table` draws its own row lines, so drop `border-b last:border-0` from your rows. Rows are 44px tall under a finger, and a wide table's scrolling box is named by the table's `aria-label` or caption.
 * `TableView` folds a row's details open, shows its empty state when rows are grouped, and tints a pinned cell with its row.
 * `CodeBlock` wraps a long path and keeps its text clear of the copy button.
