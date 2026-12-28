@@ -5,6 +5,9 @@ export const chatNotes: Record<string, A11yNote> = {
   message: {
     notes: [
       "Message is layout only, with no role. Put messages in a MessageScroller or your own list.",
+      'A screen reader can\'t see the side a bubble sits on. Give each turn a name, in Message.Header or in an sr-only line like "You said:".',
+      "Beside a written name, give the avatar an empty alt, or the name is read twice.",
+      'Put role="status" on the words that say a message is sending, sent or failed, so the change is read out.',
       'align="end" flips the row with CSS only, so the reading order stays avatar, then content.',
       'Message.BubbleReactions has no name of its own. Give it role="img" and an aria-label that says the reactions in words.',
       "A bubble that opens something takes its own button or link through the child snippet of Message.BubbleContent, which draws the focus ring.",

@@ -641,8 +641,8 @@ export const meta: Record<string, Meta> = {
     title: "Message",
     icon: "conversation",
     description:
-      "One turn in a chat: the avatar, name and footer around it, and the bubble that holds the words. Bubbles group, take reactions and come in 7 variants.",
-    height: 460,
+      "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
+    height: 1700,
   },
   "chat-typing": {
     title: "Typing dots",
