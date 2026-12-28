@@ -24,7 +24,18 @@ export type Override = {
   when?: Record<string, (now: Record<string, ControlValue | undefined>) => boolean>;
   /** A chart's made-up rows. */
   sample?: {
-    kind: "rows" | "dates" | "days" | "steps" | "stages" | "changes" | "slices" | "rings";
+    kind:
+      | "rows"
+      | "dates"
+      | "days"
+      | "steps"
+      | "stages"
+      | "changes"
+      | "axes"
+      | "months"
+      | "points"
+      | "slices"
+      | "rings";
     points: Range;
     series?: Range;
   };
@@ -98,6 +109,29 @@ const charts: Record<string, Override> = {
     order: ["yLabel", "xLabel", "label", "color", "weekStart", "showFigure", "showLegend"],
     labels: { "data.points": "Days", weekStart: "First weekday" },
     says: { weekStart: { 0: "Sunday", 1: "Monday" } },
+  },
+  "radar-chart": {
+    sample: { kind: "axes", points: [3, 10, 6], series: [1, 4, 2] },
+    range: { max: [10, 20, 1], height: [220, 600, 10] },
+    order: ["color", "max", "showRingValues", "showLegend", "height", "label", "xLabel"],
+    labels: { "data.points": "Axes", max: "Outer ring" },
+    when: { color: alone, showLegend: (now) => !alone(now) },
+  },
+  "radial-bar-chart": {
+    sample: { kind: "months", points: [3, 12, 12] },
+    start: { yLabel: "New leads" },
+    range: { max: [80, 200, 10], innerRadius: [0, 0.8, 0.02], height: [220, 600, 10] },
+    order: ["yLabel", "xLabel", "label", "fill", "color", "max", "innerRadius", "height"],
+    labels: { "data.points": "Bars", max: "End of track" },
+    says: { fill: { auto: "Solid" } },
+  },
+  "scatter-chart": {
+    sample: { kind: "points", points: [3, 80, 24], series: [1, 6, 3] },
+    start: { xLabel: "Hours", yLabel: "Margin", sizeLabel: "Revenue" },
+    range: { height: [200, 600, 10] },
+    order: ["xLabel", "yLabel", "sizeLabel", "nameLabel", "label", "color", "showLegend"],
+    labels: { "data.series": "Groups" },
+    when: { color: alone, showLegend: (now) => !alone(now) },
   },
   "time-series-chart": {
     sample: { kind: "dates", points: [7, 180, 60], series: [1, 2, 2] },

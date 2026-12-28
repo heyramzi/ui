@@ -126,8 +126,11 @@
 
 ### New to use
 
-* `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
-* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
+* `RadarChart` compares a few shapes over 3 to 10 axes. The names round it wrap, so they never touch.
+* `RadialBarChart` puts one bar per category round a centre, on one scale, and takes `fill`. Keep `RingChart` for a few measures that each have a goal of their own.
+* `ScatterChart` draws points on 2 number axes. `sizeKey` turns them into bubbles and `groupKey` colours them.
+* `labels` on `FunnelChart`, `WaterfallChart`, `HeatmapChart`, `RadarChart`, `RadialBarChart` and `ScatterChart` translates every word they write themselves, screen reader text included. All six take the same `ChartLabels`.
+* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
 * `SuccessCheck` from `components/success-check` draws the disc and the tick, and plays when it mounts. It replaces the `.t-success-check` classes, so delete your own disc and SVG. `bare` shows only the tick.
 * `success="Code accepted"` on `InputOTP` turns the boxes green and tells a screen reader.

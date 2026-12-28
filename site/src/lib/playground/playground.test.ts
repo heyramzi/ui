@@ -205,6 +205,34 @@ describe("a chart's own shape of sample", () => {
       expect(Math.min(...values)).toBe(0);
     }
   });
+
+  it("scores every radar axis out of 10 and names each shape", () => {
+    for (const seed of seeds) {
+      const values = { "data.seed": seed, "data.points": 10, "data.series": 4 };
+      const sample = sampleOf("radar-chart", controls("radar-chart"), values);
+      const { area: _area, ...scores } = sample?.data[0] ?? {};
+      expect(Object.values(scores)).toHaveLength(4);
+      expect(new Set(sample?.data.map((row) => row.area)).size).toBe(10);
+      const all = sample?.data.flatMap((row) => Object.values(row).filter(Number)) ?? [];
+      expect(all.every((v) => Number(v) > 0 && Number(v) <= 10)).toBe(true);
+    }
+  });
+
+  it("puts every scatter group in the legend and the data", () => {
+    for (const seed of seeds) {
+      const values = { "data.seed": seed, "data.series": 3 };
+      const sample = sampleOf("scatter-chart", controls("scatter-chart"), values);
+      expect(sample?.props.series).toMatchObject([
+        { key: "Retainer" },
+        { key: "Website" },
+        { key: "Ads" },
+      ]);
+      expect(new Set(sample?.data.map((row) => row.service)).size).toBe(3);
+      expect(sample?.data.every((row) => Number(row.hours) > 0 && Number(row.revenue) > 0)).toBe(
+        true,
+      );
+    }
+  });
 });
 
 describe("code", () => {
