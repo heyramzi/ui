@@ -1,3 +1,12 @@
+<script lang="ts" module>
+	/** On a picture card the action sits on the picture, so it brings its own ground. */
+	const ON_PICTURE = [
+		"group-data-[orientation=vertical]/attachment:bg-card",
+		"group-data-[orientation=vertical]/attachment:shadow-btn",
+		"group-data-[orientation=vertical]/attachment:hover:bg-muted",
+	];
+</script>
+
 <script lang="ts">
 	import { Button, type ButtonProps } from "#src/ui/button/index.js";
 	import { getAttachmentTitleId } from "#src/ui/attachment/context.js";
@@ -7,6 +16,7 @@
 		variant = "ghost",
 		size = "sm",
 		icon = true,
+		class: className,
 		"aria-label": ariaLabel,
 		...restProps
 	}: ButtonProps = $props();
@@ -22,6 +32,7 @@
 	{variant}
 	{size}
 	{icon}
+	class={[ON_PICTURE, className]}
 	aria-label={ariaLabel ?? (icon ? "Remove" : undefined)}
 	aria-describedby={icon && !ariaLabel ? titleId : undefined}
 	{...restProps}

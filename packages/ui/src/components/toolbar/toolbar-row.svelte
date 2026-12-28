@@ -57,13 +57,21 @@
 	const DEEPEST: Level = 3;
 	let level = $state<Level>(0);
 	let searchOpen = $state(false);
-	let searchLayer = $state<HTMLElement>();
+	let searchBox = $state<HTMLElement>();
+	let searchButton = $state<HTMLElement>();
+	let query = $state("");
 	setToolbarDensity({
 		get compact() {
 			return level >= 1;
 		},
 		get tight() {
 			return level >= 2;
+		},
+		get query() {
+			return query;
+		},
+		set query(next) {
+			query = next;
 		},
 	});
 
@@ -74,7 +82,14 @@
 	async function openSearch() {
 		searchOpen = true;
 		await tick();
-		searchLayer?.querySelector<HTMLElement>("input, [contenteditable]")?.focus();
+		searchBox?.querySelector<HTMLElement>("input, [contenteditable]")?.focus();
+	}
+
+	// Focus goes back to the button that opened it, or it falls to the top of the page.
+	async function closeSearch() {
+		searchOpen = false;
+		await tick();
+		searchButton?.focus();
 	}
 
 	// =========================
@@ -83,6 +98,9 @@
 	// Whether anything holds the left of the row. With nothing there, the tabs
 	// take that edge instead of floating mid-row beside the actions.
 	let hasLeading = $derived(Boolean(search || filters || anchored));
+	let folded = $derived(level === DEEPEST);
+	// The query is out of sight behind the button, so the button says it.
+	let searchName = $derived(query ? `${searchLabel}: ${query}` : searchLabel);
 
 	// =========================
 	// EFFECTS
@@ -118,7 +136,11 @@
 				if (needs[at] > room && at < DEEPEST) next = (at + 1) as Level;
 				else if (at > 0 && needs[at - 1] <= room) next = (at - 1) as Level;
 				if (next === at) return;
-				flushSync(() => (level = next));
+				flushSync(() => {
+					// A field folded away while someone types in it stays open.
+					if (next === DEEPEST && searchBox?.contains(document.activeElement)) searchOpen = true;
+					level = next;
+				});
 			}
 		};
 		// A frame's delay folds a burst of resizes into one probe and keeps the
@@ -141,8 +163,8 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <!-- The row never wraps. Short of room it folds the tabs, then drops the filter
-     and display labels; past that, search and the filters strip shrink and the
-     strip scrolls. The actions never shrink. -->
+     and display labels, then turns search into an icon; past that, the filters
+     and the folded tabs scroll sideways. The actions never shrink or scroll. -->
 <!-- `data-fold` lets a caller's own control fold too: a primary button writes
      `group-data-[fold=3]/toolbar:sr-only` on its label. -->
 <div
@@ -152,54 +174,69 @@
 		"group/toolbar relative flex min-w-0 flex-1 flex-nowrap items-center",
 		// Icon triggers sit closer: at 390px the last fold was 4px over.
 		level >= 2 ? "gap-1.5" : "gap-2",
+		// A small Button is 40px under a thumb and everything else here is 44, so the row had 2 heights.
+		"any-pointer-coarse:[&_[data-slot=button]]:h-11 any-pointer-coarse:[&_[data-slot=button]]:min-w-11",
 		className,
 	)}
 >
-	{#if search && level < DEEPEST}
-		<div class="flex min-w-0 shrink items-center">
-			{@render search()}
-		</div>
-	{:else if search && !searchOpen}
-		<!-- WHY a fold and not a squeeze: at 390px the field shrank under
-		     axe's 24px target size and showed two letters of its placeholder. -->
-		<button
-			type="button"
-			class={toolbarTriggerClass({
-				className: "aspect-square shrink-0 justify-center px-0",
-			})}
-			aria-label={searchLabel}
-			title={searchLabel}
-			onclick={openSearch}
-		>
-			<MagnifyingGlass aria-hidden="true" class="size-3.5" />
-		</button>
-	{:else if search}
-		<!-- Open, the field covers the whole row; Escape or the close
-		     button hands the row back, with the query kept. The keydown only
-		     hears Escape bubbling up from the field inside. -->
+	{#if search}
+		<!-- WHY a fold and not a squeeze: at 390px the field shrank under axe's 24px target size and
+		     showed two letters of its placeholder. Folded, it's hidden and not removed, so the
+		     button knows when a filter elsewhere clears the query. -->
+		<!-- Open, it covers the whole row and the 4px of shadow round it; Escape or the close button hands the row back, with the
+		     query kept. The keydown only hears Escape bubbling up from the field inside. -->
 		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<div
-			bind:this={searchLayer}
-			role="search"
-			class="absolute inset-0 z-10 flex items-center gap-2 bg-card"
+			bind:this={searchBox}
+			role={folded ? "search" : undefined}
+			class={cn(
+				"min-w-0 items-center",
+				!folded && "flex shrink",
+				folded && !searchOpen && "hidden",
+				folded &&
+					searchOpen &&
+					"absolute -inset-1 z-10 flex gap-2 bg-card p-1 transition-opacity duration-quick ease-smooth-out starting:opacity-0",
+			)}
 			onkeydown={(event) => {
-				if (event.key === "Escape") searchOpen = false;
+				if (event.key !== "Escape" || !searchOpen) return;
+				// One Escape closes one thing: not the sheet this toolbar sits in too.
+				event.stopPropagation();
+				void closeSearch();
 			}}
 		>
-			<div class="flex min-w-0 flex-1 items-center [&>*]:w-full [&>*]:max-w-none">
+			<div
+				class={cn("flex min-w-0 items-center", folded && "flex-1 [&>*]:w-full [&>*]:max-w-none")}
+			>
 				{@render search()}
 			</div>
+			{#if folded}
+				<button
+					type="button"
+					class={toolbarTriggerClass({
+						className: "aspect-square shrink-0 justify-center px-0",
+					})}
+					aria-label={closeSearchLabel}
+					onclick={closeSearch}
+				>
+					<X aria-hidden="true" class="size-3.5" />
+				</button>
+			{/if}
+		</div>
+		{#if folded && !searchOpen}
 			<button
+				bind:this={searchButton}
 				type="button"
 				class={toolbarTriggerClass({
+					active: query !== "",
 					className: "aspect-square shrink-0 justify-center px-0",
 				})}
-				aria-label={closeSearchLabel}
-				onclick={() => (searchOpen = false)}
+				aria-label={searchName}
+				title={searchName}
+				onclick={openSearch}
 			>
-				<X aria-hidden="true" class="size-3.5" />
+				<MagnifyingGlass aria-hidden="true" weight={query ? "fill" : undefined} class="size-3.5" />
 			</button>
-		</div>
+		{/if}
 	{/if}
 	{#if filters}
 		<!-- Tight, the strip stops shrinking: squeezed under its icon
@@ -209,7 +246,10 @@
 		<div
 			class={cn(
 				"no-scrollbar -m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1",
-				level >= 2 ? "max-w-42 shrink-0" : "shrink",
+				level >= 2 && "max-w-42",
+				level === 2 ? "shrink-0" : "shrink",
+				// Nothing is left to fold, so it may give way, but never under one trigger.
+				folded && "min-w-9 any-pointer-coarse:min-w-13",
 			)}
 		>
 			{@render filters()}
@@ -218,18 +258,29 @@
 	{#if tabs || rightActions}
 		<div
 			class={cn(
-				"flex shrink-0 items-center",
+				"flex items-center",
+				// Its menus scroll before the filters give up any room.
+				folded ? "min-w-0 shrink-[99]" : "shrink-0",
 				level >= 2 ? "gap-1.5" : "gap-2",
 				hasLeading ? "ms-auto" : "flex-1",
 			)}
 		>
 			{#if tabs}
-				<div class={cn("flex min-w-0 items-center", !hasLeading && "me-auto")}>
+				<div
+					class={cn(
+						"flex min-w-0 items-center",
+						!hasLeading && "me-auto",
+						// The same 4px for a focus ring as the filters strip.
+						folded && "no-scrollbar -m-1 scroll-fade-x shrink overflow-x-auto p-1",
+					)}
+				>
 					{@render tabs()}
 				</div>
 			{/if}
 			{#if rightActions}
-				{@render rightActions()}
+				<div class={cn("flex shrink-0 items-center", level >= 2 ? "gap-1.5" : "gap-2")}>
+					{@render rightActions()}
+				</div>
 			{/if}
 		</div>
 	{/if}

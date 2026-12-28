@@ -80,7 +80,8 @@
 				<div class="flex min-w-0 flex-col gap-0.5">
 					{#if (label || labelLead) && heading}
 						<svelte:element this={`h${heading}`} class="min-w-0">
-							<SectionLabel icon={labelIcon}>
+							<!-- A long name with no space ran under the card's edge. -->
+							<SectionLabel icon={labelIcon} class="min-w-0 [overflow-wrap:anywhere]">
 								{@render labelLead?.()}
 								{label}
 							</SectionLabel>

@@ -164,6 +164,7 @@
         {
           "name": "shading",
           "type": "BotAvatarShading | boolean",
+          "values": ["\"crisp\"", "\"smooth\"", "\"plastic\"", "\"flat\"", "\"fabric\"", "boolean"],
           "default": "\"fabric\"",
           "description": "How the body is lit: `fabric` (default), `plastic`, `crisp`, `smooth` or `flat`. `true` and `false` mean crisp and flat."
         },
@@ -583,7 +584,8 @@
           "name": "status",
           "type": "AiStatus",
           "values": ["\"idle\"", "\"processing\"", "\"done\""],
-          "default": "\"idle\""
+          "default": "\"idle\"",
+          "description": "`done` swaps the sparkle for a check and reads `label` out, so say what worked in it."
         },
         {
           "name": "label",
@@ -599,11 +601,20 @@
         {
           "name": "variant",
           "type": "ButtonProps[\"variant\"]",
+          "values": [
+            "\"default\"",
+            "\"outline\"",
+            "\"ghost\"",
+            "\"destructive\"",
+            "\"text\"",
+            "\"dashed\""
+          ],
           "default": "\"outline\""
         },
         {
           "name": "size",
           "type": "ButtonProps[\"size\"]",
+          "values": ["\"sm\"", "\"default\"", "\"lg\""],
           "default": "\"sm\""
         },
         {
@@ -1303,66 +1314,6 @@
       ]
     },
     {
-      "name": "Attachment.Group",
-      "file": "packages/ui/src/shadcn/attachment/attachment-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Attachment.Media",
-      "file": "packages/ui/src/shadcn/attachment/attachment-media.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "AttachmentMediaVariant",
-          "values": ["\"icon\"", "\"image\""],
-          "default": "\"icon\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Attachment.Content",
       "file": "packages/ui/src/shadcn/attachment/attachment-content.svelte",
       "props": [
@@ -1449,38 +1400,6 @@
       ]
     },
     {
-      "name": "Attachment.Trigger",
-      "file": "packages/ui/src/ui/attachment/attachment-trigger.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLButtonElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "type",
-          "type": "\"button\" | \"submit\" | \"reset\"",
-          "default": "\"button\""
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLButtonAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Attachment.Actions",
       "file": "packages/ui/src/shadcn/attachment/attachment-actions.svelte",
       "props": [
@@ -1547,6 +1466,10 @@
           "bindable": true
         },
         {
+          "name": "class",
+          "type": "string"
+        },
+        {
           "name": "aria-label"
         }
       ],
@@ -1559,6 +1482,98 @@
         {
           "kind": "package",
           "label": "HTMLAnchorAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Media",
+      "file": "packages/ui/src/shadcn/attachment/attachment-media.svelte",
+      "props": [
+        {
+          "name": "variant",
+          "type": "AttachmentMediaVariant",
+          "values": ["\"icon\"", "\"image\""],
+          "default": "\"icon\""
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Trigger",
+      "file": "packages/ui/src/ui/attachment/attachment-trigger.svelte",
+      "props": [
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLButtonAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Group",
+      "file": "packages/ui/src/shadcn/attachment/attachment-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
           "from": "svelte/elements"
         }
       ]
@@ -2007,33 +2022,6 @@
       ]
     },
     {
-      "name": "Breadcrumb.List",
-      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-list.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOlElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOlAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Breadcrumb.Item",
       "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-item.svelte",
       "props": [
@@ -2062,7 +2050,7 @@
     },
     {
       "name": "Breadcrumb.Link",
-      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-link.svelte",
+      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-link.svelte",
       "props": [
         {
           "name": "child",
@@ -2124,26 +2112,29 @@
       ]
     },
     {
-      "name": "Breadcrumb.Ellipsis",
-      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-ellipsis.svelte",
+      "name": "Breadcrumb.List",
+      "file": "packages/ui/src/ui/breadcrumb/breadcrumb-list.svelte",
       "props": [
         {
           "name": "ref",
-          "type": "HTMLSpanElement | null",
+          "type": "HTMLOlElement | null",
           "default": "null",
           "bindable": true
         },
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
         }
       ],
       "bases": [
         {
           "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements",
-          "omit": ["children"]
+          "label": "HTMLOlAttributes",
+          "from": "svelte/elements"
         }
       ]
     },
@@ -2171,6 +2162,30 @@
           "kind": "package",
           "label": "HTMLAttributes<HTMLSpanElement>",
           "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Breadcrumb.Ellipsis",
+      "file": "packages/ui/src/shadcn/breadcrumb/breadcrumb-ellipsis.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLSpanElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLSpanElement>",
+          "from": "svelte/elements",
+          "omit": ["children"]
         }
       ]
     }
@@ -3868,6 +3883,11 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "ctx.titleId"
         }
       ],
       "bases": [
@@ -3928,7 +3948,8 @@
         {
           "name": "busyWhen",
           "type": "\"always\" | \"default\" | \"never\"",
-          "default": "\"default\""
+          "default": "\"default\"",
+          "description": "`default` spins the action that was pressed, or the main one when no press started it."
         },
         {
           "name": "variant",
@@ -3947,7 +3968,7 @@
           "name": "size",
           "type": "ButtonSize",
           "values": ["\"sm\"", "\"default\"", "\"lg\""],
-          "default": "\"sm\""
+          "default": "\"default\""
         },
         {
           "name": "icon",
@@ -3961,10 +3982,6 @@
         {
           "name": "ref",
           "type": "HTMLButtonElement | HTMLAnchorElement | null"
-        },
-        {
-          "name": "class",
-          "type": "string"
         },
         {
           "name": "disabled",
@@ -6974,6 +6991,64 @@
       "bases": []
     }
   ],
+  "funnel-chart": [
+    {
+      "name": "FunnelChart",
+      "file": "packages/ui/src/charts/funnel-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "FunnelStage[]",
+          "required": true,
+          "description": "The stages, first to last. A stage's `color` overrides the chart's."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 240."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "The way the stages run. Vertical leaves long labels more room on a phone."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Stage\"",
+          "description": "Column header for the stages in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "gauge-chart": [
     {
       "name": "GaugeChart",
@@ -7168,6 +7243,82 @@
       "bases": []
     }
   ],
+  "heatmap-chart": [
+    {
+      "name": "HeatmapChart",
+      "file": "packages/ui/src/charts/heatmap-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "HeatmapDay[] | HeatmapCell[]",
+          "required": true,
+          "description": "Rows with a `date` draw a calendar, weeks across and weekdays down. Rows with an `x` and a `y` draw a grid, in the order the data names them."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\"",
+          "description": "The darkest shade. The lighter ones are mixed from it."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). A calendar's cells are square, so there it is the most it takes. Default 240."
+        },
+        {
+          "name": "weekStart",
+          "type": "0 | 1",
+          "default": "1",
+          "description": "The calendar's first weekday: 0 for Sunday, 1 for Monday."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "\"en\"",
+          "description": "Language of the calendar's days and months."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the cells in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the shades from less to more under the chart."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "hold-to-confirm": [
     {
       "name": "HoldToConfirm",
@@ -7200,7 +7351,7 @@
             "\"dashed\""
           ],
           "default": "\"destructive\"",
-          "description": "Uses the button recipe so call sites stop drawing their own. `variant: null` opts out, for a caller that really is a menu row."
+          "description": "The Button variant it wears. `null` draws none, for a full-width menu row that brings its own classes."
         },
         {
           "name": "size",
@@ -7586,6 +7737,7 @@
         {
           "name": "size",
           "type": "InputSize | number | null",
+          "values": ["\"default\"", "\"sm\"", "number"],
           "default": "\"default\"",
           "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px. A number is HTML's own `size`, a width in characters."
         },
@@ -10008,8 +10160,36 @@
       ]
     },
     {
+      "name": "MessageScroller.Item",
+      "file": "packages/ui/src/shadcn/message-scroller/message-scroller-item.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "scrollAnchor",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "MessageScroller.Item",
+          "from": "@shadcn-svelte/primitives/message-scroller"
+        }
+      ]
+    },
+    {
       "name": "MessageScroller.Root",
-      "file": "packages/ui/src/shadcn/message-scroller/message-scroller.svelte",
+      "file": "packages/ui/src/ui/message-scroller/message-scroller.svelte",
       "props": [
         {
           "name": "class",
@@ -10077,34 +10257,6 @@
       ]
     },
     {
-      "name": "MessageScroller.Item",
-      "file": "packages/ui/src/shadcn/message-scroller/message-scroller-item.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "scrollAnchor",
-          "type": "boolean",
-          "default": "false"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "MessageScroller.Item",
-          "from": "@shadcn-svelte/primitives/message-scroller"
-        }
-      ]
-    },
-    {
       "name": "MessageScroller.Button",
       "file": "packages/ui/src/ui/message-scroller/message-scroller-button.svelte",
       "props": [
@@ -10140,6 +10292,9 @@
           "name": "size",
           "type": "string",
           "default": "\"icon-sm\""
+        },
+        {
+          "name": "behavior"
         },
         {
           "name": "onclick"
@@ -10430,7 +10585,7 @@
     },
     {
       "name": "Pagination.Item",
-      "file": "packages/ui/src/shadcn/pagination/pagination-item.svelte",
+      "file": "packages/ui/src/ui/pagination/pagination-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -10441,6 +10596,10 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "class",
+          "type": "string"
         }
       ],
       "bases": [
@@ -11476,45 +11635,6 @@
       "bases": []
     },
     {
-      "name": "SectionHeader",
-      "file": "packages/ui/src/components/section-header/section-header.svelte",
-      "props": [
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "count",
-          "type": "number",
-          "description": "How many things the section holds. Drawn as a chip next to the title."
-        },
-        {
-          "name": "countLabel",
-          "type": "string",
-          "default": "\"items\"",
-          "description": "What the count counts, for a screen reader: \"lines\"."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "description": "One line under the title."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet",
-          "description": "A control at the far end of the row."
-        },
-        {
-          "name": "level",
-          "type": "2 | 3",
-          "default": "2",
-          "description": "The heading level. Sections under a page title are 2."
-        }
-      ],
-      "bases": []
-    },
-    {
       "name": "FieldRow",
       "file": "packages/ui/src/components/field-row/field-row.svelte",
       "props": [
@@ -11551,6 +11671,45 @@
           "name": "action",
           "type": "Snippet",
           "description": "The button that acts on the control. Same height as the control, bottom of the row."
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "SectionHeader",
+      "file": "packages/ui/src/components/section-header/section-header.svelte",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "How many things the section holds. Drawn as a chip next to the title."
+        },
+        {
+          "name": "countLabel",
+          "type": "string",
+          "default": "\"items\"",
+          "description": "What the count counts, for a screen reader: \"lines\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "One line under the title, at the title's size and never over it."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "description": "A control at the far end of the row."
+        },
+        {
+          "name": "level",
+          "type": "2 | 3",
+          "default": "2",
+          "description": "The heading level. Sections under a page title are 2."
         }
       ],
       "bases": []
@@ -14140,7 +14299,8 @@
         {
           "name": "animate",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "description": "Draws the new shape in when the status changes. It never moves on arrival."
         },
         {
           "name": "class",
@@ -14173,7 +14333,8 @@
         {
           "name": "animate",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "description": "Brings the new icon in when the status changes. It never moves on arrival."
         },
         {
           "name": "label",
@@ -16320,6 +16481,33 @@
       ]
     },
     {
+      "name": "Trace.Icon",
+      "file": "packages/ui/src/shadcn/trace/trace-icon.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLSpanElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLSpanElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Trace.Line",
       "file": "packages/ui/src/ui/trace/trace-line.svelte",
       "props": [
@@ -16352,8 +16540,8 @@
       ]
     },
     {
-      "name": "Trace.Icon",
-      "file": "packages/ui/src/shadcn/trace/trace-icon.svelte",
+      "name": "Trace.Title",
+      "file": "packages/ui/src/shadcn/trace/trace-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -16379,8 +16567,8 @@
       ]
     },
     {
-      "name": "Trace.Title",
-      "file": "packages/ui/src/shadcn/trace/trace-title.svelte",
+      "name": "Trace.Description",
+      "file": "packages/ui/src/ui/trace/trace-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -16487,33 +16675,6 @@
           "label": "Collapsible.Content",
           "from": "bits-ui",
           "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "Trace.Description",
-      "file": "packages/ui/src/ui/trace/trace-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements"
         }
       ]
     }
@@ -16726,6 +16887,71 @@
           "from": "svelte/elements"
         }
       ]
+    }
+  ],
+  "waterfall-chart": [
+    {
+      "name": "WaterfallChart",
+      "file": "packages/ui/src/charts/waterfall-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "WaterfallStep[]",
+          "required": true,
+          "description": "The changes in order. A `total` row stands on zero: with a value it sets the running total, without one it shows the total so far."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\"",
+          "description": "The totals' fill. Ups take `--success` and downs `--destructive`."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 240."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Step\"",
+          "description": "Column header for the bars in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Change\"",
+          "description": "Column header for the changes in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "default": "\"Running total\"",
+          "description": "The same, for the running total."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
     }
   ],
   "work-parts": [

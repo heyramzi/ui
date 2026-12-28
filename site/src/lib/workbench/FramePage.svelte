@@ -3,14 +3,26 @@
 	import { browser } from "$app/env";
 	import { loadExamples } from "#lib/examples/index.js";
 	import { cardBySlug } from "#lib/nav.js";
+	import { receive } from "#lib/playground/link.svelte.js";
+	import { openPlayground } from "#lib/playground/open.js";
+	import Play from "#lib/playground/Play.svelte";
+	import { hasPlay } from "#lib/playground/play.js";
 	import { loadEntry } from "#lib/registry.js";
 
-	// One component alone on the page, for the workbench's iframe: the frame's width is then the
-	// viewport, so breakpoints and overlays behave as they do in an app. `?c=<slug>` picks it, and
-	// `&examples=1` adds the page's other examples under the main demo.
+	// One component alone, for the workbench's iframe: the frame's width is the viewport, so
+	// breakpoints work. `?c=<slug>` picks it, `&examples=1` adds the page's other examples.
 	const slug = $derived(browser ? (page.url.searchParams.get("c") ?? "") : "");
 	const all = $derived(browser && page.url.searchParams.has("examples"));
-	const loading = $derived(cardBySlug(slug) ? load(slug, all) : null);
+	/** `&play=1` draws the live instance, on the values in the URL and then on the parent's. */
+	const live = $derived(browser && page.url.searchParams.has("play") && hasPlay(slug));
+	const loading = $derived(cardBySlug(slug) && !live ? load(slug, all) : null);
+	const playing = $derived(live ? open(slug, page.url.searchParams) : null);
+
+	async function open(name: string, params: Pick<URLSearchParams, "get">) {
+		const playground = await openPlayground(name, params);
+		if (!playground) throw new Error(`playground: "${name}" has no instance`);
+		return playground;
+	}
 
 	async function load(name: string, withExamples: boolean) {
 		const [entry, examples] = await Promise.all([
@@ -26,7 +38,19 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-{#if loading}
+{#if playing}
+	{#await playing then playground}
+		<div
+			data-frame-ready
+			class="grid min-h-dvh grid-cols-1 place-items-center content-center bg-card px-4 py-10 sm:px-10"
+			{@attach () => receive(playground)}
+		>
+			<Play {playground} />
+		</div>
+	{:catch}
+		<p class="p-10 text-center text-sm text-muted-foreground">This demo didn't load. Reload it.</p>
+	{/await}
+{:else if loading}
 	{#await loading then { entry, examples }}
 		<div
 			data-frame-ready

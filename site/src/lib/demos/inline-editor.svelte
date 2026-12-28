@@ -40,7 +40,7 @@
 	let api = $state<InlineEditorApi>();
 </script>
 
-<div class="w-full max-w-md rounded-xl border border-border bg-card">
+<div class="focus-box w-full max-w-md rounded-xl border border-border bg-card">
 	<div class="flex items-center gap-1 border-b border-border p-1.5">
 		<Button variant="ghost" size="sm" icon aria-label="Bold" onclick={() => api?.toggle("bold")}>
 			<TextB aria-hidden="true" class="size-4" />
@@ -67,7 +67,7 @@
 	<InlineEditor
 		{doc}
 		placeholder="Write a note"
-		class="tiptap-content min-h-28 p-3 text-sm outline-none"
+		class="focus-bare tiptap-content min-h-28 p-3 text-sm"
 		onDocChange={(next) => (doc = next)}
 		onExit={() => api?.focus()}
 		onReady={(a) => (api = a)}

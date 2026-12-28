@@ -17,8 +17,9 @@
 	const ctx = getConfirmationContext();
 </script>
 
-{#if ctx.kind === "requested"}
-	<div class={cn("mt-1 flex items-center gap-2", className)} {...rest}>
+<!-- A failure keeps them, so there's a way to try again. -->
+{#if ctx.kind === "requested" || ctx.kind === "failed"}
+	<div class={cn("mt-1 flex flex-wrap items-center gap-2", className)} {...rest}>
 		{@render children?.()}
 	</div>
 {/if}

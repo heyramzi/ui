@@ -1,6 +1,6 @@
 /** Fields, and the controls that read letters as a search through their own options. */
 const TYPING =
-  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]), textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [role="listbox"], [role="menu"]';
+  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"]), textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="combobox"], [aria-haspopup="listbox"], [role="listbox"], [role="menu"]';
 
 /** The letter pressed as a shortcut, or null when the key belongs to something else. */
 export function shortcutOf(event: KeyboardEvent): string | null {

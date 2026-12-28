@@ -3,12 +3,14 @@
 	import StatusDot from "#src/status/status-dot.svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { TONE_ICON } from "#src/lib/tone.js";
+	import { changedSinceArrival } from "#src/status/changed.svelte.js";
 	import type { Statuses } from "#src/status/status-types.js";
 
 	interface Props {
 		statuses: Statuses;
 		status: string;
 		size?: number;
+		/** Brings the new icon in when the status changes. It never moves on arrival. */
 		animate?: boolean;
 		/** Names the icon for a screen reader, like the status word. Leave it out when the word is printed beside it. */
 		label?: string;
@@ -24,22 +26,36 @@
 					size?: number;
 					weight?: "regular" | "bold";
 					class?: string;
+					style?: string;
 					"aria-hidden"?: boolean | "true" | "false";
 			  }>
 			| undefined,
 	);
 	let tone = $derived(statuses.tone(status));
+	let color = $derived(statuses.color(status));
+	const changed = changedSinceArrival(() => status);
 </script>
 
 {#snippet mark()}
 	{#if icon}
 		{const Icon = $derived(icon)}
-		<Icon
-			aria-hidden="true"
-			{size}
-			weight={size <= 12 ? "bold" : undefined}
-			class={cn("shrink-0", TONE_ICON[tone], className)}
-		/>
+		<!-- Keyed, because two statuses can share a glyph. -->
+		{#key status}
+			<Icon
+				aria-hidden="true"
+				{size}
+				weight={size <= 12 ? "bold" : undefined}
+				style={color ? `color: ${color}` : undefined}
+				class={cn(
+					"shrink-0 forced-colors:text-current!",
+					TONE_ICON[tone],
+					animate &&
+						changed.current &&
+						"transition-[opacity,scale] duration-quick ease-smooth-out starting:scale-(--scale-medium) starting:opacity-0 motion-reduce:starting:scale-100",
+					className,
+				)}
+			/>
+		{/key}
 	{:else}
 		<StatusDot {statuses} {status} {size} {animate} class={className} />
 	{/if}

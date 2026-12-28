@@ -22,13 +22,25 @@
 		...rest
 	}: SuggestionProps = $props();
 
+	/** Button's own heights, as the least a suggestion takes. */
+	const HEIGHTS: Record<NonNullable<ButtonProps["size"]>, string> = {
+		sm: "min-h-7 any-pointer-coarse:min-h-10",
+		default: "min-h-(--control-height)",
+		lg: "min-h-9 any-pointer-coarse:min-h-11",
+	};
+
 	const handleClick = () => {
 		onclick?.(suggestion);
 	};
 </script>
 
+<!-- As tall as its words, so a long question wraps where a button would run off the screen. -->
 <Button
-	class={cn("cursor-pointer rounded-full px-4 whitespace-nowrap", className)}
+	class={cn(
+		"h-auto max-w-full py-0.75 text-left whitespace-normal any-pointer-coarse:h-auto",
+		HEIGHTS[size],
+		className,
+	)}
 	onclick={handleClick}
 	{size}
 	type="button"

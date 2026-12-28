@@ -1,6 +1,6 @@
 # @heyramzi/ui/charts
 
-Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, donut, ring, gauge, sparkline, time series and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
+Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, funnel, waterfall, heatmap, donut, ring, gauge, sparkline, time series and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
 
 Live demos: [ui.heyramzi.com/charts](https://ui.heyramzi.com/charts).
 
@@ -56,6 +56,9 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | Export | What it is |
 | --- | --- |
 | `AreaChart`, `LineChart`, `BarChart` | Cartesian charts with a crosshair, soft edges and an entrance sweep |
+| `FunnelChart` | Pipeline stages joined by smooth curves, horizontal or vertical, each with its share of the first |
+| `WaterfallChart` | Rises and falls floating between totals, joined by hairlines, above and below zero |
+| `HeatmapChart` | A calendar of days or an x by y grid, in shades of one colour, with empty days apart from zero |
 | `TimeSeriesChart` | Dates on the x axis, a comparison line and a tooltip |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |

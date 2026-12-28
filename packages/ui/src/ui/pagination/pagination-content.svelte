@@ -11,7 +11,14 @@
 	}: ComponentProps<typeof Raw> = $props();
 </script>
 
-<Raw bind:ref class={["group/pagination relative isolate", className]} {...restProps}>
+<Raw
+	bind:ref
+	class={[
+		"group/pagination relative isolate min-w-0 any-pointer-coarse:gap-0 sm:any-pointer-coarse:gap-1",
+		className,
+	]}
+	{...restProps}
+>
 	<!-- The current-page mark, behind the numbers. Until it has measured, the link draws its own. -->
 	<li
 		aria-hidden="true"

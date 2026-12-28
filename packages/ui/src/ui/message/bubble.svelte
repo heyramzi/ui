@@ -5,6 +5,8 @@
 		// The canvas is grey, so an outlined bubble takes the card's white.
 		outline: "*:data-[slot=bubble-content]:bg-card",
 		destructive: "*:data-[slot=bubble-content]:text-destructive-ink",
+		// High contrast mode draws every clear border, so a bubble with no box got one.
+		ghost: "*:data-[slot=bubble-content]:forced-colors:border-0",
 	};
 </script>
 
