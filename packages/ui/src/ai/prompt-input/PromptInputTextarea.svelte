@@ -17,8 +17,8 @@
 </script>
 
 <script lang="ts">
-	import { cn } from "#src/lib/utils.js";
-	import { InputGroupTextarea } from "#src/ui/input-group/index.js";
+	import { Textarea } from "#src/shadcn/textarea/index.js";
+	import { FIELD_BARE } from "#src/ui/field-states.js";
 	import { getPromptContext } from "#src/ai/prompt-input/prompt-context.js";
 
 	let {
@@ -30,6 +30,11 @@
 		label = "Message",
 		...rest
 	}: PromptInputTextareaProps = $props();
+
+	/** Shadcn's `InputGroupTextarea` classes. That part merges twice, and `drop:` only reaches the
+	 * first merge, so its 14px on a desktop would beat the size an app passes. */
+	const IN_GROUP =
+		"flex-1 resize-none rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent";
 
 	const prompt = getPromptContext();
 
@@ -70,8 +75,9 @@
 	}
 </script>
 
-<InputGroupTextarea
-	class={cn("drop:md:text-sm max-h-48 min-h-10 p-3 text-sm", className)}
+<Textarea
+	data-slot="input-group-control"
+	class={[IN_GROUP, FIELD_BARE, "drop:md:text-sm max-h-48 min-h-10 p-3 text-sm", className]}
 	{name}
 	bind:value
 	onkeydown={handleKeyDown}

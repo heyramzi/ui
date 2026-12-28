@@ -17,6 +17,9 @@
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
+	import { stackSeries } from "#src/charts/stack.js";
+	import { valueAxis } from "#src/charts/value-axis.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -141,13 +144,9 @@
 
 	/** Where one series' segment starts and ends inside its stacked bar. */
 	function span(d: TData, key: string): [number, number] {
-		let at = 0;
-		for (const s of series ?? []) {
-			const next = at + Number(d[s.key] ?? 0);
-			if (s.key === key) return [at, next];
-			at = next;
-		}
-		return [0, 0];
+		const [row] = stackSeries([d], seriesKeys).rows;
+		const band = row[key];
+		return band ? [band.from, band.to] : [0, 0];
 	}
 
 	/** What paints one row's bar: a dither has a pattern per bar, the others share one per layer. */
@@ -160,8 +159,9 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const horizontal = $derived(orientation === "horizontal");
 	const lines = $derived(
-		orientation === "horizontal"
+		horizontal
 			? []
 			: (linesInput ?? []).map((l, i) => ({
 					...l,
@@ -174,25 +174,34 @@
 				})),
 	);
 	const rightLines = $derived(lines.filter((l) => l.axis === "right"));
+	const seriesKeys = $derived((series ?? []).map((s) => s.key));
+	const stack = $derived(series ? stackSeries(data, seriesKeys) : null);
 	const levels = $derived([
-		...data.map(valueOf),
+		...(stack ? [stack.low, stack.high] : data.map(valueOf)),
 		...reach(lines.filter((l) => l.axis !== "right")),
 	]);
-	const yMax = $derived(Math.max(0, ...levels));
+	const low = $derived(Math.min(0, ...levels));
+	const high = $derived(Math.max(0, ...levels));
 	// A right-axis line is drawn on the bars' scale, stretched so both axes share one grid and one zero.
 	const axes = $derived.by(() => {
 		if (rightLines.length === 0) return null;
 		const right = reach(rightLines);
-		return dualAxis(yMax, Math.max(0, ...right), {
-			leftMin: Math.min(0, ...levels),
+		return dualAxis(high, Math.max(0, ...right), {
+			leftMin: low,
 			rightMin: Math.min(0, ...right),
 		});
 	});
 	const rightScale = $derived(axes ? axes.left.max / axes.right.max : 1);
+	// Below zero the ticks spread both ways, so on a narrow plot 4 of them run into each other.
+	const tickCount = $derived(
+		horizontal && low < 0 && context
+			? Math.max(2, Math.min(4, Math.floor(context.width / 72)))
+			: undefined,
+	);
 	const axis = $derived(
 		axes
 			? { domain: [axes.left.min, axes.left.max], nice: false, ticks: axes.left.ticks }
-			: { domain: [0, yMax || 1], nice: true, ticks: 4 },
+			: valueAxis(low, high, tickCount),
 	);
 	const rightTick = $derived(valueTick(rightLines[0]?.format ?? formatValue));
 	const barSeries = $derived(
@@ -202,11 +211,14 @@
 	);
 	// With lines the figure is one row's values, bars then lines, so it's the legend too.
 	const reading = $derived(lines.length > 0 ? (active ?? data.at(-1)) : undefined);
+	/** Where zero sits in px once bars go under it, for them to grow from. */
+	const zeroAt = $derived.by(() => {
+		if (axis.domain[0] >= 0 || !context) return undefined;
+		return Number(horizontal ? context.xScale(0) : context.yScale(0));
+	});
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
 	const grows = $derived(height === "fill");
-	const horizontal = $derived(orientation === "horizontal");
-	const radius = $derived(horizontal ? "right" : "top");
 	// One Bars layer per fill: a stacked series, a colorOf group, or the single color.
 	const layers = $derived.by(() => {
 		if (series) {
@@ -264,8 +276,10 @@
 			"hr-bar-horizontal": horizontal,
 			"hr-bar-fill": grows,
 			"hr-bar-has-active": active !== null && !series,
+			"hr-bar-signed": zeroAt !== undefined,
 		},
 	]}
+	style:--hr-bar-zero={zeroAt === undefined ? undefined : `${zeroAt}px`}
 	onpointerleave={() => (active = null)}
 >
 	{#if showFigure && reading}
@@ -348,6 +362,7 @@
 					{#if backdrop}
 						<Backdrop pattern={backdrop} />
 					{/if}
+					<ZeroLine {horizontal} />
 					{#each layers as layer, i (layer.key)}
 						{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
 						{const style = $derived(`fill: ${fill ? `url(#${uid}-${i})` : layer.color}`)}
@@ -373,7 +388,7 @@
 									<Bar
 										data={d}
 										{...layer.at ? span : {}}
-										rounded={radius}
+										rounded="edge"
 										radius={layer.at ? 0 : 4}
 										style="fill: {paint(i, d)}"
 										class="hr-bar-bars"
@@ -383,7 +398,7 @@
 						{:else if layer.at}
 							<Bars {...span} {style} class="hr-bar-bars" />
 						{:else}
-							<Bars data={layer.rows} rounded={radius} radius={4} {style} class="hr-bar-bars" />
+							<Bars data={layer.rows} rounded="edge" radius={4} {style} class="hr-bar-bars" />
 						{/if}
 					{/each}
 					<!-- WHY: the band tooltip layer eats pointer events, so bar :hover never
@@ -392,7 +407,7 @@
 					{#if !series}
 						<Highlight
 							motion="none"
-							bar={{ rounded: radius, radius: 4, fill: activePaint, class: "hr-bar-active" }}
+							bar={{ rounded: "edge", radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
 					{/if}
 					{#if lines.length > 0}

@@ -63,6 +63,9 @@
 * `DocEditorPage` has a larger title and a wider left margin.
 * `tiptapToMarkdown` and `markdownToTiptap` keep underline (as `<u>`), images, tables, checklists and lists of any depth. Give the result to the `full` preset: `notes` has no images, tables or checklists.
 * `@tiptap/extension-drag-handle` and its collaboration packages are gone.
+* `PromptInputTextarea` keeps a text size you pass, such as `text-base`, at every width.
+* `InputOTP` takes the focus back when `disabled` goes off after a check, so a wrong code can be typed again at once.
+* `text-destructive-ink` and `text-success-ink` come with `./design` too. An app with its own colours had grey errors in `Button`, `Alert`, `Badge`, `Field` and menus.
 * `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
 * A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
 * `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
@@ -106,12 +109,17 @@
 * `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. Every series gets a dot in its own colour, where only the last one had a dot.
 * `AreaChart` with `stacked` stacks its areas, where it only made room for the sum before. Each line sits on the one below, and the tooltip keeps each series' own value.
 * `AreaChart` shows values below zero, where they ran off the plot. A `reference` below zero shows too.
+* `LineChart` and `BarChart` show values below zero, where they ran off the plot. In a stacked bar, the negatives pile down from zero on their own.
+* `AreaChart`, `LineChart` and `BarChart` draw a line at zero, and a tick under it, when a value goes there.
 * `WaterfallChart` has a tick below zero when a bar goes there, so its plot reaches a little lower.
 * `HeatmapChart`'s lighter shades are stronger, so the lightest no longer passes for zero.
 * `hatch` and `lines` stay upright in `RingChart`, as in `DonutChart`.
 * `FunnelChart` writes its shares in the reader's own locale, like its values: "8,5 %" in French.
 * The arrow keys show the dot of a right-axis series in `AreaChart`, as hover does.
 * A number that counts up keeps the decimals of its final value, where it used to flicker through $8,099.926.
+* `NumberChart` draws no dash when you leave `delta` out. Pass `delta={null}` for the dash.
+* A horizontal `Legend` keeps each value beside its label, where the value used to wrap onto a second row.
+* The label of a `reference` line sits clear of the line.
 
 ### Removed, because no app used it
 
@@ -125,12 +133,15 @@
 
 ### New to use
 
+* `RadarChart` compares a few shapes over 3 to 10 axes. The names round it wrap, so they never touch.
+* `RadialBarChart` puts one bar per category round a centre, on one scale, and takes `fill`. Keep `RingChart` for a few measures that each have a goal of their own.
+* `ScatterChart` draws points on 2 number axes. `sizeKey` turns them into bubbles and `groupKey` colours them.
 * `TreemapChart` sizes tiles by value, in a list or in groups. A name shows where it fits, and the tooltip has the value and its share. It takes `labels`.
 * `SankeyChart` draws what flows from where to where. Hovering a node or a link lights its whole path. It takes `labels`.
 * `lines` on `BarChart` draws lines over the bars, on their scale or on a second axis with its own `format`.
 * `format` on a `Figure` series row writes that row in its own unit.
-* `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
-* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
+* `labels` on `FunnelChart`, `WaterfallChart`, `HeatmapChart`, `TreemapChart`, `SankeyChart`, `RadarChart`, `RadialBarChart` and `ScatterChart` translates every word they write themselves, screen reader text included. All eight take the same `ChartLabels`.
+* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
 * `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.
 * `reveal="particles"` on `RingChart`, `DonutChart` and `FunnelChart` gathers particles into the shape as it enters.

@@ -21,4 +21,9 @@ export default [
     title: "Stacked bars and a line",
     note: "Without an axis, a line reads on the bars' scale. The figure above names every colour, so the chart needs no legend.",
   },
+  {
+    name: "below-zero",
+    title: "Below zero",
+    note: "Bars under zero hang from a zero line. In a stacked bar, the losses pile down on their own, so they never hide a gain.",
+  },
 ] satisfies Example[];

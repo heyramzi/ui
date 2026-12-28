@@ -20,7 +20,8 @@ test("a variant changes the preview, the prompt and what gets copied", async ({ 
   await expect(viewer.locator("pre")).toContainText("# Button: Sizes");
 
   await viewer.getByRole("button", { name: "Copy prompt Sizes for Button" }).click();
-  await expect(viewer.getByRole("status")).toHaveText("Prompt copied");
+  // The first of two: the Customize panel has its own.
+  await expect(viewer.getByRole("status").first()).toHaveText("Prompt copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(/^# Button: Sizes\n/);
 

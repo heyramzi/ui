@@ -44,6 +44,8 @@
 	} from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks, stackSeries } from "#src/charts/stack.js";
+	import { valueAxis } from "#src/charts/value-axis.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -228,6 +230,11 @@
 			rightMin: Math.min(0, ...right),
 		});
 	});
+	const axis = $derived(
+		axes
+			? { domain: [axes.left.min, axes.left.max], nice: false, ticks: axes.left.ticks }
+			: valueAxis(yMin, yMax),
+	);
 	/** The key a series' line is drawn from: its own values, or where they land on the plot. */
 	const plotKey = (s: { key: string; axis: "left" | "right" }) =>
 		s.axis === "right" ? `__hr_right_${s.key}` : stack ? `__hr_top_${s.key}` : s.key;
@@ -317,8 +324,8 @@
 				data={plotData}
 				x={xKey}
 				y={series[0] ? plotKey(series[0]) : undefined}
-				yDomain={axes ? [axes.left.min, axes.left.max] : [yMin, yMax || (yMin ? 0 : 1)]}
-				yNice={!axes}
+				yDomain={axis.domain}
+				yNice={axis.nice}
 				padding={{ left: 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
 				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 				motion={DOMAIN_MOTION}
@@ -326,11 +333,7 @@
 			>
 				<Svg aria-hidden="true">
 					<g class="hr-axis-tone" style:--hr-axis-tone={leftTone}>
-						<Axis
-							placement="left"
-							format={(v) => tick(Number(v))}
-							ticks={axes ? axes.left.ticks : 4}
-						/>
+						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 					</g>
 					{#if axes}
 						<g class="hr-axis-tone" style:--hr-axis-tone={rightTone}>
@@ -347,15 +350,10 @@
 						<Backdrop pattern={backdrop} />
 					{:else}
 						<g class="hr-area-grid">
-							<Axis
-								placement="left"
-								grid
-								rule={false}
-								ticks={axes ? axes.left.ticks : 4}
-								format={() => ""}
-							/>
+							<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
 						</g>
 					{/if}
+					<ZeroLine />
 					{#if fade > 0}
 						<EdgeFade id="{uid}-fade" amount={fade} />
 					{/if}

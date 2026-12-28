@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+
+/* What RadarChart and RadialBarChart share. Plain stylesheet (see area-chart.css for why). */
+
+@layer components {
+  .hr-polar-chart {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* The names run to the plot's edge, so the focus ring needs a margin of its own. */
+  .hr-polar-chart .hr-chart-body {
+    box-sizing: content-box;
+    margin: -0.5rem;
+    padding: 0.5rem;
+  }
+
+  .hr-polar-chart.hr-polar-fill,
+  .hr-polar-chart.hr-polar-fill .hr-chart-body {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .hr-polar-chart .hr-legend {
+    width: auto;
+    align-self: center;
+  }
+
+  .hr-polar-chart .hr-legend-items {
+    justify-content: center;
+  }
+
+  .hr-polar-plot {
+    position: relative;
+    height: 100%;
+    touch-action: pan-y;
+  }
+
+  .hr-polar-label {
+    fill: var(--chart-label);
+    font-size: 11px;
+    dominant-baseline: central;
+    transition: fill var(--chart-motion-fast, 150ms) var(--ease-in-out, ease);
+  }
+
+  .hr-polar-label.active,
+  .hr-polar-value {
+    fill: var(--foreground);
+  }
+
+  .hr-polar-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hr-polar-chart .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 1px dashed var(--chart-grid, oklch(0.5 0.01 286 / 0.2));
+    border-radius: 0.5rem;
+  }
+
+  .hr-polar-chart .empty p {
+    font-size: 0.8125rem;
+    color: var(--chart-label, oklch(0.5 0.01 286));
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hr-polar-label {
+      transition: none;
+    }
+  }
+}

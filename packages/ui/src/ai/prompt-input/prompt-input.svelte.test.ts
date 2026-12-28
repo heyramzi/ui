@@ -39,6 +39,19 @@ afterEach(() => {
   errors.length = 0;
 });
 
+describe("PromptInputTextarea size", () => {
+  // 28 Dec 2026: the box lost its `drop:` on the way down, so an app's 16px text became 14px on a desktop.
+  it("leaves the text size to the app at every width", () => {
+    const target = document.createElement("div");
+    const app = mount(PromptInputTextarea, { target, props: { class: "text-base" } });
+    const names = [...(target.querySelector("textarea")?.classList ?? [])];
+    expect(names).toContain("text-base");
+    expect(names).not.toContain("md:text-sm");
+    expect(names).not.toContain("text-sm");
+    void unmount(app);
+  });
+});
+
 describe("PromptInputTextarea Enter", () => {
   it("submits when ready", () => {
     const { onSubmit, enter, done } = render("ready");

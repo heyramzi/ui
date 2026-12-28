@@ -150,6 +150,25 @@ export const meta: Record<string, Meta> = {
     description: "What flows from where to where, with the whole path lit on hover.",
     height: 500,
   },
+  "radar-chart": {
+    title: "Radar chart",
+    icon: "radar",
+    description: "A few shapes over 3 to 10 axes, to compare profiles at a glance.",
+    height: 480,
+  },
+  "radial-bar-chart": {
+    title: "Radial bar chart",
+    icon: "radialbar",
+    description:
+      "One bar per category round a centre, all on one scale. For a few measures that each have a goal of their own, RingChart reads better.",
+    height: 460,
+  },
+  "scatter-chart": {
+    title: "Scatter chart",
+    icon: "scatter",
+    description: "Points on 2 number axes, as bubbles when a third value sets their size.",
+    height: 480,
+  },
   "donut-chart": {
     title: "Donut chart",
     icon: "pie",

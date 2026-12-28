@@ -14,7 +14,7 @@ export type ChartLabels = {
   trend: (series: SeriesTrend) => string;
   /** The summary of a series with no value at all. */
   emptySeries: (name: string) => string;
-  /** HeatmapChart's figure while no cell is hovered. */
+  /** The figure of HeatmapChart and RadialBarChart while nothing is hovered. */
   total: string;
   /** The two ends of HeatmapChart's legend. */
   less: string;
@@ -31,6 +31,8 @@ export type ChartLabels = {
   shareOf: (name: string) => string;
   /** SankeyChart's name for a link. */
   flow: (source: string, target: string) => string;
+  /** The name of a ScatterChart point that has none. */
+  point: (n: number) => string;
 };
 
 export const DEFAULT_CHART_LABELS: ChartLabels = {
@@ -49,6 +51,7 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   shareOfTotal: "Share of total",
   shareOf: (name) => `Share of ${name}`,
   flow: (source, target) => `${source} to ${target}`,
+  point: (n) => `Point ${n}`,
 };
 
 export const chartLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({

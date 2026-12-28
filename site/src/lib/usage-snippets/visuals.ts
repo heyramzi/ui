@@ -163,6 +163,47 @@ export const visuals: Record<string, string> = {
   yLabel="Leads"
 />`,
 
+  "radar-chart": `
+<RadarChart
+  data={[
+    { area: "Budget", last: 8.3, now: 6.4 },
+    { area: "Quality", last: 7.9, now: 8.6 },
+    { area: "Reply speed", last: 5.4, now: 8.9 },
+  ]}
+  xKey="area"
+  series={[
+    { key: "last", label: "Last quarter", color: "var(--chart-3)" },
+    { key: "now", label: "This quarter", color: "var(--chart-2)" },
+  ]}
+  max={10}
+/>`,
+
+  "radial-bar-chart": `
+<RadialBarChart
+  data={[
+    { label: "Jan", value: 42 },
+    { label: "Feb", value: 38 },
+    { label: "Mar", value: 51 },
+  ]}
+  yLabel="New leads"
+/>`,
+
+  "scatter-chart": `
+<ScatterChart
+  data={[
+    { client: "Northwind", hours: 62, margin: 41, revenue: 11800, service: "Retainer" },
+    { client: "Harbour Hotel", hours: 118, margin: 12, revenue: 14200, service: "Website" },
+  ]}
+  xKey="hours"
+  yKey="margin"
+  sizeKey="revenue"
+  nameKey="client"
+  groupKey="service"
+  xLabel="Hours"
+  yLabel="Margin"
+  sizeLabel="Revenue"
+/>`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

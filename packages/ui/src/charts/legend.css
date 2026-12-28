@@ -54,6 +54,10 @@
     padding: 0.25rem 0.375rem;
   }
 
+  .hr-legend.horizontal .hr-legend-item:has(.hr-legend-value) {
+    grid-template-columns: auto auto auto;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .hr-legend-item:hover {
       background: var(--muted);

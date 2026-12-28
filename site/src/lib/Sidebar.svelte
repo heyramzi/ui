@@ -18,6 +18,7 @@
 						{ title: "Introduction", href: "/docs" },
 						{ title: "Installation", href: "/docs#install" },
 						{ title: "Theming", href: "/docs#theming" },
+						{ title: "Recipes", href: "/recipes" },
 					],
 				},
 			],

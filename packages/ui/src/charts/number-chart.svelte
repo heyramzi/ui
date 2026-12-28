@@ -46,8 +46,8 @@
 		/** BCP-47 locale for `formatOptions`. */
 		locale?: string;
 		/**
-		 * Change against the period before this one, as a percentage. `null` is
-		 * "nothing to compare against", which is not zero and is drawn as a dash.
+		 * Change against the period before this one, as a percentage. `null` means
+		 * there's nothing to compare against and draws a dash. Left out, nothing is drawn.
 		 */
 		delta?: number | null;
 		/** Which way `delta` has to point to be good news. */
@@ -93,7 +93,7 @@
 		format,
 		formatOptions,
 		locale,
-		delta = null,
+		delta,
 		direction = "neutral",
 		deltaThreshold = 0.5,
 		share,
@@ -161,7 +161,7 @@
 					{Math.abs(move).toFixed(0)}%
 				</span>
 			</span>
-		{:else}
+		{:else if delta !== undefined}
 			<span class="hr-number-delta" data-tone="none" aria-hidden="true">
 				<Minus aria-hidden="true" class="hr-number-arrow" />
 			</span>

@@ -31,6 +31,9 @@ export type Override = {
       | "steps"
       | "stages"
       | "changes"
+      | "axes"
+      | "months"
+      | "points"
       | "slices"
       | "rings"
       | "clients"
@@ -141,6 +144,29 @@ const charts: Record<string, Override> = {
     range: { height: [200, 600, 10] },
     order: ["yLabel", "xLabel", "label", "height"],
     labels: { "data.points": "Sources" },
+  },
+  "radar-chart": {
+    sample: { kind: "axes", points: [3, 10, 6], series: [1, 4, 2] },
+    range: { max: [10, 20, 1], height: [220, 600, 10] },
+    order: ["color", "max", "showRingValues", "showLegend", "height", "label", "xLabel"],
+    labels: { "data.points": "Axes", max: "Outer ring" },
+    when: { color: alone, showLegend: (now) => !alone(now) },
+  },
+  "radial-bar-chart": {
+    sample: { kind: "months", points: [3, 12, 12] },
+    start: { yLabel: "New leads" },
+    range: { max: [80, 200, 10], innerRadius: [0, 0.8, 0.02], height: [220, 600, 10] },
+    order: ["yLabel", "xLabel", "label", "fill", "color", "max", "innerRadius", "height"],
+    labels: { "data.points": "Bars", max: "End of track" },
+    says: { fill: { auto: "Solid" } },
+  },
+  "scatter-chart": {
+    sample: { kind: "points", points: [3, 80, 24], series: [1, 6, 3] },
+    start: { xLabel: "Hours", yLabel: "Margin", sizeLabel: "Revenue" },
+    range: { height: [200, 600, 10] },
+    order: ["xLabel", "yLabel", "sizeLabel", "nameLabel", "label", "color", "showLegend"],
+    labels: { "data.series": "Groups" },
+    when: { color: alone, showLegend: (now) => !alone(now) },
   },
   "time-series-chart": {
     sample: { kind: "dates", points: [7, 180, 60], series: [1, 2, 2] },
@@ -334,7 +360,8 @@ const effects: Record<string, Override> = {
 // ========================= ATOMS
 
 const atoms: Record<string, Override> = {
-  button: { order: ["variant", "size", "icon", "loading", "disabled"] },
+  // An icon-only button needs an icon for its child, and the play holds a word.
+  button: { order: ["variant", "size", "loading", "disabled"], hide: ["icon"] },
   badge: { order: ["variant", "tone", "size"] },
   switch: { add: [bool("checked"), DISABLED], start: { checked: true } },
   checkbox: { add: [bool("checked"), bool("indeterminate"), DISABLED], start: { checked: true } },

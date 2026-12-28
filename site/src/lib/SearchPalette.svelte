@@ -4,8 +4,9 @@
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
 	import { ArrowRight, BookOpen, MagnifyingGlass, SquaresFour } from "phosphor-svelte";
 	import { itemLink, sections } from "#lib/nav.js";
+	import { recipeGroups, recipesTitle } from "#lib/recipes/groups.js";
 
-	// The site's own index: the docs pages, then each section and every page it places.
+	// The site's own index: the docs pages, each section and every page it places, then the recipes.
 	type Row = { title: string; href: string; hint: string; keywords: string[] };
 	type Group = { id: string; heading: string; rows: Row[] };
 
@@ -33,6 +34,26 @@
 				),
 			],
 		})),
+		{
+			id: "recipes",
+			heading: recipesTitle,
+			rows: [
+				{ title: recipesTitle, href: "/recipes", hint: "Section", keywords: ["charts"] },
+				...recipeGroups.flatMap((group) =>
+					group.recipes.map((recipe) => ({
+						title: recipe.title,
+						href: `/recipes#${recipe.id}`,
+						hint: group.title,
+						keywords: [
+							recipesTitle,
+							group.title,
+							"chart",
+							...recipe.variants.map((variant) => variant.title),
+						],
+					})),
+				),
+			],
+		},
 	];
 
 	let open = $state(false);

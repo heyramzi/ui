@@ -12,9 +12,12 @@ const BEHAVIOUR =
 /** Under this many, headings say less than the rows do. */
 const FEW = 6;
 
-/** The controls under up to 3 headings. The seed isn't one: "New data" draws it. */
+/** The seed isn't a row: "New data" draws it. */
+export const isShown = (control: Control) => control.name !== "data.seed";
+
+/** The controls under up to 3 headings. */
 export function groupsOf(controls: Control[]): Group[] {
-  const shown = controls.filter((control) => control.name !== "data.seed");
+  const shown = controls.filter(isShown);
   if (shown.length < FEW) return shown.length ? [{ title: "", controls: shown }] : [];
   const data = shown.some((control) => control.section === "data");
   const isContent = (one: Control) => one.kind === "text" || CONTENT.test(one.name);
@@ -30,6 +33,23 @@ export function groupsOf(controls: Control[]): Group[] {
     },
   ].filter((group) => group.controls.length);
   return groups.length > 1 ? groups : [{ title: "", controls: shown }];
+}
+
+/** How many rows a docs page opens on, and the most it shows with no "Show all" button. */
+const LEAD = 6;
+const WHOLE = 8;
+
+/**
+ * The names a docs page opens on, in order. What changes the picture comes before a text field,
+ * whose words a chart often only reads aloud.
+ */
+export function leadOf(controls: Control[]): string[] {
+  const shown = groupsOf(controls).flatMap((group) => group.controls);
+  const ordered = [
+    ...shown.filter((one) => one.kind !== "text"),
+    ...shown.filter((one) => one.kind === "text"),
+  ];
+  return ordered.slice(0, shown.length > WHOLE ? LEAD : WHOLE).map((one) => one.name);
 }
 
 const SIZES: Record<string, string> = { xs: "XS", sm: "S", md: "M", lg: "L" };

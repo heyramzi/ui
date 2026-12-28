@@ -9,7 +9,8 @@ export type Stack = {
   high: number;
 };
 
-function numeric(value: unknown): number | null {
+/** A cell as a number, or null when it holds none. */
+export function numeric(value: unknown): number | null {
   if (value == null) return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;

@@ -10,7 +10,15 @@ import {
   peersTitle,
 } from "#lib/docs-content.js";
 import { examplesOf } from "#lib/examples/index.js";
-import { cards, sectionById, sections } from "#lib/nav.js";
+import { cardOf, cards, sectionById, sections } from "#lib/nav.js";
+import {
+  recipeGroups,
+  recipesDescription,
+  recipesIntro,
+  recipesTitle,
+  recipeSource,
+  type Recipe,
+} from "#lib/recipes/index.js";
 import { importOf, loadEntry, type Entry } from "#lib/registry.js";
 import { usageSnippets } from "#lib/usage-snippets/index.js";
 
@@ -119,6 +127,31 @@ export function docsMarkdown(): string {
   return parts.join("\n") + "\n";
 }
 
+/** One recipe: when to use it, then each look's code and the page of the part it stands on. */
+async function recipeMarkdown(recipe: Recipe): Promise<string[]> {
+  const lines = ["", `### ${recipe.title}`, "", recipe.note];
+  for (const variant of recipe.variants) {
+    const part = cardOf(variant.part);
+    lines.push(
+      "",
+      `${variant.title}, built on [${part.title}](${SITE}/components/${part.slug}.md):`,
+      "",
+      fence("svelte", await recipeSource(variant)),
+    );
+  }
+  return lines;
+}
+
+/** The Markdown twin of `/recipes`. */
+export async function recipesMarkdown(): Promise<string> {
+  const parts = [`# ${recipesTitle}`, "", recipesIntro, "", `Page: ${SITE}/recipes`];
+  for (const group of recipeGroups) {
+    parts.push("", `## ${group.title}`);
+    for (const recipe of group.recipes) parts.push(...(await recipeMarkdown(recipe)));
+  }
+  return parts.join("\n") + "\n";
+}
+
 const summary = `${NAME} is one Svelte 5 package for every app we ship: shadcn-svelte primitives, effects, charts, and whole blocks like a task board or a slide deck, all on one set of tokens so a brand colour reaches every part. Each component is imported by its own path (for example \`@heyramzi/ui/shadcn/button\`), and every link below opens that page as Markdown with its description, import line and demo source.`;
 
 /** `/llms.txt`: the title, the summary, then every docs page and component linked to its Markdown. */
@@ -140,6 +173,7 @@ export function llmsIndex(): string {
     "## Docs",
     "",
     link(docsTitle, "/docs.md", docsDescription),
+    link(recipesTitle, "/recipes.md", recipesDescription),
   ];
   for (const section of sections) {
     const inSection = cards.filter((c) => c.section === section.id);
@@ -150,10 +184,10 @@ export function llmsIndex(): string {
   return parts.join("\n") + "\n";
 }
 
-/** `/llms-full.txt`: the docs page and every component page, in sidebar order, in one file. */
+/** `/llms-full.txt`: the docs page, the recipes and every component page, in sidebar order, in one file. */
 export async function llmsFull(): Promise<string> {
   const loaded = await Promise.all(cards.map((c) => loadEntry(c.slug)));
-  const pages = [docsMarkdown(), ...loaded.map(componentMarkdown)];
+  const pages = [docsMarkdown(), await recipesMarkdown(), ...loaded.map(componentMarkdown)];
   return `# ${NAME}\n\n> ${summary}\n\n---\n\n${pages.join("\n---\n\n")}`;
 }
 

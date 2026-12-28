@@ -114,6 +114,43 @@ export const chartNotes: Record<string, A11yNote> = {
       "With reduced motion on, the links show without the reveal.",
     ],
   },
+  "radar-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Radar chart" by default. A summary follows the name: the first and last axis, then each series\' first, last, low and high value.',
+      "The keys go round the axes clockwise. They read out each series' value on the axis and show the same tooltip as hover.",
+      "A hidden table lists every axis with its values. xLabel names its first column.",
+      "A name cut short on a narrow screen is whole in the tooltip, the readout and the table.",
+      LABELS,
+      "With reduced motion on, the shapes show without growing from the centre.",
+    ],
+  },
+  "radial-bar-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Radial bar chart" by default. A summary follows the name: the range, then the first, last, low and high value.',
+      "The keys go round the bars clockwise. They read out the bar they land on and show the same tooltip as hover.",
+      "A hidden table lists every bar for a screen reader to browse. xLabel and yLabel name its columns.",
+      LABELS,
+      "With reduced motion on, the bars show without growing from the centre.",
+    ],
+  },
+  "scatter-chart": {
+    keys: [
+      { keys: ["Tab"], does: "Moves focus to the plot." },
+      { keys: ["ArrowRight", "ArrowLeft"], does: "Shows the next point to the right or left." },
+      { keys: ["ArrowUp", "ArrowDown"], does: "Shows the next point up or down." },
+      { keys: ["Home", "End"], does: "Shows the point furthest left or right." },
+      { keys: ["Esc"], does: "Hides the tooltip." },
+    ],
+    notes: [
+      'The plot is named by label, "Scatter chart" by default. A summary follows the name, with each measure\'s first, last, low and high from left to right.',
+      "The keys read out the point they land on, its group and its size included. Holding one arrow passes through every point.",
+      "A hidden table lists every point from left to right. nameLabel, xLabel, yLabel and sizeLabel name its columns.",
+      LABELS,
+      "With reduced motion on, the points show without fading in.",
+    ],
+  },
   "donut-chart": {
     notes: [
       'The chart is an image named by centerLabel and the total, like "Revenue: 12,400 total". The slices aren\'t in the name, so list them in text or a legend.',

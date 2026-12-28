@@ -33,3 +33,7 @@ html:not(.dark) body {
   );
   background-size: 16px 16px;
 }
+/* A panel in use holds its own place (hold-steady.ts), so the browser's anchoring stays out of it. */
+html:has([data-steady]:is(:hover, :focus-within)) {
+  overflow-anchor: none;
+}

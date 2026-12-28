@@ -1,4 +1,4 @@
-import { scaleLinear } from "d3-scale";
+import { ticksBelowZero } from "#src/charts/value-axis.js";
 
 /**
  * One bar. `value` is the change, up or down. On a `total` row it sets the running total, like an
@@ -51,12 +51,9 @@ export function waterfallScale(
   count = 4,
 ): { domain: [number, number]; ticks: number[] } {
   let [low, high] = waterfallDomain(rows);
-  let ticks = scaleLinear().domain([low, high]).ticks(count);
+  const ticks = ticksBelowZero([low, high], count);
   if (low < 0) {
-    if (ticks[0] >= 0) {
-      ticks = [ticks[0] - (ticks[1] - ticks[0]), ...ticks];
-      low = ticks[0];
-    }
+    low = Math.min(low, ticks[0]);
     // Keeps the lowest bar off the names under the plot.
     low = Math.min(low, Math.min(...rows.map((d) => d.end)) - (high - low) * 0.05);
   }

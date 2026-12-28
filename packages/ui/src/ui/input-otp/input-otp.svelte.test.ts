@@ -5,7 +5,12 @@ import InputOTP from "#src/ui/input-otp/input-otp.svelte";
 let done: () => void = () => {};
 afterEach(() => done());
 
-function render(start: { value: string; "aria-invalid"?: "true"; success?: string }) {
+function render(start: {
+  value: string;
+  "aria-invalid"?: "true";
+  success?: string;
+  disabled?: boolean;
+}) {
   const props = $state({ maxlength: 6, ...start });
   const target = document.createElement("div");
   document.body.append(target);
@@ -62,5 +67,27 @@ describe("InputOTP", () => {
     flushSync();
     expect(status?.textContent).toBe("Code accepted");
     expect(input.readOnly).toBe(true);
+  });
+
+  it("gives the focus back after a check, unless the person moved on", () => {
+    const { input, props } = render({ value: "111111", disabled: false });
+    const check = (meanwhile: () => void) => {
+      input.focus();
+      props.disabled = true;
+      flushSync();
+      // A browser drops the focus of a locked field. jsdom doesn't.
+      input.blur();
+      meanwhile();
+      props.disabled = false;
+      flushSync();
+    };
+    check(() => {});
+    expect(document.activeElement).toBe(input);
+
+    const link = document.createElement("button");
+    document.body.append(link);
+    check(() => link.focus());
+    expect(document.activeElement).toBe(link);
+    link.remove();
   });
 });
