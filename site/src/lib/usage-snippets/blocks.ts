@@ -89,11 +89,11 @@ export const blocks: Record<string, string> = {
 </Suggestions>`,
 
   "ai-prompt": `
-<PromptInput onSubmit={(text) => send(text)}>
+<PromptInput {error} onSubmit={(text) => send(text)}>
   <PromptInputBody>
     <PromptInputTextarea bind:value placeholder="Ask anything..." />
     <PromptInputToolbar>
-      <PromptInputSubmit {status} />
+      <PromptInputSubmit {status} onStop={stop} disabled={status === "ready" && !value.trim()} />
     </PromptInputToolbar>
   </PromptInputBody>
 </PromptInput>`,

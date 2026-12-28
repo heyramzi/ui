@@ -81,10 +81,11 @@ export const chatNotes: Record<string, A11yNote> = {
     ],
     notes: [
       "Enter does nothing while an input method is still composing, or while the submit button is disabled.",
+      "When Stop leaves the box empty, the send button turns off and focus goes to the box.",
       'The submit button is named "Submit", then "Stop" while a reply runs. submitLabel and stopLabel change them.',
       "Enter in the box while a reply runs does nothing, and the text stays. Use the Stop button.",
       'The box is named "Message" by default. label changes it.',
-      "A send error shows as an alert, so it's read out right away.",
+      "A send error is an alert, so it's read out right away. It describes the box until it's cleared.",
     ],
   },
   "ai-button": {

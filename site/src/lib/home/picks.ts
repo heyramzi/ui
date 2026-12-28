@@ -36,7 +36,7 @@ const chosen: Pick[] = [
   },
   {
     slug: "ai-prompt",
-    load: () => import("#lib/demos/ai-prompt.svelte"),
+    load: () => import("#lib/home/PromptTile.svelte"),
     height: 240,
     span: "sm:col-span-2 lg:col-span-4",
   },

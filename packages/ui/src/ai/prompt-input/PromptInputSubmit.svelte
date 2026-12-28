@@ -24,8 +24,7 @@
 	import { Button } from "#src/ui/button/index.js";
 	import { Spinner } from "#src/ui/spinner/index.js";
 	import SendIcon from "phosphor-svelte/lib/PaperPlaneTilt";
-	import SquareIcon from "phosphor-svelte/lib/Square";
-	import XIcon from "phosphor-svelte/lib/X";
+	import StopIcon from "phosphor-svelte/lib/Stop";
 
 	let {
 		status = "ready",
@@ -37,12 +36,37 @@
 		size = "default",
 		icon = true,
 		class: className,
+		disabled,
+		ref = $bindable(null),
 		children,
 		...rest
 	}: PromptInputSubmitProps = $props();
 
 	const isGenerating = $derived(status === "submitted" || status === "streaming");
 	const buttonType = $derived<"button" | "submit">(isGenerating ? "button" : "submit");
+
+	const glyph = $derived(
+		status === "submitted" ? "wait" : status === "streaming" ? "stop" : "send",
+	);
+
+	// A send button is disabled while the box is empty, which is where Stop leaves it. The keyboard
+	// goes back to the box then, or it would drop to the page. A pointer doesn't need it.
+	let byKeyboard = false;
+	$effect.pre(() => {
+		if (disabled) byKeyboard = ref?.matches(":focus-visible") ?? false;
+	});
+	$effect(() => {
+		if (!disabled || !byKeyboard) return;
+		byKeyboard = false;
+		if (ref instanceof HTMLButtonElement) ref.form?.querySelector("textarea")?.focus();
+	});
+
+	/** One slot for the 3 glyphs, as the icon swap in `components/copy` does it. */
+	const glyphClass = (shown: boolean) =>
+		cn(
+			"col-start-1 row-start-1 size-4 transition-[opacity,scale] duration-quick ease-smooth-out motion-reduce:transition-opacity",
+			shown ? "scale-100 opacity-100" : "scale-50 opacity-0 motion-reduce:scale-100",
+		);
 
 	function handleClick(event: MouseEvent) {
 		if (isGenerating) {
@@ -55,7 +79,9 @@
 </script>
 
 <Button
+	bind:ref
 	{...rest}
+	{disabled}
 	{variant}
 	{size}
 	{icon}
@@ -67,13 +93,17 @@
 >
 	{#if children}
 		{@render children()}
-	{:else if status === "submitted"}
-		<Spinner />
-	{:else if status === "streaming"}
-		<SquareIcon aria-hidden="true" class="size-4" />
-	{:else if status === "error"}
-		<XIcon aria-hidden="true" class="size-4" />
 	{:else}
-		<SendIcon aria-hidden="true" class="size-4" />
+		<span class="grid place-items-center">
+			<SendIcon aria-hidden="true" class={glyphClass(glyph === "send")} />
+			<Spinner
+				aria-hidden="true"
+				class={cn(
+					glyphClass(glyph === "wait"),
+					glyph !== "wait" && "[animation-play-state:paused]!",
+				)}
+			/>
+			<StopIcon aria-hidden="true" weight="fill" class={glyphClass(glyph === "stop")} />
+		</span>
 	{/if}
 </Button>

@@ -634,8 +634,8 @@ export const meta: Record<string, Meta> = {
   "ai-prompt": {
     title: "Prompt input",
     icon: "prompt",
-    description: "Ask box with suggestions and send states.",
-    height: 300,
+    description: "The box you write to an agent in, with its send and stop button.",
+    height: 1900,
   },
   "chatgpt-window": {
     title: "ChatGPT window",
