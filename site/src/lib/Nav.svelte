@@ -12,6 +12,7 @@
 	const links = [
 		["/docs", "Docs"],
 		...sections.map((s) => [`/${s.id}`, s.title]),
+		["/recipes", "Recipes"],
 		...(import.meta.env.DEV ? [["/workbench", "Workbench"]] : []),
 	];
 
