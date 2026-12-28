@@ -62,6 +62,7 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "animated-beam": magicUi("Animated beam", "animated-beam"),
   "interactive-hover-button": magicUi("Interactive hover button", "interactive-hover-button"),
   "funnel-chart": bklit("Funnel chart", "funnel-chart"),
+  "waterfall-chart": bklit("Waterfall chart", "waterfall-chart"),
   spotlight: {
     name: "Spotlight",
     by: "Aceternity UI",

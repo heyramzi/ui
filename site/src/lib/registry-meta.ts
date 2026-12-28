@@ -125,6 +125,12 @@ export const meta: Record<string, Meta> = {
     description: "Stages joined by smooth curves, each with its value and its share of the first.",
     height: 690,
   },
+  "waterfall-chart": {
+    title: "Waterfall chart",
+    icon: "waterfall",
+    description: "How one total becomes the next, a bar for each rise and fall in between.",
+    height: 450,
+  },
   "donut-chart": {
     title: "Donut chart",
     icon: "pie",

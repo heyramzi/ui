@@ -106,6 +106,18 @@ export const visuals: Record<string, string> = {
   height={260}
 />`,
 
+  "waterfall-chart": `
+<WaterfallChart
+  data={[
+    { label: "Opening", value: 42000, total: true },
+    { label: "Retainers", value: 31500 },
+    { label: "Payroll", value: -28400 },
+    { label: "Closing", total: true },
+  ]}
+  totalLabel="Balance"
+  formatValue={(v) => \`$\${v.toLocaleString()}\`}
+/>`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

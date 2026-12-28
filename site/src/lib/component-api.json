@@ -16786,6 +16786,71 @@
       ]
     }
   ],
+  "waterfall-chart": [
+    {
+      "name": "WaterfallChart",
+      "file": "packages/ui/src/charts/waterfall-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "WaterfallStep[]",
+          "required": true,
+          "description": "The changes in order. A `total` row stands on zero: with a value it sets the running total, without one it shows the total so far."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\"",
+          "description": "The totals' fill. Ups take `--success` and downs `--destructive`."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 240."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Step\"",
+          "description": "Column header for the bars in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Change\"",
+          "description": "Column header for the changes in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "default": "\"Running total\"",
+          "description": "The same, for the running total."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "work-parts": [
     {
       "name": "WorkWell",

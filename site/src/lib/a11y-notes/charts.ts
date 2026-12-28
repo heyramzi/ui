@@ -55,6 +55,16 @@ export const chartNotes: Record<string, A11yNote> = {
       "With reduced motion on, the stages show without growing in.",
     ],
   },
+  "waterfall-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Waterfall chart" by default. A summary follows the name: the range, then the first, last, low and high of the changes and of the running total.',
+      "The keys read out the bar they land on, its change and the running total after it.",
+      "A rise reads with a plus and a fall with a minus, so green and red are never the only sign.",
+      "A hidden table lists every bar for a screen reader to browse. xLabel, yLabel and totalLabel name its columns.",
+      "With reduced motion on, the bars show without growing in.",
+    ],
+  },
   "donut-chart": {
     notes: [
       'The chart is an image named by centerLabel and the total, like "Revenue: 12,400 total". The slices aren\'t in the name, so list them in text or a legend.',

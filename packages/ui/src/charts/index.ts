@@ -4,6 +4,8 @@ import "#src/charts/charts.css";
 export { default as BarChart } from "#src/charts/bar-chart.svelte";
 export { default as FunnelChart } from "#src/charts/funnel-chart.svelte";
 export { type FunnelStage } from "#src/charts/funnel.js";
+export { default as WaterfallChart } from "#src/charts/waterfall-chart.svelte";
+export { type WaterfallStep } from "#src/charts/waterfall.js";
 export { default as AreaChart } from "#src/charts/area-chart.svelte";
 export { default as LineChart } from "#src/charts/line-chart.svelte";
 export { default as DonutChart } from "#src/charts/donut-chart.svelte";
