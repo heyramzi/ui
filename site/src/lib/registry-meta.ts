@@ -329,8 +329,8 @@ export const meta: Record<string, Meta> = {
     title: "Toolbar",
     icon: "list",
     description:
-      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon, and the row never wraps.",
-    height: 360,
+      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon. The row never wraps, and the action always stays in view.",
+    height: 1300,
   },
   "copy-button": {
     title: "Copy button",
@@ -586,20 +586,22 @@ export const meta: Record<string, Meta> = {
   "status-badge": {
     title: "Status badge",
     icon: "tag",
-    description: "Chips from one status config, with a tone dot and a busy spinner.",
-    height: 200,
+    description:
+      "One chip for a status: a word, a colour, and a shape or an icon that reads without the colour.",
+    height: 820,
   },
   "status-dot": {
     title: "Status dot",
     icon: "dot",
-    description: "Dots in five shapes, from open ring to filled check.",
-    height: 260,
+    description: "One small shape for a status: open, dashed, part done, filled, done or stopped.",
+    height: 860,
   },
   "status-icon": {
     title: "Status icon",
     icon: "statusicon",
-    description: "Registry icons with a dot fallback for the rest.",
-    height: 220,
+    description:
+      "A status's icon from your list, or the Status dot's shape when the list has none.",
+    height: 800,
   },
   thread: {
     title: "Thread",
@@ -711,7 +713,7 @@ export const meta: Record<string, Meta> = {
     icon: "form",
     description:
       "A settings page kit: a panel with a 44px header and a line under it, a section header with a count chip, and a field row whose action sits at the control's height.",
-    height: 380,
+    height: 1900,
   },
   table: {
     title: "Table",

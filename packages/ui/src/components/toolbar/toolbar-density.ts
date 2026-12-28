@@ -10,6 +10,9 @@ export interface ToolbarDensity {
   /** Folded and still short: a filter or display trigger drops its label and
    *  keeps the icon, so the row never wraps (TSK-2121, 420px). Implies compact. */
   readonly tight: boolean;
+  /** What the search box holds. `ToolbarSearch` writes it, and the folded search button shows
+   *  that the list is still searched. */
+  query?: string;
 }
 
 // WHY context: the shell owns the measurement and 26 pages render their tabs

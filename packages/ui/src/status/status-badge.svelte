@@ -6,6 +6,7 @@
 	import StatusIcon from "#src/status/status-icon.svelte";
 	import { Spinner } from "#src/ui/spinner/index.js";
 	import { TONE_COLOR, type Tone } from "#src/lib/tone.js";
+	import { changedSinceArrival } from "#src/status/changed.svelte.js";
 	import type { Statuses } from "#src/status/status-types.js";
 
 	interface Props extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
@@ -50,6 +51,7 @@
 	);
 	// Every registry status: StatusIcon draws the variant's shape when the map has none (DESIGN.md, Patterns).
 	let hasIcon = $derived(Boolean(statuses && status && statuses.has(status)));
+	const changed = changedSinceArrival(() => resolvedLabel);
 </script>
 
 <!-- The pill draws the tint; this picks what goes before the label. A registry icon wins,
@@ -58,10 +60,10 @@
 	{#if busy}
 		<Spinner class="size-3" weight="bold" aria-hidden="true" />
 	{:else if hasIcon && statuses && status}
-		<StatusIcon {statuses} {status} size={12} animate={false} />
+		<StatusIcon {statuses} {status} size={12} />
 	{:else if dot}
 		<span
-			class="size-1.5 shrink-0 rounded-full"
+			class="size-1.5 shrink-0 rounded-full transition-[background-color] duration-quick ease-smooth-out forced-colors:bg-[CanvasText]!"
 			style:background-color={TONE_COLOR[resolvedTone]}
 			aria-hidden="true"
 		></span>
@@ -75,7 +77,13 @@
 	{...restProps}
 >
 	<!-- One line: a break before the busy note would read as a space before its comma. -->
-	{#if children}{@render children()}{:else}{resolvedLabel}{/if}{#if busy}<span class="sr-only">
+	{#if children}{@render children()}{:else}{#key resolvedLabel}<span
+				class={changed.current
+					? "transition-opacity duration-quick ease-smooth-out starting:opacity-0"
+					: undefined}
+			>
+				{resolvedLabel}
+			</span>{/key}{/if}{#if busy}<span class="sr-only">
 			, {busyLabel}
 		</span>{/if}
 </StatusPill>
