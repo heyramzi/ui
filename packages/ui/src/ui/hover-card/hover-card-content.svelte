@@ -10,6 +10,9 @@
 	import { POPUP_MOTION } from "#src/ui/popup-motion.js";
 	import { popupSide } from "#src/ui/popup-side.svelte.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawContent> {}
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -18,7 +21,7 @@
 		// 8px between the card and the window's edge, as every other popup keeps.
 		collisionPadding = 8,
 		...restProps
-	}: ComponentProps<typeof RawContent> = $props();
+	}: Props = $props();
 
 	const placed = popupSide(() => side);
 </script>

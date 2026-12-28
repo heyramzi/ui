@@ -141,6 +141,11 @@ if ! pnpm --filter @heyramzi/ui sync:check; then
   echo "release: an upstream copy has moved or didn't answer. See CODING_STANDARDS.md, Upstream copies." >&2
 fi
 
+# The pack writes every component's types, and 3.21.0 failed there with its tag already pushed.
+if [[ $'\n'"$plan" == *$'\n'"ui "* ]]; then
+  (cd packages/ui && node scripts/svelte-dts.mjs && node scripts/svelte-dts.mjs --clean)
+fi
+
 # Gate before the bump: a failure after it leaves a local release commit, and a rerun then reads
 # the new version as never tagged. SKIP_VERIFY=1 is for a rerun that already passed.
 if [ "${SKIP_VERIFY:-0}" = "1" ]; then

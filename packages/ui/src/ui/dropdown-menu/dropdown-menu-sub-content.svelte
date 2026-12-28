@@ -8,13 +8,16 @@
 	import { DropdownMenuSubContent as RawDropdownMenuSubContent } from "#src/shadcn/dropdown-menu/index.js";
 	import { menuPanelClass } from "#src/ui/menu-classes.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawDropdownMenuSubContent> {}
+
 	let {
 		ref = $bindable(null),
 		class: className,
 		collisionPadding = 8,
 		alignOffset = 0,
 		...restProps
-	}: ComponentProps<typeof RawDropdownMenuSubContent> = $props();
+	}: Props = $props();
 </script>
 
 <RawDropdownMenuSubContent

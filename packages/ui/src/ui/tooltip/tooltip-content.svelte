@@ -13,6 +13,9 @@
 	import { TooltipContent as RawContent } from "#src/shadcn/tooltip/index.js";
 	import { POPUP_MOTION } from "#src/ui/popup-motion.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends Omit<ComponentProps<typeof RawContent>, "arrowClasses"> {}
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -20,7 +23,7 @@
 		// 8px between the tooltip and the window's edge, as every other popup keeps.
 		collisionPadding = 8,
 		...restProps
-	}: Omit<ComponentProps<typeof RawContent>, "arrowClasses"> = $props();
+	}: Props = $props();
 </script>
 
 <!-- No arrow: hidden, it measures 0, so it moves nothing either. -->

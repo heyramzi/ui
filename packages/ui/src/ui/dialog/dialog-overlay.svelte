@@ -8,11 +8,10 @@
 	import type { ComponentProps } from "svelte";
 	import { DialogOverlay as RawOverlay } from "#src/shadcn/dialog/index.js";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: ComponentProps<typeof RawOverlay> = $props();
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawOverlay> {}
+
+	let { ref = $bindable(null), class: className, ...restProps }: Props = $props();
 </script>
 
 <RawOverlay bind:ref class={[SCRIM, className]} {...restProps} />

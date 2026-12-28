@@ -14,6 +14,9 @@
 	import { POPUP_MOTION } from "#src/ui/popup-motion.js";
 	import { popupSide } from "#src/ui/popup-side.svelte.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawContent> {}
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -22,7 +25,7 @@
 		// sat on the window's edge and read as cut off. 8px is the smallest gap that reads as one.
 		collisionPadding = 8,
 		...restProps
-	}: ComponentProps<typeof RawContent> = $props();
+	}: Props = $props();
 
 	const placed = popupSide(() => side);
 

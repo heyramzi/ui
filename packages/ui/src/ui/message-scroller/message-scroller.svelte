@@ -16,11 +16,10 @@
 	import type { ComponentProps } from "svelte";
 	import { MessageScroller as RawRoot } from "#src/shadcn/message-scroller/index.js";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: ComponentProps<typeof RawRoot> = $props();
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawRoot> {}
+
+	let { ref = $bindable(null), class: className, ...restProps }: Props = $props();
 </script>
 
 <RawRoot bind:ref class={[RING, className]} {...restProps} />

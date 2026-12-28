@@ -11,12 +11,10 @@
 	import { tick, type ComponentProps } from "svelte";
 	import { DrawerContent as RawContent } from "#src/shadcn/drawer/index.js";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		onOpenAutoFocus,
-		...restProps
-	}: ComponentProps<typeof RawContent> = $props();
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawContent> {}
+
+	let { ref = $bindable(null), class: className, onOpenAutoFocus, ...restProps }: Props = $props();
 
 	async function focusPanel(event: Event) {
 		onOpenAutoFocus?.(event);

@@ -9,7 +9,10 @@
 	import { cn } from "#src/lib/utils.js";
 	import { Toaster as RawToaster } from "#src/shadcn/sonner/index.js";
 
-	let { style, class: className, ...restProps }: ComponentProps<typeof RawToaster> = $props();
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawToaster> {}
+
+	let { style, class: className, ...restProps }: Props = $props();
 </script>
 
 <!-- Under reduced motion the loader breathes in place: a ring held still reads as a broken icon. -->

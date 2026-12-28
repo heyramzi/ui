@@ -3,6 +3,9 @@
 	import { Toggle as RawToggle } from "#src/shadcn/toggle/index.js";
 	import { toggleChanges } from "#src/ui/toggle/toggle-variants.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends ComponentProps<typeof RawToggle> {}
+
 	let {
 		ref = $bindable(null),
 		pressed = $bindable(false),
@@ -10,7 +13,7 @@
 		variant = "default",
 		size = "default",
 		...restProps
-	}: ComponentProps<typeof RawToggle> = $props();
+	}: Props = $props();
 </script>
 
 <RawToggle

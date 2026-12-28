@@ -12,6 +12,9 @@
 	import { MessageScrollerButton as RawButton } from "#src/shadcn/message-scroller/index.js";
 	import { Button } from "#src/ui/button/index.js";
 
+	// Named, or the packed types can't spell out the raw part's props.
+	interface Props extends Omit<ComponentProps<typeof RawButton>, "variant" | "size" | "child"> {}
+
 	let {
 		ref = $bindable(null),
 		class: className,
@@ -20,7 +23,7 @@
 		children,
 		onclick,
 		...restProps
-	}: Omit<ComponentProps<typeof RawButton>, "variant" | "size" | "child"> = $props();
+	}: Props = $props();
 
 	// The primitive blurs the button and it turns inert at the end, dropping focus to the page.
 	// Focus goes to the thread instead.
