@@ -173,89 +173,11 @@ describe("sample data", () => {
 });
 
 describe("a chart's own shape of sample", () => {
-  const seeds = Array.from({ length: 40 }, (_, i) => i + 1);
-  const data = (slug: string, values: Values) => sampleOf(slug, controls(slug), values)?.data ?? [];
-
-  it("falls at every stage of a funnel and ends on the sale", () => {
-    for (const seed of seeds) {
-      const rows = data("funnel-chart", { "data.seed": seed, "data.points": 7 });
-      const values = rows.map((row) => Number(row.value));
-      expect(values.every((v, i) => v > 0 && (i === 0 || v < values[i - 1]))).toBe(true);
-      expect(rows.at(-1)?.label).toBe("Signed");
-      expect(new Set(rows.map((row) => row.label)).size).toBe(7);
-    }
-  });
-
-  it("goes up and down between a waterfall's 2 totals", () => {
-    for (const seed of seeds) {
-      const rows = data("waterfall-chart", { "data.seed": seed });
-      const changes = rows.slice(1, -1).map((row) => Number(row.value));
-      expect([rows[0].total, rows.at(-1)?.total]).toEqual([true, true]);
-      expect(changes.some((v) => v > 0) && changes.some((v) => v < 0)).toBe(true);
-    }
-  });
-
-  it("gives a heatmap a day off, a zero and no negative", () => {
-    for (const seed of seeds) {
-      const rows = data("heatmap-chart", { "data.seed": seed });
-      expect(rows).toHaveLength(182 - 7);
-      const values = rows.map((row) => Number(row.value));
-      expect(Math.min(...values)).toBe(0);
-    }
-  });
-
-  it("deals every client into a treemap's groups, or into none", () => {
-    const grouped = data("treemap-chart", { "data.points": 24, "data.series": 5 });
-    const clients = grouped.flatMap((group) => group.children as { label: string }[]);
-    expect(grouped).toHaveLength(5);
-    expect(new Set(clients.map((client) => client.label)).size).toBe(24);
-    expect(data("treemap-chart", { "data.series": 1 })[0]).not.toHaveProperty("children");
-  });
-
-  it("loses nobody between a sankey's columns", () => {
-    for (const seed of seeds) {
-      const links = data("sankey-chart", { "data.seed": seed, "data.points": 5 });
-      const sum = (side: "source" | "target", name: string) =>
-        links.reduce((all, link) => all + (link[side] === name ? Number(link.value) : 0), 0);
-      for (const name of ["Call", "Proposal"])
-        expect(sum("source", name)).toBe(sum("target", name));
-      expect(links.every((link) => Number(link.value) > 0)).toBe(true);
-    }
-  });
-
   it("draws lines over the bars only when asked", () => {
     const sample = (values: Values) => sampleOf("bar-chart", controls("bar-chart"), values);
     expect(sample({})?.props).not.toHaveProperty("lines");
     expect(sample({ "data.lines": 2 })?.props.lines).toHaveLength(2);
     expect(sample({ "data.lines": 2 })?.data[0]).toHaveProperty("projects");
-  });
-
-  it("scores every radar axis out of 10 and names each shape", () => {
-    for (const seed of seeds) {
-      const values = { "data.seed": seed, "data.points": 10, "data.series": 4 };
-      const sample = sampleOf("radar-chart", controls("radar-chart"), values);
-      const { area: _area, ...scores } = sample?.data[0] ?? {};
-      expect(Object.values(scores)).toHaveLength(4);
-      expect(new Set(sample?.data.map((row) => row.area)).size).toBe(10);
-      const all = sample?.data.flatMap((row) => Object.values(row).filter(Number)) ?? [];
-      expect(all.every((v) => Number(v) > 0 && Number(v) <= 10)).toBe(true);
-    }
-  });
-
-  it("puts every scatter group in the legend and the data", () => {
-    for (const seed of seeds) {
-      const values = { "data.seed": seed, "data.series": 3 };
-      const sample = sampleOf("scatter-chart", controls("scatter-chart"), values);
-      expect(sample?.props.series).toMatchObject([
-        { key: "Retainer" },
-        { key: "Website" },
-        { key: "Ads" },
-      ]);
-      expect(new Set(sample?.data.map((row) => row.service)).size).toBe(3);
-      expect(sample?.data.every((row) => Number(row.hours) > 0 && Number(row.revenue) > 0)).toBe(
-        true,
-      );
-    }
   });
 });
 
@@ -286,12 +208,6 @@ describe("code", () => {
     expect(text).toContain("duration={4}");
     expect(codeOf("line-chart", { label: 'Say "hi" {now}' })).toContain(
       'label={"Say \\"hi\\" {now}"}',
-    );
-  });
-
-  it("indents a list inside a row", () => {
-    expect(codeOf("treemap-chart", { "data.points": 2, "data.series": 2 })).toMatch(
-      /\n {4}\{ label: "Retainers", children: \[\n {6}\{ label: "Northwind", .*\n {4}\] \},\n/,
     );
   });
 

@@ -4,7 +4,7 @@ import { scaleLinear } from "d3-scale";
 export type ValueAxis = { domain: [number, number]; nice: boolean; ticks: number | number[] };
 
 /** Even ticks for a domain. When it goes under zero one of them does too, so the depth can be read. */
-export function ticksBelowZero(domain: [number, number], count = 4): number[] {
+function ticksBelowZero(domain: [number, number], count: number): number[] {
   const ticks = scaleLinear().domain(domain).ticks(count);
   return domain[0] < 0 && ticks[0] >= 0 ? [ticks[0] - (ticks[1] - ticks[0]), ...ticks] : ticks;
 }

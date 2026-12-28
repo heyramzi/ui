@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /*
- * The treemap, the sankey and bars under a line: the arrows read each part out, a pointer dims what
- * isn't on its path, and a tap keeps the tooltip until the next one.
+ * Bars under a line, the donut and the ring: the arrows read each part out, and a tap keeps the
+ * tooltip until the next one.
  */
 
 test.beforeEach(() => {
@@ -17,28 +17,6 @@ async function plotOf(page: Page, name: string) {
   await expect(plot).toBeFocused();
   return plot.locator("xpath=following-sibling::p[@aria-live='polite'][1]");
 }
-
-test("the treemap reads its tiles by keyboard", async ({ page }) => {
-  await page.goto("/components/treemap-chart", { waitUntil: "networkidle" });
-  const live = await plotOf(page, "Revenue");
-  await page.keyboard.press("ArrowRight");
-  await expect(live).toHaveText("Northwind, Retainers: Revenue $96,000, Share of total 21%");
-  await page.keyboard.press("Escape");
-  await expect(live).toHaveText("");
-});
-
-test("the sankey lights a node's path and dims the rest", async ({ page }) => {
-  await page.goto("/components/sankey-chart", { waitUntil: "networkidle" });
-  const chart = page.locator(".hr-sankey-chart").first();
-  const live = await plotOf(page, "Where leads came from");
-  await page.keyboard.press("ArrowRight");
-  await expect(live).toHaveText("Referrals: Leads 64");
-  // Referrals only go to a call, and Google Ads is on no path of theirs.
-  await expect(chart.locator(".hr-sankey-label", { hasText: "Google Ads" })).toHaveClass(/dimmed/);
-  await expect(chart.locator(".hr-sankey-label", { hasText: "Call" })).not.toHaveClass(/dimmed/);
-  await page.keyboard.press("Escape");
-  await expect(chart.locator(".dimmed")).toHaveCount(0);
-});
 
 test("bars and their line read out as one row", async ({ page }) => {
   await page.goto("/components/bar-chart", { waitUntil: "networkidle" });
@@ -72,31 +50,14 @@ for (const [slug, center] of [
 test.describe("on touch", () => {
   test.use({ hasTouch: true });
 
-  for (const slug of [
-    "treemap-chart",
-    "sankey-chart",
-    "area-chart",
-    "line-chart",
-    "bar-chart",
-    "waterfall-chart",
-    "heatmap-chart",
-    "scatter-chart",
-    "radar-chart",
-    "radial-bar-chart",
-  ]) {
+  for (const slug of ["area-chart", "line-chart", "bar-chart"]) {
     test(`a tap keeps the ${slug}'s tooltip until a tap elsewhere`, async ({ page }) => {
       await page.goto(`/components/${slug}`, { waitUntil: "networkidle" });
       const tooltip = page.locator(".lc-tooltip-container");
-      const part = { "treemap-chart": ".hr-treemap-tile rect", "sankey-chart": ".hr-sankey-node" }[
-        slug
-      ];
-      if (part) await page.locator(part).first().tap();
-      else {
-        const plot = page.getByRole("application").first();
-        const box = await plot.boundingBox();
-        if (!box) throw new Error(`${slug} has no plot`);
-        await plot.tap({ position: { x: box.width * 0.4, y: box.height * 0.5 } });
-      }
+      const plot = page.getByRole("application").first();
+      const box = await plot.boundingBox();
+      if (!box) throw new Error(`${slug} has no plot`);
+      await plot.tap({ position: { x: box.width * 0.4, y: box.height * 0.5 } });
       // WHY the wait: the hide this guards against comes a tick after the tap.
       await page.waitForTimeout(300);
       await expect(tooltip).toBeVisible();

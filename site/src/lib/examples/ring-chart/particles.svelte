@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DonutChart, FunnelChart, RingChart } from "@heyramzi/ui/charts";
+	import { DonutChart, RingChart } from "@heyramzi/ui/charts";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 
 	const rings = [
@@ -11,12 +11,6 @@
 		{ source: "Direct", visits: 4200, color: "var(--chart-1)" },
 		{ source: "Search", visits: 3100, color: "var(--chart-2)" },
 		{ source: "Social", visits: 1800, color: "var(--chart-3)" },
-	];
-	const stages = [
-		{ label: "Leads", value: 318 },
-		{ label: "Call", value: 146 },
-		{ label: "Proposal", value: 61 },
-		{ label: "Signed", value: 27 },
 	];
 	// An entrance plays once, so each replay draws the charts anew.
 	let run = $state(0);
@@ -37,9 +31,6 @@
 				centerLabel="Visits"
 				reveal="particles"
 			/>
-			<div class="md:col-span-2">
-				<FunnelChart data={stages} yLabel="Deals" label="Sales pipeline" reveal="particles" />
-			</div>
 		</div>
 	{/key}
 </div>

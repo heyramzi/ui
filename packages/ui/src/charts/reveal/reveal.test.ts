@@ -4,7 +4,6 @@ import { roomAround } from "#src/charts/reveal/room.js";
 import {
   cssRevealTime,
   expoInOutTime,
-  openProgress,
   seededRandom,
   turnProgress,
 } from "#src/charts/reveal/sweep.js";
@@ -34,7 +33,7 @@ describe("expoInOutTime", () => {
 });
 
 describe("cssRevealTime", () => {
-  it("undoes the CSS curve the ring and the funnel enter with", () => {
+  it("undoes the CSS curve the ring enters with", () => {
     for (const time of [0, 0.1, 0.3, 0.5, 0.65, 0.9, 1]) {
       expect(cssRevealTime(revealBezier(time))).toBeCloseTo(time, 5);
     }
@@ -57,19 +56,6 @@ describe("turnProgress", () => {
   it("gives a round cap the end it sits on", () => {
     expect(turnProgress(10, -1, 0, quarter)).toBe(0);
     expect(turnProgress(-1, 10, 0, quarter)).toBe(1);
-  });
-});
-
-describe("openProgress", () => {
-  it("is 0 at the middle and 1 at either edge", () => {
-    expect(openProgress(50, 50, 20)).toBe(0);
-    expect(openProgress(40, 50, 20)).toBe(0.5);
-    expect(openProgress(70, 50, 20)).toBe(1);
-    expect(openProgress(90, 50, 20)).toBe(1);
-  });
-
-  it("takes a shape with no size", () => {
-    expect(openProgress(50, 50, 0)).toBe(0);
   });
 });
 

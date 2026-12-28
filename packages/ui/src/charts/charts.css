@@ -60,17 +60,7 @@
 
   /* Axis labels, grid rules and hover highlights for every chart, defined once.
      `:where()` keeps specificity at 0 so a component can still override them. */
-  :where(
-      .hr-area-chart,
-      .hr-ts-chart,
-      .hr-bar-chart,
-      .hr-waterfall-chart,
-      .hr-line-chart,
-      .hr-scatter-chart,
-      .hr-live-line-chart,
-      .hr-sparkline,
-      .hr-donut-chart
-    )
+  :where(.hr-area-chart, .hr-bar-chart, .hr-line-chart, .hr-sparkline, .hr-donut-chart)
     .lc-axis-tick-label {
     fill: var(--chart-label);
     font-size: 11px;
@@ -84,64 +74,24 @@
     fill: color-mix(in oklab, var(--hr-axis-tone) 70%, var(--foreground, oklch(0.2 0.01 286)));
   }
 
-  :where(
-      .hr-area-chart,
-      .hr-ts-chart,
-      .hr-bar-chart,
-      .hr-waterfall-chart,
-      .hr-line-chart,
-      .hr-scatter-chart,
-      .hr-live-line-chart,
-      .hr-sparkline,
-      .hr-donut-chart
-    )
+  :where(.hr-area-chart, .hr-bar-chart, .hr-line-chart, .hr-sparkline, .hr-donut-chart)
     .lc-axis-tick {
     stroke: transparent;
   }
 
-  :where(
-      .hr-area-chart,
-      .hr-ts-chart,
-      .hr-bar-chart,
-      .hr-waterfall-chart,
-      .hr-line-chart,
-      .hr-scatter-chart,
-      .hr-live-line-chart,
-      .hr-sparkline,
-      .hr-donut-chart
-    )
+  :where(.hr-area-chart, .hr-bar-chart, .hr-line-chart, .hr-sparkline, .hr-donut-chart)
     :is(.lc-grid-x-rule, .lc-grid-y-rule) {
     stroke: var(--chart-grid);
     stroke-dasharray: 4 4;
   }
 
-  :where(
-      .hr-area-chart,
-      .hr-ts-chart,
-      .hr-bar-chart,
-      .hr-waterfall-chart,
-      .hr-line-chart,
-      .hr-scatter-chart,
-      .hr-live-line-chart,
-      .hr-sparkline,
-      .hr-donut-chart
-    )
+  :where(.hr-area-chart, .hr-bar-chart, .hr-line-chart, .hr-sparkline, .hr-donut-chart)
     .lc-highlight-point {
     stroke: var(--background, white);
     stroke-width: 2;
   }
 
-  :where(
-      .hr-area-chart,
-      .hr-ts-chart,
-      .hr-bar-chart,
-      .hr-waterfall-chart,
-      .hr-line-chart,
-      .hr-scatter-chart,
-      .hr-live-line-chart,
-      .hr-sparkline,
-      .hr-donut-chart
-    )
+  :where(.hr-area-chart, .hr-bar-chart, .hr-line-chart, .hr-sparkline, .hr-donut-chart)
     .lc-highlight-line {
     stroke: var(--chart-grid);
     stroke-width: 1;

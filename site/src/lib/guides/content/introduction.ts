@@ -45,7 +45,7 @@ export default {
             {
               title: "Charts",
               href: "/charts",
-              text: "Area, line, bar, funnel, heatmap, donut and more, plus number cards.",
+              text: "Area, line, bar, donut, ring, gauge and sparkline charts, plus number cards.",
             },
             {
               title: "Blocks",

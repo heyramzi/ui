@@ -24,20 +24,7 @@ export type Override = {
   when?: Record<string, (now: Record<string, ControlValue | undefined>) => boolean>;
   /** A chart's made-up rows. */
   sample?: {
-    kind:
-      | "rows"
-      | "dates"
-      | "days"
-      | "steps"
-      | "stages"
-      | "changes"
-      | "axes"
-      | "months"
-      | "points"
-      | "slices"
-      | "rings"
-      | "clients"
-      | "flows";
+    kind: "rows" | "steps" | "slices" | "rings";
     points: Range;
     series?: Range;
     /** Lines over the bars. */
@@ -107,76 +94,6 @@ const charts: Record<string, Override> = {
       leftPadding: (now) => now.orientation === "horizontal",
       "data.lines": (now) => now.orientation !== "horizontal",
     },
-  },
-  "funnel-chart": {
-    sample: { kind: "stages", points: [2, 7, 5] },
-    start: { yLabel: "Deals" },
-    range: { height: [160, 600, 10] },
-    order: ["yLabel", "xLabel", "label", "orientation", "fill", "reveal", "color", "height"],
-    says: { fill: { auto: "Solid" }, reveal: { auto: "None" } },
-  },
-  "waterfall-chart": {
-    sample: { kind: "changes", points: [3, 10, 7] },
-    start: { totalLabel: "Balance" },
-    range: { height: [160, 600, 10] },
-    order: ["totalLabel", "yLabel", "xLabel", "label", "fill", "color", "showFigure", "height"],
-    says: { fill: { auto: "Solid" } },
-  },
-  "heatmap-chart": {
-    sample: { kind: "days", points: [28, 364, 182] },
-    start: { yLabel: "Tasks" },
-    range: { height: [120, 400, 10] },
-    order: ["yLabel", "xLabel", "label", "color", "weekStart", "showFigure", "showLegend"],
-    labels: { "data.points": "Days", weekStart: "First weekday" },
-    says: { weekStart: { 0: "Sunday", 1: "Monday" } },
-  },
-  "treemap-chart": {
-    sample: { kind: "clients", points: [2, 24, 12], series: [1, 5, 3] },
-    start: { yLabel: "Revenue" },
-    range: { height: [160, 600, 10] },
-    order: ["yLabel", "xLabel", "label", "color", "height"],
-    labels: { "data.points": "Clients", "data.series": "Groups" },
-    when: { color: alone },
-  },
-  "sankey-chart": {
-    sample: { kind: "flows", points: [1, 5, 3] },
-    start: { yLabel: "Leads" },
-    range: { height: [200, 600, 10] },
-    order: ["yLabel", "xLabel", "label", "height"],
-    labels: { "data.points": "Sources" },
-  },
-  "radar-chart": {
-    sample: { kind: "axes", points: [3, 10, 6], series: [1, 4, 2] },
-    range: { max: [10, 20, 1], height: [220, 600, 10] },
-    order: ["color", "max", "showRingValues", "showLegend", "height", "label", "xLabel"],
-    labels: { "data.points": "Axes", max: "Outer ring" },
-    when: { color: alone, showLegend: (now) => !alone(now) },
-  },
-  "radial-bar-chart": {
-    sample: { kind: "months", points: [3, 12, 12] },
-    start: { yLabel: "New leads" },
-    range: { max: [80, 200, 10], innerRadius: [0, 0.8, 0.02], height: [220, 600, 10] },
-    order: ["yLabel", "xLabel", "label", "fill", "color", "max", "innerRadius", "height"],
-    labels: { "data.points": "Bars", max: "End of track" },
-    says: { fill: { auto: "Solid" } },
-  },
-  "scatter-chart": {
-    sample: { kind: "points", points: [3, 80, 24], series: [1, 6, 3] },
-    start: { xLabel: "Hours", yLabel: "Margin", sizeLabel: "Revenue" },
-    range: { height: [200, 600, 10] },
-    order: [
-      "xLabel",
-      "yLabel",
-      "sizeLabel",
-      "nameLabel",
-      "label",
-      "backdrop",
-      "color",
-      "showLegend",
-    ],
-    labels: { "data.series": "Groups" },
-    says: { backdrop: { auto: "None" } },
-    when: { color: alone, showLegend: (now) => !alone(now) },
   },
   "donut-chart": {
     sample: { kind: "slices", points: [2, 6, 4] },

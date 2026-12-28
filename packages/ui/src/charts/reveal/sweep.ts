@@ -4,10 +4,8 @@
  */
 import { arcProgress } from "#src/charts/dither.js";
 
-/** The way a mark enters: round from an angle, or open from the middle of the drawing. */
-export type Sweep =
-  | { kind: "turn"; from: number; span: number }
-  | { kind: "open"; axis: "x" | "y" };
+/** The way a mark enters: round from an angle. */
+export type Sweep = { from: number; span: number };
 
 /** The share of its time Svelte's `expoInOut` has used when it reaches `progress`. */
 export function expoInOutTime(progress: number): number {
@@ -29,11 +27,6 @@ export function cssRevealTime(progress: number): number {
 /** How far round its arc a point sits, 0 to 1, measured from the arc's centre. */
 export function turnProgress(x: number, y: number, from: number, span: number): number {
   return arcProgress(Math.atan2(y, x) - from, span);
-}
-
-/** How open a shape is, 0 to 1, when it reaches `at`. `half` is its finished size from the middle. */
-export function openProgress(at: number, middle: number, half: number): number {
-  return half > 0 ? Math.min(1, Math.abs(at - middle) / half) : 0;
 }
 
 /** The same numbers every time, so every replay looks alike. */

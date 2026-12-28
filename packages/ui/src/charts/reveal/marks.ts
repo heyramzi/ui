@@ -42,7 +42,7 @@ export function ringParticles(
       {
         ...entrance.timing,
         color,
-        sweep: { kind: "turn", from: 0, span },
+        sweep: { from: 0, span },
         paint(ctx) {
           ctx.lineWidth = strokeWidth;
           ctx.lineCap = lineCap;
@@ -88,39 +88,10 @@ export function donutParticles(
     timeAt: expoInOutTime,
     // d3 counts from 12 o'clock, atan2 from 3.
     sweep: {
-      kind: "turn",
       from: slice.startAngle - Math.PI / 2,
       span: slice.endAngle - slice.startAngle,
     },
     paint: (ctx) => ctx.fill(new Path2D(shape(slice) ?? "")),
   }));
   return playParticles({ host, frame, marks, center: [0, 0], elapsed });
-}
-
-export function funnelParticles(chart: HTMLElement, vertical: boolean): Playing {
-  const group = chart.querySelector<SVGGElement>(".hr-funnel-marks");
-  const frame = group?.parentElement;
-  const host = group?.ownerSVGElement?.parentElement;
-  const entrance = group && entranceOf(group);
-  if (!entrance || !host || !(frame instanceof SVGGraphicsElement)) return;
-  const { x, y, width, height } = group.getBBox();
-  const marks = [...group.querySelectorAll<SVGPathElement | SVGRectElement>("path, rect")].map(
-    (el): ParticleMark => {
-      // The fill may be a pattern, so the colour travels as `color`.
-      const { color, fillOpacity } = getComputedStyle(el);
-      const box = el.getBBox();
-      return {
-        ...entrance.timing,
-        color,
-        opacity: Number(fillOpacity),
-        sweep: { kind: "open", axis: vertical ? "x" : "y" },
-        paint(ctx) {
-          if (el instanceof SVGRectElement) ctx.fillRect(box.x, box.y, box.width, box.height);
-          else ctx.fill(new Path2D(el.getAttribute("d") ?? ""));
-        },
-      };
-    },
-  );
-  const center: [number, number] = [x + width / 2, y + height / 2];
-  return playParticles({ host, frame, marks, center, elapsed: entrance.elapsed });
 }

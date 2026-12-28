@@ -1,33 +1,31 @@
 <script lang="ts">
-	import { HeatmapChart } from "@heyramzi/ui/charts";
+	import { LineChart } from "@heyramzi/ui/charts";
 
-	// The share of each month's new users who came back. A newer group has fewer weeks to show.
-	const groups: Record<string, number[]> = {
-		June: [46, 34, 28, 25, 23, 22],
-		July: [44, 33, 27, 23, 22, 21],
-		August: [48, 37, 31, 28, 26],
-		September: [57, 45, 39, 36],
-		October: [61, 49, 44],
-		November: [63, 52],
-	};
-	const cells = Object.entries(groups).flatMap(([month, shares]) =>
-		Array.from({ length: 6 }, (_, week) => ({
-			x: `Week ${week + 1}`,
-			y: month,
-			value: shares[week] ?? null,
-		})),
-	);
+	// The share of new users who came back, before and after the first week changed in September.
+	const weeks = [
+		{ week: "Week 1", before: 46, after: 60 },
+		{ week: "Week 2", before: 35, after: 49 },
+		{ week: "Week 3", before: 29, after: 42 },
+		{ week: "Week 4", before: 25, after: 36 },
+	];
 </script>
 
 <div class="w-full max-w-2xl">
-	<HeatmapChart
-		data={cells}
-		color="var(--chart-2)"
-		xLabel="Week"
-		yLabel="Users who came back"
+	<LineChart
+		data={weeks}
+		xKey="week"
+		xLabel="Weeks after sign-up"
+		series={[
+			{ key: "after", label: "Joined since September", color: "var(--chart-2)" },
+			{
+				key: "before",
+				label: "Joined before",
+				color: "color-mix(in oklab, var(--muted-foreground) 65%, transparent)",
+			},
+		]}
+		showMarkers
 		formatValue={(v) => `${Math.round(v)}%`}
-		showFigure={false}
 		height={260}
-		label="Share of new users who came back, by sign-up month"
+		label="Share of new users who came back each week, before and after the change"
 	/>
 </div>

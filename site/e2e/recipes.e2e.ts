@@ -51,10 +51,10 @@ test("a panel in use stays where it is when the preview over it shrinks", async 
 });
 
 test("a recipe's looks each carry their own code and prompt", async ({ page }) => {
-  // 30 recipes take a moment: a click before they listen does nothing.
+  // 29 recipes take a moment: a click before they listen does nothing.
   await page.goto("/recipes", { waitUntil: "networkidle" });
-  await page.getByRole("navigation", { name: "Chart types" }).getByText("Heatmap").click();
-  await expect(page.locator("#heatmap")).toBeInViewport();
+  await page.getByRole("navigation", { name: "Chart types" }).getByText("Sparkline").click();
+  await expect(page.locator("#sparkline")).toBeInViewport();
 
   const recipe = page.locator("div:has(> h3#revenue-against-target)");
   await recipe.getByRole("radio", { name: "Bar", exact: true }).click();
@@ -82,14 +82,11 @@ test("the recipe search filters the page and its contents list, and clears", asy
   await expect(field).toBeFocused();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await field.pressSequentially("treemap service");
+  await field.pressSequentially("bar service");
   await expect(titles).toHaveText(["Revenue by service and client"]);
   await expect(search.getByRole("status")).toHaveText(`1 of ${all} recipes match`);
-  await expect(contents.getByRole("link")).toHaveText([
-    "Sankey and treemap",
-    "Revenue by service and client",
-  ]);
-  await expect(page.locator("#heatmap")).toBeHidden();
+  await expect(contents.getByRole("link")).toHaveText(["Bar", "Revenue by service and client"]);
+  await expect(page.locator("#sparkline")).toBeHidden();
 
   // A slash typed in the field is a letter.
   await field.fill("");

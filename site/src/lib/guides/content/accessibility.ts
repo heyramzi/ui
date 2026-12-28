@@ -48,19 +48,16 @@ export const french: ChartLabels = {
     \`\${name} : début \${first}, fin \${last}, minimum \${low}, maximum \${high}.\`,
   emptySeries: (name) => \`\${name} : aucune donnée.\`,
   total: "Total",
-  less: "Moins",
-  more: "Plus",
-  shareOfFirst: "Part du départ",
-  keptFrom: (stage) => \`Conservé depuis \${stage}\`,
-  noChange: "aucun",
   shareOfTotal: "Part du total",
-  shareOf: (name) => \`Part de \${name}\`,
-  flow: (source, target) => \`\${source} vers \${target}\`,
-  point: (n) => \`Point \${n}\`,
+  shareOfGoal: "Part de l'objectif",
+  latest: "Dernier",
+  average: (days) => \`Moyenne sur \${days} j\`,
+  averageTo: (end, days) => \`Moyenne sur \${days} j au \${end}\`,
+  weekOf: (start) => \`Semaine du \${start}\`,
 };`;
 
 const translated = `<script lang="ts">
-  import { FunnelChart } from "@heyramzi/ui/charts";
+  import { BarChart } from "@heyramzi/ui/charts";
   import { french } from "#lib/chart-words.js";
 
   const data = [
@@ -70,8 +67,10 @@ const translated = `<script lang="ts">
   ];
 </script>
 
-<FunnelChart
+<BarChart
   {data}
+  xKey="label"
+  yKey="value"
   label="Ventes de mars"
   xLabel="Étape"
   yLabel="Personnes"

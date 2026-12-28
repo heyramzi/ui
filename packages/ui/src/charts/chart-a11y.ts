@@ -92,23 +92,15 @@ export function rowSummary(table: ChartTable, i: number): string {
 
 /**
  * The point a key moves to from `at`, where -1 is none yet. `undefined` means the key isn't the
- * plot's, and `null` means Escape cleared the point. Left and Right move `stride` points, for a plot
- * whose points run down its columns.
+ * plot's, and `null` means Escape cleared the point.
  */
-export function nextPoint(
-  key: string,
-  at: number,
-  count: number,
-  stride = 1,
-): number | null | undefined {
+export function nextPoint(key: string, at: number, count: number): number | null | undefined {
   if (count === 0) return undefined;
   switch (key) {
     case "ArrowRight":
-      return at < 0 ? 0 : at + stride < count ? at + stride : at;
     case "ArrowDown":
       return at < 0 ? 0 : Math.min(at + 1, count - 1);
     case "ArrowLeft":
-      return at < 0 ? count - 1 : at - stride >= 0 ? at - stride : at;
     case "ArrowUp":
       return at < 0 ? count - 1 : Math.max(at - 1, 0);
     case "Home":

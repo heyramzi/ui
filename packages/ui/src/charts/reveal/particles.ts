@@ -3,14 +3,12 @@
  * Ported from Bklit UI (https://bklit.com), MIT License, Copyright (c) 2026 uixmat.
  */
 import { playStage, type Stage } from "#src/charts/reveal/stage.js";
-import { openProgress, seededRandom, turnProgress, type Sweep } from "#src/charts/reveal/sweep.js";
+import { seededRandom, turnProgress, type Sweep } from "#src/charts/reveal/sweep.js";
 
 export interface ParticleMark {
   /** Paints the finished mark in white, in the units of the drawing's `frame`. */
   paint: (ctx: CanvasRenderingContext2D) => void;
   color: string;
-  /** For a mark the chart itself draws faint. */
-  opacity?: number;
   sweep: Sweep;
   /** The mark's own entrance, in ms from when the chart's began. */
   delay: number;
@@ -37,15 +35,15 @@ const MAX_PARTICLES = 10_000;
 const DENSITY = 0.6;
 const BLEED = 48;
 const LIFE_S = 0.6;
-const FLOATS = 11;
+const FLOATS = 10;
 
 const VERTEX = `#version 300 es
 precision highp float;
 layout(location = 0) in vec3 aSpot;  // x, y in px, landing time in s
 layout(location = 1) in vec4 aRand;
-layout(location = 2) in vec4 aColor; // rgb, opacity once landed
+layout(location = 2) in vec3 aColor;
 uniform vec2 uSize, uCenter;
-uniform float uDpr, uTime, uShown, uTurns, uDark;
+uniform float uDpr, uTime, uShown, uDark;
 out vec4 vColor;
 
 const float SPREAD = 110.0;
@@ -59,15 +57,11 @@ vec2 rotate(vec2 v, float a) {
 vec2 place(float away) {
   vec2 wobble = 7.0 * away
     * vec2(sin(uTime * 3.1 + aRand.y * 40.0), cos(uTime * 2.6 + aRand.z * 40.0));
-  if (uTurns > 0.5) {
-    // Behind the landing spot, then round to it, the way the mark itself sweeps.
-    vec2 rel = aSpot.xy - uCenter;
-    float radius = max(length(rel), 0.001);
-    float grown = max(0.0, radius + SPREAD * away * mix(-0.35, 1.0, aRand.z));
-    return uCenter + rotate(rel, -0.9 * away * mix(0.3, 1.0, aRand.y)) * grown / radius + wobble;
-  }
-  float angle = aRand.y * 6.2832 + 1.4 * away;
-  return aSpot.xy + vec2(cos(angle), sin(angle)) * SPREAD * away * mix(0.2, 1.0, aRand.z) + wobble;
+  // Behind the landing spot, then round to it, the way the mark itself sweeps.
+  vec2 rel = aSpot.xy - uCenter;
+  float radius = max(length(rel), 0.001);
+  float grown = max(0.0, radius + SPREAD * away * mix(-0.35, 1.0, aRand.z));
+  return uCenter + rotate(rel, -0.9 * away * mix(0.3, 1.0, aRand.y)) * grown / radius + wobble;
 }
 
 void main() {
@@ -88,11 +82,10 @@ void main() {
   // Thins out toward the canvas edge, where it would be cut off.
   vec2 inset = min(pos, uSize - pos);
   float edge = mix(smoothstep(0.0, 30.0, min(inset.x, inset.y)), 1.0, landed);
-  float a = smoothstep(0.0, 0.3, k) * uShown * mix(1.0, cooling, landed) * shimmer
-    * mix(1.0, aColor.a, e) * edge;
+  float a = smoothstep(0.0, 0.3, k) * uShown * mix(1.0, cooling, landed) * shimmer * edge;
   // White-hot reads on a dark card and vanishes on a light one, so there it burns deeper.
-  vec3 hot = mix(aColor.rgb * 0.6, vec3(1.0, 0.97, 0.88), uDark);
-  vColor = vec4(mix(aColor.rgb, hot, heat * 0.6), a);
+  vec3 hot = mix(aColor * 0.6, vec3(1.0, 0.97, 0.88), uDark);
+  vColor = vec4(mix(aColor, hot, heat * 0.6), a);
   gl_PointSize = mix(1.2, 3.6, aRand.w * aRand.z) * (0.7 + 0.6 * heat) * uDpr;
   gl_Position = vec4((pos / uSize * 2.0 - 1.0) * vec2(1.0, -1.0), 0.0, 1.0);
 }`;
@@ -124,32 +117,14 @@ function coverage(ctx: CanvasRenderingContext2D, at: DOMMatrix, mark: ParticleMa
 /** How far a mark has entered when it reaches a canvas pixel. */
 function progressOver(
   { sweep }: ParticleMark,
-  covered: number[],
-  width: number,
   at: DOMMatrix,
   center: DOMPoint,
 ): (x: number, y: number) => number {
-  if (sweep.kind === "turn") {
-    const back = at.inverse();
-    const origin = back.transformPoint(center);
-    return (x, y) => {
-      const p = back.transformPoint({ x, y });
-      return turnProgress(p.x - origin.x, p.y - origin.y, sweep.from, sweep.span);
-    };
-  }
-  // The shape's far edge in each row or column, as a distance from the middle.
-  const reach = new Map<number, number>();
-  const across = sweep.axis === "x";
-  const middle = across ? center.x : center.y;
-  for (const index of covered) {
-    const [x, y] = [index % width, Math.floor(index / width)];
-    const line = across ? y : x;
-    const far = Math.abs((across ? x : y) + 0.5 - middle);
-    if (far > (reach.get(line) ?? 0)) reach.set(line, far);
-  }
+  const back = at.inverse();
+  const origin = back.transformPoint(center);
   return (x, y) => {
-    const line = Math.floor(across ? y : x);
-    return openProgress(across ? x : y, middle, reach.get(line) ?? 0);
+    const p = back.transformPoint({ x, y });
+    return turnProgress(p.x - origin.x, p.y - origin.y, sweep.from, sweep.span);
   };
 }
 
@@ -171,7 +146,7 @@ function build(stage: Stage, { frame, marks, center }: ParticleDrawing) {
   let end = 0;
   marks.forEach((mark, m) => {
     const covered = covers[m];
-    const progressAt = progressOver(mark, covered, canvas.width, at, middle);
+    const progressAt = progressOver(mark, at, middle);
     const color = stage.rgb(mark.color);
     const count = Math.round(covered.length * density);
     for (let i = 0; i < count; i++) {
@@ -181,7 +156,7 @@ function build(stage: Stage, { frame, marks, center }: ParticleDrawing) {
       const y = Math.floor(index / canvas.width) + random();
       const land = (mark.delay + mark.timeAt(progressAt(x, y)) * mark.duration) / 1000;
       end = Math.max(end, land + LIFE_S);
-      data.push(x, y, land, random(), random(), random(), random(), ...color, mark.opacity ?? 1);
+      data.push(x, y, land, random(), random(), random(), random(), ...color);
     }
   });
   return { data: new Float32Array(data), count: data.length / FLOATS, end, middle };
@@ -199,7 +174,7 @@ export function playParticles(drawing: ParticleDrawing): (() => void) | undefine
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, cloud.data, gl.STATIC_DRAW);
     let offset = 0;
-    [3, 4, 4].forEach((size, i) => {
+    [3, 4, 3].forEach((size, i) => {
       gl.enableVertexAttribArray(i);
       gl.vertexAttribPointer(i, size, gl.FLOAT, false, FLOATS * 4, offset);
       offset += size * 4;
@@ -211,7 +186,6 @@ export function playParticles(drawing: ParticleDrawing): (() => void) | undefine
     gl.uniform2f(uniform("uCenter"), cloud.middle.x, cloud.middle.y);
     gl.uniform1f(uniform("uDpr"), stage.dpr);
     gl.uniform1f(uniform("uDark"), stage.dark ? 1 : 0);
-    gl.uniform1f(uniform("uTurns"), drawing.marks[0].sweep.kind === "turn" ? 1 : 0);
     const time = uniform("uTime");
     const shown = uniform("uShown");
 

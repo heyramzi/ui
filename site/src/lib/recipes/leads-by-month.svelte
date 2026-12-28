@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RadialBarChart } from "@heyramzi/ui/charts";
+	import { BarChart } from "@heyramzi/ui/charts";
 	import * as Card from "@heyramzi/ui/shadcn/card";
 
 	const months = [
@@ -18,21 +18,23 @@
 	];
 </script>
 
-<Card.Root class="w-full max-w-md">
+<Card.Root class="w-full max-w-lg">
 	<Card.Header>
 		<Card.Title>New leads in 2026</Card.Title>
 		<Card.Description>You got 21 in July and August together.</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<!-- A dither thins toward the centre, so your eye lands on the end of each bar. -->
-		<RadialBarChart
+		<!-- A dither thins toward zero, so your eye lands on the top of each bar. -->
+		<BarChart
 			data={months}
-			color="var(--chart-6)"
-			fill="dither"
-			max={50}
+			xKey="label"
+			yKey="value"
 			xLabel="Month"
 			yLabel="Leads"
-			height={330}
+			showFigure={false}
+			color="var(--chart-6)"
+			fill="dither"
+			height={260}
 			label="New leads each month in 2026"
 		/>
 	</Card.Content>

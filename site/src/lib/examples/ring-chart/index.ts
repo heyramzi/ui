@@ -9,6 +9,6 @@ export default [
   {
     name: "particles",
     title: "Particle entrance",
-    note: 'Set reveal="particles" and particles gather into the shape as it draws. DonutChart and FunnelChart take it too. With reduced motion, without WebGL2, or when the chart is out of view as it loads, the chart enters the plain way.',
+    note: 'Set reveal="particles" and particles gather into the shape as it draws. DonutChart takes it too. With reduced motion, without WebGL2, or when the chart is out of view as it loads, the chart enters the plain way.',
   },
 ] satisfies Example[];

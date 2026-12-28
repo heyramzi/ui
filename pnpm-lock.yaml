@@ -304,9 +304,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      cuelume:
-        specifier: ^0.2.10
-        version: 0.2.10
       d3-scale:
         specifier: ^4.0.3
         version: 4.0.3
@@ -2376,9 +2373,6 @@ packages:
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
-
-  cuelume@0.2.10:
-    resolution: {integrity: sha512-wl/sDgUXAz/1r2JBt1TzU3HofPvtcwsh7rOy+Q2C5niWFBq/dBrEeBt9PYziot/NtuHSEd1XVHPIWDracdx5WQ==}
 
   custom-media-element@1.4.7:
     resolution: {integrity: sha512-rNBpnzkTAWPhE3cSajteAvg9qfFTsTd0b6dt33y9Q0Pq8afMvxL7SbvxzbUCqIRk/raIJHbJrHheCPADdK9+Ww==}
@@ -5273,8 +5267,6 @@ snapshots:
       postcss-value-parser: 4.2.0
 
   csstype@3.2.4: {}
-
-  cuelume@0.2.10: {}
 
   custom-media-element@1.4.7: {}
 

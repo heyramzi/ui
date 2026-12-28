@@ -102,55 +102,6 @@ export const meta: Record<string, Meta> = {
       "Vertical or horizontal bars, stacked series, and lines on the same or a second axis.",
     height: 380,
   },
-  "funnel-chart": {
-    title: "Funnel chart",
-    icon: "funnel",
-    description: "Stages joined by smooth curves, each with its value and its share of the first.",
-    height: 690,
-  },
-  "waterfall-chart": {
-    title: "Waterfall chart",
-    icon: "waterfall",
-    description: "How one total becomes the next, a bar for each rise and fall in between.",
-    height: 450,
-  },
-  "heatmap-chart": {
-    title: "Heatmap chart",
-    icon: "heatmap",
-    description: "A year of days or an x by y grid, in shades mixed from one colour.",
-    height: 640,
-  },
-  "treemap-chart": {
-    title: "Treemap chart",
-    icon: "treemap",
-    description: "Tiles sized by value, in a list or in groups, each named where the name fits.",
-    height: 480,
-  },
-  "sankey-chart": {
-    title: "Sankey chart",
-    icon: "sankey",
-    description: "What flows from where to where, with the whole path lit on hover.",
-    height: 500,
-  },
-  "radar-chart": {
-    title: "Radar chart",
-    icon: "radar",
-    description: "A few shapes over 3 to 10 axes, to compare profiles at a glance.",
-    height: 480,
-  },
-  "radial-bar-chart": {
-    title: "Radial bar chart",
-    icon: "radialbar",
-    description:
-      "One bar per category round a centre, all on one scale. For a few measures that each have a goal of their own, RingChart reads better.",
-    height: 460,
-  },
-  "scatter-chart": {
-    title: "Scatter chart",
-    icon: "scatter",
-    description: "Points on 2 number axes, as bubbles when a third value sets their size.",
-    height: 480,
-  },
   "donut-chart": {
     title: "Donut chart",
     icon: "pie",

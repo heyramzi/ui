@@ -1,6 +1,6 @@
 # @heyramzi/ui/charts
 
-Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, funnel, waterfall, heatmap, treemap, sankey, scatter, radar, radial bars, donut, ring, gauge, sparkline, time series and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
+Svelte 5 charts on [LayerChart](https://layerchart.com): area, line, bar, donut, ring, gauge, sparkline and stat cards. One set of tokens, a crosshair tooltip the arrow keys can step through, a named plot with a spoken summary and a hidden data table on every cartesian chart, and an entrance sweep that respects `prefers-reduced-motion`.
 
 Live demos: [ui.heyramzi.com/charts](https://ui.heyramzi.com/charts).
 
@@ -56,14 +56,6 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | Export | What it is |
 | --- | --- |
 | `AreaChart`, `LineChart`, `BarChart` | Cartesian charts with a crosshair, soft edges and an entrance sweep |
-| `FunnelChart` | Pipeline stages joined by smooth curves, horizontal or vertical, each with its share of the first |
-| `WaterfallChart` | Rises and falls floating between totals, joined by hairlines, above and below zero |
-| `HeatmapChart` | A calendar of days or an x by y grid, in shades of one colour, with empty days apart from zero |
-| `TreemapChart` | Tiles sized by value, in a list or in one level of groups, each named where the name fits |
-| `SankeyChart` | Weighted links between columns of nodes, tinted from their source, with the whole path lit on hover |
-| `ScatterChart` | Points on 2 number axes, coloured by group, with a bubble size for a third value |
-| `RadarChart` | One to about 4 shapes over 3 to 10 axes, with names that wrap to fit |
-| `RadialBarChart` | One bar per category round a centre, all on one scale. For 2 to 5 measures that each have a goal of their own, take `RingChart` |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |
 | `NumberChart`, `TrendPill`, `AnimatedValue` | A headline number that counts up, with a delta that knows whether up is good news |
@@ -74,8 +66,8 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 | Prop | On | Values |
 | --- | --- | --- |
-| `fill` | `AreaChart`, `BarChart`, `FunnelChart`, `WaterfallChart`, `RingChart`, `RadialBarChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
-| `backdrop` | `AreaChart`, `LineChart`, `BarChart`, `ScatterChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
+| `fill` | `AreaChart`, `BarChart`, `RingChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
+| `backdrop` | `AreaChart`, `LineChart`, `BarChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
 
 ```svelte
 <AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
@@ -101,13 +93,14 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 The charts take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns. `GaugeChart` writes one word, its `defaultLabel`.
 
 ```svelte
-<HeatmapChart
+<BarChart
   {data}
-  locale="fr"
+  xKey="jour"
+  yKey="taches"
   label="Tâches terminées"
   xLabel="Jour"
   yLabel="Tâches"
-  labels={{ less: "Moins", more: "Plus", noData: "Aucune donnée", total: "Total" }}
+  labels={{ chart: "graphique", noData: "Aucune donnée", total: "Total" }}
 />
 ```
 
@@ -122,7 +115,7 @@ The dither, the patterns, the backdrop and the pill come from [Bklit UI](https:/
 | `reveal` | On | What it does |
 | --- | --- | --- |
 | `"light"` | `AreaChart`, `LineChart` | A glow in the series colours rides the edge of the sweep and leaves a short trail |
-| `"particles"` | `RingChart`, `DonutChart`, `FunnelChart` | Particles gather into the shape and land as it draws |
+| `"particles"` | `RingChart`, `DonutChart` | Particles gather into the shape and land as it draws |
 
 Leave `reveal` out for the plain sweep. The effect is a canvas over the chart, on the same clock as the plain entrance, so the SVG is always there underneath. The canvas and its WebGL context go when the entrance ends. The code for it loads the first time a chart asks.
 

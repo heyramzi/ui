@@ -1,38 +1,41 @@
 <script lang="ts">
-	import { SankeyChart } from "@heyramzi/ui/charts";
+	import { BarChart, Legend } from "@heyramzi/ui/charts";
 
 	const leads = [
-		{ source: "referrals", target: "signed", value: 21 },
-		{ source: "referrals", target: "open", value: 9 },
-		{ source: "referrals", target: "lost", value: 12 },
-		{ source: "search", target: "signed", value: 14 },
-		{ source: "search", target: "open", value: 18 },
-		{ source: "search", target: "lost", value: 57 },
-		{ source: "linkedin", target: "signed", value: 6 },
-		{ source: "linkedin", target: "open", value: 11 },
-		{ source: "linkedin", target: "lost", value: 38 },
-		{ source: "events", target: "signed", value: 5 },
-		{ source: "events", target: "lost", value: 9 },
+		{ source: "Search", signed: 14, open: 18, lost: 57 },
+		{ source: "LinkedIn", signed: 6, open: 11, lost: 38 },
+		{ source: "Referrals", signed: 21, open: 9, lost: 12 },
+		{ source: "Events", signed: 5, open: 0, lost: 9 },
 	];
-	const nodes = [
-		{ id: "referrals", label: "Referrals", color: "var(--chart-4)" },
-		{ id: "search", label: "Search", color: "var(--chart-2)" },
-		{ id: "linkedin", label: "LinkedIn", color: "var(--chart-6)" },
-		{ id: "events", label: "Events", color: "var(--chart-3)" },
-		{ id: "signed", label: "Signed", color: "var(--foreground)" },
-		{ id: "open", label: "Still open" },
-		{ id: "lost", label: "Lost" },
-	];
+	const results = [
+		{ key: "signed", label: "Signed", color: "var(--chart-4)" },
+		{ key: "open", label: "Still open", color: "var(--chart-2)" },
+		{
+			key: "lost",
+			label: "Lost",
+			color: "color-mix(in oklab, var(--chart-1) 22%, var(--card))",
+		},
+	] as const;
 </script>
 
-<div class="w-full max-w-2xl">
-	<SankeyChart
+<div class="flex w-full max-w-2xl flex-col gap-3">
+	<BarChart
 		data={leads}
-		{nodes}
-		xLabel="Source and result"
-		yLabel="Leads"
-		formatValue={(v) => v.toLocaleString("en-US")}
-		height={320}
-		label="Where this year's leads came from, and how they ended"
+		xKey="source"
+		xLabel="Source"
+		series={[...results]}
+		orientation="horizontal"
+		leftPadding={76}
+		showFigure={false}
+		height={240}
+		label="How this year's leads ended, by where they came from"
+	/>
+	<Legend
+		layout="horizontal"
+		items={results.map((r) => ({
+			label: r.label,
+			color: r.color,
+			value: leads.reduce((sum, lead) => sum + lead[r.key], 0),
+		}))}
 	/>
 </div>

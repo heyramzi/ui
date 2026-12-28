@@ -12,7 +12,7 @@
 	import { arcProgress, rampDensity } from "#src/charts/dither.js";
 	import DitherTile from "#src/charts/dither-tile.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
-	import { shareText } from "#src/charts/funnel.js";
+	import { shareText } from "#src/charts/share.js";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { playOver } from "#src/charts/reveal/enter.js";

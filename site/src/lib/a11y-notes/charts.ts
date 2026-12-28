@@ -9,9 +9,6 @@ const chartKeys: A11yNote["keys"] = [
   { keys: ["Esc"], does: "Hides the tooltip." },
 ];
 
-const LABELS =
-  "labels translates every word the chart writes itself, the summary and the hidden table included.";
-
 export const chartNotes: Record<string, A11yNote> = {
   // Charts
   "area-chart": {
@@ -40,107 +37,6 @@ export const chartNotes: Record<string, A11yNote> = {
       "A hidden table lists every bar for a screen reader to browse. xLabel and yLabel name its columns.",
       "Lines over the bars are read out with them, in the same tooltip and the same table.",
       "With reduced motion on, the bars show without growing in.",
-    ],
-  },
-  "funnel-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Funnel chart" by default. A summary follows the name: the range, then the first, last, low and high of the values and of the shares.',
-      "The keys read out the stage they land on and show the same tooltip as hover.",
-      "A hidden table lists every stage with its value and its share of the first. xLabel and yLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the stages show without growing in.",
-    ],
-  },
-  "waterfall-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Waterfall chart" by default. A summary follows the name: the range, then the first, last, low and high of the changes and of the running total.',
-      "The keys read out the bar they land on, its change and the running total after it.",
-      "A rise reads with a plus and a fall with a minus, so green and red are never the only sign.",
-      "A hidden table lists every bar for a screen reader to browse. xLabel, yLabel and totalLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the bars show without growing in.",
-    ],
-  },
-  "heatmap-chart": {
-    keys: [
-      { keys: ["Tab"], does: "Moves focus to the plot." },
-      {
-        keys: ["ArrowDown", "ArrowUp"],
-        does: "Shows the next or previous day, or the cell below or above.",
-      },
-      {
-        keys: ["ArrowRight", "ArrowLeft"],
-        does: "Shows the same weekday a week on or back, or the cell beside.",
-      },
-      { keys: ["Home", "End"], does: "Shows the first or last cell." },
-      { keys: ["Esc"], does: "Hides the tooltip." },
-    ],
-    notes: [
-      'The plot is named by label, "Calendar heatmap" or "Heatmap" by default. A summary follows the name: the range, then the first, last, low and high value.',
-      'The keys read out the cell they land on and show the same tooltip as hover. A cell with no row reads "No data", and a zero reads as 0.',
-      "A hidden table lists every cell for a screen reader to browse. xLabel and yLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the cells show without the reveal.",
-    ],
-  },
-  "treemap-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Treemap" by default. A summary follows the name: the range, then the first, last, low and high of the values and of the shares.',
-      "The keys go through the tiles group by group, from the largest down. They read out the tile they land on with its group, and show the same tooltip as hover.",
-      "A tile too small for its name still has it in the tooltip and in the hidden table.",
-      "Each label is black or white, whichever reads better on its tile, so it keeps at least 4.5:1 on any colour.",
-      LABELS,
-      "With reduced motion on, the tiles show without growing in.",
-    ],
-  },
-  "sankey-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Sankey chart" by default. A summary follows the name: the range, then the first, last, low and high of the links.',
-      "The keys go to a node, then to each link that leaves it, then to the next node. They light the same path and show the same tooltip as hover.",
-      "A hidden table lists every node and link in that order. xLabel and yLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the links show without the reveal.",
-    ],
-  },
-  "radar-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Radar chart" by default. A summary follows the name: the first and last axis, then each series\' first, last, low and high value.',
-      "The keys go round the axes clockwise. They read out each series' value on the axis and show the same tooltip as hover.",
-      "A hidden table lists every axis with its values. xLabel names its first column.",
-      "A name cut short on a narrow screen is whole in the tooltip, the readout and the table.",
-      LABELS,
-      "With reduced motion on, the shapes show without growing from the centre.",
-    ],
-  },
-  "radial-bar-chart": {
-    keys: chartKeys,
-    notes: [
-      'The plot is named by label, "Radial bar chart" by default. A summary follows the name: the range, then the first, last, low and high value.',
-      "The keys go round the bars clockwise. They read out the bar they land on and show the same tooltip as hover.",
-      "A hidden table lists every bar for a screen reader to browse. xLabel and yLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the bars show without growing from the centre.",
-    ],
-  },
-  "scatter-chart": {
-    keys: [
-      { keys: ["Tab"], does: "Moves focus to the plot." },
-      { keys: ["ArrowRight", "ArrowLeft"], does: "Shows the next point to the right or left." },
-      { keys: ["ArrowUp", "ArrowDown"], does: "Shows the next point up or down." },
-      { keys: ["Home", "End"], does: "Shows the point furthest left or right." },
-      { keys: ["Esc"], does: "Hides the tooltip." },
-    ],
-    notes: [
-      'The plot is named by label, "Scatter chart" by default. A summary follows the name, with each measure\'s first, last, low and high from left to right.',
-      "The keys read out the point they land on, its group and its size included. Holding one arrow passes through every point.",
-      "A hidden table lists every point from left to right. nameLabel, xLabel, yLabel and sizeLabel name its columns.",
-      LABELS,
-      "With reduced motion on, the points show without fading in.",
     ],
   },
   "donut-chart": {

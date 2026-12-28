@@ -119,7 +119,7 @@ export default {
               ],
               [
                 "What is it made of, right now?",
-                "Use a [donut chart](/components/donut-chart) for up to 5 parts. Use a [treemap](/components/treemap-chart) past that, or when the parts come in groups.",
+                "Use a [donut chart](/components/donut-chart) for up to 5 parts. Past that, use a horizontal [bar chart](/components/bar-chart).",
               ],
               [
                 "Do 2 units move together?",
@@ -127,21 +127,12 @@ export default {
               ],
               [
                 "How did we get from A to B?",
-                "Use a [waterfall chart](/components/waterfall-chart).",
+                "Use a [bar chart](/components/bar-chart) with one bar per change, like the [margin recipe](/recipes#margin-on-one-project).",
               ],
               [
                 "Where do people drop out?",
-                "Use a [funnel chart](/components/funnel-chart) for one path. Use a [sankey chart](/components/sankey-chart) when paths split or merge.",
+                "Use a horizontal [bar chart](/components/bar-chart) with one bar per step, like the [deals recipe](/recipes#where-deals-stop).",
               ],
-              [
-                "Does X drive Y?",
-                "Use a [scatter chart](/components/scatter-chart). Add `sizeKey` for a third value.",
-              ],
-              [
-                "How do 2 to 4 profiles differ?",
-                "Use a [radar chart](/components/radar-chart), with 5 to 8 axes on one scale.",
-              ],
-              ["Which day or hour?", "Use a [heatmap](/components/heatmap-chart)."],
               [
                 "How close are we to the goal?",
                 "Use a [gauge](/components/gauge-chart) for one goal. Use a [ring chart](/components/ring-chart) for 2 to 5 measures that each have their own.",
@@ -153,7 +144,6 @@ export default {
             ],
           },
         },
-        "A [radial bar chart](/components/radial-bar-chart) is a bar chart bent round a circle. It's harder to read than bars, so keep it for the 12 months of a year or the top of a page.",
         "The [chart parts page](/components/chart-variants) has the legend and the smaller pieces. The [recipes](/recipes) page has full charts with their code.",
       ],
     },
@@ -177,38 +167,12 @@ export default {
           table: {
             head: ["Chart", "What it takes"],
             rows: [
-              [
-                "Time series",
-                "Give it `{ date, value }` rows. Write `date` as text, like `2026-03-01`. Add `value2` and name it with `label2` for a second line.",
-              ],
-              [
-                "Scatter",
-                "Give it your rows, with `xKey` and `yKey` on 2 number columns. `nameKey` names a point and `groupKey` colours it.",
-              ],
-              ["Radar", "Give it your rows, one per axis. `xKey` names the axis."],
               ["Sparkline", "Give it your rows, with `xKey` and one `yKey`."],
               ["Donut", "Give it your rows, with `labelKey` and `valueKey`."],
-              [
-                "Funnel, radial bar",
-                "Give it `{ label, value }` rows. The chart keeps your order.",
-              ],
               [
                 "Ring",
                 "Give it `{ label, value, maxValue }` rows. `maxValue` is that ring's goal.",
               ],
-              [
-                "Waterfall",
-                "Give it `{ label, value }` rows, where `value` is the change. A row with `total: true` stands on zero.",
-              ],
-              [
-                "Heatmap",
-                "`{ date, value }` rows draw a calendar. `{ x, y, value }` rows draw a grid.",
-              ],
-              [
-                "Treemap",
-                "Give it `{ label, value }` rows. A group has `children` in place of `value`, and they're rows of the same kind.",
-              ],
-              ["Sankey", "Give it `{ source, target, value }` rows, one per link."],
               ["Gauge", "It takes no rows. `value` is a number from 0 to 100."],
               ["Number chart", "It takes no rows. `value` is the number itself."],
               ["Stat card", "Give it a `value`, plus your rows for the small chart under it."],
@@ -227,7 +191,7 @@ export default {
           list: [
             "Name the language, like `en-US` here. Without it, the server and the browser can each pick their own and write 2 different numbers.",
             "The axis shortens a label past 6 characters, so $38,400 reads $38.4K there. The tooltip keeps the whole number.",
-            "A scatter chart has `formatX`, `formatY` and `formatSize`. A number chart has `format`. A gauge has `prefix`, `suffix` and `formatOptions`.",
+            "A number chart has `format`. A gauge has `prefix`, `suffix` and `formatOptions`.",
           ],
         },
       ],
@@ -236,7 +200,7 @@ export default {
       id: "fills",
       title: "Fills and backdrops",
       body: [
-        "With `fill`, the chart draws a pattern in place of the plain colour. It works on area, bar, funnel, waterfall, ring, radial bar and donut charts.",
+        "With `fill`, the chart draws a pattern in place of the plain colour. It works on area, bar, ring and donut charts.",
         {
           demo: {
             title: "The 4 fills",
@@ -245,7 +209,7 @@ export default {
             source: fillsSource.trim(),
           },
         },
-        "`backdrop` puts a faded pattern behind an area, line, bar, time series or scatter chart. It takes `hatch`, `dots` or `grid`. It replaces the grid lines, so use it where nobody has to read a value off the axis.",
+        "`backdrop` puts a faded pattern behind an area, line or bar chart. It takes `hatch`, `dots` or `grid`. It replaces the grid lines, so use it where nobody has to read a value off the axis.",
         "Use one effect per chart and 2 on a screen. A pattern should also mean something. `hatch` works for a plan or a forecast beside a chart of real numbers.",
         "For the colours themselves, see [chart colours](/docs/theming#chart-colours).",
       ],
@@ -279,7 +243,7 @@ export default {
             source: zeroSource.trim(),
           },
         },
-        "Area, line, time series, scatter and waterfall charts do it too. A donut, a treemap and a sankey chart leave out any value of zero or less, so use bars when you have losses to show.",
+        "Area and line charts do it too. A donut chart leaves out any value of zero or less, so use bars when you have losses to show.",
       ],
     },
     {
@@ -304,7 +268,7 @@ export default {
               ["`light`", "A glow follows the line as it draws. It works on area and line charts."],
               [
                 "`particles`",
-                "Small dots gather into the shape. It works on ring, donut and funnel charts.",
+                "Small dots gather into the shape. It works on ring and donut charts.",
               ],
             ],
           },
