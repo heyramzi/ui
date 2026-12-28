@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import {
-  isSeen,
-  keepFoundSteps,
-  pickForReplay,
-  pickTour,
-  toursForRoute,
-} from "#src/onboarding/pick.js";
+import { isSeen, pickForReplay, pickTour, toursForRoute } from "#src/onboarding/pick.js";
 import type { Tour } from "#src/onboarding/types.js";
 
 const step = { target: "#a", title: "A", body: "a" };
@@ -68,21 +62,5 @@ describe("pickForReplay", () => {
   it("finds a tour by id on any route", () => {
     expect(pickForReplay(tours, "/(app)", "record")?.id).toBe("record");
     expect(pickForReplay(tours, "/(app)", "missing")).toBeUndefined();
-  });
-});
-
-describe("keepFoundSteps", () => {
-  const steps = [
-    { ...step, target: "#a" },
-    { ...step, target: "#b" },
-    { ...step, target: "#c" },
-  ];
-
-  it("drops the steps whose target isn't on the page", () => {
-    expect(keepFoundSteps(steps, (s) => s !== "#b").map((s) => s.target)).toEqual(["#a", "#c"]);
-  });
-
-  it("returns nothing when no target is found, so no empty spotlight starts", () => {
-    expect(keepFoundSteps(steps, () => false)).toEqual([]);
   });
 });

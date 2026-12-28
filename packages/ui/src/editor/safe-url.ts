@@ -30,3 +30,15 @@ export function safeImageUrl(raw: string | null | undefined): string | null {
   const src = clean(raw);
   return SAFE_IMAGE_DATA.test(src) ? src : null;
 }
+
+const BARE_EMAIL = /^[^\s@/:]+@[^\s@/]+\.[^\s@/]+$/;
+const BARE_DOMAIN = /^[\w-]+(?:\.[\w-]+)+(?:[:/?#]|$)/;
+
+// The href for a link somebody typed: `example.com` gets its https, an address its mailto. Null when unsafe.
+export function typedLink(raw: string): string | null {
+  const href = safeUrl(raw);
+  if (!href) return BARE_DOMAIN.test(clean(raw)) ? `https://${clean(raw)}` : null;
+  if (/\s/.test(href)) return null;
+  if (BARE_EMAIL.test(href)) return `mailto:${href}`;
+  return BARE_DOMAIN.test(href) && !href.startsWith(".") ? `https://${href}` : href;
+}

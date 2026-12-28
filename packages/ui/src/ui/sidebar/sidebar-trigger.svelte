@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
 	import { SidebarSimple } from "phosphor-svelte";
-	import { useSidebar } from "#src/shadcn/sidebar/index.js";
+	import { useSidebar } from "#src/ui/sidebar/sidebar-state.svelte.js";
 	import { Button } from "#src/ui/button/index.js";
 	import { getSidebarId } from "#src/ui/sidebar/sidebar-id.js";
 

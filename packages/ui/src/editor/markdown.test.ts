@@ -230,21 +230,4 @@ describe("tiptapToMarkdown expected output", () => {
     expect(md).toContain("- Item 2");
     expect(md).toContain("---");
   });
-
-  it("images are dropped silently", () => {
-    const doc = {
-      type: "doc" as const,
-      content: [
-        { type: "image", attrs: { src: "https://x.com/img.png", id: "a" } },
-        {
-          type: "paragraph",
-          attrs: { id: "b" },
-          content: [{ type: "text", text: "After image." }],
-        },
-      ],
-    };
-    const md = tiptapToMarkdown(doc);
-    expect(md).not.toContain("img.png");
-    expect(md).toContain("After image.");
-  });
 });

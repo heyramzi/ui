@@ -26,7 +26,7 @@ export const blockNotes: Record<string, A11yNote> = {
       'The field is a multi-line text box named by label, "Text editor" by default.',
       "With inline set, the list keys are off and only the marks work.",
       "The page's shortcuts don't hear what you type in the field, except Cmd+S.",
-      'Typing [ ] and a space starts a checklist, and every box is a real checkbox named by its line, like "Task item checkbox for Buy milk".',
+      'Typing [ ] and a space starts a checklist, and every box is a real checkbox named by its line, like "Buy milk".',
     ],
   },
   "rich-editor": {
@@ -36,7 +36,7 @@ export const blockNotes: Record<string, A11yNote> = {
       { keys: ["Enter"], does: "In the command menu, runs the highlighted command." },
       {
         keys: ["Esc"],
-        does: "Closes the command menu, or the image toolbar with focus back in the text.",
+        does: "Closes the command menu, the selection toolbar, the block menu or the image toolbar, with focus back in the text.",
       },
       {
         keys: ["ArrowRight", "ArrowLeft"],
@@ -61,8 +61,17 @@ export const blockNotes: Record<string, A11yNote> = {
       { keys: ["Shift+Enter", "Cmd+Enter"], does: "Line break inside the paragraph." },
       {
         keys: ["Cmd+K"],
-        does: "Opens the link field, or removes the link under the cursor. Not in the page variant, which has no toolbar.",
+        does: "With words selected, opens the link field beside them. With none, opens the top toolbar's link field or removes the link under the cursor. The page variant has no top toolbar.",
       },
+      {
+        keys: ["Alt+F10"],
+        does: "Moves focus to the selection toolbar, or to the top toolbar when nothing is selected.",
+      },
+      {
+        keys: ["Cmd+/"],
+        does: "Opens the menu of the block holding the cursor: turn into, add below, duplicate, move, delete.",
+      },
+      { keys: ["Cmd+D"], does: "Duplicates the block holding the cursor." },
       {
         keys: ["Alt+Shift+ArrowUp", "Alt+Shift+ArrowDown"],
         does: "Moves the block holding the cursor up or down, the same block the drag handle moves. A whole list or table moves as one.",
@@ -81,6 +90,8 @@ export const blockNotes: Record<string, A11yNote> = {
       "The toolbar is one Tab stop named Formatting, and Shift+Tab from the text comes back to the button you left. Tab leaves it.",
       "H1 to H3 are one pick: radio buttons, the current heading checked. The other buttons report pressed.",
       "Each toolbar button shows its name and shortcut in a tooltip on hover or keyboard focus.",
+      "Selecting text opens a toolbar named Format the selection. Focus stays in the text, and a tool used from the keyboard keeps the focus so you can use another.",
+      "The plus and the handle beside a block are for a pointer, so Tab skips them. The block menu does everything they do.",
       "Focus stays in the text while the command menu is open. The text points at the highlighted command, so a screen reader reads it as it moves.",
       "The link field's Cancel button is named Cancel link.",
       "Arrowing onto an image selects it and opens its toolbar while focus stays in the text. Tab moves into the toolbar, one Tab stop named Image: the arrows move between Align left, Align center, Align right and Delete image, and Esc closes it and returns to the text.",
