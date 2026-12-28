@@ -18,9 +18,7 @@
 </script>
 
 <article class="rounded-(--radius-xl) border border-border">
-	<header
-		class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-border bg-muted/40 px-4 py-3"
-	>
+	<header class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-3.5">
 		<div class="min-w-0">
 			<h3 class="text-sm font-medium">{title}</h3>
 			{#if note}<p class="text-[13px] text-muted-foreground">{note}</p>{/if}
