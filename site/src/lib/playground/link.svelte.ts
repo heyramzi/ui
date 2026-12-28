@@ -1,6 +1,6 @@
 import { untrack } from "svelte";
 import type { Attachment } from "svelte/attachments";
-import { replaceState } from "$app/navigation";
+import { goto } from "$app/navigation";
 import { page } from "$app/state";
 import type { Playground } from "#lib/playground/playground.svelte.js";
 
@@ -54,10 +54,7 @@ export function keepInUrl(playground: () => Playground | undefined) {
     const write = setTimeout(() => {
       // A page change since then owns the address.
       if (location.href === from)
-        replaceState(
-          to,
-          untrack(() => page.state),
-        );
+        void goto(to, { state: untrack(() => page.state), shallow: true, replace: true });
     }, 200);
     return () => clearTimeout(write);
   });

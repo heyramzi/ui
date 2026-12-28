@@ -21,6 +21,14 @@
 	const set = (next: ControlValue) => playground.set(control.name, next);
 	const reset = () => playground.reset(control.name);
 
+	const step = $derived(control.kind === "number" ? control.step : 1);
+
+	/** The slider rounds a start that sits between two steps as it mounts. Only a real move counts. */
+	function slide(next: number) {
+		if (typeof value === "number" && Math.abs(next - value) < step * 0.999) return;
+		set(next);
+	}
+
 	// ========================= CHOICES
 	// Keyed by place, since a value can be a number. "auto" leaves it to the part.
 
@@ -94,25 +102,23 @@
 				for={segmented ? undefined : id}
 				id="{id}-label"
 				title={control.description}
-				class="text-(length:--text-control) text-pretty"
+				class="py-1 text-(length:--text-control) leading-tight text-pretty"
 			>
 				{control.label}
 			</label>
-			<Button
-				variant="ghost"
-				size="sm"
-				icon
-				class={[
-					"size-6 text-muted-foreground any-pointer-coarse:size-8",
-					"transition-[opacity,visibility] duration-quick ease-smooth-out",
-					!changed && "invisible opacity-0",
-				]}
-				aria-label="Reset {control.label.toLowerCase()}"
-				title="Reset"
-				onclick={reset}
-			>
-				<ArrowCounterClockwise aria-hidden="true" class="size-3" weight="bold" />
-			</Button>
+			{#if changed}
+				<Button
+					variant="ghost"
+					size="sm"
+					icon
+					class="size-6 text-muted-foreground transition-opacity duration-quick ease-smooth-out any-pointer-coarse:size-8 starting:opacity-0"
+					aria-label="Reset {control.label.toLowerCase()}"
+					title="Reset"
+					onclick={reset}
+				>
+					<ArrowCounterClockwise aria-hidden="true" class="size-3" weight="bold" />
+				</Button>
+			{/if}
 		</div>
 
 		<div class="flex w-42 shrink-0 items-center justify-end gap-3">
@@ -143,7 +149,7 @@
 					min={control.min}
 					max={control.max}
 					step={control.step}
-					bind:value={() => (typeof value === "number" ? value : control.min), set}
+					bind:value={() => (typeof value === "number" ? value : control.min), slide}
 					thumbLabel={control.label}
 					valueText={value === undefined ? "Auto" : undefined}
 					class={["min-w-0 flex-1", value === undefined && "text-muted-foreground/60"]}

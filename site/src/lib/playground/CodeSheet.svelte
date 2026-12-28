@@ -49,7 +49,7 @@
 		<Sheet.Body class="gap-6">
 			<section class="space-y-2" bind:this={sections.code}>
 				<SectionHeader title="Code" level={3} />
-				<CodeSnippet code={playground.code} lang="svelte" label="Copy the code" wrap={false} />
+				<CodeSnippet code={playground.code} lang="svelte" label="Copy the code" />
 			</section>
 			<section class="space-y-2" bind:this={sections.prompt}>
 				<SectionHeader title="Prompt" level={3} />
