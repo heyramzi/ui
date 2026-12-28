@@ -2,7 +2,8 @@ import type { Control } from "#lib/playground/controls.js";
 import { overrides } from "#lib/playground/overrides.js";
 import { valueOf, type Values } from "#lib/playground/values.js";
 
-export type Row = Record<string, string | number | boolean>;
+type Cell = string | number | boolean;
+export type Row = Record<string, Cell | Record<string, Cell>[]>;
 /** A chart's rows, and the props that name what's in them. */
 export type Sample = { data: Row[]; props: Record<string, unknown> };
 
@@ -20,6 +21,27 @@ const CHANGES: [label: string, share: number][] = [
   ["Late invoice", 0.4],
   ["Software", -0.1],
   ["Refund", -0.15],
+];
+const CLIENTS = [
+  "Northwind",
+  "Fern & Co",
+  "Harbor",
+  "Atlas Labs",
+  "Bright Dental",
+  "Oak Street",
+  "Pilot",
+  "Maple Foods",
+  "Studio Nine",
+  "Quill",
+  "Summit Legal",
+  "Tidewater",
+];
+const WORK = ["Retainers", "Projects", "Audits", "Training", "Support"];
+const SOURCES = ["Referrals", "Google Ads", "Newsletter", "LinkedIn", "Events"];
+/** Lines over the bars: what each counts, and about how many. */
+const COUNTS: [key: string, around: number][] = [
+  ["clients", 40],
+  ["projects", 24],
 ];
 const RINGS = ["Move", "Exercise", "Stand", "Sleep", "Water", "Focus"];
 
@@ -44,6 +66,7 @@ function walk(next: () => number, points: number, from: number): number[] {
 }
 
 const day = (index: number) => new Date(Date.UTC(2026, 6, 1 + index)).toISOString().slice(0, 10);
+const capital = (key: string) => key[0].toUpperCase() + key.slice(1);
 const color = (index: number) => `var(--chart-${index + 1})`;
 
 export function sampleOf(slug: string, controls: Control[], values: Values): Sample | null {
@@ -60,16 +83,24 @@ export function sampleOf(slug: string, controls: Control[], values: Values): Sam
     case "rows": {
       const keys = SERIES.slice(0, count("series"));
       const lines = keys.map((_, i) => walk(next, points, 5000 / (i + 1)));
+      const over = COUNTS.slice(0, spec.lines ? count("lines") : 0).map(([key, around]) => ({
+        key,
+        values: walk(next, points, around * 10).map((v) => v / 10),
+      }));
       const data = Array.from({ length: points }, (_, i) => ({
         period: points <= 12 ? MONTHS[i] : `W${i + 1}`,
         ...Object.fromEntries(keys.map((key, line) => [key, lines[line][i]])),
+        ...Object.fromEntries(over.map(({ key, values }) => [key, values[i]])),
       }));
-      const series = keys.map((key, i) => ({
-        key,
-        label: key[0].toUpperCase() + key.slice(1),
-        color: color(i),
-      }));
-      return { data, props: keys.length > 1 ? { series } : { yKey: keys[0] } };
+      const series = keys.map((key, i) => ({ key, label: capital(key), color: color(i) }));
+      const drawn = over.map(({ key }) => ({ key, label: capital(key), axis: "right" }));
+      return {
+        data,
+        props: {
+          ...(keys.length > 1 ? { series } : { yKey: keys[0] }),
+          ...(drawn.length > 0 && { lines: drawn }),
+        },
+      };
     }
     case "dates": {
       const [value, value2] = [walk(next, points, 1200), walk(next, points, 900)];
@@ -113,6 +144,39 @@ export function sampleOf(slug: string, controls: Control[], values: Values): Sam
         { label: "Opening", value: opening, total: true },
         ...changes,
         { label: "Closing", total: true },
+      ];
+      return { data, props: {} };
+    }
+    // A few big clients and a tail of small ones, dealt out over the groups.
+    case "clients": {
+      const groups = count("series");
+      const clients = Array.from({ length: points }, (_, i) => ({
+        label: CLIENTS[i % CLIENTS.length] + (i < CLIENTS.length ? "" : " 2"),
+        value: Math.round((90 * (0.5 + next())) / (1 + i * 0.35)) * 1000,
+      }));
+      if (groups === 1) return { data: clients, props: {} };
+      const data = WORK.slice(0, Math.min(groups, points)).map((label, g) => ({
+        label,
+        children: clients.filter((_, i) => i % groups === g),
+      }));
+      return { data, props: {} };
+    }
+    // Every lead has a call, and each step after it loses some.
+    case "flows": {
+      const from = SOURCES.slice(0, points).map((source) => ({
+        source,
+        target: "Call",
+        value: 20 + Math.round(next() * 60),
+      }));
+      const calls = from.reduce((sum, link) => sum + link.value, 0);
+      const proposals = Math.round(calls * (0.45 + next() * 0.25));
+      const signed = Math.round(proposals * (0.3 + next() * 0.4));
+      const data = [
+        ...from,
+        { source: "Call", target: "Proposal", value: proposals },
+        { source: "Call", target: "Lost", value: calls - proposals },
+        { source: "Proposal", target: "Signed", value: signed },
+        { source: "Proposal", target: "Lost", value: proposals - signed },
       ];
       return { data, props: {} };
     }

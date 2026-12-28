@@ -38,6 +38,7 @@ export const chartNotes: Record<string, A11yNote> = {
       'The plot is named by label, "Bar chart" by default. A summary follows the name: the range, then the first, last, low and high value.',
       "The keys read out the bar they land on and show the same tooltip as hover.",
       "A hidden table lists every bar for a screen reader to browse. xLabel and yLabel name its columns.",
+      "Lines over the bars are read out with them, in the same tooltip and the same table.",
       "With reduced motion on, the bars show without growing in.",
     ],
   },
@@ -90,6 +91,27 @@ export const chartNotes: Record<string, A11yNote> = {
       "A hidden table lists every cell for a screen reader to browse. xLabel and yLabel name its columns.",
       LABELS,
       "With reduced motion on, the cells show without the reveal.",
+    ],
+  },
+  "treemap-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Treemap" by default. A summary follows the name: the range, then the first, last, low and high of the values and of the shares.',
+      "The keys go through the tiles group by group, from the largest down. They read out the tile they land on with its group, and show the same tooltip as hover.",
+      "A tile too small for its name still has it in the tooltip and in the hidden table.",
+      "Each label is black or white, whichever reads better on its tile, so it keeps at least 4.5:1 on any colour.",
+      LABELS,
+      "With reduced motion on, the tiles show without growing in.",
+    ],
+  },
+  "sankey-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Sankey chart" by default. A summary follows the name: the range, then the first, last, low and high of the links.',
+      "The keys go to a node, then to each link that leaves it, then to the next node. They light the same path and show the same tooltip as hover.",
+      "A hidden table lists every node and link in that order. xLabel and yLabel name its columns.",
+      LABELS,
+      "With reduced motion on, the links show without the reveal.",
     ],
   },
   "donut-chart": {

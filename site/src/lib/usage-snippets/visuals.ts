@@ -129,6 +129,40 @@ export const visuals: Record<string, string> = {
 />
 <HeatmapChart data={[{ x: "9:00", y: "Mon", value: 12 }]} yLabel="Messages" height={220} />`,
 
+  "treemap-chart": `
+<TreemapChart
+  data={[
+    {
+      label: "Retainers",
+      children: [
+        { label: "Northwind", value: 84000 },
+        { label: "Fern & Co", value: 52000 },
+      ],
+    },
+    { label: "Projects", children: [{ label: "Harbor", value: 38000 }] },
+  ]}
+  yLabel="Revenue"
+  formatValue={(v) => \`$\${v.toLocaleString()}\`}
+/>`,
+
+  "sankey-chart": `
+<SankeyChart
+  data={[
+    { source: "referrals", target: "call", value: 46 },
+    { source: "ads", target: "call", value: 38 },
+    { source: "call", target: "signed", value: 27 },
+    { source: "call", target: "lost", value: 57 },
+  ]}
+  nodes={[
+    { id: "referrals", label: "Referrals" },
+    { id: "ads", label: "Google Ads" },
+    { id: "call", label: "Discovery call" },
+    { id: "signed", label: "Signed", color: "var(--success)" },
+    { id: "lost", label: "Lost" },
+  ]}
+  yLabel="Leads"
+/>`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

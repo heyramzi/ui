@@ -22,12 +22,12 @@ const isPlainKey = (key: string) => /^[A-Za-z_$][\w$]*$/.test(key);
 /** A value as TypeScript. A list of rows takes one line a row. `</` would close the script. */
 function code(value: unknown, indent = ""): string {
   if (Array.isArray(value)) {
-    const rows = value.map((row) => `${indent}  ${code(row)},\n`);
+    const rows = value.map((row) => `${indent}  ${code(row, `${indent}  `)},\n`);
     return `[\n${rows.join("")}${indent}]`;
   }
   if (typeof value === "object" && value !== null) {
     const fields = Object.entries(value).map(
-      ([key, one]) => `${isPlainKey(key) ? key : JSON.stringify(key)}: ${code(one)}`,
+      ([key, one]) => `${isPlainKey(key) ? key : JSON.stringify(key)}: ${code(one, indent)}`,
     );
     return fields.length ? `{ ${fields.join(", ")} }` : "{}";
   }

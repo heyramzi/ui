@@ -205,6 +205,32 @@ describe("a chart's own shape of sample", () => {
       expect(Math.min(...values)).toBe(0);
     }
   });
+
+  it("deals every client into a treemap's groups, or into none", () => {
+    const grouped = data("treemap-chart", { "data.points": 24, "data.series": 5 });
+    const clients = grouped.flatMap((group) => group.children as { label: string }[]);
+    expect(grouped).toHaveLength(5);
+    expect(new Set(clients.map((client) => client.label)).size).toBe(24);
+    expect(data("treemap-chart", { "data.series": 1 })[0]).not.toHaveProperty("children");
+  });
+
+  it("loses nobody between a sankey's columns", () => {
+    for (const seed of seeds) {
+      const links = data("sankey-chart", { "data.seed": seed, "data.points": 5 });
+      const sum = (side: "source" | "target", name: string) =>
+        links.reduce((all, link) => all + (link[side] === name ? Number(link.value) : 0), 0);
+      for (const name of ["Call", "Proposal"])
+        expect(sum("source", name)).toBe(sum("target", name));
+      expect(links.every((link) => Number(link.value) > 0)).toBe(true);
+    }
+  });
+
+  it("draws lines over the bars only when asked", () => {
+    const sample = (values: Values) => sampleOf("bar-chart", controls("bar-chart"), values);
+    expect(sample({})?.props).not.toHaveProperty("lines");
+    expect(sample({ "data.lines": 2 })?.props.lines).toHaveLength(2);
+    expect(sample({ "data.lines": 2 })?.data[0]).toHaveProperty("projects");
+  });
 });
 
 describe("code", () => {
@@ -234,6 +260,12 @@ describe("code", () => {
     expect(text).toContain("duration={4}");
     expect(codeOf("text-effect", { text: 'Say "hi" {now}' })).toContain(
       'text={"Say \\"hi\\" {now}"}',
+    );
+  });
+
+  it("indents a list inside a row", () => {
+    expect(codeOf("treemap-chart", { "data.points": 2, "data.series": 2 })).toMatch(
+      /\n {4}\{ label: "Retainers", children: \[\n {6}\{ label: "Northwind", .*\n {4}\] \},\n/,
     );
   });
 

@@ -11,6 +11,8 @@ export type Icon =
   | "funnel"
   | "waterfall"
   | "heatmap"
+  | "treemap"
+  | "sankey"
   | "gauge"
   | "activity"
   | "dashboard"

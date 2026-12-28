@@ -116,7 +116,8 @@ export const meta: Record<string, Meta> = {
   "bar-chart": {
     title: "Bar chart",
     icon: "bar",
-    description: "Vertical or horizontal bars, stacked series, and a screen reader data table.",
+    description:
+      "Vertical or horizontal bars, stacked series, and lines on the same or a second axis.",
     height: 380,
   },
   "funnel-chart": {
@@ -136,6 +137,18 @@ export const meta: Record<string, Meta> = {
     icon: "heatmap",
     description: "A year of days or an x by y grid, in shades mixed from one colour.",
     height: 640,
+  },
+  "treemap-chart": {
+    title: "Treemap chart",
+    icon: "treemap",
+    description: "Tiles sized by value, in a list or in groups, each named where the name fits.",
+    height: 480,
+  },
+  "sankey-chart": {
+    title: "Sankey chart",
+    icon: "sankey",
+    description: "What flows from where to where, with the whole path lit on hover.",
+    height: 500,
   },
   "donut-chart": {
     title: "Donut chart",

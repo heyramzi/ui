@@ -24,9 +24,21 @@ export type Override = {
   when?: Record<string, (now: Record<string, ControlValue | undefined>) => boolean>;
   /** A chart's made-up rows. */
   sample?: {
-    kind: "rows" | "dates" | "days" | "steps" | "stages" | "changes" | "slices" | "rings";
+    kind:
+      | "rows"
+      | "dates"
+      | "days"
+      | "steps"
+      | "stages"
+      | "changes"
+      | "slices"
+      | "rings"
+      | "clients"
+      | "flows";
     points: Range;
     series?: Range;
+    /** Lines over the bars. */
+    lines?: Range;
   };
   /** Redraws from scratch on each change, for a part that only plays once. */
   replays?: true;
@@ -84,11 +96,15 @@ const charts: Record<string, Override> = {
     when: { color: alone, dashArray: (now) => now.dashFromIndex !== undefined },
   },
   "bar-chart": {
-    sample: { kind: "rows", points: [2, 24, 6], series: [1, 6, 1] },
+    sample: { kind: "rows", points: [2, 24, 6], series: [1, 6, 1], lines: [0, 2, 0] },
     range: { height: [120, 600, 10], leftPadding: [0, 200, 5] },
     order: ["orientation", "fill", "backdrop", "color", "showFigure", "height", "leftPadding"],
     says: { fill: { auto: "Solid" }, backdrop: { auto: "None" } },
-    when: { color: alone, leftPadding: (now) => now.orientation === "horizontal" },
+    when: {
+      color: alone,
+      leftPadding: (now) => now.orientation === "horizontal",
+      "data.lines": (now) => now.orientation !== "horizontal",
+    },
   },
   "funnel-chart": {
     sample: { kind: "stages", points: [2, 7, 5] },
@@ -110,6 +126,21 @@ const charts: Record<string, Override> = {
     order: ["yLabel", "xLabel", "label", "color", "weekStart", "showFigure", "showLegend"],
     labels: { "data.points": "Days", weekStart: "First weekday" },
     says: { weekStart: { 0: "Sunday", 1: "Monday" } },
+  },
+  "treemap-chart": {
+    sample: { kind: "clients", points: [2, 24, 12], series: [1, 5, 3] },
+    start: { yLabel: "Revenue" },
+    range: { height: [160, 600, 10] },
+    order: ["yLabel", "xLabel", "label", "color", "height"],
+    labels: { "data.points": "Clients", "data.series": "Groups" },
+    when: { color: alone },
+  },
+  "sankey-chart": {
+    sample: { kind: "flows", points: [1, 5, 3] },
+    start: { yLabel: "Leads" },
+    range: { height: [200, 600, 10] },
+    order: ["yLabel", "xLabel", "label", "height"],
+    labels: { "data.points": "Sources" },
   },
   "time-series-chart": {
     sample: { kind: "dates", points: [7, 180, 60], series: [1, 2, 2] },

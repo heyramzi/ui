@@ -12,6 +12,8 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/charts/funnel-chart.svelte",
     "../../../packages/ui/src/charts/waterfall-chart.svelte",
     "../../../packages/ui/src/charts/heatmap-chart.svelte",
+    "../../../packages/ui/src/charts/treemap-chart.svelte",
+    "../../../packages/ui/src/charts/sankey-chart.svelte",
     "../../../packages/ui/src/charts/donut-chart.svelte",
     "../../../packages/ui/src/charts/ring-chart.svelte",
     "../../../packages/ui/src/charts/gauge-chart.svelte",

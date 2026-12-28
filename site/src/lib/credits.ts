@@ -76,6 +76,8 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "funnel-chart": bklit("Funnel chart and particle entrance", "components/funnel-chart"),
   "waterfall-chart": bklit("Waterfall chart", "components/waterfall-chart"),
   "heatmap-chart": bklit("Heatmap chart", "components/heatmap-chart"),
+  "treemap-chart": bklit("Treemap chart", "components/treemap-chart"),
+  "sankey-chart": bklit("Sankey chart", "components/sankey-chart"),
   "ai-prompt": aiElements("Prompt input", "prompt-input"),
   suggestion: aiElements("Suggestion", "suggestion"),
   confirmation: aiElements("Confirmation", "confirmation"),

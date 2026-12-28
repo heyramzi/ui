@@ -6,6 +6,8 @@ export const componentSources: Record<string, string[]> = {
   "funnel-chart": ["packages/ui/src/charts/funnel-chart.svelte"],
   "waterfall-chart": ["packages/ui/src/charts/waterfall-chart.svelte"],
   "heatmap-chart": ["packages/ui/src/charts/heatmap-chart.svelte"],
+  "treemap-chart": ["packages/ui/src/charts/treemap-chart.svelte"],
+  "sankey-chart": ["packages/ui/src/charts/sankey-chart.svelte"],
   "donut-chart": ["packages/ui/src/charts/donut-chart.svelte"],
   "ring-chart": ["packages/ui/src/charts/ring-chart.svelte"],
   "gauge-chart": ["packages/ui/src/charts/gauge-chart.svelte"],

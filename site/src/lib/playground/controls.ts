@@ -157,6 +157,7 @@ function sampleControls({ sample, labels }: Override): Control[] {
   return [
     count("points", "Points", sample.points),
     ...(sample.series ? [count("series", "Series", sample.series)] : []),
+    ...(sample.lines ? [count("lines", "Lines", sample.lines)] : []),
     count("seed", "Seed", [1, 9999, 1]),
   ];
 }

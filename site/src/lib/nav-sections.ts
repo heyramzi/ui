@@ -145,6 +145,8 @@ export const sections: Section[] = [
           "funnel-chart",
           "waterfall-chart",
           "heatmap-chart",
+          "treemap-chart",
+          "sankey-chart",
         ],
       },
       { title: "Radial", items: ["donut-chart", "ring-chart", "gauge-chart"] },
