@@ -71,7 +71,9 @@
 	class={cn(
 		"tag-chip inline-flex h-5 max-w-full shrink-0 items-center gap-1 rounded-sm border border-border bg-muted/60 px-1.5 text-xs text-foreground",
 		"[&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
-		onRemove && "pr-0.5 any-pointer-coarse:h-8 any-pointer-coarse:pr-1 any-pointer-coarse:pl-2",
+		// The margin keeps wrapped rows 44px apart under a thumb, or one cross's hit area covers the next.
+		onRemove &&
+			"pr-0.5 any-pointer-coarse:my-0.5 any-pointer-coarse:h-9 any-pointer-coarse:pr-1 any-pointer-coarse:pl-2",
 		className,
 	)}
 	{...restProps}
@@ -79,12 +81,12 @@
 	{@render icon?.()}
 	<span class="min-w-0 truncate">{@render children?.()}</span>
 	{#if onRemove}
-		<!-- Button's own hit area reaches past the chip, 32px and 44px under a thumb. -->
+		<!-- The hit area reaches past the chip: 24px, the pitch of wrapped rows, and 44px under a thumb. -->
 		<Button
 			variant="ghost"
 			size="sm"
 			icon
-			class="size-4 rounded-sm text-muted-foreground any-pointer-coarse:size-6"
+			class="size-4 rounded-sm text-muted-foreground after:size-6 any-pointer-coarse:size-6"
 			aria-label={removeLabel}
 			tabindex={removeFocusable ? undefined : -1}
 			onmousedown={(e) => {

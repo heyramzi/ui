@@ -67,7 +67,7 @@
 {/snippet}
 
 {#snippet removable()}
-	<div class="flex flex-wrap items-center gap-1.5 any-pointer-coarse:gap-3">
+	<div class="flex flex-wrap items-center gap-1.5">
 		{#each tags as tag (tag)}
 			<TagChip removeLabel="Remove {tag}" onRemove={() => remove(tag)}>{tag}</TagChip>
 		{/each}
