@@ -1,6 +1,5 @@
 import {
   ItemGroup,
-  ItemSeparator,
   ItemHeader,
   ItemFooter,
   ItemContent,
@@ -9,6 +8,7 @@ import {
   ItemActions,
   ItemMedia,
 } from "#src/shadcn/item/index.js";
+import ItemSeparator from "#src/ui/item/item-separator.svelte";
 import Root from "#src/ui/item/item.svelte";
 
 export {

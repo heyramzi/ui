@@ -10,6 +10,7 @@
 		itemBySlug,
 		items,
 		LAYER_TITLE,
+		librariesOf,
 		plural,
 		ruleTitle,
 		states,
@@ -94,6 +95,22 @@
 		"flex h-8 min-w-0 items-center gap-1.5 rounded-md border border-dashed border-border px-2 text-(length:--text-control) text-muted-foreground transition-[opacity,background-color] duration-quick ease-smooth-out any-pointer-coarse:h-11 motion-reduce:transition-none";
 </script>
 
+{#snippet tiles(parts: typeof items)}
+	<ul class={GRID}>
+		{#each parts as item (item.slug)}
+			<li class="min-w-0">
+				<ItemLink
+					{item}
+					state={verdicts.stateOf(item)}
+					tile
+					relation={lit.get(item.slug)}
+					dim={lit.size > 0 && !lit.has(item.slug)}
+				/>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 {#snippet band(title: string, facts: string[])}
 	<header class="flex items-baseline gap-3 xl:block xl:pt-1.5">
 		<h2 class="text-sm font-semibold">{title}</h2>
@@ -128,19 +145,22 @@
 									{title}
 									{half.length}
 								</h3>
-								<ul class={GRID}>
-									{#each half as item (item.slug)}
-										<li class="min-w-0">
-											<ItemLink
-												{item}
-												state={verdicts.stateOf(item)}
-												tile
-												relation={lit.get(item.slug)}
-												dim={lit.size > 0 && !lit.has(item.slug)}
-											/>
-										</li>
-									{/each}
-								</ul>
+								{const libraries = key === "ours" ? librariesOf(half) : []}
+								{#if libraries.length > 1}
+									<div class="space-y-2">
+										{#each libraries as { title: library, parts } (library)}
+											<div>
+												<h4 class="pb-1 text-xs font-medium tabular-nums">
+													{library}
+													<span class="font-normal text-muted-foreground">{parts.length}</span>
+												</h4>
+												{@render tiles(parts)}
+											</div>
+										{/each}
+									</div>
+								{:else}
+									{@render tiles(half)}
+								{/if}
 							</div>
 						{/if}
 					{/each}

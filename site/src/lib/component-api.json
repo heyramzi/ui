@@ -8324,6 +8324,39 @@
       ]
     },
     {
+      "name": "Item.Media",
+      "file": "packages/ui/src/shadcn/item/item-media.svelte",
+      "props": [
+        {
+          "name": "variant",
+          "type": "ItemMediaVariant",
+          "values": ["\"default\"", "\"icon\"", "\"image\""],
+          "default": "\"default\""
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Item.Content",
       "file": "packages/ui/src/shadcn/item/item-content.svelte",
       "props": [
@@ -8432,39 +8465,6 @@
       ]
     },
     {
-      "name": "Item.Media",
-      "file": "packages/ui/src/shadcn/item/item-media.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "ItemMediaVariant",
-          "values": ["\"default\"", "\"icon\"", "\"image\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Item.Group",
       "file": "packages/ui/src/shadcn/item/item-group.svelte",
       "props": [
@@ -8493,7 +8493,7 @@
     },
     {
       "name": "Item.Separator",
-      "file": "packages/ui/src/shadcn/item/item-separator.svelte",
+      "file": "packages/ui/src/ui/item/item-separator.svelte",
       "props": [
         {
           "name": "ref",

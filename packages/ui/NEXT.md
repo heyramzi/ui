@@ -36,6 +36,9 @@
 * An open outline or dashed `Button` keeps its hover look, in dark too. An on `Toggle` answers hover.
 * `CopyButton` shows a red cross when a copy fails and reads out `failedLabel`, so translate it. Its small kinds are easier to tap.
 * High contrast mode shows an on `Toggle`, all four sides of a `Button` and the sliding `ThemeToggle`.
+* An `Alert` shows its whole title, where it stopped after one line, and its links are underlined.
+* An `Item` that is a link or a button answers hover, press and keyboard focus, and fades when disabled. Its corners are rounder.
+* High contrast mode shows the edge of a `Card` and of anything with `shadow-card`.
 * A focused toast has the kit's ring, in dark too. High contrast mode shows it, and the shape of a `Skeleton`.
 * `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.

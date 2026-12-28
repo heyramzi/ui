@@ -1,7 +1,7 @@
 import { Flag } from "phosphor-svelte";
 import { defineStatuses } from "@heyramzi/ui/status";
 import type { Tone } from "@heyramzi/ui/lib/tone.js";
-import { cards } from "#lib/nav.js";
+import { cards, sectionById } from "#lib/nav.js";
 import { originOf } from "#lib/origin.js";
 import json from "#lib/workbench/atlas.json";
 import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
@@ -17,10 +17,31 @@ export const HALVES = [
   { key: "ours", title: "Made by us", holds: isOurs },
 ] as const;
 
-/** Every component in the order it's reviewed: by layer, shadcn's parts then ours, in the site's order. */
+const placed = new Map(cards.map((card) => [card.slug, card]));
+/** The family a part of ours belongs to: its section on the site, or its category among the blocks. */
+function libraryOf(item: AtlasItem): string {
+  const card = placed.get(item.slug);
+  if (!card) return "Other";
+  return card.section === "blocks" ? card.category : (sectionById(card.section)?.title ?? "Other");
+}
+
+/** Parts of ours by library, in the site's order. */
+export function librariesOf(own: AtlasItem[]) {
+  const libraries = new Map<string, AtlasItem[]>();
+  for (const item of own) {
+    const title = libraryOf(item);
+    libraries.set(title, [...(libraries.get(title) ?? []), item]);
+  }
+  return [...libraries].map(([title, parts]) => ({ title, parts }));
+}
+
+/** Every component in the order it's reviewed: by layer, shadcn's parts then ours by library, in the site's order. */
 export const items: AtlasItem[] = LAYERS.flatMap((layer) => {
   const own = atlas.items.filter((item) => item.layer === layer);
-  return HALVES.flatMap((half) => own.filter(half.holds));
+  return HALVES.flatMap((half) => {
+    const held = own.filter(half.holds);
+    return half.key === "ours" ? librariesOf(held).flatMap(({ parts }) => parts) : held;
+  });
 });
 
 const bySlug = new Map(items.map((item) => [item.slug, item]));

@@ -19,10 +19,11 @@
 		items,
 		LAYER_MEANS,
 		LAYER_TITLE,
+		librariesOf,
 		originFor,
 	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
-	import { LAYERS } from "#lib/workbench/types.js";
+	import { LAYERS, type AtlasItem } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 	let {
@@ -73,6 +74,22 @@
 		}
 	}
 </script>
+
+{#snippet list(parts: AtlasItem[])}
+	<ul>
+		{#each parts as item (item.slug)}
+			<li>
+				<ItemLink
+					{item}
+					state={verdicts.stateOf(item)}
+					current={item.slug === current}
+					animate={item.slug === judged}
+					{onnavigate}
+				/>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
 
 <div class="flex h-full min-h-0 flex-col">
 	<Brand />
@@ -128,19 +145,18 @@
 							<span>{half.length}</span>
 							<span class="h-px flex-1 bg-border" aria-hidden="true"></span>
 						</h3>
-						<ul>
-							{#each half as item (item.slug)}
-								<li>
-									<ItemLink
-										{item}
-										state={verdicts.stateOf(item)}
-										current={item.slug === current}
-										animate={item.slug === judged}
-										{onnavigate}
-									/>
-								</li>
+						{const libraries = $derived(key === "ours" ? librariesOf(half) : [])}
+						{#if libraries.length > 1}
+							{#each libraries as { title: library, parts } (library)}
+								<h4 class="px-2 pt-2 pb-0.5 text-xs font-medium tabular-nums">
+									{library}
+									<span class="font-normal text-muted-foreground">{parts.length}</span>
+								</h4>
+								{@render list(parts)}
 							{/each}
-						</ul>
+						{:else}
+							{@render list(half)}
+						{/if}
 					{/if}
 				{/each}
 			</section>
