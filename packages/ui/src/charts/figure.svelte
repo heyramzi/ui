@@ -13,7 +13,13 @@
 	// TYPES
 	// =========================
 	type Trend = "up" | "down" | "neutral";
-	type SeriesValue = { value: number; label?: string; color?: string };
+	type SeriesValue = {
+		value: number;
+		label?: string;
+		color?: string;
+		/** Writes this row's value, when its unit isn't the others'. */
+		format?: (v: number) => string;
+	};
 
 	interface Props {
 		/** Single metric value. Numbers count up via AnimatedValue. Ignored when `series` is set. */
@@ -96,7 +102,13 @@
 				<!-- names its series and the text still clears AA in either theme. -->
 				<span class="hr-figure-value-row" style:--hr-series={row.color}>
 					<span class="hr-figure-value is-series">
-						<AnimatedValue value={row.value} {format} {formatOptions} {locale} duration={450} />
+						<AnimatedValue
+							value={row.value}
+							format={row.format ?? format}
+							{formatOptions}
+							{locale}
+							duration={450}
+						/>
 					</span>
 					{#if rows.length > 1 && row.label}
 						<span class="hr-figure-series-label is-series">{row.label}</span>

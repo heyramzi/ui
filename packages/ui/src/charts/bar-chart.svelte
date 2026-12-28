@@ -7,9 +7,11 @@
 	import { Axis, Bar, Bars, Chart, Highlight, Svg, Tooltip, type ChartState } from "layerchart";
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import BarDither from "#src/charts/bar-dither.svelte";
+	import BarLines from "#src/charts/bar-lines.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { scaleBand, type ScaleBand } from "d3-scale";
+	import { dualAxis } from "#src/charts/dual-axis.js";
 	import Figure from "#src/charts/figure.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
@@ -20,6 +22,15 @@
 	// TYPES
 	// =========================
 	type Series = { key: keyof TData & string; label: string; color: string };
+	type Line = {
+		key: keyof TData & string;
+		label?: string;
+		color?: string;
+		/** `"right"` gives the line a second value axis, for a measure in another unit. */
+		axis?: "left" | "right";
+		/** Writes the line's values, and the right axis. Defaults to `formatValue`. */
+		format?: (v: number) => string;
+	};
 
 	interface Props {
 		data: TData[];
@@ -28,6 +39,8 @@
 		yKey?: keyof TData & string;
 		/** Stacks these keys into one bar per row; the bar's value is their sum. */
 		series?: Series[];
+		/** Lines over the bars, on the same rows. For vertical bars only. */
+		lines?: Line[];
 		color?: string;
 		/** A fill per bar, for bands whose meaning changes along the axis. */
 		colorOf?: (d: TData) => string;
@@ -66,6 +79,7 @@
 		xKey,
 		yKey,
 		series,
+		lines: linesInput,
 		color = "var(--chart-series-1)",
 		colorOf,
 		fill,
@@ -120,6 +134,11 @@
 		return Number(yKey ? (d[yKey] ?? 0) : 0);
 	}
 
+	/** Every value some lines reach. */
+	function reach(some: { key: keyof TData & string }[]): number[] {
+		return data.flatMap((d) => some.map((l) => Number(d[l.key] ?? 0)));
+	}
+
 	/** Where one series' segment starts and ends inside its stacked bar. */
 	function span(d: TData, key: string): [number, number] {
 		let at = 0;
@@ -141,7 +160,48 @@
 	// =========================
 	// DERIVED
 	// =========================
-	const yMax = $derived(Math.max(0, ...data.map(valueOf)));
+	const lines = $derived(
+		orientation === "horizontal"
+			? []
+			: (linesInput ?? []).map((l, i) => ({
+					...l,
+					label: l.label ?? l.key,
+					// The bars hold the first colours of the palette.
+					color: l.color ?? `var(--chart-series-${(((series?.length ?? 1) + i) % 6) + 1})`,
+					format: l.format ?? formatValue,
+					at: (d: TData): number | null =>
+						d[l.key] == null ? null : Number(d[l.key]) * (l.axis === "right" ? rightScale : 1),
+				})),
+	);
+	const rightLines = $derived(lines.filter((l) => l.axis === "right"));
+	const levels = $derived([
+		...data.map(valueOf),
+		...reach(lines.filter((l) => l.axis !== "right")),
+	]);
+	const yMax = $derived(Math.max(0, ...levels));
+	// A right-axis line is drawn on the bars' scale, stretched so both axes share one grid and one zero.
+	const axes = $derived.by(() => {
+		if (rightLines.length === 0) return null;
+		const right = reach(rightLines);
+		return dualAxis(yMax, Math.max(0, ...right), {
+			leftMin: Math.min(0, ...levels),
+			rightMin: Math.min(0, ...right),
+		});
+	});
+	const rightScale = $derived(axes ? axes.left.max / axes.right.max : 1);
+	const axis = $derived(
+		axes
+			? { domain: [axes.left.min, axes.left.max], nice: false, ticks: axes.left.ticks }
+			: { domain: [0, yMax || 1], nice: true, ticks: 4 },
+	);
+	const rightTick = $derived(valueTick(rightLines[0]?.format ?? formatValue));
+	const barSeries = $derived(
+		series?.map((s) => ({ ...s, at: (d: TData) => Number(d[s.key] ?? 0) })) ?? [
+			{ key: "value", label: yLabel ?? String(yKey ?? "value"), color, at: valueOf },
+		],
+	);
+	// With lines the figure is one row's values, bars then lines, so it's the legend too.
+	const reading = $derived(lines.length > 0 ? (active ?? data.at(-1)) : undefined);
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
 	const grows = $derived(height === "fill");
@@ -176,9 +236,16 @@
 		chartTable(
 			data,
 			(d) => formatX(d[xKey]),
-			series
-				? series.map((s) => ({ label: s.label, value: (d: TData) => d[s.key] ?? 0 }))
-				: [{ label: valueLabel, value: valueOf }],
+			[
+				...(series
+					? series.map((s) => ({ label: s.label, value: (d: TData) => d[s.key] ?? 0 }))
+					: [{ label: valueLabel, value: valueOf }]),
+				...lines.map((l) => ({
+					label: l.label,
+					value: (d: TData) => d[l.key],
+					format: l.format,
+				})),
+			],
 			formatValue,
 			{ xLabel: xLabel ?? xKey },
 		),
@@ -201,7 +268,19 @@
 	]}
 	onpointerleave={() => (active = null)}
 >
-	{#if showFigure}
+	{#if showFigure && reading}
+		<Figure
+			series={[
+				...barSeries.map((s) => ({ ...s, value: s.at(reading) })),
+				...lines
+					.filter((l) => reading[l.key] != null)
+					.map((l) => ({ ...l, value: Number(reading[l.key]) })),
+			]}
+			eyebrow={formatX(reading[xKey])}
+			format={formatValue}
+			size="md"
+		/>
+	{:else if showFigure}
 		<Figure
 			value={active ? valueOf(active) : total}
 			color="var(--chart-series-1)"
@@ -227,31 +306,44 @@
 				y={horizontal ? xKey : valueOf}
 				xScale={horizontal ? undefined : scaleBand().padding(0.3)}
 				yScale={horizontal ? scaleBand().padding(0.3) : undefined}
-				xDomain={horizontal ? [0, yMax || 1] : undefined}
-				yDomain={horizontal ? undefined : [0, yMax || 1]}
-				xNice={horizontal}
-				yNice={!horizontal}
-				padding={{ left: horizontal ? leftPadding : 48, bottom: 28, top: 8, right: 12 }}
+				xDomain={horizontal ? axis.domain : undefined}
+				yDomain={horizontal ? undefined : axis.domain}
+				xNice={horizontal && axis.nice}
+				yNice={!horizontal && axis.nice}
+				padding={{ left: horizontal ? leftPadding : 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
 				tooltipContext={{ mode: "band" }}
 				bind:context
 			>
 				<Svg aria-hidden="true">
 					{#if horizontal}
 						<Axis placement="left" format={(v) => (formatTick ?? formatX)(v)} />
-						<Axis placement="bottom" format={(v) => tick(Number(v))} ticks={4} />
+						<Axis placement="bottom" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 						{#if !backdrop}
 							<g class="hr-bar-grid">
-								<Axis placement="bottom" grid rule={false} ticks={4} format={() => ""} />
+								<Axis placement="bottom" grid rule={false} ticks={axis.ticks} format={() => ""} />
 							</g>
 						{/if}
 					{:else}
-						<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
+						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 						<Axis placement="bottom" format={(v) => (formatTick ?? formatX)(v)} />
 						{#if !backdrop}
 							<g class="hr-bar-grid">
-								<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+								<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
 							</g>
 						{/if}
+					{/if}
+					{#if axes}
+						<g
+							class="hr-axis-tone"
+							style:--hr-axis-tone={rightLines.length === 1 ? rightLines[0].color : undefined}
+						>
+							<Axis
+								placement="right"
+								domain={[axes.right.min, axes.right.max]}
+								format={(v) => rightTick(Number(v))}
+								ticks={axes.right.ticks}
+							/>
+						</g>
 					{/if}
 					{#if backdrop}
 						<Backdrop pattern={backdrop} />
@@ -303,6 +395,9 @@
 							bar={{ rounded: radius, radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
 					{/if}
+					{#if lines.length > 0}
+						<BarLines {lines} />
+					{/if}
 				</Svg>
 				<Tooltip.Root
 					x={horizontal ? "pointer" : "data"}
@@ -330,6 +425,15 @@
 									<Tooltip.Item label={row.label} value={row.value} />
 								{/each}
 							{/if}
+							{#each lines as l (l.key)}
+								{#if d[l.key] != null}
+									<Tooltip.Item
+										label={l.label}
+										value={l.format(Number(d[l.key]))}
+										color={l.color}
+									/>
+								{/if}
+							{/each}
 						</Tooltip.List>
 					{/snippet}
 				</Tooltip.Root>

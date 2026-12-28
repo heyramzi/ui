@@ -109,6 +109,17 @@
     pointer-events: none;
   }
 
+  .hr-bar-chart .hr-bar-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .hr-bar-chart .hr-bar-line-edge {
+    stroke: var(--card, var(--background));
+    stroke-width: 6;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hr-bar-chart .hr-bar-bars {
       animation: none;
