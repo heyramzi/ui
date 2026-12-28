@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount, type Snippet } from "svelte";
 	import {
-		ArrowUpRight,
+		ArrowSquareOut,
 		Brain,
 		CheckCircle,
 		CircleDashed,
 		FileText,
 		Globe,
 		Terminal,
-		WarningCircle,
+		XCircle,
 	} from "phosphor-svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
@@ -72,9 +72,9 @@
 {#snippet mark(status: Status)}
 	<Trace.Icon>
 		{#if status === "running"}<Spinner />
-		{:else if status === "pending"}<CircleDashed />
-		{:else if status === "error"}<WarningCircle />
-		{:else}<CheckCircle />{/if}
+		{:else if status === "pending"}<CircleDashed aria-hidden="true" />
+		{:else if status === "error"}<XCircle aria-hidden="true" />
+		{:else}<CheckCircle aria-hidden="true" />{/if}
 	</Trace.Icon>
 {/snippet}
 
@@ -89,7 +89,7 @@
 {#snippet line()}
 	<Trace.Root>
 		<Trace.Line>
-			<Trace.Icon><FileText /></Trace.Icon>
+			<Trace.Icon><FileText aria-hidden="true" /></Trace.Icon>
 			<Trace.Title>Read the invoice from Harbour Coffee</Trace.Title>
 			<Trace.Description>3 pages</Trace.Description>
 		</Trace.Line>
@@ -101,7 +101,7 @@
 		<Trace.Collapsible>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
-					<Trace.Icon><Brain /></Trace.Icon>
+					<Trace.Icon><Brain aria-hidden="true" /></Trace.Icon>
 					<Trace.Title>Thought for 5 seconds</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
@@ -115,7 +115,7 @@
 		<Trace.Collapsible open>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
-					<Trace.Icon><Terminal /></Trace.Icon>
+					<Trace.Icon><Terminal aria-hidden="true" /></Trace.Icon>
 					<Trace.Title>Ran git diff --stat</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
@@ -131,7 +131,7 @@
 		<Trace.Collapsible open>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
-					<Trace.Icon><Globe /></Trace.Icon>
+					<Trace.Icon><Globe aria-hidden="true" /></Trace.Icon>
 					<Trace.Title>Used 2 sources</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
@@ -141,7 +141,7 @@
 						<a href={source.at}>
 							<Trace.Line>
 								<Trace.Title>{source.title}</Trace.Title>
-								<Trace.Icon><ArrowUpRight /></Trace.Icon>
+								<Trace.Icon><ArrowSquareOut aria-hidden="true" /></Trace.Icon>
 							</Trace.Line>
 						</a>
 					{/each}

@@ -1,12 +1,13 @@
 import { flushSync, mount, unmount } from "svelte";
-import { describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import type { ComponentProps } from "svelte";
 import Fixture from "#src/ui/sidebar/sidebar.test.svelte";
 
-function renderProvider() {
+function renderProvider(root: ComponentProps<typeof Fixture> = {}) {
   const onOpenChange = vi.fn();
   const target = document.createElement("div");
   document.body.appendChild(target);
-  const app = mount(Fixture, { target, props: { onOpenChange } });
+  const app = mount(Fixture, { target, props: { ...root, onOpenChange } });
   flushSync();
   const press = (key: string, from: EventTarget = document.body) => {
     from.dispatchEvent(new KeyboardEvent("keydown", { key, metaKey: true, bubbles: true }));
@@ -60,6 +61,37 @@ describe("SidebarTrigger", () => {
     (button as HTMLButtonElement).click();
     flushSync();
     expect(button?.getAttribute("aria-expanded")).toBe("false");
+    done();
+  });
+});
+
+// 28 Dec 2026: the panel hid under 1024px and the drawer started under 768px, so between the two
+// the trigger opened nothing.
+describe("Sidebar on a tablet", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("is a drawer up to the width where the panel shows", () => {
+    const WIDTH = 900;
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: WIDTH <= Number(/max-width: (\d+)px/.exec(query)?.[1] ?? 0),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const { target, onOpenChange, done } = renderProvider();
+    target.querySelector<HTMLElement>("[data-slot=sidebar-trigger]")?.click();
+    flushSync();
+    expect(document.querySelector("[data-slot=sidebar][data-mobile=true]")).not.toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    done();
+  });
+});
+
+describe("Sidebar that never folds", () => {
+  it("tells the inset which variant it stands beside", () => {
+    const { target, done } = renderProvider({ collapsible: "none", variant: "inset" });
+    const root = target.querySelector("[data-slot=sidebar]");
+    expect(root?.getAttribute("data-variant")).toBe("inset");
+    expect(root?.classList.contains("peer")).toBe(true);
     done();
   });
 });

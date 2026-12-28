@@ -266,7 +266,9 @@
 			onUpdate: ({ editor: ed, transaction }) => {
 				if (transaction.docChanged) onDocChange(ed.getJSON());
 			},
-			onTransaction: () => onState?.(),
+			// Next microtask: closing the field blurs the text while Svelte removes it, and a host
+			// that sets state right then throws `state_unsafe_mutation`.
+			onTransaction: () => queueMicrotask(() => !editor.isDestroyed && onState?.()),
 		});
 
 		const hit = at ? editor.view.posAtCoords({ left: at.x, top: at.y }) : null;

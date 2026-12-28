@@ -61,6 +61,7 @@
 	let showLinkPopover = $state(false);
 	let linkButton = $state<HTMLElement | null>(null);
 	let linkContent = $state<HTMLElement | null>(null);
+	let bar = $state<HTMLElement | null>(null);
 
 	// =========================
 	// DERIVED
@@ -99,6 +100,11 @@
 		}
 		linkUrl = editor.getAttributes("link").href || "";
 		showLinkPopover = true;
+	}
+
+	/** Alt+F10 from the text: the focus moves to the first tool. */
+	export function focusFirst() {
+		bar?.querySelector<HTMLElement>("button")?.focus();
 	}
 
 	function applyLink() {
@@ -145,7 +151,7 @@
 <Tooltip.Provider>
 	<Toolbar.Root aria-label="Formatting">
 		{#snippet child({ props: root })}
-			<div {...root} class="editor-toolbar">
+			<div {...root} bind:this={bar} class="editor-toolbar">
 				{#if editor}
 					<Toolbar.Group
 						type="single"

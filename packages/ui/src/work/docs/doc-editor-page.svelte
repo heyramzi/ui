@@ -148,7 +148,8 @@
 
 		<div bind:this={scroller} class="thin-scrollbar h-full overflow-y-auto">
 			<div
-				class="mx-auto w-full max-w-[56rem] px-5 pb-40 @2xl/doc:px-8 {outline.length > 0
+				class="mx-auto w-full max-w-[56rem] px-5 pb-40 @2xl/doc:px-8 @4xl/doc:px-14 {outline.length >
+				0
 					? 'pt-[3.75rem] @4xl/doc:pt-14'
 					: 'pt-8 @2xl/doc:pt-14'}"
 			>
@@ -167,7 +168,7 @@
 					spellcheck="false"
 					aria-label={t.titlePlaceholder}
 					placeholder={t.titlePlaceholder}
-					class="doc-title mb-6 block w-full resize-none border-0 bg-transparent p-0 font-heading text-2xl leading-8 font-semibold tracking-tight text-foreground caret-brand outline-none focus-visible:shadow-none placeholder:text-muted-foreground/45"
+					class="doc-title mb-6 block w-full resize-none border-0 bg-transparent p-0 font-heading text-3xl leading-9 font-semibold tracking-tight text-foreground caret-brand outline-none focus-visible:shadow-none placeholder:text-muted-foreground/45"
 				></textarea>
 
 				<RichEditor
@@ -175,7 +176,7 @@
 					onContentChange={handleChange}
 					variant="page"
 					preset="full"
-					placeholder=""
+					placeholder={t.linePlaceholder}
 					minHeight="20rem"
 					copyLinkLabel={t.copyLink}
 					{onCopyLink}

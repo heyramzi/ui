@@ -51,8 +51,23 @@
 * `Picker` opens on the current value, and Enter on a button in its footer presses that button. `MarkPicker`'s spoken name has its value.
 * `StarRatingInput` has empty stars you can see and no glow. Only the stars a press adds pop.
 * `FileDropZone` keeps the browser from opening a file dropped on a disabled zone, and reads out what was added.
+* `PromptInput` has the same edge, focus and error look as every field, with 16px text on touch. Its `class` lands on the box inside the form. A failed send keeps the send icon, and Stop returns the keyboard to the box.
+* `Suggestions` wrap, and a `Suggestion` has a button's corners in place of the pill.
+* `AiButton` shows a check when `status="done"` and reads its `label` out.
+* `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
+* `RichEditor` has a toolbar on selected text, a plus and a menu beside each block, and a grouped slash menu. Translate their words with `labels`. The framed editor has 56px on its left for them, and lost its bottom bar.
+* `RichEditor` shows `placeholder` on the empty line under the caret, "Type / for commands" by default, so write yours for any line. An empty heading says its level. `DocEditorPage` takes `labels.linePlaceholder`.
+* `RichEditor` and `RichRenderer` share one type scale, checklists included. Tables have column lines and a plain first column. Set `--content-size` on a parent to size it all.
+* `DocEditorPage` has a larger title and a wider left margin.
+* `tiptapToMarkdown` and `markdownToTiptap` keep underline (as `<u>`), images, tables, checklists and lists of any depth. Give the result to the `full` preset: `notes` has no images, tables or checklists.
+* `@tiptap/extension-drag-handle` and its collaboration packages are gone.
+* `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
+* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
+* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
+* A scrolling `Table`'s focus ring follows the card's corners.
+* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
 * `StatusDot`, `StatusBadge` and `StatusIcon` stay still when they appear and move only when the status changes, so remove `animate={false}` where that's all it was for. High contrast mode shows them.
 * Code reads inside a filled `Message` bubble. A bubble you can press has 44px on touch.
 * The button on a picture `Attachment` is solid, and a failed one's message is easier to read.

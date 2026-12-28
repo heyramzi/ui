@@ -9,9 +9,12 @@
 	import "#src/editor/doc-page.css";
 	import { buildExtensions, type EditorPreset } from "#src/editor/extensions.js";
 	import { buildSlashItems, type SlashItem } from "#src/editor/slash-items.js";
-	import { SLASH_WINDOW, slashQueryAt } from "#src/editor/slash-query.js";
+	import { slashAt } from "#src/editor/slash-query.js";
 	import { parseYoutubeUrl } from "#src/editor/youtube-url.js";
 	import { safeImageUrl } from "#src/editor/safe-url.js";
+	import { EDITOR_LABELS, type EditorLabels } from "#src/editor/editor-labels.js";
+	import BlockGutter from "#src/editor/block-gutter.svelte";
+	import SelectionToolbar from "#src/editor/selection-toolbar.svelte";
 	import EditorToolbar from "#src/editor/editor-toolbar.svelte";
 	import SlashMenu from "#src/editor/slash-menu.svelte";
 	import ImageToolbar from "#src/editor/image-toolbar.svelte";
@@ -23,6 +26,7 @@
 	interface Props {
 		content?: Record<string, unknown> | null;
 		onContentChange?: (json: Record<string, unknown>) => void;
+		/** Shows on the empty line that holds the caret. */
 		placeholder?: string;
 		minHeight?: string;
 		preset?: EditorPreset;
@@ -40,6 +44,8 @@
 		instance?: Editor | null;
 		/** The editable region's accessible name. */
 		label?: string;
+		/** The words in the selection toolbar, the block menu and the slash menu, for an app that translates. */
+		labels?: Partial<EditorLabels>;
 	}
 
 	// =========================
@@ -48,7 +54,7 @@
 	let {
 		content = null,
 		onContentChange,
-		placeholder = "Start writing...",
+		placeholder = "Type / for commands",
 		minHeight = "28rem",
 		preset = "full",
 		blockIds = false,
@@ -57,24 +63,36 @@
 		onCopyLink,
 		instance = $bindable(null),
 		label = "Text editor",
+		labels,
 	}: Props = $props();
 
 	// =========================
 	// STATE
 	// =========================
 	let editorElement: HTMLDivElement | undefined = $state();
+	let frame: HTMLDivElement | undefined = $state();
 	let editorInstance = $state<Editor | null>(null);
 	let tick = $state(0);
 
 	// Slash commands
 	let showSlashMenu = $state(false);
 	let slashQuery = $state("");
-	let slashMenuPos = $state({ top: 0, left: 0 });
 	let slashSelectedIndex = $state(0);
-	let slashMenuEl: HTMLDivElement | undefined = $state();
+	/** Where the slash sits in the document, and the slash Escape closed the menu on. */
+	let slashFrom = $state(-1);
+	let slashIgnored = -1;
+	/** The slash the plus button typed. Escape takes it back out. */
+	let slashAdded = -1;
+	let slashAnchor = $state.raw<{ getBoundingClientRect: () => DOMRect } | null>(null);
 	const uid = $props.id();
 	const slashMenuId = `${uid}-slash`;
 	let toolbar: EditorToolbar | undefined = $state();
+
+	// Selection toolbar
+	const barId = `${uid}-bar`;
+	let bar: SelectionToolbar | undefined = $state();
+	let showBar = $state(false);
+	let gutter: BlockGutter | undefined = $state();
 
 	// Insert dialogs
 	let showImageDialog = $state(false);
@@ -89,6 +107,7 @@
 	// =========================
 	let editor: Editor | null = $derived(tick >= 0 ? editorInstance : null);
 	let isPage = $derived(variant === "page");
+	let words = $derived<EditorLabels>({ ...EDITOR_LABELS, ...labels });
 
 	$effect(() => {
 		instance = editorInstance;
@@ -98,39 +117,33 @@
 		editor
 			? buildSlashItems(editor, slashQuery, {
 					preset,
+					labels: words,
 					insertImage: insertImageFromSlash,
 					insertYoutube: insertYoutubeVideo,
 				})
 			: [],
 	);
 
+	// Two words that match nothing are a sentence, so the menu leaves it alone.
+	let slashOpen = $derived(showSlashMenu && (slashItems.length > 0 || !/\s/.test(slashQuery)));
+
 	// =========================
 	// EFFECTS
 	// =========================
-	$effect(() => {
-		if (showSlashMenu) {
-			slashSelectedIndex = 0;
-		}
-	});
-
 	// Focus stays in the text while the menu is open, so the text points at the highlighted command.
+	// It points at the selection toolbar too: a host that ends editing on Escape reads
+	// `aria-controls` to leave that Escape to whatever is open.
 	$effect(() => {
 		const dom = editor?.view.dom;
 		if (!dom) return;
-		if (showSlashMenu && slashItems.length > 0) {
-			dom.setAttribute("aria-controls", slashMenuId);
+		const controls = slashOpen ? slashMenuId : showBar ? barId : null;
+		if (controls) dom.setAttribute("aria-controls", controls);
+		else dom.removeAttribute("aria-controls");
+		if (slashOpen && slashItems.length > 0) {
 			dom.setAttribute("aria-activedescendant", `${slashMenuId}-${slashSelectedIndex}`);
 		} else {
-			dom.removeAttribute("aria-controls");
 			dom.removeAttribute("aria-activedescendant");
 		}
-	});
-
-	// Close the slash menu on outside click. The image toolbar's Popover closes itself.
-	$effect(() => {
-		if (!showSlashMenu) return;
-		document.addEventListener("mousedown", closeSlashMenuOutside);
-		return () => document.removeEventListener("mousedown", closeSlashMenuOutside);
 	});
 
 	// =========================
@@ -167,35 +180,60 @@
 		return null;
 	}
 
-	function closeSlashMenu() {
-		showSlashMenu = false;
-		slashQuery = "";
+	/** Opens, filters or closes the slash menu for what's typed at the caret. */
+	function readSlash(e: Editor) {
+		const slash = slashAt(e.state);
+		if (!slash) {
+			showSlashMenu = false;
+			slashIgnored = -1;
+			slashAdded = -1;
+			return;
+		}
+		if (slash.from === slashIgnored) {
+			showSlashMenu = false;
+			return;
+		}
+		if (!showSlashMenu || slash.query !== slashQuery) slashSelectedIndex = 0;
+		slashQuery = slash.query;
+		slashFrom = slash.from;
+		showSlashMenu = true;
+		slashAnchor = Object.assign(
+			{
+				getBoundingClientRect: () => {
+					const { left, top, bottom } = e.view.coordsAtPos(slash.from, 1);
+					return new DOMRect(left, top, 0, bottom - top);
+				},
+			},
+			// floating-ui follows the scroll containers of this element.
+			{ contextElement: e.view.dom },
+		);
 	}
 
-	function closeSlashMenuOutside(e: MouseEvent) {
-		if (slashMenuEl && !slashMenuEl.contains(e.target as Node)) closeSlashMenu();
+	/** Closed by hand, so the same slash doesn't open it again on the next key. */
+	function closeSlashMenu() {
+		showSlashMenu = false;
+		slashIgnored = slashFrom;
+	}
+
+	function cancelSlashMenu() {
+		const added = slashAdded === slashFrom && slashQuery === "";
+		closeSlashMenu();
+		if (added) editor?.view.dispatch(editor.state.tr.delete(slashFrom, slashFrom + 1));
+	}
+
+	/** The plus button has put the caret on an empty line. The slash it types opens the menu. */
+	function addSlash() {
+		if (!editor) return;
+		slashAdded = editor.state.selection.from;
+		editor.view.dispatch(editor.state.tr.insertText("/"));
 	}
 
 	function executeSlashCommand(item: SlashItem) {
 		if (!editor) return;
-		const { from } = editor.state.selection;
-		const slashStart = from - slashQuery.length - 1;
-		editor.chain().focus().deleteRange({ from: slashStart, to: from }).run();
+		showSlashMenu = false;
+		editor.view.dispatch(editor.state.tr.delete(slashFrom, editor.state.selection.from));
 		item.command();
-		closeSlashMenu();
-	}
-
-	function getCaretCoords(): { top: number; left: number } {
-		const sel = window.getSelection();
-		if (!sel || sel.rangeCount === 0) return { top: 0, left: 0 };
-		const range = sel.getRangeAt(0);
-		const rect = range.getBoundingClientRect();
-		const wrapperRect = editorElement?.getBoundingClientRect();
-		if (!wrapperRect) return { top: 0, left: 0 };
-		return {
-			top: rect.bottom - wrapperRect.top + 4,
-			left: rect.left - wrapperRect.left,
-		};
+		editor.view.focus();
 	}
 
 	function openImageToolbar(img: HTMLImageElement) {
@@ -257,6 +295,8 @@
 		const extensions = buildExtensions({
 			preset,
 			placeholder,
+			headingPlaceholder: (level) =>
+				[words.heading1, words.heading2, words.heading3, words.heading4][level - 1],
 			blockIds,
 			anchors: variant === "page" ? { label: copyLinkLabel, onCopy: onCopyLink } : false,
 		});
@@ -275,14 +315,39 @@
 						!event.altKey &&
 						!event.shiftKey &&
 						event.key.toLowerCase() === "k" &&
-						toolbar
+						(showBar || toolbar)
 					) {
 						event.preventDefault();
-						toolbar.toggleLink();
+						// Beside the words when some are selected, in the top toolbar when none are.
+						if (showBar) void bar?.openLink();
+						else toolbar?.toggleLink();
 						return true;
 					}
-					// No items means no menu on screen, so Enter and the arrows stay the editor's.
-					if (showSlashMenu && slashItems.length > 0) {
+					if (event.altKey && event.key === "F10" && (showBar || toolbar)) {
+						event.preventDefault();
+						if (showBar) bar?.focusFirst();
+						else toolbar?.focusFirst();
+						return true;
+					}
+					if (mod && !event.altKey && !event.shiftKey && event.key === "/") {
+						event.preventDefault();
+						showSlashMenu = false;
+						if (showBar) bar?.dismiss();
+						gutter?.openMenu();
+						return true;
+					}
+					if (showBar && event.key === "Escape") {
+						event.preventDefault();
+						bar?.dismiss();
+						return true;
+					}
+					if (slashOpen && event.key === "Escape") {
+						event.preventDefault();
+						cancelSlashMenu();
+						return true;
+					}
+					// With no items, Enter and the arrows stay the editor's.
+					if (slashOpen && slashItems.length > 0) {
 						if (event.key === "ArrowDown") {
 							event.preventDefault();
 							slashSelectedIndex = (slashSelectedIndex + 1) % slashItems.length;
@@ -299,15 +364,6 @@
 								executeSlashCommand(slashItems[slashSelectedIndex]);
 							}
 							return true;
-						}
-						if (event.key === "Escape") {
-							event.preventDefault();
-							closeSlashMenu();
-							return true;
-						}
-						if (event.key === "Backspace" && slashQuery.length === 0) {
-							closeSlashMenu();
-							return false;
 						}
 					}
 					return false;
@@ -327,6 +383,8 @@
 			},
 			// Arrowing onto an image selects it as a node: the same toolbar opens, next in Tab order.
 			onSelectionUpdate: ({ editor: e }) => {
+				// The caret left the command, so the menu goes. Moving onto an old one opens nothing.
+				if (showSlashMenu) readSlash(e);
 				if (preset !== "full") return;
 				const { selection } = e.state;
 				const isImage = selection instanceof NodeSelection && selection.node.type.name === "image";
@@ -342,17 +400,7 @@
 			onUpdate: ({ editor: e }) => {
 				onContentChange?.(e.getJSON());
 
-				const { from } = e.state.selection;
-				const textBefore = e.state.doc.textBetween(Math.max(0, from - SLASH_WINDOW), from, "\n");
-				const query = slashQueryAt(textBefore);
-
-				if (query !== null) {
-					slashQuery = query;
-					slashMenuPos = getCaretCoords();
-					showSlashMenu = true;
-				} else if (showSlashMenu) {
-					closeSlashMenu();
-				}
+				readSlash(e);
 			},
 			onTransaction: () => {
 				tick++;
@@ -383,6 +431,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <div
+	bind:this={frame}
 	class={["editor-wrapper", { "focus-box": !isPage, page: isPage, "doc-surface": isPage }]}
 	style="--editor-min-height: {minHeight};"
 >
@@ -399,17 +448,38 @@
 	<!-- Editor surface -->
 	<div bind:this={editorElement} class="editor-surface tiptap-content"></div>
 
-	<!-- Slash command menu -->
-	{#if showSlashMenu && slashItems.length > 0}
-		<SlashMenu
-			id={slashMenuId}
-			items={slashItems}
-			pos={slashMenuPos}
-			bind:selectedIndex={slashSelectedIndex}
-			bind:el={slashMenuEl}
-			onSelect={executeSlashCommand}
+	{#if editorInstance && frame}
+		<SelectionToolbar
+			bind:this={bar}
+			bind:open={showBar}
+			id={barId}
+			editor={editorInstance}
+			{tick}
+			labels={words}
+			{frame}
+		/>
+		<BlockGutter
+			bind:this={gutter}
+			editor={editorInstance}
+			{tick}
+			labels={words}
+			{frame}
+			anchors={isPage ? { label: copyLinkLabel, onCopy: onCopyLink } : null}
+			onAdd={addSlash}
 		/>
 	{/if}
+
+	<!-- Slash command menu -->
+	<SlashMenu
+		id={slashMenuId}
+		open={slashOpen}
+		anchor={slashAnchor}
+		items={slashItems}
+		labels={words}
+		bind:selectedIndex={slashSelectedIndex}
+		onSelect={executeSlashCommand}
+		onClose={closeSlashMenu}
+	/>
 
 	<!-- Image toolbar (full preset only) -->
 	{#if preset === "full"}
@@ -436,13 +506,6 @@
 			onSubmit={insertVideo}
 			onClosed={() => editor?.commands.focus()}
 		/>
-	{/if}
-
-	<!-- Status bar -->
-	{#if editor && !isPage}
-		<div class="status-bar">
-			<span class="status-hint">Type <kbd>/</kbd> for commands</span>
-		</div>
 	{/if}
 </div>
 
@@ -479,23 +542,18 @@
 		}
 
 		.editor-wrapper:not(.page) .editor-surface :global(.tiptap) {
-			padding: 2rem 2.5rem;
+			padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem);
 			outline: none;
 			min-height: var(--editor-min-height, 28rem);
-			font-size: 1rem;
-			line-height: 1.75;
 			color: var(--color-foreground);
 			caret-color: var(--color-brand);
 		}
 
-		/* Placeholder */
-		.editor-surface :global(.tiptap p.is-editor-empty:first-child::before) {
-			content: attr(data-placeholder);
-			color: var(--color-muted-foreground);
-			opacity: 0.4;
-			pointer-events: none;
-			float: left;
-			height: 0;
+		/* The left margin holds the two buttons of the block under the pointer. */
+		@media (hover: hover) {
+			.editor-wrapper:not(.page) .editor-surface :global(.tiptap) {
+				padding-left: 3.5rem;
+			}
 		}
 
 		/* Node typography (h1-h4, p, ul/ol/li, blockquote, code, pre, a, img, hr, strong)
@@ -515,96 +573,6 @@
 		@media (hover: hover) and (pointer: fine) {
 			.editor-surface :global(.tiptap img:hover) {
 				box-shadow: 0 0 0 2px oklch(from var(--color-brand) l c h / 0.2);
-			}
-		}
-
-		/* ---- DRAG HANDLE ---- */
-		.editor-surface :global(.drag-handle) {
-			position: absolute;
-			top: 0.25rem;
-			left: -1.5rem;
-			width: 1.25rem;
-			height: 1.25rem;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--color-muted-foreground);
-			cursor: grab;
-			opacity: 0;
-			transition: opacity var(--duration-fast) var(--ease-smooth-out);
-			border-radius: var(--radius-xs);
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.drag-handle:hover) {
-				background: var(--color-accent);
-				color: var(--color-foreground);
-			}
-		}
-
-		.editor-surface :global(.drag-handle:active) {
-			cursor: grabbing;
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap > *:hover .drag-handle) {
-				opacity: 0.5;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap [data-node-view-wrapper]:hover .drag-handle) {
-				opacity: 0.5;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap > *:hover .drag-handle:hover) {
-				opacity: 1;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap [data-node-view-wrapper]:hover .drag-handle:hover) {
-				opacity: 1;
-			}
-		}
-
-		/* ---- STATUS BAR ---- */
-		.status-bar {
-			display: flex;
-			align-items: center;
-			justify-content: flex-end;
-			padding: 0.5rem 1.25rem;
-			border-top: 1px solid oklch(from var(--color-border) l c h / 0.5);
-		}
-
-		.status-hint {
-			font-size: 0.6875rem;
-			color: var(--color-muted-foreground);
-		}
-
-		.status-hint kbd {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			min-width: 1.125rem;
-			height: 1.125rem;
-			padding: 0 0.25rem;
-			margin: 0 0.125rem;
-			border: 1px solid oklch(from var(--color-border) l c h / 0.6);
-			border-radius: var(--radius-xs);
-			background: var(--color-muted);
-			font-family: var(--font-mono);
-			font-size: 0.625rem;
-			font-weight: 500;
-			line-height: 1;
-		}
-
-		/* ---- REDUCED MOTION ---- */
-		@media (prefers-reduced-motion: reduce) {
-			.editor-wrapper {
-				transition: none;
 			}
 		}
 	}

@@ -91,7 +91,7 @@ export const meta: Record<string, Meta> = {
   "inline-editor": {
     title: "Inline editor",
     icon: "editor",
-    description: "A single-block text editor with marks and lists, driven by a toolbar.",
+    description: "A small text field that opens in place, with marks, lists and your own toolbar.",
     height: 300,
   },
   "list-page": {
@@ -764,7 +764,8 @@ export const meta: Record<string, Meta> = {
   "rich-editor": {
     title: "Rich editor",
     icon: "editor",
-    description: "A Tiptap editor with a slash menu, an image toolbar and a Markdown bridge.",
+    description:
+      "A writing page or a framed field on Tiptap, with a slash menu and a read-only twin.",
     height: 420,
   },
   "in-view": {

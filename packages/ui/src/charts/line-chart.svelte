@@ -147,7 +147,7 @@
 	);
 	const cut = $derived.by(() => {
 		if (!hasTail || !context) return 0;
-		const step = "bandwidth" in context.xScale ? Number(context.xScale.bandwidth()) : 0;
+		const step = context.xScale.bandwidth?.() ?? 0;
 		return Number(context.xGet(data[dashFromIndex as number])) + step / 2;
 	});
 	const figureRows = $derived(

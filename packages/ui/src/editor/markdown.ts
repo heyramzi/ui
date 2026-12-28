@@ -37,14 +37,28 @@ type TiptapDoc = {
 // linkify: false keeps bare URLs as text. breaks: false keeps single newlines soft.
 const mdi = new MarkdownIt({ breaks: false, linkify: false });
 
-// WHY: a paragraph holding one image token with a YouTube src is the markdown
-// form of a `youtube` block. It reads markdown-it's own image token, so no
-// custom parser rule.
-function imageTokenToYoutubeNode(tok: Token): TiptapNode | null {
+// Markdown has no underline, so it travels as `<u>`, the one tag read here. A tag with no partner stays text.
+mdi.inline.ruler.push("underline", (state, silent) => {
+  const tag = /^<(\/?)u>/.exec(state.src.slice(state.pos, state.pos + 4));
+  if (!tag) return false;
+  const count = (type: string) => state.tokens.filter((tok) => tok.type === type).length;
+  const open = count("u_open") > count("u_close");
+  const closing = tag[1] === "/";
+  if (closing ? !open : open || !state.src.includes("</u>", state.pos)) return false;
+  if (!silent) state.push(closing ? "u_close" : "u_open", "u", closing ? -1 : 1);
+  state.pos += tag[0].length;
+  return true;
+});
+
+// An image alone in its paragraph is a block: a `youtube` one when its address is a video's.
+function imageTokenToNode(tok: Token): TiptapNode | null {
   if (tok.type !== "image") return null;
   const src = String(tok.attrGet("src") ?? "");
   const parsed = parseYoutubeUrl(src);
-  if (!parsed) return null;
+  if (!parsed) {
+    const attrs = { src, alt: tok.content || null, title: tok.attrGet("title"), id: null };
+    return { type: "image", attrs };
+  }
   return {
     type: "youtube",
     attrs: { videoId: parsed.videoId, title: tok.content ?? "", start: parsed.start, id: null },
@@ -92,10 +106,9 @@ function orderedStart(tok: Token): number {
 // open + inline + close, so the next block starts three tokens on.
 function parseParagraph(tokens: Token[], i: number): Parsed {
   const children = inlineChildrenAt(tokens, i + 1);
-  // A lone image with a YouTube src becomes a `youtube` block.
   const [only, ...rest] = children;
-  const youtube = only && !rest.length ? imageTokenToYoutubeNode(only) : null;
-  const node = youtube ?? {
+  const image = only && !rest.length ? imageTokenToNode(only) : null;
+  const node = image ?? {
     type: "paragraph",
     attrs: { id: null },
     content: parseInlineChildren(children),
@@ -130,8 +143,45 @@ function parseBlockquote(tokens: Token[], i: number): Parsed {
 
 function parseBulletList(tokens: Token[], i: number): Parsed {
   const { inner, next } = collectUntilClose(tokens, i + 1, "bullet_list");
-  const node = { type: "bulletList", attrs: { id: null }, content: parseListItems(inner) };
+  const items = parseListItems(inner);
+  const tasks = items.map(asTaskItem);
+  // Every item has to carry a box, because a checklist holds nothing else.
+  const node = tasks.every((task) => task !== null)
+    ? { type: "taskList", attrs: { id: null }, content: tasks }
+    : { type: "bulletList", attrs: { id: null }, content: items };
   return { node, next: next + 1 };
+}
+
+const TASK_BOX = /^\[([ xX])\](?: |$)/;
+
+/** `- [x] text` as a checked item, or null for a plain one. An escaped `\[` is its own text node, so it never matches. */
+function asTaskItem(item: TiptapNode): TiptapNode | null {
+  const [first, ...rest] = item.content ?? [];
+  const [lead, ...after] = first?.content ?? [];
+  const box = first?.type === "paragraph" && !lead?.marks ? TASK_BOX.exec(lead?.text ?? "") : null;
+  if (!first || !box) return null;
+  const text = (lead?.text ?? "").slice(box[0].length);
+  const content = text ? [{ type: "text", text }, ...after] : after;
+  return {
+    type: "taskItem",
+    attrs: { checked: box[1] !== " " },
+    content: [{ ...first, content }, ...rest],
+  };
+}
+
+function parseTable(tokens: Token[], i: number): Parsed {
+  const { inner, next } = collectUntilClose(tokens, i + 1, "table");
+  const rows: TiptapNode[] = [];
+  inner.forEach((tok, at) => {
+    if (tok.type === "tr_open") rows.push({ type: "tableRow", content: [] });
+    if (tok.type !== "th_open" && tok.type !== "td_open") return;
+    const content = parseInlineChildren(inlineChildrenAt(inner, at + 1));
+    rows.at(-1)?.content?.push({
+      type: tok.type === "th_open" ? "tableHeader" : "tableCell",
+      content: [{ type: "paragraph", content }],
+    });
+  });
+  return { node: { type: "table", attrs: { id: null }, content: rows }, next: next + 1 };
 }
 
 function parseOrderedList(tokens: Token[], i: number, tok: Token): Parsed {
@@ -149,6 +199,7 @@ const BLOCK_PARSERS: Record<string, BlockParser> = {
   blockquote_open: parseBlockquote,
   bullet_list_open: parseBulletList,
   ordered_list_open: parseOrderedList,
+  table_open: parseTable,
 };
 
 // Collect tokens between the current position and the matching _close token.
@@ -232,7 +283,7 @@ function parseInlineChildren(tokens: Token[]): TiptapNode[] {
   const markStack: TiptapMark[] = [];
   for (const tok of tokens) {
     const handle = Object.hasOwn(INLINE_HANDLERS, tok.type) ? INLINE_HANDLERS[tok.type] : null;
-    // html_inline, entity, image and the rest are dropped. Images are out of scope.
+    // An image inside a sentence is dropped: the editor holds images as blocks.
     const node = handle?.(tok, markStack);
     if (node) nodes.push(node);
   }
@@ -286,6 +337,8 @@ const INLINE_HANDLERS: Record<string, InlineHandler> = {
   em_close: closeMark("italic"),
   s_open: openMark("strike"),
   s_close: closeMark("strike"),
+  u_open: openMark("underline"),
+  u_close: closeMark("underline"),
   link_open: openLink,
   link_close: closeMark("link"),
 };
@@ -321,13 +374,10 @@ function stripId(node: TiptapNode): TiptapNode {
 export function tiptapToMarkdown(doc: unknown): string {
   const d = doc as TiptapDoc;
   if (!d || d.type !== "doc" || !Array.isArray(d.content)) return "";
-  return d.content
-    .map((node) => nodeToMd(node, 0))
-    .filter(Boolean)
-    .join("\n\n");
+  return d.content.map(nodeToMd).filter(Boolean).join("\n\n");
 }
 
-type MdWriter = (node: TiptapNode, listDepth: number) => string;
+type MdWriter = (node: TiptapNode) => string;
 
 function numAttr(node: TiptapNode, key: string): number | undefined {
   const value = node.attrs?.[key];
@@ -339,11 +389,8 @@ function strAttr(node: TiptapNode, key: string): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-function childrenToMd(node: TiptapNode, listDepth: number): string {
-  return (node.content ?? [])
-    .map((child) => nodeToMd(child, listDepth))
-    .filter(Boolean)
-    .join("\n\n");
+function childrenToMd(node: TiptapNode): string {
+  return (node.content ?? []).map(nodeToMd).filter(Boolean).join("\n\n");
 }
 
 function headingToMd(node: TiptapNode): string {
@@ -352,15 +399,13 @@ function headingToMd(node: TiptapNode): string {
   return `${prefix} ${inlineToMd(node.content ?? [])}`;
 }
 
-function orderedListToMd(node: TiptapNode, listDepth: number): string {
+function orderedListToMd(node: TiptapNode): string {
   const start = numAttr(node, "start") ?? 1;
-  return (node.content ?? [])
-    .map((item, i) => listItemToMd(item, `${start + i}.`, listDepth))
-    .join("\n");
+  return (node.content ?? []).map((item, i) => listItemToMd(item, `${start + i}.`)).join("\n");
 }
 
 function blockquoteToMd(node: TiptapNode): string {
-  return childrenToMd(node, 0)
+  return childrenToMd(node)
     .split("\n")
     .map((line) => `> ${line}`)
     .join("\n");
@@ -383,6 +428,15 @@ function youtubeToMd(node: TiptapNode): string {
   return `![${escapeMdText(title)}](${url})`;
 }
 
+function imageToMd(node: TiptapNode): string {
+  const src = strAttr(node, "src");
+  if (!src) return "";
+  const title = strAttr(node, "title");
+  const address = /[\s()<>]/.test(src) ? `<${src.replace(/[<>\n]/g, encodeURIComponent)}>` : src;
+  const caption = title ? ` "${title.replace(/["\\]/g, "\\$&")}"` : "";
+  return `![${escapeMdText(strAttr(node, "alt") ?? "")}](${address}${caption})`;
+}
+
 const dropped: MdWriter = () => "";
 
 function taskBullet(item: TiptapNode): string {
@@ -396,6 +450,7 @@ function tableToMd(node: TiptapNode): string {
       (cell.content ?? [])
         .map((block) => inlineToMd(block.content ?? []))
         .join(" ")
+        .replace(/\s*\n/g, " ")
         .replace(/\|/g, "\\|"),
     ),
   );
@@ -411,22 +466,21 @@ function tableToMd(node: TiptapNode): string {
 const MD_WRITERS: Record<string, MdWriter> = {
   paragraph: (node) => inlineToMd(node.content ?? []),
   heading: headingToMd,
-  bulletList: (node, listDepth) =>
-    (node.content ?? []).map((item) => listItemToMd(item, "-", listDepth)).join("\n"),
+  bulletList: (node) => (node.content ?? []).map((item) => listItemToMd(item, "-")).join("\n"),
   orderedList: orderedListToMd,
   // WHY: a listItem outside a list shouldn't happen, but its content still renders.
-  listItem: (node, listDepth) => listItemContentsToMd(node, listDepth),
+  listItem: listItemContentsToMd,
   blockquote: blockquoteToMd,
   codeBlock: codeBlockToMd,
   horizontalRule: () => "---",
   hardBreak: () => "  \n",
   youtube: youtubeToMd,
-  taskList: (node, listDepth) =>
-    (node.content ?? []).map((item) => listItemToMd(item, taskBullet(item), listDepth)).join("\n"),
-  taskItem: (node, listDepth) => listItemContentsToMd(node, listDepth),
+  taskList: (node) =>
+    (node.content ?? []).map((item) => listItemToMd(item, taskBullet(item))).join("\n"),
+  taskItem: listItemContentsToMd,
   table: tableToMd,
-  // WHY: images and cmsBlock are out of scope for the notes bridge.
-  image: dropped,
+  image: imageToMd,
+  // A CMS block has no Markdown form.
   cmsBlock: dropped,
   tableRow: dropped,
   tableCell: dropped,
@@ -434,36 +488,22 @@ const MD_WRITERS: Record<string, MdWriter> = {
   text: (node) => inlineTextToMd(node),
 };
 
-function nodeToMd(node: TiptapNode, listDepth: number): string {
+function nodeToMd(node: TiptapNode): string {
   const write = Object.hasOwn(MD_WRITERS, node.type) ? MD_WRITERS[node.type] : null;
-  return write ? write(node, listDepth) : childrenToMd(node, listDepth);
+  return write ? write(node) : childrenToMd(node);
 }
 
-function listItemToMd(item: TiptapNode, bullet: string, depth: number): string {
-  const indent = "  ".repeat(depth);
-  const content = listItemContentsToMd(item, depth + 1);
-  const lines = content.split("\n");
-  if (!lines.length) return `${indent}${bullet} `;
-  const first = `${indent}${bullet} ${lines[0]}`;
-  const rest = lines
-    .slice(1)
-    .map((l) => (l.trim() ? `${indent}  ${l}` : l))
-    .join("\n");
-  return rest ? `${first}\n${rest}` : first;
+/** Every line after the first sits under the item's text, so a nested list is indented once per level. */
+function listItemToMd(item: TiptapNode, bullet: string): string {
+  const indent = " ".repeat(bullet.startsWith("-") ? 2 : bullet.length + 1);
+  const [first, ...rest] = listItemContentsToMd(item).split("\n");
+  return [`${bullet} ${first}`, ...rest.map((line) => (line.trim() ? indent + line : line))].join(
+    "\n",
+  );
 }
 
-function listItemContentsToMd(item: TiptapNode, depth: number): string {
-  const parts: string[] = [];
-  for (const child of item.content ?? []) {
-    if (child.type === "paragraph") {
-      parts.push(inlineToMd(child.content ?? []));
-    } else if (child.type === "bulletList" || child.type === "orderedList") {
-      parts.push(nodeToMd(child, depth));
-    } else {
-      parts.push(nodeToMd(child, depth));
-    }
-  }
-  return parts.join("\n");
+function listItemContentsToMd(item: TiptapNode): string {
+  return (item.content ?? []).map(nodeToMd).join("\n");
 }
 
 function inlineToMd(nodes: TiptapNode[]): string {
@@ -476,6 +516,7 @@ const MARK_WRAPS: Record<string, (text: string) => string> = {
   bold: (text) => `**${text}**`,
   italic: (text) => `*${text}*`,
   strike: (text) => `~~${text}~~`,
+  underline: (text) => `<u>${text}</u>`,
 };
 
 // A code span keeps its raw text verbatim and replaces whatever was wrapped before it.
@@ -497,7 +538,8 @@ function inlineTextToMd(node: TiptapNode): string {
   const linkMark = node.marks.find((m) => m.type === "link");
   const text = node.marks
     .filter((m) => m.type !== "link")
-    .reduce((acc, mark) => applyMark(acc, mark, node.text ?? ""), escaped);
+    // The first mark is the outermost, so it wraps last.
+    .reduceRight((acc, mark) => applyMark(acc, mark, node.text ?? ""), escaped);
   if (!linkMark) return text;
 
   const href = typeof linkMark.attrs?.href === "string" ? linkMark.attrs.href : "";
@@ -517,6 +559,7 @@ function escapeMdText(text: string): string {
       .replace(/_/g, "\\_")
       .replace(/`/g, "\\`")
       .replace(/\[/g, "\\[")
+      .replace(/<(?=\/?u>)/g, "\\<")
   );
 }
 

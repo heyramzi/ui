@@ -17,7 +17,7 @@
 		SIDEBAR_WIDTH,
 		SIDEBAR_WIDTH_ICON,
 	} from "#src/shadcn/sidebar/constants.js";
-	import { setSidebar } from "#src/shadcn/sidebar/context.svelte.js";
+	import { setSidebar } from "#src/ui/sidebar/sidebar-state.svelte.js";
 	import { setSidebarId } from "#src/ui/sidebar/sidebar-id.js";
 
 	let {

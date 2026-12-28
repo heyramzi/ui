@@ -1,6 +1,6 @@
 # @heyramzi/ui/editor
 
-A Svelte 5 rich text editor on [Tiptap](https://tiptap.dev): headings, lists, tables, images, YouTube links, a slash menu, an image toolbar and optional block ids. It saves Tiptap JSON, and a renderer turns that JSON back into HTML on the server, so a crawler sees the body.
+A Svelte 5 rich text editor on [Tiptap](https://tiptap.dev): headings, lists, tables, images, YouTube links, a slash menu, a toolbar on the selection, a menu on every block, an image toolbar and optional block ids. It saves Tiptap JSON, and a renderer turns that JSON back into HTML on the server, so a crawler sees the body.
 
 Tiptap is a dependency of `@heyramzi/ui`, and a bundler only ships it when you import this subpath.
 
@@ -45,6 +45,34 @@ pnpm add @heyramzi/ui
 | `@heyramzi/ui/editor/block-ops` | Edit a document by block id: replace, insert, delete |
 | `@heyramzi/ui/editor/inline-editor` | A single-block editor for one field |
 | `@heyramzi/ui/editor/content.css` | The typography for editor and renderer. Both import it already |
+
+## Translate it
+
+Every word in the selection toolbar, the block menu and the slash menu comes from `labels`. Pass the ones you translate, and the rest stay in English. The slash menu finds a block by its translated name, with or without its accents.
+
+```svelte
+<RichEditor
+  content={doc}
+  labels={{ turnInto: "Transformer en", heading1: "Titre 1", duplicate: "Dupliquer" }}
+/>
+```
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| `/` | The slash menu |
+| `Alt+F10` | Focus on the selection toolbar |
+| `Mod+K` | A link on the selected words |
+| `Mod+/` | The menu of the caret's block |
+| `Mod+D` | A copy of the block |
+| `Alt+Shift+ArrowUp`, `Alt+Shift+ArrowDown` | Move the block |
+
+## Type and size
+
+`content.css` sizes everything in `em` of `--content-size` (1rem), so set that one variable on a parent and the headings, lists and tables follow. `--content-leading` (1.6) and `--content-gap` (0.75em) set the line height and the space between paragraphs. `variant="page"` reads at 15px. The editor and `RichRenderer` share the file, checklists included.
+
+`placeholder` shows on the empty line that holds the caret, so write it for any line: "Type / for commands". An empty heading says "Heading 1" to "Heading 4".
 
 ## Comparison tables
 

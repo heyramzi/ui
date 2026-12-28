@@ -13,7 +13,7 @@ async function box(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await page.goto(PAGE, { waitUntil: "networkidle" });
-  const message = page.getByRole("textbox", { name: "Message" });
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
   await message.focus();
   return { message, errors };
 }

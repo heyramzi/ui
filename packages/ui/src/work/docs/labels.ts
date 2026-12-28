@@ -1,6 +1,8 @@
 /** Every word the docs surface prints. The app passes a partial to localise it. */
 export type DocLabels = {
   titlePlaceholder: string;
+  /** On the empty line that holds the caret. */
+  linePlaceholder: string;
   untitled: string;
   edited: string;
   showAuthorNames: string;
@@ -34,6 +36,7 @@ export type DocLabels = {
 
 export const DEFAULT_DOC_LABELS: DocLabels = {
   titlePlaceholder: "New document",
+  linePlaceholder: "Type / for commands",
   untitled: "Untitled",
   edited: "Edited",
   showAuthorNames: "Show author names",
