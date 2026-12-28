@@ -2,14 +2,33 @@
 
 @layer components {
   .hr-image-reveal {
-    display: block;
+    position: relative;
     width: 100%;
     height: 100%;
+    overflow: hidden;
+    background: var(--color-muted);
   }
 
-  .hr-image-reveal canvas {
+  .hr-image-reveal img {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+  }
+
+  /* The tiles take their ink from here, so they follow the theme. */
+  .hr-image-reveal canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--color-foreground);
+    pointer-events: none;
+  }
+
+  @media print, (prefers-reduced-motion: reduce) {
+    .hr-image-reveal canvas {
+      display: none;
+    }
   }
 }

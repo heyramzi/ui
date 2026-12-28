@@ -91,12 +91,12 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 - `animated-beam` — AnimatedBeam, AnimatedBeamProps, AnchorPosition
 - `border-beam` — BorderBeam, sizePresets, sizeThemePresets, themeColors and their types
 - `image-comparison` — ImageComparison, ComparisonImage, a before/after wipe with a bindable position, side badges and a hint sweep
-- `image-reveal` — ImageReveal, ImageRevealProps, ImageRevealHandle
+- `image-reveal` — ImageReveal
 - `magnetic` — magnetic
 - `magic-card` — MagicCard. Props: `glow`, `radius`, `class`, `contentClass`; the glow colour is `--magic-card-glow` set on `class`.
 - `marquee` — Marquee
 - `progressive-blur` — ProgressiveBlur
-- `reveal` — InView, AnimatedGroup, TextEffect, observeInView, RevealPreset, RevealPer
+- `reveal` — InView, AnimatedGroup, TextEffect, onInView, RevealPreset, RevealPer
 - `shader-gradient` — ShaderGradient, ShaderGradientProps, ShaderGradientUniforms
 - `spotlight` — Spotlight
 - `theme-toggle` — ThemeToggle. Props: `isDark`, `mode` (`light`, `dark`, `system`; swaps in the Monitor icon), `onToggle`, `variant` (`outline`, `ghost`, `inverted`, `slide`; `inverted` boolean is an alias; `slide` is a pill with a moving thumb, coloured by `--theme-toggle-thumb-light`, `--theme-toggle-thumb-dark`, `--theme-toggle-track`, `--theme-toggle-glow` and friends set on `class`), `size`, `label`, `title`, `skipTransition`, `class`. `revealTheme(event, apply, { skip, duration, easing })` is the circular wipe on its own: `import { revealTheme } from "@heyramzi/ui/lib/theme-transition.js"` (every `./lib` subpath ends in `.js`, though the source is `.ts`).

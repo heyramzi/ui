@@ -1,23 +1,26 @@
 <script lang="ts">
 	import { AnimatedGroup } from "@heyramzi/ui/effects/reveal";
+	import { Button } from "@heyramzi/ui/shadcn/button";
 
-	const rows = ["Audit", "Blueprint", "Build", "Handover"];
-	let run = $state(0);
+	const steps = [
+		{ name: "Audit", time: "1 week" },
+		{ name: "Blueprint", time: "2 weeks" },
+		{ name: "Build", time: "4 weeks" },
+		{ name: "Handover", time: "1 week" },
+	];
+	let runs = $state(0);
 </script>
 
-<div class="flex flex-col items-start gap-3">
-	{#key run}
-		<AnimatedGroup class="flex flex-wrap gap-2" preset="blur-slide" stagger={70} onMount>
-			{#each rows as row (row)}
-				<span class="rounded-full border border-border bg-card px-3 py-1.5 text-xs">{row}</span>
+<div class="flex w-full max-w-md flex-col items-start gap-5">
+	{#key runs}
+		<AnimatedGroup as="ul" preset="blur-slide" stagger={70} class="grid w-full grid-cols-2 gap-3">
+			{#each steps as step (step.name)}
+				<li class="rounded-xl bg-card px-4 py-3 shadow-(--elev-card)">
+					<p class="text-sm font-medium">{step.name}</p>
+					<p class="text-sm text-muted-foreground tabular-nums">{step.time}</p>
+				</li>
 			{/each}
 		</AnimatedGroup>
 	{/key}
-	<button
-		type="button"
-		onclick={() => run++}
-		class="rounded-lg border border-border bg-card px-2.5 py-1 text-xs"
-	>
-		Replay
-	</button>
+	<Button variant="outline" size="sm" onclick={() => runs++}>Play again</Button>
 </div>

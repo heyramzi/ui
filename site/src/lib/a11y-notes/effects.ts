@@ -11,9 +11,9 @@ export const effectNotes: Record<string, A11yNote> = {
   marquee: {
     notes: [
       "The repeated copies are inert and hidden from screen readers, so the content is read once and its links take focus once.",
-      "It pauses while focus is inside it, so a focused link holds still.",
-      "With reduced motion on, it stands still. It also pauses offscreen and in a hidden tab.",
-      "pauseOnHover pauses it under a mouse too.",
+      "A mouse over it, a tap or focus inside it holds it still.",
+      "An endless strip needs a pause button that a keyboard can reach. Bind paused to one.",
+      "With reduced motion on, it stands still and scrolls by hand. It also pauses offscreen and in a hidden tab.",
     ],
   },
   spotlight: {
@@ -38,15 +38,19 @@ export const effectNotes: Record<string, A11yNote> = {
     ],
   },
   "in-view": {
-    notes: ["With reduced motion on, the content shows at once with no fade or blur."],
+    notes: [
+      "With reduced motion on, the content shows at once with no fade or blur.",
+      "With no script, or before it loads, the content is there to read.",
+    ],
   },
   "animated-group": {
     notes: ["With reduced motion on, every child shows at once and nothing staggers."],
   },
   "image-reveal": {
     notes: [
-      "The image is drawn on a canvas hidden from screen readers. Describe it in text nearby.",
-      "With reduced motion on, it appears and fades at once.",
+      "The photo is a real image, so a screen reader hears its alt text. The tiles are hidden from it.",
+      "While there's no photo yet, nothing is read. Say what's coming in text nearby.",
+      "With reduced motion on, the photo shows at once.",
     ],
   },
   magnetic: {
