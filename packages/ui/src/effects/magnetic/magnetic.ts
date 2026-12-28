@@ -1,4 +1,5 @@
 import type { Action } from "svelte/action";
+import { durationMs } from "#src/lib/motion.js";
 
 export type MagneticOptions = {
   /** How far the element travels, as a fraction of the pointer offset. */
@@ -7,75 +8,69 @@ export type MagneticOptions = {
   range?: number;
   /** What arms the pull: the element itself, or its parent. */
   from?: "self" | "parent";
-  /** Return time, in ms. */
+  /** Return time, in ms. `--duration-slow` when you leave it out. */
   duration?: number;
 };
 
-const EASE = "var(--ease-smooth-out, ease-out)";
-
 /**
  * Pulls an element toward the pointer while it is inside `range`.
- * Port of motion-primitives' `Magnetic` with a CSS transition instead of a spring.
+ * Port of motion-primitives' `Magnetic` with an ease-out glide instead of a spring.
  */
 export const magnetic: Action<HTMLElement, MagneticOptions | undefined> = (node, options) => {
-  let intensity = options?.intensity ?? 0.6;
-  let range = options?.range ?? 100;
-  let from = options?.from ?? "self";
-  let duration = options?.duration ?? 350;
-  let armed = false;
-
-  // WHY: the pull is a hover affordance with no state behind it, so reduced-motion
-  // gets a no-op rather than a shorter version of the same movement.
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let glide: Animation | undefined;
 
-  const zone = () => (from === "parent" ? (node.parentElement ?? node) : node);
-
-  const reset = () => {
-    node.style.transition = `translate ${duration}ms ${EASE}`;
-    node.style.translate = "0px 0px";
+  // WHY an animation and not an inline `transition`: that one replaces the element's own list, so
+  // a Button lost its hover and press fades for good after the first pull.
+  const moveTo = (x: number, y: number, duration: number) => {
+    const to = x || y ? `${x}px ${y}px` : "";
+    if (to === node.style.translate) return;
+    const style = getComputedStyle(node);
+    const from = style.translate;
+    const easing = style.getPropertyValue("--ease-smooth-out").trim() || "ease-out";
+    glide?.cancel();
+    node.style.translate = to;
+    glide = node.animate({ translate: [from, to || "none"] }, { duration, easing });
   };
 
-  const onMove = (event: PointerEvent) => {
-    if (!armed || reduced.matches) return;
+  const release = () => moveTo(0, 0, options?.duration ?? durationMs("slow"));
+
+  const pull = (event: PointerEvent) => {
+    // WHY not touch: a finger has no hover, so the button would slide out from under a tap.
+    if (reduced.matches || event.pointerType === "touch") return;
+    const { intensity = 0.6, range = 100 } = options ?? {};
     const rect = node.getBoundingClientRect();
-    const dx = event.clientX - (rect.left + rect.width / 2);
-    const dy = event.clientY - (rect.top + rect.height / 2);
+    // Measured from where the element rests, or each move would chase the one before it.
+    const [x, y] = getComputedStyle(node).translate.split(" ").map(Number.parseFloat);
+    const dx = event.clientX - (rect.left + rect.width / 2 - (x || 0));
+    const dy = event.clientY - (rect.top + rect.height / 2 - (y || 0));
     const distance = Math.hypot(dx, dy);
-    if (distance > range) return reset();
+    if (distance > range) return release();
     const falloff = intensity * (1 - distance / range);
-    node.style.transition = "translate 0ms";
-    node.style.translate = `${dx * falloff}px ${dy * falloff}px`;
+    moveTo(dx * falloff, dy * falloff, durationMs("fast"));
   };
 
-  const arm = () => (armed = true);
-  const disarm = () => {
-    armed = false;
-    reset();
+  let target: HTMLElement;
+  const unbind = () => {
+    target.removeEventListener("pointermove", pull);
+    target.removeEventListener("pointerleave", release);
   };
-
-  let target = zone();
-  target.addEventListener("pointerenter", arm);
-  target.addEventListener("pointerleave", disarm);
-  document.addEventListener("pointermove", onMove);
+  const bind = () => {
+    target = (options?.from === "parent" && node.parentElement) || node;
+    target.addEventListener("pointermove", pull);
+    target.addEventListener("pointerleave", release);
+  };
+  bind();
 
   return {
     update(next) {
-      intensity = next?.intensity ?? 0.6;
-      range = next?.range ?? 100;
-      duration = next?.duration ?? 350;
-      const nextFrom = next?.from ?? "self";
-      if (nextFrom === from) return;
-      target.removeEventListener("pointerenter", arm);
-      target.removeEventListener("pointerleave", disarm);
-      from = nextFrom;
-      target = zone();
-      target.addEventListener("pointerenter", arm);
-      target.addEventListener("pointerleave", disarm);
+      unbind();
+      options = next;
+      bind();
     },
     destroy() {
-      target.removeEventListener("pointerenter", arm);
-      target.removeEventListener("pointerleave", disarm);
-      document.removeEventListener("pointermove", onMove);
+      unbind();
+      glide?.cancel();
     },
   };
 };

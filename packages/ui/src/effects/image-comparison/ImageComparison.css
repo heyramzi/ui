@@ -12,6 +12,9 @@
     overflow: hidden;
     user-select: none;
     isolation: isolate;
+    cursor: ew-resize;
+    /* A vertical swipe over the frame still scrolls the page. */
+    touch-action: pan-y pinch-zoom;
   }
 
   .hr-compare picture {
@@ -23,6 +26,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* The frame takes the pointer, or a long press on a phone opens the image's own menu. */
+    pointer-events: none;
   }
 
   .hr-compare__img--after {
@@ -38,11 +43,11 @@
   }
 
   .hr-compare__badge--before {
-    inset-inline-start: var(--hr-compare-badge-inset, 0.75rem);
+    left: var(--hr-compare-badge-inset, 0.75rem);
   }
 
   .hr-compare__badge--after {
-    inset-inline-end: var(--hr-compare-badge-inset, 0.75rem);
+    right: var(--hr-compare-badge-inset, 0.75rem);
   }
 
   .hr-compare[data-badges="top"] .hr-compare__badge {
@@ -61,7 +66,8 @@
     width: var(--hr-compare-handle-width, 2px);
     translate: calc(var(--hr-compare-handle-width, 2px) / -2) 0;
     background: var(--hr-compare-handle-color, white);
-    box-shadow: var(--hr-compare-handle-shadow, var(--elev-2, 0 2px 8px rgb(0 0 0 / 0.25)));
+    /* A white line on a white picture needs a dark edge. Both are fixed: a picture has no theme. */
+    box-shadow: var(--hr-compare-handle-shadow, 0 0 0 1px rgb(0 0 0 / 0.5));
     pointer-events: none;
   }
 
@@ -71,34 +77,42 @@
     left: 50%;
     translate: -50% -50%;
     display: grid;
-    place-items: center;
+    grid-auto-flow: column;
+    place-content: center;
     width: var(--hr-compare-grip-size, 2rem);
     height: var(--hr-compare-grip-size, 2rem);
     border-radius: 999px;
     background: var(--hr-compare-grip-bg, var(--hr-compare-handle-color, white));
     color: var(--hr-compare-grip-color, black);
-    box-shadow: var(--hr-compare-grip-shadow, none);
+    box-shadow: var(--hr-compare-grip-shadow, 0 0 0 1px rgb(0 0 0 / 0.5));
   }
 
-  /* The range covers the frame so pointer drag, touch and arrow keys all work. */
+  .hr-compare__grip svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  /* For the keyboard and a screen reader. The pointer goes to the frame: the browser's own drag
+     moved the handle as soon as a finger touched it to scroll. */
   .hr-compare__range {
     position: absolute;
     inset: 0;
-    z-index: 3;
     width: 100%;
     height: 100%;
     margin: 0;
     opacity: 0;
-    cursor: ew-resize;
     appearance: none;
-    background: transparent;
-    /* A vertical swipe over the frame still scrolls the page. */
-    touch-action: pan-y pinch-zoom;
+    pointer-events: none;
   }
 
-  .hr-compare__range:focus-visible ~ .hr-compare__handle {
-    outline: 2px solid var(--hr-compare-handle-color, white);
-    outline-offset: 2px;
+  /* A white ring and a black one: one of the two shows on any picture. */
+  .hr-compare__range:focus-visible ~ .hr-compare__handle .hr-compare__grip {
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.5),
+      0 0 0 3px white,
+      0 0 0 5px black;
+    /* High contrast mode drops shadows and paints this one. */
+    outline: 2px solid transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -112,6 +126,14 @@
     .hr-compare[data-hinting] .hr-compare__img--after,
     .hr-compare[data-hinting] .hr-compare__handle {
       transition-duration: var(--hr-compare-hint-duration, 800ms);
+    }
+  }
+
+  /* Said out loud, because tokens/base.css gives every element 80ms here, on every property. */
+  @media (prefers-reduced-motion: reduce) {
+    .hr-compare__img--after,
+    .hr-compare__handle {
+      transition: none;
     }
   }
 }

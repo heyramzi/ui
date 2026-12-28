@@ -76,7 +76,7 @@ export const meta: Record<string, Meta> = {
     title: "Interactive hover button",
     icon: "click",
     description: "A call-to-action button with a spinning edge and a fill that swells on hover.",
-    height: 200,
+    height: 1200,
   },
   suggestion: {
     title: "Suggestion",
@@ -505,7 +505,7 @@ export const meta: Record<string, Meta> = {
     icon: "compare",
     description:
       "A wipe handle between before and after, with a bindable position, badges over each side, picture sources and an opening hint sweep.",
-    height: 340,
+    height: 2200,
   },
   "animated-beam": {
     title: "Animated beam",
@@ -705,7 +705,7 @@ export const meta: Record<string, Meta> = {
     title: "Magnetic",
     icon: "click",
     description: "A button that leans toward the pointer.",
-    height: 200,
+    height: 900,
   },
   marker: {
     title: "Marker",

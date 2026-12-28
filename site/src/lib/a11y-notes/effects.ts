@@ -64,7 +64,7 @@ export const effectNotes: Record<string, A11yNote> = {
   },
   magnetic: {
     notes: [
-      "The pull follows the pointer only. Keyboard focus doesn't move the element.",
+      "The pull follows a mouse or a pen. Keyboard focus and a finger don't move the element.",
       "With reduced motion on, there's no pull at all.",
     ],
   },
@@ -77,7 +77,8 @@ export const effectNotes: Record<string, A11yNote> = {
     ],
     notes: [
       "The duplicate label and arrow that slide in on hover are hidden from screen readers.",
-      "With reduced motion on, the spinning edge stops.",
+      "Keyboard focus fills it as hover does. A tap on a phone doesn't leave it filled.",
+      "With reduced motion on, the spinning edge goes, and the fill and label swap in place.",
     ],
   },
   "image-comparison": {
@@ -85,11 +86,14 @@ export const effectNotes: Record<string, A11yNote> = {
       { keys: ["Tab"], does: "Moves focus to the divider." },
       { keys: ["ArrowLeft", "ArrowDown"], does: "Moves the divider left one percent." },
       { keys: ["ArrowRight", "ArrowUp"], does: "Moves the divider right one percent." },
+      { keys: ["PageUp"], does: "Moves the divider right ten percent." },
+      { keys: ["PageDown"], does: "Moves the divider left ten percent." },
       { keys: ["Home"], does: "Moves the divider to the left edge." },
       { keys: ["End"], does: "Moves the divider to the right edge." },
     ],
     notes: [
       "The divider is a real range input named by label. Both images keep their own alt.",
+      "A finger that swipes up or down scrolls the page and leaves the divider where it is.",
       "Pressing a key stops the hint animation.",
       "With reduced motion on, the hint doesn't play and the divider moves without easing.",
     ],
