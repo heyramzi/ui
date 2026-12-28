@@ -571,8 +571,8 @@ export const meta: Record<string, Meta> = {
   "status-dot": {
     title: "Status dot",
     icon: "dot",
-    description: "Dots in five shapes, from open ring to filled check.",
-    height: 260,
+    description: "One small shape for a status: open, dashed, part done, filled, done or stopped.",
+    height: 860,
   },
   "status-icon": {
     title: "Status icon",
