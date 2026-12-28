@@ -33,6 +33,11 @@
 	bind:value
 	bind:files
 	size={typeof size === "number" ? size : undefined}
-	class={["h-(--control-height) file:h-6", FIELD, size === "sm" && FIELD_SM, className]}
+	class={[
+		"h-(--control-height) file:h-5.5 any-pointer-coarse:file:h-8.5",
+		FIELD,
+		size === "sm" && FIELD_SM,
+		className,
+	]}
 	{...restProps}
 />

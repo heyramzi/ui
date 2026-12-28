@@ -2,7 +2,6 @@
 	import type { ComponentProps } from "svelte";
 	import type { HTMLInputAttributes } from "svelte/elements";
 	import { Lock, LockOpen } from "phosphor-svelte";
-	import { cn } from "#src/lib/utils.js";
 	import Input from "#src/ui/input/input.svelte";
 
 	type Props = Omit<HTMLInputAttributes, "type" | "value" | "class" | "files" | "size"> & {
@@ -17,6 +16,7 @@
 	let {
 		value = $bindable(""),
 		class: className,
+		disabled,
 		revealLabel = "Reveal value",
 		hideLabel = "Hide value",
 		...rest
@@ -34,14 +34,16 @@
 	<Input
 		type={revealed ? "text" : "password"}
 		bind:value
-		class={cn("pr-9 any-pointer-coarse:pr-11", className)}
+		{disabled}
+		class={["pr-9 any-pointer-coarse:pr-11", className]}
 		{...rest as Omit<ComponentProps<typeof Input>, "type" | "files">}
 	/>
 	<!-- 4px in from the field on 3 sides, so its corner is the field's less the gap. -->
 	<button
 		type="button"
+		{disabled}
 		aria-label={revealed ? hideLabel : revealLabel}
-		class="absolute inset-y-1 right-1 grid w-6 place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] after:absolute after:-inset-1 hover:bg-foreground/6 hover:text-foreground motion-reduce:transition-none any-pointer-coarse:w-9"
+		class="absolute inset-y-1 right-1 grid w-6 place-items-center rounded-sm text-muted-foreground transition-[color,background-color] duration-quick ease-smooth-out after:absolute after:-inset-1 hover:bg-foreground/6 hover:text-foreground disabled:pointer-events-none disabled:opacity-50 any-pointer-coarse:w-9"
 		onclick={() => (revealed = !revealed)}
 	>
 		<!-- One slot, two glyphs, per the icon-swap in CopyButton. Reduced motion keeps the fade. -->

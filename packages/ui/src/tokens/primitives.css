@@ -72,6 +72,13 @@
     box-shadow: var(--ring-focus);
   }
 
+  /* High contrast mode drops shadows, so there the ring is an outline. */
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid;
+    }
+  }
+
   /* The accent at a low alpha, not the browser blue, because a selected word is
      the one moment the palette shows up inside running text. */
   ::selection {
