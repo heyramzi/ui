@@ -59,11 +59,9 @@
 		<CodeBlock.Root class="rounded-none border-0 dark:bg-transparent">
 			<CodeBlock.Content wrap class="py-3.5 pr-14 text-[13px]">{command}</CodeBlock.Content>
 		</CodeBlock.Root>
-		<CopyButton
-			value={command}
-			label="Copy install command"
-			size="md"
-			class="absolute right-2 top-2"
-		/>
+		<!-- As tall as the first line, so the bigger touch button stays centred on it. -->
+		<div class="absolute top-0 right-2 flex h-12 items-center">
+			<CopyButton value={command} label="Copy install command" size="md" />
+		</div>
 	</div>
 </BandFrame>

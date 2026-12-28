@@ -1,15 +1,9 @@
 import { packageImports } from "#lib/ai-context.js";
 import { apiOf, PACKAGE as NAME, SITE, type ApiPart } from "#lib/component-registry.js";
-import {
-  docBlocks,
-  docsDescription,
-  docsIntro,
-  docsTitle,
-  mcpInstall,
-  peers,
-  peersTitle,
-} from "#lib/docs-content.js";
 import { examplesOf } from "#lib/examples/index.js";
+import { mcpInstall } from "#lib/guides/agent-commands.js";
+import { guideHref, guides, loadGuide } from "#lib/guides/index.js";
+import { cell, fence, guideMarkdown } from "#lib/guides/markdown.js";
 import { cardOf, cards, sectionById, sections } from "#lib/nav.js";
 import {
   recipeGroups,
@@ -30,13 +24,6 @@ const exampleSources = import.meta.glob<string>("./examples/*/*.svelte", {
   import: "default",
   eager: true,
 });
-
-/** A fenced block whose fence outlasts any backtick run inside the code. */
-function fence(lang: string, code: string): string {
-  const longest = Math.max(2, ...[...code.matchAll(/`+/g)].map((m) => m[0].length));
-  const ticks = "`".repeat(longest + 1);
-  return `${ticks}${lang}\n${code.trim()}\n${ticks}`;
-}
 
 /** The Markdown twin of `/components/<slug>`: what the page shows, as text. */
 export function componentMarkdown(entry: Entry): string {
@@ -69,9 +56,6 @@ export function componentMarkdown(entry: Entry): string {
   return parts.join("\n") + "\n";
 }
 
-/** A table cell: one line, with its pipes escaped. */
-const cell = (text: string) => text.replaceAll("|", "\\|").replace(/\s*\n\s*/g, " ");
-
 /** One part's props as a Markdown table, under its own heading when the page has several. */
 function apiMarkdown(part: ApiPart, count: number): string[] {
   const lines = count > 1 ? ["", `### ${part.name}`] : [];
@@ -96,35 +80,6 @@ function apiMarkdown(part: ApiPart, count: number): string[] {
     lines.push("", `Every prop of \`${base.label}\`${from}${omit}.`);
   }
   return lines;
-}
-
-/** The Markdown twin of `/docs`. */
-export function docsMarkdown(): string {
-  const parts = [
-    `# ${docsTitle}`,
-    "",
-    docsIntro,
-    "",
-    `Page: ${SITE}/docs`,
-    "",
-    "## Sections",
-    "",
-    ...sections.map((s, i) => `${i + 1}. [${s.title}](${SITE}/${s.id})`),
-  ];
-  for (const block of docBlocks) {
-    parts.push("", `## ${block.title}`);
-    for (const step of block.steps)
-      parts.push("", `### ${step.label}`, "", fence(step.lang, step.code));
-    if (block.id === "install") {
-      parts.push(
-        "",
-        `### ${peersTitle}`,
-        "",
-        ...peers.map(([name, part]) => `- \`${name}\`: ${part}`),
-      );
-    }
-  }
-  return parts.join("\n") + "\n";
 }
 
 /** One recipe: when to use it, then each look's code and the page of the part it stands on. */
@@ -172,7 +127,7 @@ export function llmsIndex(): string {
     "",
     "## Docs",
     "",
-    link(docsTitle, "/docs.md", docsDescription),
+    ...guides.map((g) => link(g.title, `${guideHref(g.slug)}.md`, g.description)),
     link(recipesTitle, "/recipes.md", recipesDescription),
   ];
   for (const section of sections) {
@@ -184,10 +139,14 @@ export function llmsIndex(): string {
   return parts.join("\n") + "\n";
 }
 
-/** `/llms-full.txt`: the docs page, the recipes and every component page, in sidebar order, in one file. */
+/** `/llms-full.txt`: the guides, the recipes and every component page, in sidebar order, in one file. */
 export async function llmsFull(): Promise<string> {
-  const loaded = await Promise.all(cards.map((c) => loadEntry(c.slug)));
-  const pages = [docsMarkdown(), await recipesMarkdown(), ...loaded.map(componentMarkdown)];
+  const [found, loaded] = await Promise.all([
+    Promise.all(guides.map((g) => loadGuide(g.slug))),
+    Promise.all(cards.map((c) => loadEntry(c.slug))),
+  ]);
+  const docs = found.flatMap((guide) => (guide ? [guideMarkdown(guide)] : []));
+  const pages = [...docs, await recipesMarkdown(), ...loaded.map(componentMarkdown)];
   return `# ${NAME}\n\n> ${summary}\n\n---\n\n${pages.join("\n---\n\n")}`;
 }
 
