@@ -17,6 +17,7 @@
 	import * as ContextMenu from "#src/ui/context-menu/index.js";
 	import { Checkbox } from "#src/ui/checkbox/index.js";
 	import { SortableHead, TableSkeleton, glideRows } from "#src/components/data-table/index.js";
+	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { toggleSort, type SortState } from "#src/components/data-table/data-table.js";
 	import { MENU_KEYS, openMenuFromKey } from "#src/components/data-table/menu-key.js";
@@ -150,6 +151,7 @@
 		...(selectable ? [{ width: "w-4" }] : []),
 		...columns.map((column) => ({
 			align: column.numeric ? ("right" as const) : ("left" as const),
+			class: column.hideBelow && HIDE[column.hideBelow],
 		})),
 	]);
 	type Run = { id: string; key: string | null; rows: Row[] };
@@ -206,6 +208,12 @@
 		lg: "hidden lg:table-cell",
 	};
 
+	/* A pinned cell is solid, or the row shows through it as it scrolls. So it takes its row's tint
+	   mixed into the card. */
+	const STICKY =
+		"bg-card in-[tr:hover:not([data-state=selected])]:bg-[color-mix(in_oklab,var(--color-foreground)_3%,var(--color-card))] in-data-[state=selected]:bg-muted in-[tfoot]:bg-[color-mix(in_oklab,var(--color-muted)_50%,var(--color-card))]";
+	const STICKY_HEAD = "bg-[color-mix(in_oklab,var(--color-foreground)_3%,var(--color-card))]";
+
 	function toggleGroup(groupKey: string) {
 		const next = new Set(collapsed);
 		if (next.has(groupKey)) next.delete(groupKey);
@@ -249,7 +257,7 @@
 	{#each columns as column (column.key)}
 		<Table.Cell
 			class={cn(
-				"h-8 py-1.5 align-top any-pointer-coarse:h-11",
+				"h-8 py-1.5 align-top any-pointer-coarse:py-3",
 				// WHY break-words, not overflow-wrap anywhere: anywhere shrinks a cell's min-content to one
 				// letter, so the table split words before it scrolled. break-words only splits a word
 				// longer than the whole column, a URL.
@@ -257,7 +265,7 @@
 				column.muted && "text-muted-foreground",
 				column.interactive && "relative z-10",
 				column.hideBelow && HIDE[column.hideBelow],
-				column.sticky && "bg-card sticky left-0 z-10",
+				column.sticky && ["sticky left-0 z-10", STICKY],
 				column.class,
 			)}
 		>
@@ -306,9 +314,6 @@
 		data-state={isSelected ? "selected" : undefined}
 		onclick={onRowClick ? (event: MouseEvent) => rowClick(event, row) : undefined}
 		class={cn(
-			// Rows, not a card per row (DESIGN.md rule 19): a hairline under each and a flat
-			// hover tint. The atom's row lifts; this one does not.
-			"border-b border-border/70 last:border-b-0 hover:translate-y-0 hover:bg-foreground/3 hover:shadow-none",
 			(href || onRowClick) && "relative t-press active:bg-foreground/6",
 			onRowClick && "cursor-pointer",
 			rowMenu && "outline-none focus-visible:shadow-(--ring-focus-inset)",
@@ -316,7 +321,7 @@
 		)}
 	>
 		{#if selectable}
-			<Table.Cell class="relative z-10 w-10 align-top">
+			<Table.Cell class="relative z-10 w-10 align-top any-pointer-coarse:pt-3.5">
 				<Checkbox
 					checked={isSelected}
 					onCheckedChange={(on) => toggleRow(row, on === true)}
@@ -341,6 +346,7 @@
 				<button
 					type="button"
 					aria-label={linkName(row)}
+					aria-expanded={subRow && expanded ? expanded(row) : undefined}
 					onclick={() => onRowClick(row)}
 					class="absolute inset-0 z-0 cursor-pointer outline-none focus-visible:shadow-(--ring-focus-inset)"
 				></button>
@@ -350,11 +356,14 @@
 		{/if}
 	</Table.Row>
 	{#if subRow && expanded?.(row)}
-		<Table.Row class="bg-foreground/2 hover:bg-foreground/2 hover:translate-y-0 hover:shadow-none">
-			<Table.Cell colspan={span} class="whitespace-normal">
-				{@render subRow(row)}
-			</Table.Cell>
-		</Table.Row>
+		<!-- Plain tags, so the fold plays when this row opens and never when a page or a filter takes it. -->
+		<tr class="border-b border-border/70 bg-foreground/2">
+			<td colspan={span} class="p-0">
+				<div class="t-row" in:rowIn out:rowOut>
+					<div><div class="p-2">{@render subRow(row)}</div></div>
+				</div>
+			</td>
+		</tr>
 	{/if}
 {/snippet}
 
@@ -367,8 +376,8 @@
 		style={`min-width: ${minWidth ?? floor}`}
 		class="min-w-0"
 	>
-		<Table.Header class="bg-foreground/3">
-			<Table.Row class="hover:translate-y-0 hover:bg-transparent hover:shadow-none">
+		<Table.Header class="bg-foreground/3 [&_tr]:border-0">
+			<Table.Row class="hover:bg-transparent">
 				{#if selectable}
 					<Table.Head class="w-10">
 						<Checkbox
@@ -386,13 +395,12 @@
 							"whitespace-normal",
 							column.numeric && "text-end",
 							column.hideBelow && HIDE[column.hideBelow],
-							column.sticky && "bg-card sticky left-0 z-20",
+							column.sticky && ["sticky left-0 z-20", STICKY_HEAD],
 							column.headClass ?? column.class,
 						),
 					)}
 					{const headStyle = $derived(column.width ? `width: ${column.width}` : undefined)}
 					{#if column.sortable}
-						<!-- A sticky head keeps its card under the hover tint, or rows show through it. -->
 						<SortableHead
 							key={column.key as keyof Row & string}
 							{sort}
@@ -401,7 +409,7 @@
 							class={cn(
 								headClass,
 								column.sticky &&
-									"hover:bg-[color-mix(in_oklab,var(--color-foreground)_4%,var(--color-card))]",
+									"hover:bg-[color-mix(in_oklab,var(--color-foreground)_7%,var(--color-card))]",
 							)}
 							style={headStyle}
 						>
@@ -428,16 +436,14 @@
 					{const bodyId = $derived(`${uid}-group-${index}`)}
 					<Table.Body id={bodyId}>
 						{#if entry.key !== null}
-							<Table.Row
-								class="bg-foreground/4 hover:translate-y-0 hover:bg-foreground/4 hover:shadow-none"
-							>
+							<Table.Row class="bg-foreground/4 hover:bg-foreground/4">
 								<Table.Head colspan={span} scope="colgroup" class="text-foreground h-8 p-0">
 									{#if collapsible}
 										<button
 											type="button"
 											aria-expanded={!folded}
 											aria-controls={bodyId}
-											class="t-press flex h-8 w-full items-center gap-2 px-2 text-start outline-none focus-visible:shadow-(--ring-focus-inset)"
+											class="t-press flex h-8 w-full items-center any-pointer-coarse:h-11 gap-2 px-2 text-start outline-none focus-visible:shadow-(--ring-focus-inset)"
 											onclick={() => toggleGroup(tableGroup.key)}
 										>
 											<CaretDown
@@ -470,11 +476,13 @@
 					{#each rows as row (rowKey(row))}
 						{@render rowOrMenu(row)}
 					{/each}
-					{#if rows.length === 0 && empty}
-						<Table.Row class="hover:bg-transparent hover:translate-y-0 hover:shadow-none">
-							<Table.Cell colspan={span} class="whitespace-normal">{@render empty()}</Table.Cell>
-						</Table.Row>
-					{/if}
+				</Table.Body>
+			{/if}
+			{#if rows.length === 0 && empty}
+				<Table.Body>
+					<Table.Row class="hover:bg-transparent">
+						<Table.Cell colspan={span} class="whitespace-normal">{@render empty()}</Table.Cell>
+					</Table.Row>
 				</Table.Body>
 			{/if}
 			{#if trailing}

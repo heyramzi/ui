@@ -10,11 +10,13 @@ export interface Env {
 // WHY: a removed or renamed page keeps its links on the web, and Google reports the 404 until it
 // lands on the page that replaced it. ThinkingDots became a label on TypingDots (TSK-2171), and
 // /components/ai-thinking still drew "Not found (404)" in Search Console (TSK-4921). Bubble's parts
-// moved into Message (TSK-5090).
+// moved into Message (TSK-5090). Data table was the parts Table view is made of (TSK-5159).
 const moved: Record<string, string> = {
   "/components/ai-thinking": "/components/chat-typing",
   "/components/bubble": "/components/message",
   "/components/bubble.md": "/components/message.md",
+  "/components/data-table": "/components/table-view",
+  "/components/data-table.md": "/components/table-view.md",
 };
 
 // The site is public: the Worker serves the built assets, and `/mcp` answers agents from them.

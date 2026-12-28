@@ -179,25 +179,9 @@ export const componentNotes: Record<string, A11yNote> = {
       'Row checkboxes are named "Select" plus the row\'s name. The header checkbox selects every row.',
       "A sortable column head holds a button, and the head reports ascending or descending.",
       "The table is named by label and reports busy while loading.",
+      "A row button that shows a subRow says whether it is open.",
       "A row menu also opens on right-click or a long press. A row with no link or button of its own takes focus itself, so the keys reach it.",
-    ],
-  },
-  "data-table": {
-    keys: [
-      { keys: ["Tab"], does: "Moves focus to the next column's sort button, then into the rows." },
-      {
-        keys: ["Space", "Enter"],
-        does: "On a sort button, sorts by that column. Pressing again flips the order.",
-      },
-      {
-        keys: ["Shift+F10", "ContextMenu"],
-        does: "On a row in a RowContextMenu, or anything focused inside it, opens the row menu.",
-      },
-    ],
-    notes: [
-      "A sortable head holds a real button, and the head reports ascending or descending to a screen reader.",
-      "The pager's previous and next buttons are named by previousLabel and nextLabel.",
-      "The row menu also opens on right-click or a long press. Give the row a link or button so the keyboard can reach it.",
+      "Pagination names its 2 buttons with previousLabel and nextLabel.",
     ],
   },
 

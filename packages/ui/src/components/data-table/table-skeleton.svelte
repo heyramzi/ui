@@ -48,7 +48,7 @@
 		<!-- Placeholders, so a screen reader skips them rather than reading empty rows. -->
 		<tr
 			data-slot="table-row"
-			class={cn("border-b border-border/70 transition-opacity", rowClass)}
+			class={cn("border-b border-border/70 transition-opacity last:border-b-0", rowClass)}
 			aria-hidden="true"
 			style="animation: skeleton-fade-in var(--duration-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * {rowIdx}) both"
 		>
