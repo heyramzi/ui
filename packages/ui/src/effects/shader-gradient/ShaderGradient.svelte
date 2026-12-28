@@ -17,34 +17,39 @@
 	// =========================
 	// PROPS
 	// =========================
-	// The defaults are the shadergradient.co plane preset, so an instance with no
-	// props renders the reference field.
+	// The defaults are the shadergradient.co plane preset, without its dot screen.
 	let {
 		class: className,
 		color1 = "#ff5005",
 		color2 = "#dbba95",
 		color3 = "#d0bce1",
-		bgColor = "#000000",
 		animate = true,
-		brightness = 1.2,
-		cAzimuthAngle = 180,
-		cPolarAngle = 90,
 		cDistance = 3.6,
-		fov = 45,
-		positionX = -1.4,
-		positionY = 0,
-		positionZ = 0,
-		rotationX = 0,
-		rotationY = 10,
 		rotationZ = 50,
-		uDensity = 1.3,
 		uSpeed = 0.4,
 		uStrength = 4,
 		uTime = 0,
-		grain = true,
-		grainRadius = 2,
-		pixelDensity = 1,
 	}: ShaderGradientProps = $props();
+
+	// =========================
+	// CONSTANTS
+	// =========================
+	/** The rest of the preset. The renderer takes these too, and the slides tool sets its own. */
+	const PRESET = {
+		bgColor: [0, 0, 0],
+		brightness: 1.2,
+		cAzimuthAngle: 180,
+		cPolarAngle: 90,
+		fov: 45,
+		positionX: -1.4,
+		positionY: 0,
+		positionZ: 0,
+		rotationX: 0,
+		rotationY: 10,
+		uDensity: 1.3,
+		grain: false,
+		grainRadius: 2,
+	} satisfies Partial<ShaderGradientUniforms>;
 
 	// =========================
 	// STATE
@@ -73,26 +78,14 @@
 	let running = $derived(isVisible && tabActive && animate && !reducedMotion);
 
 	let uniforms = $derived<ShaderGradientUniforms>({
+		...PRESET,
 		color1: resolveColor(color1, wrapperEl),
 		color2: resolveColor(color2, wrapperEl),
 		color3: resolveColor(color3, wrapperEl),
-		bgColor: resolveColor(bgColor, wrapperEl),
-		brightness,
-		cAzimuthAngle,
-		cPolarAngle,
 		cDistance,
-		fov,
-		positionX,
-		positionY,
-		positionZ,
-		rotationX,
-		rotationY,
 		rotationZ,
-		uDensity,
 		uSpeed,
 		uStrength,
-		grain,
-		grainRadius,
 	});
 
 	// =========================
@@ -146,10 +139,10 @@
 		}
 
 		const instance = created;
-		const scale = Math.min(pixelDensity, window.devicePixelRatio || 1);
 		const resize = new ResizeObserver(() => {
 			const rect = wrapper.getBoundingClientRect();
-			instance.setSize(rect.width * scale, rect.height * scale);
+			// One pixel per CSS pixel, on a sharp screen too. A gradient this smooth has nothing finer to show.
+			instance.setSize(rect.width, rect.height);
 			sizeVersion += 1;
 		});
 		resize.observe(wrapper);
@@ -207,7 +200,8 @@
 			instance.render(current, elapsed);
 		};
 
-		frame = requestAnimationFrame(draw);
+		// Draw now, before the browser paints: a resize clears the canvas, and an opaque one shows black.
+		draw(performance.now());
 
 		return () => cancelAnimationFrame(frame);
 	});

@@ -34,7 +34,8 @@ export interface CssOptions {
 // WHY: shared rule blocks every variant emits so paused/reduced-motion/
 // isolation behavior stays consistent across sm/md/line. Inlined into each
 // variant's template literal at the end so all selectors reference its id.
-function commonHostRules(id: string): string {
+// `still` places the light for reduced motion, where the fade stays and the travel goes.
+function commonHostRules(id: string, still = ""): string {
   return `
 [data-beam="${id}"][data-paused],
 [data-beam="${id}"][data-paused]::before,
@@ -42,16 +43,11 @@ function commonHostRules(id: string): string {
 [data-beam="${id}"][data-paused] [data-beam-bloom] { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-beam="${id}"][data-active],
-  [data-beam="${id}"][data-fading] { animation: none; }
-  [data-beam="${id}"][data-active]::before,
-  [data-beam="${id}"][data-active]::after,
-  [data-beam="${id}"][data-fading]::before,
-  [data-beam="${id}"][data-fading]::after,
-  [data-beam="${id}"][data-active] [data-beam-bloom],
-  [data-beam="${id}"][data-fading] [data-beam-bloom] { animation: none; }
-  [data-beam="${id}"][data-active] { --beam-opacity-${id}: 1; }
-  [data-beam="${id}"][data-fading] { --beam-opacity-${id}: 0; }
+  [data-beam="${id}"][data-active] { animation: beam-fade-in-${id} 0.6s ease forwards; ${still} }
+  [data-beam="${id}"][data-fading] { animation: beam-fade-out-${id} 0.5s ease forwards; ${still} }
+  [data-beam="${id}"]::before,
+  [data-beam="${id}"]::after,
+  [data-beam="${id}"] [data-beam-bloom] { animation: none !important; }
 }`;
 }
 
@@ -99,7 +95,7 @@ function hueShift(
   const filter = (deg: number) =>
     `filter: hue-rotate(${deg >= 0 ? "" : "-"}${Math.abs(deg)}deg) ${grade};`;
   return {
-    decl: `animation: beam-hue-shift-${id} 12s ease-in-out infinite;`,
+    decl: `filter: ${grade}; animation: beam-hue-shift-${id} 12s ease-in-out infinite;`,
     keyframes: `
 @keyframes beam-hue-shift-${id} {
   0% { ${filter(-hueRange)} }
@@ -410,10 +406,10 @@ function generateLineCss(o: CssOptions): string {
   // The bloom's blur lives in its filter, so a static beam has to state it too.
   const hueAnim = staticColors
     ? `filter: ${grade};`
-    : `animation: beam-hue-shift-${id} 12s ease-in-out infinite;`;
+    : `filter: ${grade}; animation: beam-hue-shift-${id} 12s ease-in-out infinite;`;
   const bloomAnim = staticColors
     ? `filter: blur(8px) ${grade};`
-    : `animation: beam-hue-shift-bloom-${id} 8s ease-in-out infinite;`;
+    : `filter: blur(8px) ${grade}; animation: beam-hue-shift-bloom-${id} 8s ease-in-out infinite;`;
   const hueKeyframes = staticColors
     ? ""
     : `
@@ -569,6 +565,6 @@ ${
 @keyframes beam-fade-in-${id} { to { --beam-opacity-${id}: 1; } }
 @keyframes beam-fade-out-${id} { from { --beam-opacity-${id}: 1; } to { --beam-opacity-${id}: 0; } }
 ${hueKeyframes}
-${commonHostRules(id)}
+${commonHostRules(id, `--beam-x-${id}: 0.5; --beam-w-${id}: 1.5;`)}
 `;
 }

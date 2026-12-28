@@ -1,88 +1,80 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
+	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { AnimatedBeam } from "@heyramzi/ui/effects/animated-beam";
 
-	let container = $state<HTMLElement | null>(null);
+	const NODE =
+		"relative z-[1] grid h-10 place-items-center rounded-xl border border-border bg-card px-3 text-xs font-medium";
+
+	let pairBox = $state<HTMLElement | null>(null);
 	let from = $state<HTMLElement | null>(null);
 	let to = $state<HTMLElement | null>(null);
 
-	// Many beams fanning into one node.
-	const labels = ["1", "2", "3"];
-	const colors = ["#7B68EE", "#22d3ee", "#10b981"];
-	let hubContainer = $state<HTMLElement | null>(null);
+	const tools = [
+		{ name: "Forms", color: "#0ea5e9" },
+		{ name: "Email", color: "#f97316" },
+		{ name: "Calls", color: "#10b981" },
+	];
+	let fanBox = $state<HTMLElement | null>(null);
 	let hub = $state<HTMLElement | null>(null);
 	let sources = $state<HTMLElement[]>([]);
 </script>
 
-<div class="flex w-full max-w-md flex-col gap-6">
-	<div
-		bind:this={container}
-		class="relative flex min-h-28 w-full items-center justify-between px-5"
-	>
-		<div
-			bind:this={from}
-			class="z-[1] grid size-11 place-items-center rounded-xl border border-border bg-card text-xs font-semibold"
-		>
-			A
+{#snippet row(part: Snippet, name: string, use: string)}
+	<li class="grid items-center gap-x-8 gap-y-3 @2xl:grid-cols-[20rem_minmax(0,1fr)]">
+		<div class="w-full max-w-80 min-w-0">{@render part()}</div>
+		<div class="text-sm">
+			<p class="font-medium">{name}</p>
+			<p class="text-pretty text-muted-foreground">{use}</p>
 		</div>
-		<div
-			bind:this={to}
-			class="z-[1] grid size-11 place-items-center rounded-xl border border-border bg-card text-xs font-semibold"
-		>
-			B
-		</div>
-		{#if container && from && to}
-			<AnimatedBeam
-				containerRef={container}
-				fromRef={from}
-				toRef={to}
-				fromAnchor="right"
-				toAnchor="left"
-				gradientStartColor="#6647F0"
-				gradientStopColor="#22d3ee"
-				pathColor="var(--muted-foreground)"
-			/>
-		{/if}
-	</div>
+	</li>
+{/snippet}
 
-	<div
-		bind:this={hubContainer}
-		class="relative grid min-h-36 w-full grid-cols-[auto_1fr] items-center gap-12 px-5"
-	>
-		<div class="z-[1] flex flex-col gap-3">
-			{#each labels as label, i (label)}
-				<div
-					bind:this={sources[i]}
-					class="grid size-10 place-items-center rounded-xl border bg-card text-xs font-semibold"
-					style="border-color: {colors[i]}55"
-				>
-					{label}
-				</div>
+{#snippet pair()}
+	<div bind:this={pairBox} class="relative flex items-center justify-between">
+		<div bind:this={from} class={NODE}>ClickUp</div>
+		<div bind:this={to} class={NODE}>Sheets</div>
+		<AnimatedBeam
+			containerRef={pairBox}
+			fromRef={from}
+			toRef={to}
+			fromAnchor="right"
+			toAnchor="left"
+			gradientStartColor="#10b981"
+			gradientStopColor="#0ea5e9"
+			pathColor="var(--muted-foreground)"
+		/>
+	</div>
+{/snippet}
+
+{#snippet fan()}
+	<div bind:this={fanBox} class="relative flex items-center justify-between">
+		<div class="flex flex-col gap-3">
+			{#each tools as tool, i (tool.name)}
+				<div bind:this={sources[i]} class={NODE}>{tool.name}</div>
 			{/each}
 		</div>
-		<div class="z-[1] flex justify-center">
-			<div
-				bind:this={hub}
-				class="grid size-[3.25rem] place-items-center rounded-xl border border-[#6647f0]/40 bg-card text-xs font-semibold shadow-[0_0_0_4px_color-mix(in_oklab,#6647f0_10%,transparent)]"
-			>
-				UI
-			</div>
-		</div>
-		{#each labels as _, i (i)}
-			{#if hubContainer && hub && sources[i]}
-				<AnimatedBeam
-					containerRef={hubContainer}
-					fromRef={sources[i]}
-					toRef={hub}
-					fromAnchor="right"
-					toAnchor="left"
-					delay={i * 0.6}
-					duration={4}
-					gradientStartColor={colors[i]}
-					gradientStopColor="#6647F0"
-					pathColor="var(--muted-foreground)"
-					pathOpacity={0.12}
-				/>
-			{/if}
+		<div bind:this={hub} class={NODE}>Client board</div>
+		{#each tools as tool, i (tool.name)}
+			<AnimatedBeam
+				containerRef={fanBox}
+				fromRef={sources[i]}
+				toRef={hub}
+				fromAnchor="right"
+				toAnchor="left"
+				delay={i * 0.7}
+				gradientStartColor={tool.color}
+				gradientStopColor={tool.color}
+				pathColor="var(--muted-foreground)"
+			/>
 		{/each}
 	</div>
+{/snippet}
+
+<div class="@container flex w-full max-w-3xl flex-col gap-5">
+	<SectionHeader title="Kinds" />
+	<ul class="flex flex-col gap-8">
+		{@render row(pair, "One to one", "A light runs from the first box to the second.")}
+		{@render row(fan, "Many to one", "Give each line its own colour and delay.")}
+	</ul>
 </div>

@@ -1,31 +1,11 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* The glow and the hover edge read `--magic-card-glow`, so a caller picks the
-     brand colour with a class: `[--magic-card-glow:var(--brand-accent)]`. */
-  .magic-card {
-    transition:
-      border-color var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out),
-      box-shadow var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .magic-card:hover {
-      border-color: color-mix(
-        in oklch,
-        var(--magic-card-glow, var(--color-primary)) 30%,
-        var(--color-border)
-      );
-      box-shadow: 0 0 0 1px
-        color-mix(in oklch, var(--magic-card-glow, var(--color-primary)) 8%, transparent);
-    }
-
-    .magic-card:hover .magic-card__glow {
-      opacity: 1;
-    }
-  }
-
+  /* Two lights follow the pointer: a wash over the card, and the piece of edge nearest to it. Both
+     read `--magic-card-glow`, so a caller picks the brand colour with a class:
+     `[--magic-card-glow:var(--brand-accent)]`. */
   .magic-card__glow {
+    --magic-card-light: var(--magic-card-glow, var(--color-primary));
     position: absolute;
     inset: 0;
     border-radius: inherit;
@@ -33,21 +13,31 @@
     opacity: 0;
     transition: opacity var(--duration-slow, 300ms) var(--ease-smooth-out, ease-out);
     background: radial-gradient(
-      var(--magic-card-radius, 500px) circle at var(--magic-card-x, 50%) var(--magic-card-y, 50%),
-      color-mix(
-          in oklch,
-          var(--magic-card-glow, var(--color-primary)) var(--magic-card-strength, 6%),
-          transparent
-        )
-        0%,
-      transparent 40%
+      200px circle at var(--magic-card-x, 50%) var(--magic-card-y, 50%),
+      color-mix(in oklch, var(--magic-card-light) var(--magic-card-strength, 6%), transparent),
+      transparent
     );
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .magic-card,
-    .magic-card__glow {
-      transition: none;
+  .magic-card__glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      160px circle at var(--magic-card-x, 50%) var(--magic-card-y, 50%),
+      color-mix(in oklch, var(--magic-card-light) 70%, transparent),
+      transparent
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .magic-card:hover .magic-card__glow {
+      opacity: 1;
     }
   }
 }

@@ -3,14 +3,12 @@ export type BorderBeamColorVariant = "colorful" | "mono" | "ocean" | "sunset";
 export type BorderBeamTheme = "dark" | "light" | "auto";
 export type ResolvedTheme = "dark" | "light";
 
-export interface SizeConfig {
+interface SizeConfig {
   borderRadius: number;
   borderWidth: number;
-  width?: number;
-  height?: number;
 }
 
-export interface ThemeColors {
+interface ThemeColors {
   strokeOpacity: number;
   innerOpacity: number;
   bloomOpacity: number;
@@ -19,7 +17,7 @@ export interface ThemeColors {
 }
 
 export const sizePresets: Record<BorderBeamSize, SizeConfig> = {
-  sm: { borderRadius: 18, borderWidth: 1, width: 70, height: 36 },
+  sm: { borderRadius: 18, borderWidth: 1 },
   md: { borderRadius: 16, borderWidth: 1 },
   line: { borderRadius: 16, borderWidth: 1 },
 };
@@ -34,7 +32,7 @@ export const sizeThemePresets: Record<BorderBeamSize, Record<ResolvedTheme, Them
       saturation: 1.2,
     },
     light: {
-      strokeOpacity: 0.33,
+      strokeOpacity: 0.6,
       innerOpacity: 0.46,
       bloomOpacity: 0.54,
       innerShadow: "rgba(0, 0, 0, 0.14)",
@@ -50,7 +48,7 @@ export const sizeThemePresets: Record<BorderBeamSize, Record<ResolvedTheme, Them
       saturation: 1.2,
     },
     light: {
-      strokeOpacity: 0.33,
+      strokeOpacity: 0.6,
       innerOpacity: 0.46,
       bloomOpacity: 0.54,
       innerShadow: "rgba(0, 0, 0, 0.14)",
@@ -73,11 +71,6 @@ export const sizeThemePresets: Record<BorderBeamSize, Record<ResolvedTheme, Them
       saturation: 1.2,
     },
   },
-};
-
-export const themeColors: Record<ResolvedTheme, ThemeColors> = {
-  dark: { ...sizeThemePresets.md.dark },
-  light: { ...sizeThemePresets.md.light },
 };
 
 type GradientStop = { color: string; pos: string; size: string };
@@ -695,5 +688,5 @@ export function lineBloomGradient(
        radial-gradient(ellipse calc(1.2px * (2 - var(--beam-spike2-${id}))) calc(85px * var(--beam-h-${id})) at 64% calc(100% - 4px), ${spikes[2].color1}, ${spikes[2].color2} 35%, transparent 89%),
        radial-gradient(ellipse calc(7px * var(--beam-spike-${id})) calc(45px * var(--beam-h-${id})) at 78% calc(100% - 2px), ${spikes[3].color1}, ${spikes[3].color2} 48%, transparent 94%),
        radial-gradient(ellipse calc(1px * (2 - var(--beam-spike-${id}))) calc(60px * var(--beam-h-${id})) at 92% calc(100% - 3px), ${spikes[4].color1}, ${spikes[4].color2} 42%, transparent 91%),
-       radial-gradient(ellipse calc(50px * var(--beam-w-${id})) calc(32px * var(--beam-h-${id})) at calc(var(--beam-x-${id}) * 100%) calc(100%), rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.18) 30%, rgba(0, 0, 0, 0.03) 60%, transparent 85%)`;
+       radial-gradient(ellipse calc(50px * var(--beam-w-${id})) calc(32px * var(--beam-h-${id})) at calc(var(--beam-x-${id}) * 100%) calc(100%), ${toRgba(primary, 0.5)} 0%, ${toRgba(primary, 0.18)} 30%, ${toRgba(primary, 0.03)} 60%, transparent 85%)`;
 }

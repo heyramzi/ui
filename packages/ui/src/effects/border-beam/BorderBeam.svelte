@@ -6,7 +6,7 @@
 <script lang="ts">
 	import { fromAction } from "svelte/attachments";
 	// IMPORTS
-	import { onDestroy, onMount } from "svelte";
+	import { onMount } from "svelte";
 	import { generateCss } from "#src/effects/border-beam/css.js";
 	import { sizePresets, sizeThemePresets } from "#src/effects/border-beam/presets.js";
 	import { registerBorderBeamProperties } from "#src/effects/border-beam/register-properties.js";
@@ -16,21 +16,16 @@
 		children,
 		size = "md",
 		colorVariant = "colorful",
-		theme = "dark",
+		theme = "auto",
 		staticColors = false,
 		duration,
 		active = true,
 		borderRadius,
 		brightness = 1.3,
-		saturation,
-		hueRange = 30,
 		strength = 1,
 		colors,
 		bloom = true,
-		pauseWhenOffscreen = true,
 		class: className,
-		onActivate,
-		onDeactivate,
 		onanimationend: userAnimationEnd,
 		style: userStyle,
 		...rest
@@ -39,7 +34,7 @@
 	// STATE
 	const uid = `bb-${Math.random().toString(36).slice(2, 10)}`;
 	let container = $state<HTMLElement | null>(null);
-	let systemTheme = $state<ResolvedTheme>("dark");
+	let pageTheme = $state<ResolvedTheme>("light");
 	let isActive = $state(false);
 	let isFading = $state(false);
 	let detectedRadius = $state<number | null>(null);
@@ -47,13 +42,11 @@
 	let isDocHidden = $state(false);
 
 	// DERIVED
-	const resolvedTheme = $derived(theme === "auto" ? systemTheme : theme);
+	const resolvedTheme = $derived(theme === "auto" ? pageTheme : theme);
 	const sizeConfig = $derived(sizePresets[size]);
 	const themeColorsForSize = $derived(sizeThemePresets[size][resolvedTheme]);
 	const effectiveRadius = $derived(borderRadius ?? detectedRadius ?? sizeConfig.borderRadius);
 	const effectiveDuration = $derived(duration ?? (size === "line" ? 2.4 : 1.96));
-	const effectiveSaturation = $derived(saturation ?? themeColorsForSize.saturation);
-	const effectiveHueRange = $derived(size === "line" ? Math.min(hueRange, 13) : hueRange);
 	const resolvedStatic = $derived(colorVariant === "mono" ? true : staticColors);
 
 	const css = $derived(
@@ -70,8 +63,8 @@
 			colorVariant,
 			staticColors: resolvedStatic,
 			brightness,
-			saturation: effectiveSaturation,
-			hueRange: effectiveHueRange,
+			saturation: themeColorsForSize.saturation,
+			hueRange: size === "line" ? 13 : 30,
 			theme: resolvedTheme,
 			colors,
 			bloom,
@@ -80,15 +73,11 @@
 
 	// WHY: paused state combines viewport visibility and document visibility.
 	// Either being false freezes the beam via `animation-play-state: paused`.
-	const paused = $derived(pauseWhenOffscreen && (isOffscreen || isDocHidden));
+	const paused = $derived(isOffscreen || isDocHidden);
 
 	const clampedStrength = $derived(Math.max(0, Math.min(1, strength)));
 
 	// EFFECTS
-	let mediaQuery: MediaQueryList | null = null;
-	let radiusObserver: MutationObserver | null = null;
-	let visibilityObserver: IntersectionObserver | null = null;
-
 	onMount(() => {
 		// WHY: shadow-DOM consumers (chrome extensions, embedded widgets) hit a Chromium edge case where @property at-rules emitted in an injected stylesheet do not register reliably for the shadow scope.
 
@@ -96,16 +85,20 @@
 
 		// CSS.registerProperty is global and document-scoped so it always succeeds, and duplicate registrations are silently ignored.
 		registerBorderBeamProperties(uid, size);
+	});
 
-		if (typeof window !== "undefined") {
-			mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-			systemTheme = mediaQuery.matches ? "dark" : "light";
-			const handler = (e: MediaQueryListEvent) => {
-				systemTheme = e.matches ? "dark" : "light";
-			};
-			mediaQuery.addEventListener("change", handler);
-			return () => mediaQuery?.removeEventListener("change", handler);
-		}
+	// The kit is light until a `.dark` class says otherwise, so read that and never the system.
+	$effect(() => {
+		if (theme !== "auto" || !container) return;
+		const host = container;
+		const root = document.documentElement;
+		const read = () => {
+			pageTheme = root.classList.contains("dark") || host.closest(".dark") ? "dark" : "light";
+		};
+		read();
+		const observer = new MutationObserver(read);
+		observer.observe(root, { attributeFilter: ["class"] });
+		return () => observer.disconnect();
 	});
 
 	$effect(() => {
@@ -118,9 +111,9 @@
 			if (!isNaN(r) && r > 0) detectedRadius = r;
 		};
 		detect();
-		radiusObserver = new MutationObserver(detect);
-		radiusObserver.observe(container, { childList: true, subtree: false });
-		return () => radiusObserver?.disconnect();
+		const observer = new MutationObserver(detect);
+		observer.observe(container, { childList: true });
+		return () => observer.disconnect();
 	});
 
 	$effect(() => {
@@ -135,16 +128,16 @@
 
 	// CSS animations keep ticking on backgrounded tabs in some browsers, and an offscreen beam burns rasterization budget for nothing.
 	$effect(() => {
-		if (!pauseWhenOffscreen || !container || typeof window === "undefined") return;
+		if (!container) return;
 
-		visibilityObserver = new IntersectionObserver(
+		const observer = new IntersectionObserver(
 			(entries) => {
 				const entry = entries[0];
 				if (entry) isOffscreen = !entry.isIntersecting;
 			},
 			{ rootMargin: "64px" },
 		);
-		visibilityObserver.observe(container);
+		observer.observe(container);
 
 		const onVisChange = () => {
 			isDocHidden = document.hidden;
@@ -153,27 +146,17 @@
 		document.addEventListener("visibilitychange", onVisChange);
 
 		return () => {
-			visibilityObserver?.disconnect();
-			visibilityObserver = null;
+			observer.disconnect();
 			document.removeEventListener("visibilitychange", onVisChange);
 		};
 	});
 
-	onDestroy(() => {
-		mediaQuery = null;
-		radiusObserver?.disconnect();
-		visibilityObserver?.disconnect();
-	});
-
 	// FUNCTIONS
 	function handleAnimationEnd(e: AnimationEvent) {
-		const name = e.animationName;
-		if (name.includes("fade-out")) {
+		// A child's own fade ends here too, so match this beam's keyframe by its id.
+		if (e.animationName === `beam-fade-out-${uid}`) {
 			isActive = false;
 			isFading = false;
-			onDeactivate?.();
-		} else if (name.includes("fade-in")) {
-			onActivate?.();
 		}
 		userAnimationEnd?.(e as AnimationEvent & { currentTarget: EventTarget & HTMLDivElement });
 	}
@@ -219,6 +202,6 @@
 >
 	{@render children()}
 	{#if bloom}
-		<div data-beam-bloom></div>
+		<div data-beam-bloom aria-hidden="true"></div>
 	{/if}
 </div>

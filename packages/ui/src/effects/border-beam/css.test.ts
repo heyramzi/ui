@@ -43,4 +43,10 @@ describe("generateCss", () => {
 
     expect(css).toContain("filter: blur(8px) brightness(1.30) saturate(1.20);");
   });
+
+  test("still fades out under reduced motion, so the beam can come back on", () => {
+    const reduced = generateCss(options()).split("prefers-reduced-motion")[1];
+
+    expect(reduced).toMatch(/\[data-fading\] \{ animation: beam-fade-out-bb-test/);
+  });
 });

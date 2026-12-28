@@ -1,18 +1,27 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .hr-spotlight.animate-spotlight {
-    animation: spotlight 2s ease 0.75s 1 forwards;
+  .hr-spotlight {
+    transform: translate(-50%, -40%);
+    animation: hr-spotlight 1.6s var(--ease-smooth-out, ease-out) 0.2s backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hr-spotlight {
+      animation-name: hr-spotlight-fade;
+    }
   }
 }
 
-@keyframes spotlight {
-  0% {
+@keyframes hr-spotlight {
+  from {
     opacity: 0;
     transform: translate(-72%, -62%) scale(0.5);
   }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
+}
+
+@keyframes hr-spotlight-fade {
+  from {
+    opacity: 0;
   }
 }
