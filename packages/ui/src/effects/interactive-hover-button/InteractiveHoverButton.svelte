@@ -60,7 +60,7 @@
 		<span class="cta-hover__label">{@render children()}</span>
 		<span class="cta-hover__reveal" aria-hidden="true">
 			{@render children()}
-			<ArrowRight weight="bold" />
+			<ArrowRight aria-hidden="true" weight="bold" />
 		</span>
 	{:else}
 		{@render children()}

@@ -30,6 +30,8 @@
 * Fields use 16px text on any touch screen, an iPad included. The words beside a checkbox, radio or switch are taller to tap.
 * `ScrollArea`'s bar fades in and out, answers hover, and shows in high contrast mode. A disabled `SecretInput` can't be revealed.
 * High contrast mode shows whether a `Switch` is on, and the focus of a plain button or link.
+* High contrast mode shows separators, avatar badges, accordion focus, the edge of every menu, popover and tooltip, and the picked row of a menu or a `Select`.
+* `Accordion` questions are 2px shorter, and the page no longer dips when one answer replaces another. `Avatar` initials fade off the photo.
 * A focused toast has the kit's ring, in dark too. High contrast mode shows it, and the shape of a `Skeleton`.
 * `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.

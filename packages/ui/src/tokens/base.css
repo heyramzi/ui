@@ -178,9 +178,29 @@
    edge. WHY !important: they turn their own outline off. */
 @layer components {
   @media (forced-colors: active) {
+    .shadow-edge-raised,
     .shadow-edge-overlay {
       outline: 1px solid !important;
       outline-offset: -1px;
+    }
+
+    /* shadcn's `outline-hidden` boxed every row of a menu here, and the picked row lost its fill.
+       Now only the picked one stands out, in the system's own highlight. */
+    :is([role^="menuitem"], [data-slot="select-item"]) {
+      outline: none !important;
+    }
+
+    :is([role^="menuitem"], [data-slot="select-item"]):is(
+      [data-highlighted],
+      [aria-expanded="true"]
+    ) {
+      forced-color-adjust: none;
+      background-color: Highlight !important;
+
+      &,
+      & * {
+        color: HighlightText !important;
+      }
     }
 
     /* It also paints every fill the page's colour, and these lines are fills, so they vanished.

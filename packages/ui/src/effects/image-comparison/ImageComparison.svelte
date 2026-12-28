@@ -241,8 +241,8 @@
 	/>
 	<div class="hr-compare__handle">
 		<span class="hr-compare__grip" aria-hidden="true">
-			<CaretLeft weight="bold" />
-			<CaretRight weight="bold" />
+			<CaretLeft aria-hidden="true" weight="bold" />
+			<CaretRight aria-hidden="true" weight="bold" />
 		</span>
 	</div>
 </div>
