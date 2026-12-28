@@ -156,17 +156,6 @@ Both effects come from [Bklit UI](https://bklit.com) by uixmat, MIT.
 </DashboardSection>
 ```
 
-## Moving from `@heyramzi/ui/charts`
-
-The charts left `@heyramzi/ui` in its next major. Swap the import and install the new package:
-
-```diff
--import { AreaChart } from "@heyramzi/ui/charts";
-+import { AreaChart } from "@heyramzi/ui/charts";
-```
-
-Nothing else changed: the same exports, the same props, the same CSS.
-
 ## License
 
 MIT

@@ -46,12 +46,17 @@ const compact = new Intl.NumberFormat(undefined, {
 
 /**
  * An axis tick formatter. "1,000,000" overflows the 48px gutter and the gap between ticks, so a
- * label over 6 characters falls back to "1M"; the tooltip keeps the full value.
+ * label over 6 characters falls back to "1M"; the tooltip keeps the full value. A minus sign isn't
+ * counted, so -$2,000 and $2,000 read alike, and a short label keeps its currency sign.
  */
 export function valueTick(format: (v: number) => string): (v: number) => string {
   return (v) => {
     const full = format(v);
-    return full.length > 6 && Number.isFinite(v) ? compact.format(v) : full;
+    const minus = /^[-−]/.test(full) ? full[0] : "";
+    const rest = full.slice(minus.length);
+    if (rest.length <= 6 || !Number.isFinite(v)) return full;
+    const currency = /^\p{Sc}/u.test(rest) ? rest[0] : "";
+    return minus + currency + compact.format(Math.abs(v));
   };
 }
 

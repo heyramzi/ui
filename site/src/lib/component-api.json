@@ -8942,6 +8942,12 @@
           "description": "`\"light\"` runs a glow in the series colours along the edge of the entrance."
         },
         {
+          "name": "area",
+          "type": "boolean",
+          "default": "true",
+          "description": "The gradient under each line. Turn it off when several lines cross."
+        },
+        {
           "name": "showMarkers",
           "type": "boolean",
           "default": "false",
@@ -16534,8 +16540,7 @@
         {
           "name": "yMin",
           "type": "number",
-          "default": "0",
-          "description": "Y-axis floor. Raise above 0 to frame variation around a baseline."
+          "description": "Y-axis floor. Raise above 0 to frame variation around a baseline. Defaults to 0, or lower to fit values below it."
         },
         {
           "name": "edgeFade",
