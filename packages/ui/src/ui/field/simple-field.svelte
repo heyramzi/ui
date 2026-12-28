@@ -15,7 +15,10 @@
 		/** "default" is text-sm foreground; "muted" is a text-xs micro-label. */
 		labelVariant?: "default" | "muted";
 		class?: string;
+		/** The control. With an `action` it takes the width the button leaves. */
 		children: Snippet;
+		/** The button that acts on the control, at the control's height on its right. */
+		action?: Snippet;
 	}
 
 	let {
@@ -26,6 +29,7 @@
 		labelVariant = "default",
 		class: className,
 		children,
+		action,
 	}: Props = $props();
 
 	const uid = $props.id();
@@ -72,7 +76,21 @@
 			{label}
 		</FieldLabel>
 	{/if}
-	{@render children()}
+	{#if action}
+		<!-- WHY the coarse-pointer height: Button grows to 44px on touch and Input does not, so the
+		     pair drew a 12px step. -->
+		<div class="flex items-start gap-2 any-pointer-coarse:[&_[data-slot=input]]:h-11">
+			<div class="min-w-0 flex-1">{@render children()}</div>
+			<!-- A disabled action reads as a muted button and never a half-faded one. -->
+			<div
+				class="shrink-0 [&_button:disabled]:bg-foreground/6 [&_button:disabled]:text-muted-foreground [&_button:disabled]:opacity-100 [&_button:disabled]:shadow-none"
+			>
+				{@render action()}
+			</div>
+		</div>
+	{:else}
+		{@render children()}
+	{/if}
 	{#if error}
 		<FieldError id={messageId} class="text-xs">{error}</FieldError>
 	{:else if description}

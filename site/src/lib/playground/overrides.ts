@@ -239,22 +239,6 @@ const charts: Record<string, Override> = {
     range: { height: [16, 200, 2] },
     order: ["color", "showLast", "endCap", "smooth", "bare", "height"],
   },
-  "stat-card": {
-    sample: { kind: "steps", points: [3, 40, 8] },
-    start: { label: "Revenue", value: 48200, delta: 12.4, caption: "vs last month" },
-    range: {
-      value: [0, 100_000, 100],
-      delta: [-50, 50, 0.1],
-      gaugeValue: [0, 100, 1],
-      height: [60, 400, 10],
-    },
-    order: ["label", "value", "delta", "caption", "variant", "trend", "color"],
-    when: {
-      gaugeValue: (now) => now.variant === "gauge",
-      gaugeLabel: (now) => now.variant === "gauge",
-      smooth: (now) => now.variant === "line" || now.variant === "area",
-    },
-  },
   "chart-variants": {
     sample: { kind: "slices", points: [1, 6, 4] },
     start: { title: "Visits" },

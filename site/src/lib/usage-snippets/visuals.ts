@@ -209,16 +209,4 @@ export const visuals: Record<string, string> = {
 
   sparkline: `
 <Sparkline data={[{ i: 0, v: 3 }, { i: 1, v: 4.2 }]} xKey="i" yKey="v" showLast />`,
-
-  "stat-card": `
-<StatCard
-  label="Revenue"
-  value={48200}
-  delta={12.4}
-  caption="vs last month"
-  variant="area"
-  data={[{ m: "Jan", v: 3200 }]}
-  xKey="m"
-  yKey="v"
-/>`,
 };

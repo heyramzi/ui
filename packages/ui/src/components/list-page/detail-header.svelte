@@ -28,7 +28,7 @@
 		// The top-right control, a record's way out. Pass `undefined` when empty:
 		// an empty snippet is still truthy and reserves the corner.
 		corner?: Snippet;
-		// Hairline-separated rows below the identity block. Use `DetailRow`.
+		// Hairline-separated rows below the identity block.
 		children?: Snippet;
 		class?: string;
 	}

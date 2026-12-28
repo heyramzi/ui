@@ -1,27 +1,8 @@
 <script lang="ts">
-	import {
-		GaugeChart,
-		Legend,
-		NumberChart,
-		RingChart,
-		Sparkline,
-		StatCard,
-	} from "@heyramzi/ui/charts";
+	import { GaugeChart, Legend, NumberChart, RingChart, Sparkline } from "@heyramzi/ui/charts";
 	import DemoStage from "#lib/DemoStage.svelte";
 
 	const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
-	const money = (v: number) =>
-		v.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-
-	const monthly = [
-		{ month: "Jan", revenue: 4200, costs: 2800 },
-		{ month: "Feb", revenue: 5100, costs: 3100 },
-		{ month: "Mar", revenue: 4800, costs: 2950 },
-		{ month: "Apr", revenue: 6200, costs: 3400 },
-		{ month: "May", revenue: 7100, costs: 3600 },
-		{ month: "Jun", revenue: 6800, costs: 3500 },
-	];
-
 	const channels = [
 		{ label: "Organic", value: 4250, maxValue: 5000, color: "var(--chart-1)" },
 		{ label: "Paid", value: 3120, maxValue: 5000, color: "var(--chart-2)" },
@@ -33,22 +14,6 @@
 	const sparkSeries = Array.from({ length: 24 }, (_, i) => ({
 		i,
 		v: 50 + Math.sin(i / 2) * 20 + ((i * 7) % 10),
-	}));
-
-	// A rising year for the area stat card.
-	const revenueTrend = [4700, 5200, 4950, 4780, 5600, 6100, 5900, 6400, 7200, 6950, 7600, 8200].map(
-		(revenue, i) => ({
-			month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][
-				i
-			],
-			revenue,
-		}),
-	);
-
-	// Smooth and gently rising, so the curve reads as waves and not spikes.
-	const sessions = Array.from({ length: 16 }, (_, i) => ({
-		i,
-		v: 1080 + Math.sin(i / 2.1) * 110 + i * 16,
 	}));
 </script>
 
@@ -152,73 +117,6 @@
 				shareLabel="of revenue"
 				color="var(--chart-2)"
 				formatOptions={usd}
-			/>
-		</div>
-	</DemoStage>
-
-	<DemoStage
-		title="Stat card"
-		note="A figure over a chart, on a card: three chart kinds, a gauge form and a bare chart."
-	>
-		<div class="flex w-full max-w-sm flex-col gap-6">
-			<p class="text-xs text-muted-foreground">
-				variant=area: edge-to-edge chart, trend pill, count-up value
-			</p>
-			<StatCard
-				label="Total revenue"
-				value={8200}
-				delta={12.4}
-				caption="Avg"
-				data={revenueTrend}
-				xKey="month"
-				yKey="revenue"
-				variant="area"
-				formatValue={money}
-			/>
-			<p class="text-xs text-muted-foreground">variant=line: denser series</p>
-			<StatCard
-				label="Active sessions"
-				value={1344}
-				delta={8.2}
-				caption="Avg"
-				data={sessions}
-				xKey="i"
-				yKey="v"
-				variant="line"
-				color="var(--chart-3)"
-			/>
-			<p class="text-xs text-muted-foreground">variant=bar: negative trend, down state</p>
-			<StatCard
-				label="Refunds"
-				value={3500}
-				delta={-2.8}
-				caption="vs last month"
-				data={monthly}
-				xKey="month"
-				yKey="costs"
-				variant="bar"
-				color="var(--chart-4)"
-				formatValue={money}
-			/>
-			<p class="text-xs text-muted-foreground">variant=gauge: figure left, radial gauge right</p>
-			<StatCard
-				variant="gauge"
-				label="Deliverables"
-				caption="2 of 6 complete"
-				gaugeValue={33}
-				delta={5}
-				color="var(--chart-1)"
-			/>
-			<p class="text-xs text-muted-foreground">
-				figureOnly: the bare edge-to-edge chart, no labels
-			</p>
-			<StatCard
-				figureOnly
-				data={revenueTrend}
-				xKey="month"
-				yKey="revenue"
-				variant="area"
-				height={170}
 			/>
 		</div>
 	</DemoStage>

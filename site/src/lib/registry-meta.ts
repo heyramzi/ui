@@ -176,12 +176,6 @@ export const meta: Record<string, Meta> = {
     description: "A tiny trend line for tables and cards, with a dot on the latest value.",
     height: 240,
   },
-  "stat-card": {
-    title: "Stat card",
-    icon: "dashboard",
-    description: "A headline number that counts up, a trend pill and a chart in one card.",
-    height: 360,
-  },
   "number-chart": {
     title: "Number chart",
     icon: "hash",
@@ -423,13 +417,6 @@ export const meta: Record<string, Meta> = {
     icon: "select",
     description: "A field that opens a list, to pick one choice.",
     height: 1400,
-  },
-  "native-select": {
-    title: "Native select",
-    icon: "select",
-    description:
-      "The browser's own select, styled like the kit's fields. Phones open their own picker.",
-    height: 1030,
   },
   tooltip: {
     title: "Tooltip",

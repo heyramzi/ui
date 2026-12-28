@@ -39,6 +39,11 @@
       calc(var(--chart-motion-reveal, 1100ms) * 0.85) both;
   }
 
+  .hr-sparkline .hr-sparkline-bar {
+    filter: brightness(1.12);
+    pointer-events: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hr-sparkline .hr-sparkline-end {
       animation: none;

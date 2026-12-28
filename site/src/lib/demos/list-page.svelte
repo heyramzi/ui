@@ -2,7 +2,6 @@
 	import {
 		DetailHeader,
 		DetailPanel,
-		DetailRow,
 		DetailStack,
 		EmptyState,
 		FilterItem,
@@ -197,15 +196,17 @@
 									/>
 									<DetailPanel label="Lines" pad={false}>
 										{#each selected.lines as [item, amount] (item)}
-											<DetailRow class="flex gap-4">
+											<div class="flex gap-4 border-t border-border px-4 py-3 text-sm">
 												<span>{item}</span>
 												<span class="ms-auto tabular-nums">{amount}</span>
-											</DetailRow>
+											</div>
 										{/each}
-										<DetailRow muted class="flex gap-4">
+										<div
+											class="flex gap-4 border-t border-border px-4 py-3 text-xs text-muted-foreground"
+										>
 											<span>Total</span>
 											<span class="ms-auto tabular-nums">{selected.total}</span>
-										</DetailRow>
+										</div>
 									</DetailPanel>
 								</DetailStack>
 							{/if}

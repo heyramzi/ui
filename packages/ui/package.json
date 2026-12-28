@@ -311,12 +311,6 @@
       "node": "./dist/ui/message-scroller/index.js",
       "default": "./src/ui/message-scroller/index.ts"
     },
-    "./shadcn/native-select": {
-      "svelte": "./src/ui/native-select/index.ts",
-      "types": "./src/ui/native-select/index.ts",
-      "node": "./dist/ui/native-select/index.js",
-      "default": "./src/ui/native-select/index.ts"
-    },
     "./shadcn/popover": {
       "svelte": "./src/ui/popover/index.ts",
       "types": "./src/ui/popover/index.ts",

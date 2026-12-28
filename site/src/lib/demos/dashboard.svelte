@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { AreaChart, BarChart } from "@heyramzi/ui/charts";
+	import { TableView, type TableColumn } from "@heyramzi/ui/components/table-view";
 	import { DetailPanel } from "@heyramzi/ui/components/list-page";
 	import {
-		DataTable,
 		DashboardSection,
 		PanelGrid,
 		PeriodFilter,
@@ -10,7 +10,6 @@
 		StatTile,
 		CHART_HEIGHT,
 		DAY_WINDOWS,
-		type DataColumn,
 	} from "@heyramzi/ui/charts/dashboard";
 
 	// A small coffee roaster's shop: 180 days of orders, so every window has a previous one to
@@ -120,13 +119,14 @@
 			.map((p) => ({ ...p, revenue: Math.round(stats.total * p.share) }))
 			.sort((a, b) => b.revenue - a.revenue),
 	);
-	const columns: DataColumn<Product>[] = [
+	const columns: TableColumn<Product>[] = [
+		{ key: "name", label: "Product", class: "truncate" },
 		{
 			key: "revenue",
 			label: "Revenue",
 			// Narrower on a phone, so the bar never runs into a long product name.
-			width: "w-32 sm:w-40",
-			align: "end",
+			class: "w-32 sm:w-40",
+			numeric: true,
 			strong: true,
 			value: (row) => money.format(row.revenue),
 			bar: (row) => row.share / products[0].share,
@@ -159,7 +159,8 @@
 				value={stats.orders.value}
 				deltaPct={stats.orders.delta}
 				direction="up-good"
-				series={shapes.orders}
+				series={byWeekday.map((d) => ({ label: d.label, value: d.orders }))}
+				seriesVariant="bar"
 			/>
 			<StatTile
 				label="Average order"
@@ -191,16 +192,14 @@
 
 		<PanelGrid columns={2}>
 			<DetailPanel label="Top products" pad={false}>
-				<DataTable
+				<TableView
+					label="Top products"
 					rows={top}
 					{columns}
 					rowKey={(row) => row.id}
-					leadLabel="Product"
-					emptyLabel="No sales"
-					minWidth="min-w-0"
-				>
-					{#snippet lead(row)}<span class="truncate">{row.name}</span>{/snippet}
-				</DataTable>
+					fixed
+					minWidth="0"
+				/>
 			</DetailPanel>
 			<DetailPanel label="Orders by weekday">
 				<BarChart

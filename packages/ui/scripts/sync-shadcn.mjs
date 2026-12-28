@@ -101,6 +101,8 @@ const NOT_SHIPPED = new Set([
   "marker",
   "menubar",
   "navigation-menu",
+  // Select has its states and its touch size.
+  "native-select",
   // components/data-table has ours.
   "pagination",
   "range-calendar",

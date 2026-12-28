@@ -4,6 +4,9 @@
 	 * spend, which isn't a win or a loss until the return sits beside it.
 	 */
 	export type StatDirection = "up-good" | "down-good" | "neutral";
+
+	/** A point with the name its tooltip shows, such as "Mar". */
+	export type StatPoint = { label: string; value: number };
 </script>
 
 <script lang="ts">
@@ -21,8 +24,10 @@
 	// =========================
 	interface Props {
 		label: string;
-		/** Already formatted. The tile never guesses a currency or a locale. */
-		value: string;
+		/** A string prints as it is. A number counts up, written by `format`. */
+		value: string | number;
+		/** Writes a numeric `value` and the figures in the chart's tooltip. */
+		format?: (value: number) => string;
 		/**
 		 * Percent change against the previous period. `null` means nothing to
 		 * compare yet and draws a dash. Omit it when the figure has no period at all.
@@ -43,11 +48,14 @@
 		/** Track colour. The first series token unless a tile means something else. */
 		color?: string;
 		/**
-		 * A shape behind the figure, oldest first, bled along the card's bottom.
-		 * The treatment every tile gives a number with a history. Omit when there
-		 * is none.
+		 * The number's history, oldest first, bled along the card's bottom. Plain
+		 * numbers draw a shape; points with a label answer the pointer too.
 		 */
-		series?: number[];
+		series?: number[] | StatPoint[];
+		/** `bar` for a total per period. */
+		seriesVariant?: "area" | "bar";
+		/** The chart's height in pixels. */
+		seriesHeight?: number;
 		/** Leading mark before the label. */
 		icon?: PhosphorIcon;
 		/**
@@ -78,6 +86,7 @@
 	let {
 		label,
 		value,
+		format,
 		deltaPct,
 		direction = "neutral",
 		lead = false,
@@ -86,6 +95,8 @@
 		shareLabel,
 		color,
 		series,
+		seriesVariant = "area",
+		seriesHeight = 48,
 		icon: Icon,
 		href,
 		hrefLabel,
@@ -100,8 +111,16 @@
 	// =========================
 	// `Sparkline` plots rows, and a card carries a bare series. Two points is a
 	// line, not a shape, so it is not drawn.
-	let points = $derived(series?.map((value, index) => ({ i: index, v: value })) ?? []);
+	let points = $derived(
+		series?.map((point, index) =>
+			typeof point === "number"
+				? { x: String(index), y: point }
+				: { x: point.label, y: point.value },
+		) ?? [],
+	);
 	let hasSeries = $derived(points.length > 2);
+	// WHY not on a link: the chart takes focus to step through its points, and a link can't hold another stop.
+	let readable = $derived(typeof series?.[0] === "object" && !href);
 </script>
 
 <!-- =========================== -->
@@ -116,6 +135,7 @@
 	target={href ? target : undefined}
 	rel={href && target === "_blank" ? "noopener noreferrer" : undefined}
 	data-series={hasSeries ? "" : undefined}
+	style:--stat-chart={hasSeries ? `${seriesHeight}px` : undefined}
 	class={cn(
 		"hr-stat-tile group/tile relative block rounded-xl",
 		href && "t-press focus-visible:shadow-(--ring-focus) focus-visible:outline-none",
@@ -129,6 +149,7 @@
 	<NumberChart
 		{label}
 		{value}
+		{format}
 		delta={deltaPct}
 		{direction}
 		{share}
@@ -151,16 +172,24 @@
 	     scoped rule below reserves the room so it never sits on the caption. -->
 	{#if hasSeries}
 		<div
-			class="pointer-events-none absolute inset-x-px bottom-px h-12 overflow-hidden rounded-b-[calc(var(--radius-xl)-1px)]"
-			aria-hidden="true"
+			class={cn(
+				"absolute inset-x-px bottom-px h-(--stat-chart) overflow-hidden rounded-b-[calc(var(--radius-xl)-1px)]",
+				!readable && "pointer-events-none",
+			)}
+			aria-hidden={readable ? undefined : "true"}
 		>
 			<Sparkline
 				data={points}
-				xKey="i"
-				yKey="v"
+				xKey="x"
+				yKey="y"
+				variant={seriesVariant}
 				color={color ?? "var(--chart-series-1)"}
-				height={48}
-				bare
+				height={seriesHeight}
+				bare={!readable}
+				bleed
+				{label}
+				yLabel={label}
+				formatValue={format}
 			/>
 		</div>
 	{/if}
@@ -180,7 +209,7 @@
 		/* WHY scoped here: `NumberChart` has no
 		   series, so the sparkline's bottom room is added on the tile that draws it. */
 		.hr-stat-tile[data-series] :global(.hr-number-chart) {
-			padding-bottom: 4.25rem;
+			padding-bottom: calc(var(--stat-chart) + 1.25rem);
 		}
 	}
 </style>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import { ArrowsClockwise, Plus, UsersThree } from "phosphor-svelte";
-	import { FieldRow } from "@heyramzi/ui/components/field-row";
+	import * as Field from "@heyramzi/ui/shadcn/field";
 	import { EmptyState } from "@heyramzi/ui/components/list-page";
 	import { SectionCard } from "@heyramzi/ui/components/section-card";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
@@ -57,7 +57,8 @@
 			</Button>
 		{/snippet}
 		<div class="flex flex-col gap-5">
-			<FieldRow
+			<Field.Simple
+				class="max-w-xl"
 				label="Workspace name"
 				for="{uid}-name"
 				description="Clients see it on invoices and on the sign-in page."
@@ -66,8 +67,8 @@
 				{#snippet action()}
 					<Button loading={saving} disabled={name.trim() === ""} onclick={save}>Save</Button>
 				{/snippet}
-			</FieldRow>
-			<FieldRow label="Currency" for="{uid}-currency">
+			</Field.Simple>
+			<Field.Simple class="max-w-xl" label="Currency" for="{uid}-currency">
 				<Select.Root type="single" bind:value={currency}>
 					<Select.Trigger id="{uid}-currency" class="w-full">{currency}</Select.Trigger>
 					<Select.Content>
@@ -77,7 +78,7 @@
 							/>{/each}
 					</Select.Content>
 				</Select.Root>
-			</FieldRow>
+			</Field.Simple>
 			<p class="sr-only" role="status">{said}</p>
 		</div>
 	</SectionCard>
@@ -143,10 +144,10 @@
 
 {#snippet invalid()}
 	<SectionCard title="Numbering">
-		<FieldRow label="Invoice prefix" for="{uid}-prefix" error={prefixError}>
+		<Field.Simple class="max-w-xl" label="Invoice prefix" for="{uid}-prefix" error={prefixError}>
 			<Input id="{uid}-prefix" autocomplete="off" bind:value={prefix} />
 			{#snippet action()}<Button disabled={Boolean(prefixError)}>Save</Button>{/snippet}
-		</FieldRow>
+		</Field.Simple>
 	</SectionCard>
 {/snippet}
 

@@ -16,8 +16,16 @@
 	import * as Table from "#src/ui/table/index.js";
 	import * as ContextMenu from "#src/ui/context-menu/index.js";
 	import { Checkbox } from "#src/ui/checkbox/index.js";
-	import { SortableHead, TableSkeleton, glideRows } from "#src/components/data-table/index.js";
+	import {
+		Pagination,
+		SortableHead,
+		TableSkeleton,
+		glideRows,
+		paginateRows,
+		totalPages,
+	} from "#src/components/data-table/index.js";
 	import { rowIn, rowOut } from "#src/animations/list-row.js";
+	import Hint from "#src/components/table-view/hint.svelte";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { toggleSort, type SortState } from "#src/components/data-table/data-table.js";
 	import { MENU_KEYS, openMenuFromKey } from "#src/components/data-table/menu-key.js";
@@ -43,9 +51,17 @@
 		 * Pass "0" for a table that should squeeze.
 		 */
 		minWidth?: string;
+		/** Holds each column at its width and gives the rest to the one without, so a long name truncates. */
+		fixed?: boolean;
+		/** Drawn, muted, where a value is missing. */
+		emptyLabel?: string;
+		/** Rows a page. Left out, every row is on one page. */
+		pageSize?: number;
+		/** The page shown, from 1. Bind it. */
+		page?: number;
 		class?: string;
-		/** The sorted column and its direction. Bind it; columns with `sortable` set it. */
-		sort?: SortState<Row>;
+		/** The sorted column and its direction. Bind it; columns with `sortable` or `sort` set it. */
+		sort?: SortState;
 		/** Where a row goes. Draws a real link over the row, so middle-click and cmd-click work. */
 		rowHref?: (row: Row) => string | undefined;
 		/** Runs on a plain left click of the row link. Call `event.preventDefault()` to open in place; a modified click still follows `href`. */
@@ -99,6 +115,10 @@
 		cell,
 		rowClass,
 		minWidth,
+		fixed = false,
+		emptyLabel = "",
+		pageSize,
+		page = $bindable(1),
 		class: className,
 		sort = $bindable(null),
 		rowHref,
@@ -144,8 +164,15 @@
 		if (selectable) parts.push("2.5rem");
 		return parts.length ? `calc(${parts.join(" + ")})` : "0";
 	});
-	let selectedCount = $derived(rows.filter((row) => selected.has(rowKey(row))).length);
-	let allSelected = $derived(rows.length > 0 && selectedCount === rows.length);
+	let ranked = $derived.by(() => {
+		const by = group ? undefined : columns.find((column) => column.key === sort?.key)?.sort;
+		if (!by || !sort) return rows;
+		const direction = sort.direction === "desc" ? -1 : 1;
+		return [...rows].sort((a, b) => (by(a) - by(b)) * direction);
+	});
+	let shown = $derived(pageSize ? paginateRows(ranked, page, pageSize) : ranked);
+	let selectedCount = $derived(shown.filter((row) => selected.has(rowKey(row))).length);
+	let allSelected = $derived(shown.length > 0 && selectedCount === shown.length);
 	let someSelected = $derived(selectedCount > 0 && !allSelected);
 	let skeletonColumns = $derived([
 		...(selectable ? [{ width: "w-4" }] : []),
@@ -159,7 +186,7 @@
 		if (!group) return [];
 		const out: Run[] = [];
 		let current: Run | undefined;
-		for (const row of rows) {
+		for (const row of shown) {
 			const groupKey = group(row);
 			if (!current || current.key !== groupKey) {
 				current = { id: groupKey ?? `\u0000${out.length}`, key: groupKey, rows: [] };
@@ -170,13 +197,33 @@
 		return out;
 	});
 
+	// A filter that leaves fewer pages than the one you stand on would draw an empty table.
+	$effect(() => {
+		if (pageSize) page = Math.min(page, totalPages(rows.length, pageSize));
+	});
+
 	// =========================
 	// FUNCTIONS
 	// =========================
-	const key = (column: TableColumn<Row>) => column.key;
+	const valueOf = (column: TableColumn<Row>, row: Row): unknown =>
+		column.value ? column.value(row) : (row as Record<string, unknown>)[column.key];
+
+	const isMuted = (column: TableColumn<Row>, row: Row) =>
+		typeof column.muted === "function" ? column.muted(row) : column.muted;
+
+	// A ranking opens on its highest row; a plain sort goes up, down, then off.
+	function sortBy(column: TableColumn<Row>) {
+		page = 1;
+		if (!column.sort) sort = toggleSort(sort, column.key);
+		else
+			sort = {
+				key: column.key,
+				direction: sort?.key === column.key && sort.direction === "desc" ? "asc" : "desc",
+			};
+	}
 
 	function textOf(column: TableColumn<Row>, row: Row): string {
-		const value = (row as Record<string, unknown>)[key(column)];
+		const value = valueOf(column, row);
 		if (column.format) return column.format(value, row);
 		// WHY: a raw 1284 or 0.30000000000000004 in an amount column. Only `numeric`
 		// columns: an unformatted year or id must print as it is.
@@ -195,7 +242,7 @@
 
 	function toggleAll(on: boolean) {
 		const next = new Set(selected);
-		for (const row of rows) {
+		for (const row of shown) {
 			if (on) next.add(rowKey(row));
 			else next.delete(rowKey(row));
 		}
@@ -253,6 +300,29 @@
 	</GroupHead>
 {/snippet}
 
+{#snippet content(column: TableColumn<Row>, row: Row)}
+	{const text = $derived(textOf(column, row))}
+	{#if column.cell}
+		{@render column.cell(row)}
+	{:else if cell}
+		{@render cell({ row, column, value: valueOf(column, row), text })}
+	{:else if !text && emptyLabel}
+		<span class="font-normal text-muted-foreground">{emptyLabel}</span>
+	{:else if column.bar}
+		<span class="flex items-center justify-end gap-3">
+			<span class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+				<span
+					class="block h-full origin-left rounded-full bg-primary/70"
+					style:transform="scaleX({Math.min(1, Math.max(0, column.bar(row)))})"
+				></span>
+			</span>
+			<span>{text}</span>
+		</span>
+	{:else}
+		{text}
+	{/if}
+{/snippet}
+
 {#snippet body(row: Row)}
 	{#each columns as column (column.key)}
 		<Table.Cell
@@ -262,22 +332,20 @@
 				// letter, so the table split words before it scrolled. break-words only splits a word
 				// longer than the whole column, a URL.
 				column.numeric ? "text-end tabular-nums" : "whitespace-normal break-words",
-				column.muted && "text-muted-foreground",
+				column.strong && "font-medium",
+				isMuted(column, row) && "text-muted-foreground",
+				column.negative?.(row) && "text-destructive-ink",
 				column.interactive && "relative z-10",
 				column.hideBelow && HIDE[column.hideBelow],
 				column.sticky && ["sticky left-0 z-10", STICKY],
 				column.class,
 			)}
 		>
-			{#if cell}
-				{@render cell({
-					row,
-					column,
-					value: (row as Record<string, unknown>)[column.key],
-					text: textOf(column, row),
-				})}
+			{const title = $derived(column.title?.(row))}
+			{#if title}
+				<Hint text={title} class="relative z-10 block">{@render content(column, row)}</Hint>
 			{:else}
-				{textOf(column, row)}
+				{@render content(column, row)}
 			{/if}
 		</Table.Cell>
 	{/each}
@@ -374,7 +442,7 @@
 		aria-label={label}
 		aria-busy={loading || undefined}
 		style={`min-width: ${minWidth ?? floor}`}
-		class="min-w-0"
+		class={cn("min-w-0", fixed && "table-fixed")}
 	>
 		<Table.Header class="bg-foreground/3 [&_tr]:border-0">
 			<Table.Row class="hover:bg-transparent">
@@ -400,11 +468,12 @@
 						),
 					)}
 					{const headStyle = $derived(column.width ? `width: ${column.width}` : undefined)}
-					{#if column.sortable}
+					{#if column.sortable || column.sort}
 						<SortableHead
-							key={column.key as keyof Row & string}
+							key={column.key}
 							{sort}
-							onSort={(key) => (sort = toggleSort(sort, key))}
+							onSort={() => sortBy(column)}
+							title={column.hint}
 							numeric={column.numeric}
 							class={cn(
 								headClass,
@@ -417,7 +486,9 @@
 						</SortableHead>
 					{:else}
 						<Table.Head class={headClass} style={headStyle}>
-							{#if head}{@render head(column)}{:else}{column.label}{/if}
+							{#if head}{@render head(column)}{:else}<Hint text={column.hint}>
+									{column.label}
+								</Hint>{/if}
 						</Table.Head>
 					{/if}
 				{/each}
@@ -473,7 +544,7 @@
 				{/each}
 			{:else}
 				<Table.Body>
-					{#each rows as row (rowKey(row))}
+					{#each shown as row (rowKey(row))}
 						{@render rowOrMenu(row)}
 					{/each}
 				</Table.Body>
@@ -501,4 +572,7 @@
 			</Table.Footer>
 		{/if}
 	</Table.Root>
+	{#if pageSize && !loading}
+		<Pagination {page} {pageSize} total={rows.length} onPageChange={(next) => (page = next)} />
+	{/if}
 </div>

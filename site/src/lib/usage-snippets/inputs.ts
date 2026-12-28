@@ -67,12 +67,6 @@ export const inputs: Record<string, string> = {
   </Select.Content>
 </Select.Root>`,
 
-  "native-select": `
-<NativeSelect.Root bind:value={status} aria-label="Status">
-  <NativeSelect.Option value="todo">To do</NativeSelect.Option>
-  <NativeSelect.Option value="done">Done</NativeSelect.Option>
-</NativeSelect.Root>`,
-
   calendar: `
 <Calendar type="single" bind:value captionLayout="dropdown" />`,
 

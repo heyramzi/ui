@@ -66,7 +66,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `RadialBarChart` | One bar per category round a centre, all on one scale. For 2 to 5 measures that each have a goal of their own, take `RingChart` |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |
-| `StatCard`, `NumberChart`, `TrendPill`, `AnimatedValue` | A headline number that counts up, with a delta that knows whether up is good news |
+| `NumberChart`, `TrendPill`, `AnimatedValue` | A headline number that counts up, with a delta that knows whether up is good news |
 | `Legend`, `Figure`, `EdgeFade` | Legend rows, a captioned figure frame and an edge mask |
 | `ChartContainer`, `ChartTooltip`, `ChartStyle`, `useChart` | The shadcn-style wrapper, for a chart you build yourself on LayerChart |
 
@@ -139,7 +139,7 @@ Both effects come from [Bklit UI](https://bklit.com) by uixmat, MIT.
 | `DashboardSection`, `PanelGrid`, `StatBand` | A named area, a row of panels side by side, a row of number cards |
 | `StatTile` | A number card on `NumberChart`: a delta, a share track, a trend shape behind the figure, an optional link |
 | `DetailPanel` (from `@heyramzi/ui/components/list-page`) | A titled panel for a table or chart. The dashed empty state is `EmptyState surface="dashed"` from the same path |
-| `DataTable`, `RatingChip` | The one data table: sortable heads (bind `sort`, the `SortState` TableView takes; a new column starts descending), a row that opens, columns that hide on a phone, share bars, loading and empty states. An A to E grade chip |
+| `RatingChip` | A letter grade with its reason on hover. A table of figures is `TableView`, from `components/table-view` |
 | `PeriodFilter`, `DAY_WINDOWS` | The 7, 30 and 90 day window, as a filter or as links |
 | `CHART_HEIGHT`, `dataTableClass` and friends | The one chart height and the table skin |
 

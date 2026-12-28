@@ -25,7 +25,6 @@ export { default as GaugeChart } from "#src/charts/gauge-chart.svelte";
 export { default as RingChart } from "#src/charts/ring-chart.svelte";
 export { default as Legend } from "#src/charts/legend.svelte";
 export { type ChartReference } from "#src/charts/reference-line.svelte";
-export { default as StatCard } from "#src/charts/stat-card.svelte";
 export { default as NumberChart, type NumberDirection } from "#src/charts/number-chart.svelte";
 export { default as Figure } from "#src/charts/figure.svelte";
 export { default as TrendPill } from "#src/charts/trend-pill.svelte";

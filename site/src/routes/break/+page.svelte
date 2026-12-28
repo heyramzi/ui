@@ -2,7 +2,7 @@
 	import { onMount } from "svelte";
 	import { SectionCard } from "@heyramzi/ui/components/section-card";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	import { FieldRow } from "@heyramzi/ui/components/field-row";
+	import * as Field from "@heyramzi/ui/shadcn/field";
 	import { TableView, type TableColumn } from "@heyramzi/ui/components/table-view";
 	import { Pagination, formatCount } from "@heyramzi/ui/components/data-table";
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
@@ -99,10 +99,10 @@
 					{formatCount(rows.length, rows.length, "members")}
 					{#snippet actions()}<Button size="sm" variant="outline">Edit</Button>{/snippet}
 				</SectionCard>
-				<FieldRow label="Notification preferences and settings" for="b-email">
+				<Field.Simple label="Notification preferences and settings" for="b-email">
 					<Input id="b-email" value={first?.email ?? ""} />
 					{#snippet action()}<Button variant="outline">Save</Button>{/snippet}
-				</FieldRow>
+				</Field.Simple>
 				<p class="text-sm">
 					{formatCount(0, 1, "members")} | {formatCount(1, 1, "members")} | {formatCount(
 						first?.count ?? 0,

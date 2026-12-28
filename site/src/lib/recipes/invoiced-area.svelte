@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { StatCard, TrendPill } from "@heyramzi/ui/charts";
+	import { Sparkline, TrendPill } from "@heyramzi/ui/charts";
 	import * as Card from "@heyramzi/ui/shadcn/card";
 
 	const weeks = [
@@ -33,13 +33,14 @@
 		</Card.Title>
 		<Card.Action><TrendPill delta={12.4} /></Card.Action>
 	</Card.Header>
-	<StatCard
-		figureOnly
+	<Sparkline
+		bleed
 		variant="area"
 		data={weeks}
 		xKey="week"
 		yKey="invoiced"
 		label="Invoiced each week"
+		yLabel="Invoiced"
 		color="var(--chart-2)"
 		formatValue={money}
 		formatX={(week) => `Week of ${week}`}

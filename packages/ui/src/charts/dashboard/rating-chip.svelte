@@ -2,7 +2,7 @@
 	// One A to E grade on the shared tone scale, so a C means one thing everywhere.
 	import { TONE_TINT, type Tone } from "#src/lib/tone.js";
 	import { cn } from "#src/lib/utils.js";
-	import Hint from "#src/charts/dashboard/hint.svelte";
+	import Hint from "#src/components/table-view/hint.svelte";
 
 	interface Props {
 		grade: string;

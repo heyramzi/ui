@@ -273,11 +273,8 @@ export const blocks: Record<string, string> = {
     <StatTile label="Orders" value="1,284" deltaPct={-3.1} direction="up-good" />
   </StatBand>
   <PanelGrid columns={2}>
-    <section aria-label="Top products">
-      <DataTable rows={top} {columns} rowKey={(row) => row.id} leadLabel="Product" emptyLabel="No sales">
-        {#snippet lead(row)}{row.name}{/snippet}
-      </DataTable>
-    </section>
+    <section aria-label="Revenue per day">...</section>
+    <section aria-label="Top products">...</section>
   </PanelGrid>
 </DashboardSection>`,
 

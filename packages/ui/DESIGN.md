@@ -219,9 +219,10 @@ rule 12.
 - **Cards in grids.** Cards go in a grid only when each one is a thing you open (a template, a
   diagram, an asset), with `--elev-card` and no border (rule 3). Facts about one record are an
   `InfoList`, never a grid of cards. Lint: `side-by-side-panels`, `hand-dl`.
-- **Stat tiles.** A row of 2 to 4 `StatCard`s at the top of a dashboard, the figure in
+- **Stat tiles.** A row of 2 to 4 `StatTile`s at the top of a dashboard, the figure in
   `tabular-nums` and its label above it. A single figure goes in the section header, not a
-  tile. Carried by `StatCard` from `@heyramzi/ui/charts`.
+  tile. Carried by `StatTile` in a `StatBand`, from
+  `@heyramzi/ui/charts/dashboard`.
 - **Empty states.** `EmptyState`: one icon, one line that says what to do next, one action.
   An empty table renders it through `TableView`'s `empty`. Lint: `dashed-box`, `bare-loading`.
 - **Labels and eyebrows.** A label over a group, a column, a panel or a figure is sentence

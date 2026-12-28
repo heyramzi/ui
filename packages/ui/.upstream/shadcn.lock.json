@@ -416,17 +416,6 @@
 				"message-scroller/message-scroller.svelte": "aeb4a6b7436ed8dd"
 			}
 		},
-		"native-select": {
-			"type": "registry:ui",
-			"files": 4,
-			"sha256": "e7a9d58e9f61cea2",
-			"raw": {
-				"native-select/index.ts": "5e1219cf4258c27b",
-				"native-select/native-select-opt-group.svelte": "f50464359bb84d56",
-				"native-select/native-select-option.svelte": "ea4bb35be8764833",
-				"native-select/native-select.svelte": "fc8f307f2ea8e269"
-			}
-		},
 		"popover": {
 			"type": "registry:ui",
 			"files": 9,

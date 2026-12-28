@@ -148,7 +148,7 @@ export default {
               ],
               [
                 "Is this one number good?",
-                "Use a [big number](/components/number-chart) or a [stat card](/components/stat-card). Inside a table row, use a [sparkline](/components/sparkline).",
+                "Use a [big number](/components/number-chart) or a [stat tile](/components/dashboard). Inside a table row, use a [sparkline](/components/sparkline).",
               ],
             ],
           },

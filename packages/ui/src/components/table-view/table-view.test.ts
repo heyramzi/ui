@@ -220,4 +220,42 @@ describe("TableView row actions", () => {
     expect(target.querySelector("tbody td")?.className).toContain("sm:table-cell");
     done();
   });
+
+  const names = (target: Element) =>
+    [...target.querySelectorAll("tbody tr td:first-child")].map((td) => td.textContent?.trim());
+
+  it("ranks by a column's number, highest first, then flips", () => {
+    const { target, done } = render({
+      columns: [
+        { key: "name", label: "Name" },
+        { key: "size", label: "Size", numeric: true, sort: (r: Row) => r.total, value: () => "x" },
+      ],
+    });
+    const head = target.querySelector<HTMLButtonElement>("thead button");
+    head?.click();
+    flushSync();
+    expect(names(target)).toEqual(["Build", "Audit"]);
+    head?.click();
+    flushSync();
+    expect(names(target)).toEqual(["Audit", "Build"]);
+    done();
+  });
+
+  it("writes the empty label where a value is missing", () => {
+    const { target, done } = render({
+      emptyLabel: "None",
+      columns: [{ key: "rank", label: "Rank", value: () => null }],
+    });
+    expect(target.querySelector("tbody td")?.textContent?.trim()).toBe("None");
+    done();
+  });
+
+  it("pages the rows and steps back when a filter leaves fewer pages", () => {
+    const { target, done } = render({ pageSize: 1, page: 9 });
+    expect(names(target)).toEqual(["Build"]);
+    target.querySelector<HTMLButtonElement>('button[aria-label="Previous page"]')?.click();
+    flushSync();
+    expect(names(target)).toEqual(["Audit"]);
+    done();
+  });
 });

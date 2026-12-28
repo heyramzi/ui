@@ -5,10 +5,11 @@
 	import * as Field from "@heyramzi/ui/shadcn/field";
 	import { Input } from "@heyramzi/ui/shadcn/input";
 	import { Label } from "@heyramzi/ui/shadcn/label";
-	import * as NativeSelect from "@heyramzi/ui/shadcn/native-select";
+	import * as Select from "@heyramzi/ui/shadcn/select";
 	import { Switch } from "@heyramzi/ui/shadcn/switch";
 
 	const uid = $props.id();
+	let stage = $state("Brief");
 </script>
 
 {#snippet row(part: Snippet, name: string, use: string)}
@@ -64,10 +65,13 @@
 {#snippet mutedLabel()}
 	<div class="flex flex-col gap-2">
 		<Label for="{uid}-stage" variant="muted">Project stage</Label>
-		<NativeSelect.Root id="{uid}-stage" class="w-full" size="sm">
-			<NativeSelect.Option value="brief">Brief</NativeSelect.Option>
-			<NativeSelect.Option value="review">Client review</NativeSelect.Option>
-		</NativeSelect.Root>
+		<Select.Root type="single" bind:value={stage}>
+			<Select.Trigger id="{uid}-stage" class="w-full" size="sm">{stage}</Select.Trigger>
+			<Select.Content>
+				<Select.Item value="Brief" />
+				<Select.Item value="Client review" />
+			</Select.Content>
+		</Select.Root>
 	</div>
 {/snippet}
 

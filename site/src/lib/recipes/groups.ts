@@ -182,9 +182,8 @@ export const recipeGroups: RecipeGroup[] = [
         title: "Invoiced total over its trend",
         note: "Use it when one number leads the page and the chart only shows where it's heading.",
         variants: [
-          { file: "invoiced-area", title: "Area", part: "stat-card" },
-          { file: "invoiced-line", title: "Line", part: "stat-card" },
-          { file: "invoiced-bar", title: "Bar", part: "stat-card" },
+          { file: "invoiced-area", title: "Area", part: "sparkline" },
+          { file: "invoiced-bar", title: "Bar", part: "sparkline" },
         ],
       },
       {

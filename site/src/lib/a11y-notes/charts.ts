@@ -176,12 +176,6 @@ export const chartNotes: Record<string, A11yNote> = {
       "With bare set, it's hidden from screen readers and takes no focus.",
     ],
   },
-  "stat-card": {
-    notes: [
-      'The label and value are plain text. The trend chart is an image named by the label plus "trend".',
-      "The change arrow is hidden from screen readers.",
-    ],
-  },
   "chart-variants": {
     notes: [
       "A Legend is a list of each row's label and value. Its rows take no focus, and hovering one highlights its series.",

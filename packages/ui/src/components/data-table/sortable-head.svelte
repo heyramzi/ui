@@ -1,7 +1,6 @@
 <script lang="ts" generics="T">
 	/*
-	 * The one sortable column head, for TableView, the dashboard DataTable and hand-built
-	 * tables. Every sortable head shows its caret: hover-only makes people hunt.
+	 * The one sortable column head, for TableView and hand-built tables. Every sortable head shows its caret: hover-only makes people hunt.
 	 */
 
 	// ========================= IMPORTS

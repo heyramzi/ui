@@ -3,7 +3,6 @@
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import { Input } from "@heyramzi/ui/shadcn/input";
-	import * as NativeSelect from "@heyramzi/ui/shadcn/native-select";
 	import * as Select from "@heyramzi/ui/shadcn/select";
 
 	const uid = $props.id();
@@ -27,7 +26,6 @@
 	let small = $state("In progress");
 	let late = $state("");
 	let beside = $state("Brief");
-	let short = $state("Delivered");
 </script>
 
 {#snippet row(part: Snippet, name: string, use: string)}
@@ -184,21 +182,6 @@
 	</div>
 {/snippet}
 
-{#snippet ours()}
-	<Select.Root type="single" bind:value={short}>
-		<Select.Trigger class="w-full" aria-label="Project stage">{short}</Select.Trigger>
-		{@render stageList()}
-	</Select.Root>
-{/snippet}
-
-{#snippet native()}
-	<NativeSelect.Root class="w-full" aria-label="Country" autocomplete="country-name">
-		{#each ["Belgium", "France", "Germany", "Portugal", "Spain"] as country (country)}
-			<NativeSelect.Option value={country}>{country}</NativeSelect.Option>
-		{/each}
-	</NativeSelect.Root>
-{/snippet}
-
 <div class="@container flex w-full max-w-3xl flex-col gap-12">
 	<section class="flex flex-col gap-5">
 		<SectionHeader title="Kinds" />
@@ -239,18 +222,6 @@
 				besideInput,
 				"Beside an input",
 				"They're the same height with a mouse and with a finger.",
-			)}
-		</ul>
-	</section>
-
-	<section class="flex flex-col gap-5">
-		<SectionHeader title="Select or native select?" />
-		<ul class="flex flex-col gap-8">
-			{@render row(ours, "Select", "A short list that looks the same everywhere.")}
-			{@render row(
-				native,
-				"NativeSelect",
-				"A long list people know, like countries. Phones open their own picker.",
 			)}
 		</ul>
 	</section>

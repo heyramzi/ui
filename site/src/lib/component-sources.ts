@@ -15,7 +15,6 @@ export const componentSources: Record<string, string[]> = {
   "ring-chart": ["packages/ui/src/charts/ring-chart.svelte"],
   "gauge-chart": ["packages/ui/src/charts/gauge-chart.svelte"],
   sparkline: ["packages/ui/src/charts/sparkline.svelte"],
-  "stat-card": ["packages/ui/src/charts/stat-card.svelte"],
   "number-chart": ["packages/ui/src/charts/number-chart.svelte"],
   "chart-variants": ["packages/ui/src/charts/legend.svelte"],
   dashboard: [
@@ -67,7 +66,6 @@ export const componentSources: Record<string, string[]> = {
   "section-card": [
     "packages/ui/src/components/section-card/section-card.svelte",
     "packages/ui/src/components/section-header/section-header.svelte",
-    "packages/ui/src/components/field-row/field-row.svelte",
   ],
   "table-view": [
     "packages/ui/src/components/table-view/table-view.svelte",
@@ -99,7 +97,6 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/select/select-content.svelte",
     "packages/ui/src/ui/select/select-item.svelte",
   ],
-  "native-select": ["packages/ui/src/ui/native-select/native-select.svelte"],
   sonner: ["packages/ui/src/ui/sonner/sonner.svelte"],
   combobox: [
     "packages/ui/src/ui/field/field-trigger.ts",

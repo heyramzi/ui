@@ -4460,9 +4460,14 @@
         },
         {
           "name": "value",
-          "type": "string",
+          "type": "string | number",
           "required": true,
-          "description": "Already formatted. The tile never guesses a currency or a locale."
+          "description": "A string prints as it is. A number counts up, written by `format`."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "description": "Writes a numeric `value` and the figures in the chart's tooltip."
         },
         {
           "name": "deltaPct",
@@ -4503,8 +4508,20 @@
         },
         {
           "name": "series",
-          "type": "number[]",
-          "description": "A shape behind the figure, oldest first, bled along the card's bottom. The treatment every tile gives a number with a history. Omit when there is none."
+          "type": "number[] | StatPoint[]",
+          "description": "The number's history, oldest first, bled along the card's bottom. Plain numbers draw a shape; points with a label answer the pointer too."
+        },
+        {
+          "name": "seriesVariant",
+          "type": "\"area\" | \"bar\"",
+          "default": "\"area\"",
+          "description": "`bar` for a total per period."
+        },
+        {
+          "name": "seriesHeight",
+          "type": "number",
+          "default": "48",
+          "description": "The chart's height in pixels."
         },
         {
           "name": "icon",
@@ -4636,94 +4653,6 @@
         {
           "name": "class",
           "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "DataTable",
-      "file": "packages/ui/src/charts/dashboard/data-table.svelte",
-      "props": [
-        {
-          "name": "rows",
-          "type": "T[]",
-          "required": true
-        },
-        {
-          "name": "columns",
-          "type": "DataColumn<T>[]",
-          "required": true
-        },
-        {
-          "name": "rowKey",
-          "type": "(row: T) => string",
-          "required": true
-        },
-        {
-          "name": "leadLabel",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "lead",
-          "type": "Snippet<[T]>",
-          "required": true
-        },
-        {
-          "name": "emptyLabel",
-          "type": "string",
-          "required": true,
-          "description": "Drawn where a value or rating is null."
-        },
-        {
-          "name": "leadWidth",
-          "type": "string",
-          "description": "A Tailwind width class. Omit and the lead takes whatever the figures leave."
-        },
-        {
-          "name": "minWidth",
-          "type": "string",
-          "default": "\"min-w-[48rem]\"",
-          "description": "A Tailwind min-width class, past which the panel scrolls sideways."
-        },
-        {
-          "name": "pageSize",
-          "type": "number",
-          "description": "Omit for every row on one page."
-        },
-        {
-          "name": "sort",
-          "type": "SortState",
-          "default": "null",
-          "bindable": true,
-          "description": "The ranked column and its direction. Bind it; a column with `sort` sets it."
-        },
-        {
-          "name": "page",
-          "type": "number",
-          "default": "1",
-          "bindable": true
-        },
-        {
-          "name": "rowHref",
-          "type": "(row: T) => string",
-          "description": "The row opens a page. The lead becomes the link."
-        },
-        {
-          "name": "onRowClick",
-          "type": "(row: T) => void",
-          "description": "The row opens in place: a panel, a detail view. The lead becomes the button."
-        },
-        {
-          "name": "loading",
-          "type": "boolean",
-          "default": "false",
-          "description": "Placeholder rows while the data is on its way."
-        },
-        {
-          "name": "empty",
-          "type": "Snippet",
-          "description": "Drawn in place of the body when there are no rows."
         }
       ],
       "bases": []
@@ -6448,7 +6377,13 @@
         {
           "name": "children",
           "type": "Snippet",
-          "required": true
+          "required": true,
+          "description": "The control. With an `action` it takes the width the button leaves."
+        },
+        {
+          "name": "action",
+          "type": "Snippet",
+          "description": "The button that acts on the control, at the control's height on its right."
         }
       ],
       "bases": []
@@ -8737,27 +8672,6 @@
       "bases": []
     },
     {
-      "name": "DetailRow",
-      "file": "packages/ui/src/components/list-page/detail-row.svelte",
-      "props": [
-        {
-          "name": "muted",
-          "type": "boolean",
-          "default": "false"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
       "name": "EmptyState",
       "file": "packages/ui/src/components/list-page/empty-state.svelte",
       "props": [
@@ -9508,100 +9422,6 @@
           "kind": "package",
           "label": "MessageScroller.Button",
           "from": "@shadcn-svelte/primitives/message-scroller"
-        }
-      ]
-    }
-  ],
-  "native-select": [
-    {
-      "name": "NativeSelect.Root",
-      "file": "packages/ui/src/ui/native-select/native-select.svelte",
-      "props": [
-        {
-          "name": "size",
-          "type": "NativeSelectSize",
-          "values": ["\"default\"", "\"sm\""],
-          "default": "\"default\"",
-          "description": "`sm` is 28px, for a toolbar or a dense row; `default` is 32px."
-        },
-        {
-          "name": "ref",
-          "type": "HTMLSelectElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "value",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLSelectAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "NativeSelect.Option",
-      "file": "packages/ui/src/shadcn/native-select/native-select-option.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOptionElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOptionAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "NativeSelect.OptGroup",
-      "file": "packages/ui/src/shadcn/native-select/native-select-opt-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLOptgroupElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLOptgroupAttributes",
-          "from": "svelte/elements"
         }
       ]
     }
@@ -10828,47 +10648,6 @@
           "name": "children",
           "type": "Snippet",
           "required": true
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "FieldRow",
-      "file": "packages/ui/src/components/field-row/field-row.svelte",
-      "props": [
-        {
-          "name": "label",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "for",
-          "type": "string",
-          "required": true,
-          "description": "Id of the control, so the label focuses it."
-        },
-        {
-          "name": "description",
-          "type": "string"
-        },
-        {
-          "name": "error",
-          "type": "string"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true,
-          "description": "The control: an Input, a Select trigger. It takes the width the action leaves."
-        },
-        {
-          "name": "action",
-          "type": "Snippet",
-          "description": "The button that acts on the control. Same height as the control, bottom of the row."
         }
       ],
       "bases": []
@@ -12623,7 +12402,13 @@
         {
           "name": "children",
           "type": "Snippet",
-          "required": true
+          "required": true,
+          "description": "The control. With an `action` it takes the width the button leaves."
+        },
+        {
+          "name": "action",
+          "type": "Snippet",
+          "description": "The button that acts on the control, at the control's height on its right."
         }
       ],
       "bases": []
@@ -13002,6 +12787,12 @@
           "required": true
         },
         {
+          "name": "variant",
+          "type": "\"area\" | \"bar\"",
+          "default": "\"area\"",
+          "description": "`bar` suits a total per period, `area` a level that moves."
+        },
+        {
           "name": "color",
           "type": "string",
           "default": "\"var(--chart-series-1)\""
@@ -13034,6 +12825,12 @@
           "type": "boolean",
           "default": "false",
           "description": "Ornament mode: no tooltip, no highlight, no end cap, and the plot runs to the edges of its box."
+        },
+        {
+          "name": "bleed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Runs the plot to the edges of its box and keeps the tooltip, for a chart along the bottom of a card."
         },
         {
           "name": "formatValue",
@@ -13212,121 +13009,6 @@
           "name": "onValueChange",
           "type": "(value: number) => void",
           "description": "Called with the new rating after a pick."
-        }
-      ],
-      "bases": []
-    }
-  ],
-  "stat-card": [
-    {
-      "name": "StatCard",
-      "file": "packages/ui/src/charts/stat-card.svelte",
-      "props": [
-        {
-          "name": "data",
-          "type": "TData[]",
-          "default": "[]",
-          "description": "Series for the line/area/bar variants. Unused by the gauge variant."
-        },
-        {
-          "name": "xKey",
-          "type": "keyof TData & string"
-        },
-        {
-          "name": "yKey",
-          "type": "keyof TData & string"
-        },
-        {
-          "name": "variant",
-          "type": "Variant",
-          "values": ["\"line\"", "\"area\"", "\"bar\"", "\"gauge\""],
-          "default": "\"area\"",
-          "description": "Chart kind. \"gauge\" puts a radial gauge to the right of the figure."
-        },
-        {
-          "name": "gaugeValue",
-          "type": "number",
-          "description": "Arc fill 0-100 for variant=\"gauge\". Falls back to `value` when numeric."
-        },
-        {
-          "name": "gaugeLabel",
-          "type": "string",
-          "description": "Label under the gauge percentage."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "description": "Metric name shown top-left. Omit (or set `figureOnly`) for a bare chart."
-        },
-        {
-          "name": "value",
-          "type": "number",
-          "description": "Headline number; counts up on mount."
-        },
-        {
-          "name": "delta",
-          "type": "number",
-          "description": "Percentage change. Its sign drives the trend color/arrow unless `trend` is set."
-        },
-        {
-          "name": "trend",
-          "type": "Trend",
-          "values": ["\"up\"", "\"down\"", "\"neutral\""],
-          "description": "Force the trend direction independent of `delta`'s sign."
-        },
-        {
-          "name": "caption",
-          "type": "string",
-          "description": "Caption under the value, e.g. \"Avg\" or \"vs last month\"."
-        },
-        {
-          "name": "figureOnly",
-          "type": "boolean",
-          "default": "false",
-          "description": "Render only the edge-to-edge chart, no header/value/caption."
-        },
-        {
-          "name": "color",
-          "type": "string",
-          "default": "\"var(--chart-series-1)\""
-        },
-        {
-          "name": "height",
-          "type": "number",
-          "default": "150",
-          "description": "Chart height in px."
-        },
-        {
-          "name": "smooth",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
-          "name": "edgeFade",
-          "type": "boolean | number",
-          "default": "true",
-          "description": "Softens the left and right ends of the line and the area fill instead of cutting them off at the card edge."
-        },
-        {
-          "name": "formatValue",
-          "type": "(v: number) => string",
-          "default": "(v) => v.toLocaleString()",
-          "description": "Format for the headline value."
-        },
-        {
-          "name": "formatX",
-          "type": "(v: unknown) => string",
-          "default": "(v) => String(v)",
-          "description": "Format for the x value shown as the tooltip header (e.g. a date/period)."
-        },
-        {
-          "name": "icon",
-          "type": "Snippet",
-          "description": "Leading icon next to the label."
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": []
@@ -13940,15 +13622,39 @@
           "description": "Below this width the table scrolls sideways inside its frame. Defaults to the columns' own widths (8rem a text column, 5rem a number), so a phone scrolls rather than splits words. Pass \"0\" for a table that should squeeze."
         },
         {
+          "name": "fixed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Holds each column at its width and gives the rest to the one without, so a long name truncates."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Drawn, muted, where a value is missing."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "description": "Rows a page. Left out, every row is on one page."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "default": "1",
+          "bindable": true,
+          "description": "The page shown, from 1. Bind it."
+        },
+        {
           "name": "class",
           "type": "string"
         },
         {
           "name": "sort",
-          "type": "SortState<Row>",
+          "type": "SortState",
           "default": "null",
           "bindable": true,
-          "description": "The sorted column and its direction. Bind it; columns with `sortable` set it."
+          "description": "The sorted column and its direction. Bind it; columns with `sortable` or `sort` set it."
         },
         {
           "name": "rowHref",
