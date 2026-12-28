@@ -63,8 +63,8 @@ export const meta: Record<string, Meta> = {
   "star-rating-input": {
     title: "Star rating input",
     icon: "form",
-    description: "A star rating you set, read back or lock, in two sizes.",
-    height: 260,
+    description: "Five stars to give a rating, or to read one back.",
+    height: 820,
   },
   "shader-gradient": {
     title: "Shader gradient",
