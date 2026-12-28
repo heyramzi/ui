@@ -672,8 +672,28 @@ export const meta: Record<string, Meta> = {
     title: "Message",
     icon: "conversation",
     description:
-      "One turn in a chat: the avatar, name and footer around it, and the bubble that holds the words. Bubbles group, take reactions and come in 7 variants.",
-    height: 460,
+      "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
+    height: 1700,
+  },
+  trace: {
+    title: "Trace",
+    icon: "conversation",
+    description:
+      "The steps an agent took, one line each. A line can open to show what's behind it.",
+    height: 1500,
+  },
+  "message-scroller": {
+    title: "Message scroller",
+    icon: "conversation",
+    description:
+      "The box a chat scrolls in. It follows new messages, and stays put when you scroll up to read.",
+    height: 1900,
+  },
+  attachment: {
+    title: "Attachment",
+    icon: "conversation",
+    description: "A file or a picture in a chat or a form, with how its upload is going.",
+    height: 1500,
   },
   "chat-typing": {
     title: "Typing dots",

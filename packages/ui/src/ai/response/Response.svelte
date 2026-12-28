@@ -113,8 +113,9 @@
 			"[&_li]:my-0.5",
 			"[&_strong]:font-semibold",
 			"[&_em]:italic",
-			"[&_code]:rounded [&_code]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.875em]",
-			"[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[color:var(--muted,rgba(0,0,0,0.06))] [&_pre]:p-3",
+			// A tint of the text, so code reads in a filled bubble too: a grey chip hid it there.
+			"[&_code]:rounded [&_code]:bg-current/10 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.875em]",
+			"[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-current/10 [&_pre]:p-3",
 			"[&_pre_code]:bg-transparent [&_pre_code]:p-0",
 			"[&_a]:underline [&_a]:underline-offset-2",
 			"[&_h1]:mt-3 [&_h1]:mb-1 [&_h1]:text-base [&_h1]:font-semibold",

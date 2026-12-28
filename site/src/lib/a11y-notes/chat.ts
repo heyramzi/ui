@@ -5,6 +5,9 @@ export const chatNotes: Record<string, A11yNote> = {
   message: {
     notes: [
       "Message is layout only, with no role. Put messages in a MessageScroller or your own list.",
+      'A screen reader can\'t see the side a bubble sits on. Give each turn a name, in Message.Header or in an sr-only line like "You said:".',
+      "Beside a written name, give the avatar an empty alt, or the name is read twice.",
+      'Put role="status" on the words that say a message is sending, sent or failed, so the change is read out.',
       'align="end" flips the row with CSS only, so the reading order stays avatar, then content.',
       'Message.BubbleReactions has no name of its own. Give it role="img" and an aria-label that says the reactions in words.',
       "A bubble that opens something takes its own button or link through the child snippet of Message.BubbleContent, which draws the focus ring.",
@@ -44,7 +47,9 @@ export const chatNotes: Record<string, A11yNote> = {
     notes: [
       'The thread is a region named "Messages" that takes focus. Rename it with `aria-label` on the viewport.',
       "The message list is a log, so new messages are read out as they arrive.",
-      'The scroll button is named "Scroll to end" or "Scroll to start", or whatever its `label` says.',
+      'The scroll button is named "Scroll to end" or "Scroll to start", or by the words you put in it.',
+      "With reduced motion on, it jumps there instead of gliding.",
+      "Put a Show earlier button above the content, not in it, or the thread can't hold its place when they load.",
       "After the jump the button hides and focus moves to the thread.",
     ],
   },
