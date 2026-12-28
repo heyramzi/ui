@@ -87,8 +87,8 @@ export const meta: Record<string, Meta> = {
   "ai-button": {
     title: "AI button",
     icon: "sparkles",
-    description: "A sparkle button that shows a spinner while the model works.",
-    height: 160,
+    description: "A button that asks a model, waits for it and says when it's done.",
+    height: 700,
   },
   "generation-progress": {
     title: "Generation progress",

@@ -99,8 +99,13 @@ export const blocks: Record<string, string> = {
 </PromptInput>`,
 
   "ai-button": `
-<AiButton {status} label="Draft reply" processingLabel="Drafting..." onclick={draft} />
-<AiButton iconOnly {status} onclick={draft} />`,
+<AiButton
+  {status}
+  label={status === "done" ? "Draft ready" : "Draft a reply"}
+  processingLabel="Drafting the reply..."
+  onclick={draft}
+/>
+<AiButton iconOnly {status} label="Suggest a title" onclick={suggest} />`,
 
   reasoning: `
 <Reasoning duration={4}>

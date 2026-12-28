@@ -25,3 +25,22 @@ describe("AiButton while processing", () => {
     });
   }
 });
+
+describe("AiButton when done", () => {
+  it("reads its label out, and keeps one name", () => {
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const props = $state({ status: "processing" as AiStatus, label: "Draft a reply" });
+    const app = mount(AiButton, { target, props });
+    flushSync();
+    const region = target.querySelector('[role="status"]');
+    expect(region?.textContent).toBe("");
+    props.status = "done";
+    props.label = "Draft ready";
+    flushSync();
+    expect(region?.textContent).toBe("Draft ready");
+    expect(target.querySelector("button")?.getAttribute("aria-label")).toBe("Draft ready");
+    void unmount(app);
+    target.remove();
+  });
+});

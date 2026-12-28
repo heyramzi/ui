@@ -89,9 +89,10 @@ export const chatNotes: Record<string, A11yNote> = {
   "ai-button": {
     keys: [{ keys: ["Space", "Enter"], does: "Runs the action." }],
     notes: [
-      "The icon button is named by label, then by processingLabel while it works.",
+      "The button is named by label, then by processingLabel while it works.",
       "While it works it reports disabled and ignores presses, and focus stays on it.",
-      "Nothing is read out when the work finishes. Change the label, as the demo does, or announce it yourself.",
+      'With status "done" the label is read out, so change it to say what\'s ready.',
+      "A failure has no status. Show it beside the button, where it can stay.",
     ],
   },
   reasoning: {
