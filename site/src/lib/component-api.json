@@ -8213,13 +8213,16 @@
         {
           "name": "type",
           "type": "\"button\" | \"submit\"",
-          "default": "\"button\"",
           "description": "`submit` posts the form the button sits in."
         },
         {
           "name": "disabled",
+          "type": "boolean"
+        },
+        {
+          "name": "loading",
           "type": "boolean",
-          "default": "false"
+          "description": "Working: clicks do nothing, and past 300 ms a spinner takes the label's place at the same width. Pass `false` at rest."
         },
         {
           "name": "size",
@@ -8252,11 +8255,28 @@
         },
         {
           "name": "children",
-          "type": "import(\"svelte\").Snippet",
+          "type": "Snippet",
           "required": true
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | HTMLAnchorElement | null"
         }
       ],
-      "bases": []
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLButtonAttributes",
+          "from": "svelte/elements",
+          "omit": ["children", "icon"]
+        },
+        {
+          "kind": "package",
+          "label": "HTMLAnchorAttributes",
+          "from": "svelte/elements",
+          "omit": ["children", "icon"]
+        }
+      ]
     }
   ],
   "item": [

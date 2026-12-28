@@ -39,6 +39,9 @@
 * `ImageReveal` is a real image that opens once from under grey tiles. It takes `src`, `alt` and `class`.
 * `BorderBeam` follows the page's `.dark` class. Pass `theme="dark"` to keep the old look on a light page.
 * `MagicCard` lights the piece of edge nearest the pointer. `AnimatedBeam` moves at a steady pace and stops off screen.
+* `Magnetic` glides to the pointer and leaves the element's own transitions alone. A finger doesn't move it.
+* `InteractiveHoverButton` is built on `Button`, so it takes `loading` and any `Button` attribute. Keyboard focus fills it too.
+* `ImageComparison` stays put while a finger scrolls past, and its handle shows on any picture. It has no `role="group"` now, so find it by its slider.
 * `ShaderGradient` is smooth, with no grain. `ProgressiveBlur`'s `intensity` is now the blur at the edge, in px.
 * A `Marquee` can be scrolled with the keyboard under reduced motion.
 * Gone, since no app used them: the reveals' `blur`, `scale` and `zoom` presets, `per="line"`, `once`, `margin`, `amount`, `duration`, `onMount` and `onLeave`, `stagger` on `TextEffect`, and `observeInView`.
