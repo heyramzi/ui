@@ -73,14 +73,14 @@ export const meta: Record<string, Meta> = {
   suggestion: {
     title: "Suggestion",
     icon: "prompt",
-    description: "Prompt chips that fill the input when you click one.",
-    height: 200,
+    description: "Ready-made questions that fill the box when you click one.",
+    height: 900,
   },
   "ai-button": {
     title: "AI button",
     icon: "sparkles",
-    description: "A sparkle button that shows a spinner while the model works.",
-    height: 160,
+    description: "A button that asks a model, waits for it and says when it's done.",
+    height: 700,
   },
   "generation-progress": {
     title: "Generation progress",
@@ -347,8 +347,8 @@ export const meta: Record<string, Meta> = {
     title: "Toolbar",
     icon: "list",
     description:
-      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon, and the row never wraps.",
-    height: 360,
+      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon. The row never wraps, and the action always stays in view.",
+    height: 1300,
   },
   "copy-button": {
     title: "Copy button",
@@ -374,11 +374,23 @@ export const meta: Record<string, Meta> = {
     description: "A check that draws itself once, when something worked.",
     height: 520,
   },
+  breadcrumb: {
+    title: "Breadcrumb",
+    icon: "move",
+    description: "The path to the page you're on. Each step but the last is a link.",
+    height: 820,
+  },
+  pagination: {
+    title: "Pagination",
+    icon: "hash",
+    description: "The numbers under a long list, to go from one page to the next.",
+    height: 820,
+  },
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",
-    description: "Press and hold to confirm a destructive action.",
-    height: 200,
+    description: "A button you keep pressed for a moment, so nothing is deleted by a slip.",
+    height: 780,
   },
   field: {
     title: "Field",
@@ -592,20 +604,22 @@ export const meta: Record<string, Meta> = {
   "status-badge": {
     title: "Status badge",
     icon: "tag",
-    description: "Chips from one status config, with a tone dot and a busy spinner.",
-    height: 200,
+    description:
+      "One chip for a status: a word, a colour, and a shape or an icon that reads without the colour.",
+    height: 820,
   },
   "status-dot": {
     title: "Status dot",
     icon: "dot",
-    description: "Dots in five shapes, from open ring to filled check.",
-    height: 260,
+    description: "One small shape for a status: open, dashed, part done, filled, done or stopped.",
+    height: 860,
   },
   "status-icon": {
     title: "Status icon",
     icon: "statusicon",
-    description: "Registry icons with a dot fallback for the rest.",
-    height: 220,
+    description:
+      "A status's icon from your list, or the Status dot's shape when the list has none.",
+    height: 800,
   },
   thread: {
     title: "Thread",
@@ -655,8 +669,8 @@ export const meta: Record<string, Meta> = {
   "ai-prompt": {
     title: "Prompt input",
     icon: "prompt",
-    description: "Ask box with suggestions and send states.",
-    height: 300,
+    description: "The box you write to an agent in, with its send and stop button.",
+    height: 1900,
   },
   "chatgpt-window": {
     title: "ChatGPT window",
@@ -676,8 +690,28 @@ export const meta: Record<string, Meta> = {
     title: "Message",
     icon: "conversation",
     description:
-      "One turn in a chat: the avatar, name and footer around it, and the bubble that holds the words. Bubbles group, take reactions and come in 7 variants.",
-    height: 460,
+      "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
+    height: 1700,
+  },
+  trace: {
+    title: "Trace",
+    icon: "conversation",
+    description:
+      "The steps an agent took, one line each. A line can open to show what's behind it.",
+    height: 1500,
+  },
+  "message-scroller": {
+    title: "Message scroller",
+    icon: "conversation",
+    description:
+      "The box a chat scrolls in. It follows new messages, and stays put when you scroll up to read.",
+    height: 1900,
+  },
+  attachment: {
+    title: "Attachment",
+    icon: "conversation",
+    description: "A file or a picture in a chat or a form, with how its upload is going.",
+    height: 1500,
   },
   "chat-typing": {
     title: "Typing dots",
@@ -695,9 +729,8 @@ export const meta: Record<string, Meta> = {
   "tag-chip": {
     title: "Tag chip",
     icon: "tag",
-    description:
-      "A label the user wrote: a grey rectangle at the chip radius, an optional mark, and a remove button with a 24px hit area.",
-    height: 160,
+    description: "A small grey label for a tag, a category or a linked thing.",
+    height: 700,
   },
   "work-parts": {
     title: "Work parts",
@@ -718,7 +751,7 @@ export const meta: Record<string, Meta> = {
     icon: "form",
     description:
       "A settings page kit: a panel with a 44px header and a line under it, a section header with a count chip, and a field row whose action sits at the control's height.",
-    height: 380,
+    height: 1900,
   },
   table: {
     title: "Table",
@@ -786,7 +819,7 @@ export const meta: Record<string, Meta> = {
     title: "Confirmation",
     icon: "dialog",
     description: "An agent asks before a risky step, then shows what was decided.",
-    height: 300,
+    height: 1200,
   },
   "loading-state": {
     title: "Pixel loader",

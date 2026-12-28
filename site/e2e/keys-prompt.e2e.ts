@@ -13,7 +13,7 @@ async function box(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   await page.goto(PAGE, { waitUntil: "networkidle" });
-  const message = page.getByRole("textbox", { name: "Message" });
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
   await message.focus();
   return { message, errors };
 }
@@ -62,6 +62,7 @@ test("Enter in the box while a reply runs keeps the text and throws nothing", as
 });
 
 for (const key of ["Enter", "Space"]) {
+  // The send button is off while the box is empty, so Stop hands the keyboard back to the box.
   test(`${key} on the submit button sends, and on Stop ends the reply`, async ({ page }) => {
     const { message } = await box(page);
     await page.keyboard.type("Check the inbox");
@@ -72,7 +73,7 @@ for (const key of ["Enter", "Space"]) {
     await page.keyboard.press(key);
     // Well under the demo's 2 s reply, so only Stop can have ended it.
     await expect(submit(page)).toBeVisible({ timeout: 1000 });
-    await expect(submit(page)).toBeFocused();
+    await expect(message).toBeFocused();
   });
 }
 
@@ -82,4 +83,20 @@ test("Enter does nothing while an input method is composing", async ({ page }) =
   await message.dispatchEvent("keydown", { key: "Enter", isComposing: true, bubbles: true });
   await expect(message).toHaveValue("Kana");
   await expect(stop(page)).toHaveCount(0);
+  // Safari ends the composition first, and only the key code says the Enter confirmed a character.
+  await message.dispatchEvent("keydown", { key: "Enter", keyCode: 229, bubbles: true });
+  await expect(message).toHaveValue("Kana");
+  await expect(stop(page)).toHaveCount(0);
+});
+
+test("a failed send keeps the words, and Enter sends them again", async ({ page }) => {
+  await box(page);
+  const unsent = page.getByRole("textbox", { name: "Unsent message" });
+  await expect(unsent).toHaveAttribute("aria-invalid", "true");
+  await expect(unsent).toHaveAccessibleDescription(/It wasn't sent/);
+  await unsent.focus();
+  await page.keyboard.press("Enter");
+  await expect(unsent).toHaveValue(/Northwind/);
+  await expect(unsent).not.toHaveAttribute("aria-invalid", "true");
+  await expect(unsent).toHaveValue("");
 });

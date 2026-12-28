@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
 	import { TONE_COLOR } from "#src/lib/tone.js";
+	import { changedSinceArrival } from "#src/status/changed.svelte.js";
 	import type { StatusDotVariant, Statuses } from "#src/status/status-types.js";
 
 	interface Props {
@@ -12,6 +13,7 @@
 		variant?: StatusDotVariant;
 		progress?: number;
 		size?: number;
+		/** Draws the new shape in when the status changes. It never moves on arrival. */
 		animate?: boolean;
 		class?: string;
 	}
@@ -54,85 +56,61 @@
 	let dasharray = $derived(
 		fraction != null ? `${INNER_CIRC * fraction} ${INNER_CIRC * (1 - fraction)}` : undefined,
 	);
+	// Two shapes, so the block below swaps them. A ring that fills further or takes a new colour
+	// stays the same circle and moves by transition.
+	const changed = changedSinceArrival(() => resolvedVariant);
+	let live = $derived(animate && changed.current);
 </script>
 
-{#if resolvedVariant === "completed"}
-	<svg
-		width={size}
-		height={size}
-		viewBox="0 0 14 14"
-		fill="none"
-		aria-hidden="true"
-		class={cn("sd", className)}
-	>
-		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={animate ? "sd-pop" : ""}></circle>
+<svg
+	width={size}
+	height={size}
+	viewBox="0 0 14 14"
+	fill="none"
+	aria-hidden="true"
+	class={cn("sd", !animate && "sd-still", className)}
+>
+	{#if resolvedVariant === "completed"}
+		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={["sd-disc", live && "sd-pop"]}></circle>
 		<polyline
 			points="4.5,7 6.5,9 9.5,5"
-			fill="none"
-			class={cn("sd-mark", animate && "sd-check")}
+			class={["sd-mark", live && "sd-check"]}
 			stroke-width="1.5"
 			stroke-linecap="round"
 			stroke-linejoin="round"
 		></polyline>
-	</svg>
-{:else if resolvedVariant === "lost"}
-	<svg
-		width={size}
-		height={size}
-		viewBox="0 0 14 14"
-		fill="none"
-		aria-hidden="true"
-		class={cn("sd", className)}
-	>
-		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={animate ? "sd-pop" : ""}></circle>
+	{:else if resolvedVariant === "lost"}
+		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={["sd-disc", live && "sd-pop"]}></circle>
 		<g class="sd-mark" stroke-width="1.5" stroke-linecap="round">
-			<line x1="5" y1="5" x2="9" y2="9" class={animate ? "sd-cross" : ""}></line>
-			<line x1="9" y1="5" x2="5" y2="9" class={animate ? "sd-cross sd-cross-second" : ""}></line>
+			<line x1="5" y1="5" x2="9" y2="9" class={[live && "sd-cross"]}></line>
+			<line x1="9" y1="5" x2="5" y2="9" class={[live && "sd-cross sd-cross-second"]}></line>
 		</g>
-	</svg>
-{:else if resolvedVariant === "filled"}
-	<svg
-		width={size}
-		height={size}
-		viewBox="0 0 14 14"
-		fill="none"
-		aria-hidden="true"
-		class={cn("sd", className)}
-	>
-		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={animate ? "sd-pop" : ""}></circle>
-	</svg>
-{:else}
-	<svg
-		width={size}
-		height={size}
-		viewBox="0 0 14 14"
-		fill="none"
-		aria-hidden="true"
-		class={cn("sd", className)}
-	>
+	{:else if resolvedVariant === "filled"}
+		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={["sd-solid", live && "sd-pop"]}
+		></circle>
+	{:else}
 		<circle
 			cx="7"
 			cy="7"
 			r="5.5"
 			stroke={resolvedColor}
 			stroke-width="1.5"
-			class={resolvedVariant === "dashed" ? "sd-dashed" : ""}
+			class={["sd-ring", resolvedVariant === "dashed" && "sd-dashed"]}
 		></circle>
 		{#if dasharray}
 			<circle
 				cx="7"
 				cy="7"
 				r={INNER_R}
-				fill="none"
 				stroke={resolvedColor}
 				stroke-width="4"
 				stroke-dasharray={dasharray}
 				transform="rotate(-90 7 7)"
-				class={animate ? "sd-fill" : ""}
+				class={["sd-ring sd-slice", live && "sd-fill"]}
 			></circle>
 		{/if}
-	</svg>
-{/if}
+	{/if}
+</svg>
 
 <style>
 	@layer theme, base, components, utilities;
@@ -142,9 +120,21 @@
 			flex-shrink: 0;
 		}
 
-		/* The tick and cross read as cut out of the disc. A host sets the mark to its own ground. */
+		.sd circle {
+			transition:
+				fill var(--duration-quick) var(--ease-smooth-out),
+				stroke var(--duration-quick) var(--ease-smooth-out),
+				stroke-dasharray var(--duration-slow) var(--ease-smooth-out);
+		}
+
+		.sd-still circle {
+			transition: none;
+		}
+
+		/* The tick and cross read as cut out of the disc, so they take the card's colour: white on a
+		   dark theme's near-white disc left a plain blob. A host on another ground sets the mark. */
 		.sd-mark {
-			stroke: var(--status-dot-mark, white);
+			stroke: var(--status-dot-mark, var(--color-card, white));
 		}
 
 		/* 12 dashes that close evenly: 2 * PI * 5.5 = 34.56, cut into 12 periods of 2.88. */
@@ -180,7 +170,32 @@
 			animation-delay: calc(var(--duration-quick) + var(--duration-fast) / 2);
 		}
 
+		/* High contrast mode leaves an SVG its own colours, so a dark dot vanished on a dark page.
+		   The disc goes hollow there: with one colour, a mark cut out of it couldn't be seen. */
+		@media (forced-colors: active) {
+			.sd-solid {
+				fill: currentColor;
+			}
+
+			.sd-disc {
+				fill: none;
+				stroke: currentColor;
+				stroke-width: 1.5;
+			}
+
+			.sd-ring,
+			.sd-mark {
+				stroke: currentColor;
+			}
+		}
+
 		@media (prefers-reduced-motion: reduce) {
+			.sd circle {
+				transition:
+					fill var(--duration-quick) var(--ease-smooth-out),
+					stroke var(--duration-quick) var(--ease-smooth-out);
+			}
+
 			.sd-fill,
 			.sd-pop,
 			.sd-check,

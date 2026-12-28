@@ -45,6 +45,12 @@ const bklit = (name: string, slug: string): Credit => ({
   href: `https://bklit.com/docs/components/${slug}`,
 });
 
+const aiElements = (name: string, slug: string): Credit => ({
+  name,
+  by: "Vercel's AI Elements",
+  href: `https://elements.ai-sdk.dev/components/${slug}`,
+});
+
 /** The parts that started as someone's component, by page. shadcn's are on `originOf`. */
 export const PART_CREDIT: Record<string, Credit | undefined> = {
   "border-beam": jakub("Border beam", "border-beam"),
@@ -64,6 +70,9 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "funnel-chart": bklit("Funnel chart", "funnel-chart"),
   "waterfall-chart": bklit("Waterfall chart", "waterfall-chart"),
   "heatmap-chart": bklit("Heatmap chart", "heatmap-chart"),
+  "ai-prompt": aiElements("Prompt input", "prompt-input"),
+  suggestion: aiElements("Suggestion", "suggestion"),
+  confirmation: aiElements("Confirmation", "confirmation"),
   spotlight: {
     name: "Spotlight",
     by: "Aceternity UI",

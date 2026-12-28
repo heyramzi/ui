@@ -14,12 +14,7 @@
 </script>
 
 <div
-	class={cn(
-		"flex w-full items-center gap-2 overflow-x-auto pb-1",
-		"[&::-webkit-scrollbar]:hidden",
-		"[scrollbar-width:none]",
-		className,
-	)}
+	class={cn("flex w-full flex-wrap items-center gap-2", className)}
 	role="group"
 	aria-label={label}
 	{...rest}

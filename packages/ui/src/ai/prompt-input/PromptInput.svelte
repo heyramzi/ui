@@ -16,6 +16,8 @@
 <script lang="ts">
 	import { cn } from "#src/lib/utils.js";
 	import { FieldError } from "#src/ui/field/index.js";
+	import { InputGroup } from "#src/ui/input-group/index.js";
+	import { setPromptContext } from "#src/ai/prompt-input/prompt-context.js";
 
 	let {
 		class: className,
@@ -25,6 +27,15 @@
 		children,
 		...rest
 	}: PromptInputProps = $props();
+
+	const uid = $props.id();
+	const errorId = `${uid}-error`;
+
+	setPromptContext({
+		get errorId() {
+			return error ? errorId : undefined;
+		},
+	});
 
 	// The shared ring is resolved on `:root`, so a colour set here has to write the ring again.
 	const accentRing = $derived(
@@ -41,19 +52,17 @@
 	}
 </script>
 
-<form
-	class={cn(
-		"focus-box w-full overflow-hidden rounded-lg border bg-[color:var(--card,white)]",
-		"border-[color:var(--border,rgba(0,0,0,0.1))]",
-		className,
-	)}
-	style:--ring-color={accent}
-	style:--ring-focus={accentRing}
-	onsubmit={handleSubmit}
-	{...rest}
->
-	{@render children?.()}
-	{#if error}
-		<FieldError class="px-3 pb-2 text-xs">{error}</FieldError>
-	{/if}
+<!-- Input group's box, so its edge, hover, focus, error and high contrast look are every field's.
+     One radius step up, because the buttons inside have the field's own corner. -->
+<form onsubmit={handleSubmit} {...rest}>
+	<InputGroup
+		class={cn("block h-auto overflow-hidden rounded-xl bg-card", className)}
+		style={accent &&
+			`--color-ring: ${accent}; --ring-color: ${accent}; --ring-focus: ${accentRing}`}
+	>
+		{@render children?.()}
+		{#if error}
+			<FieldError id={errorId} class="px-3 pb-2 text-xs">{error}</FieldError>
+		{/if}
+	</InputGroup>
 </form>

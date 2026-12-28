@@ -2,7 +2,12 @@
 	// ========================= IMPORTS
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
-	import { buttonVariants, type ButtonSize, type ButtonVariant } from "#src/ui/button/index.js";
+	import {
+		Button,
+		type ButtonProps,
+		type ButtonSize,
+		type ButtonVariant,
+	} from "#src/ui/button/index.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 
@@ -11,8 +16,7 @@
 		duration?: number;
 		onConfirm: () => void;
 		disabled?: boolean;
-		/** Uses the button recipe so call sites stop drawing their own.
-		 *  `variant: null` opts out, for a caller that really is a menu row. */
+		/** The Button variant it wears. `null` draws none, for a full-width menu row that brings its own classes. */
 		variant?: ButtonVariant | null;
 		size?: ButtonSize;
 		/** Square, for a glyph with no label. Mirrors `Button`. */
@@ -45,24 +49,26 @@
 	// ========================= STATE
 	let progress = $state(0);
 	let isHolding = $state(false);
-	let rafId: number | null = $state(null);
-	let startTime: number | null = $state(null);
+	let rafId: number | null = null;
+	let startTime: number | null = null;
 	// Where the fill stood when this hold began: above 0 when the last one was still draining.
 	let from = 0;
 	let fill = $state<HTMLElement | null>(null);
 	let armed = $state(false);
 	let armTimer: ReturnType<typeof setTimeout> | null = null;
 
+	// A menu that closes mid-hold takes the button away, and its clock went on to confirm.
 	$effect(() => () => {
-		if (armTimer !== null) clearTimeout(armTimer);
+		cancelHold();
+		disarm();
 	});
 
 	// ========================= FUNCTIONS
 	function startHold() {
-		// A held key repeats keydown, and restarting the clock on each one stalled the fill at 6%.
 		if (disabled || isHolding) return;
 		// The hold still takes its full duration from here, so quick taps never add up to a confirm.
-		from = fill ? new DOMMatrixReadOnly(getComputedStyle(fill).transform).a : 0;
+		const bare = fill ? Number.parseFloat(getComputedStyle(fill).clipPath.split(" ")[1]) : 100;
+		from = Number.isNaN(bare) ? 0 : 1 - bare / 100;
 		isHolding = true;
 		startTime = performance.now();
 		tick();
@@ -70,6 +76,8 @@
 
 	function tick() {
 		if (!isHolding || startTime === null) return;
+		// A disabled button never hears the release.
+		if (disabled) return cancelHold();
 
 		const held = Math.min((performance.now() - startTime) / duration, 1);
 		progress = from + (1 - from) * held;
@@ -106,10 +114,16 @@
 		progress = 0;
 	}
 
+	function handlePointerdown(e: PointerEvent) {
+		// The right button opens a menu. Held, it confirmed too.
+		if (e.button === 0) startHold();
+	}
+
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === " " || e.key === "Enter") {
 			e.preventDefault();
-			startHold();
+			// Past the confirm the key is still down, and its repeats would start a second hold.
+			if (!e.repeat) startHold();
 		}
 	}
 
@@ -139,68 +153,90 @@
 		armed = true;
 		armTimer = setTimeout(disarm, ARM_MS);
 	}
+
+	const press: HTMLButtonAttributes = $derived({
+		...restProps,
+		type: "button",
+		disabled,
+		"data-holding": isHolding,
+		"data-armed": armed,
+		onclick: handleClick,
+		onpointerdown: handlePointerdown,
+		onpointerup: cancelHold,
+		onpointerleave: cancelHold,
+		onpointercancel: cancelHold,
+		onkeydown: handleKeydown,
+		onkeyup: handleKeyup,
+		onblur: (e) => {
+			cancelHold();
+			disarm();
+			restProps.onblur?.(e);
+		},
+	});
 </script>
 
 <!-- ========================= MARKUP -->
-<button
-	{...restProps}
-	type="button"
-	class={cn(
-		// Callers size this at about 22px. On touch, a hold needs a box the finger
-		// can stay inside for the whole press without cancelling it.
-		"hold-to-confirm relative overflow-hidden select-none",
-		"any-pointer-coarse:inline-flex any-pointer-coarse:min-h-10 any-pointer-coarse:min-w-10 any-pointer-coarse:items-center any-pointer-coarse:justify-center",
-		variant && buttonVariants({ variant, size, icon }),
-		disabled && "pointer-events-none opacity-50",
-		className,
-	)}
-	style="--progress: {progress}"
-	data-holding={isHolding}
-	data-armed={armed}
-	onclick={handleClick}
-	onpointerdown={startHold}
-	onpointerup={cancelHold}
-	onpointerleave={cancelHold}
-	onpointercancel={cancelHold}
-	onkeydown={handleKeydown}
-	onkeyup={handleKeyup}
-	onblur={(e) => {
-		cancelHold();
-		disarm();
-		restProps.onblur?.(e);
-	}}
-	{disabled}
->
-	<!-- Fill sweep: scales from the left across the whole control -->
-	<span
-		bind:this={fill}
-		class={[
-			"hold-to-confirm-fill pointer-events-none absolute inset-0 z-0 origin-left bg-destructive",
-			{ "is-holding": isHolding },
-		]}
-	></span>
-
-	<!-- Leading edge: a bright sliver that rides the head of the fill -->
-	<span
-		class={[
-			"hold-to-confirm-edge pointer-events-none absolute inset-0 z-0",
-			{ "is-holding": isHolding },
-		]}
-	></span>
-
-	<!-- Content -->
-	<span class="relative z-[1] flex items-center gap-1.5">
-		{#if isHolding}
-			<span class="hold-to-confirm-text flex items-center gap-1.5 text-destructive-foreground">
-				{@render holding()}
-			</span>
-		{:else}
-			<span class="hold-to-confirm-text flex items-center gap-1.5">
-				{@render idle()}
-			</span>
-		{/if}
+<!-- Both labels share one cell, so the button keeps its width when they swap. A hidden one
+     isn't part of the name. -->
+{#snippet words()}
+	<span class="grid min-w-0 [justify-content:inherit]">
+		{@render label(idle, !isHolding)}
+		{@render label(holding, isHolding)}
 	</span>
-</button>
+{/snippet}
+
+{#snippet label(content: Snippet, shown: boolean)}
+	<span
+		class={[
+			"col-start-1 row-start-1 flex min-w-0 items-center [justify-content:inherit] gap-1.5 transition-opacity duration-quick ease-out",
+			!shown && "invisible opacity-0",
+		]}
+	>
+		{@render content()}
+	</span>
+{/snippet}
+
+{#snippet face()}
+	{@render words()}
+	<!-- The fill carries its own copy of the words, so each letter turns white as the red reaches it. -->
+	<span
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] [justify-content:inherit] [padding:inherit]"
+		style="--progress: {progress}"
+	>
+		<span
+			bind:this={fill}
+			class={[
+				"hold-to-confirm-fill absolute inset-0 flex items-center [justify-content:inherit] [padding:inherit]",
+				{ "is-holding": isHolding },
+			]}
+		>
+			{@render words()}
+		</span>
+	</span>
+{/snippet}
+
+{#if variant}
+	<Button
+		{variant}
+		{size}
+		{icon}
+		{...press as ButtonProps}
+		class={["hold-to-confirm relative", className]}
+	>
+		{@render face()}
+	</Button>
+{:else}
+	<button
+		{...press}
+		class={cn(
+			"hold-to-confirm relative flex w-full items-center select-none any-pointer-coarse:min-h-11 disabled:pointer-events-none disabled:opacity-50",
+			className,
+		)}
+	>
+		{@render face()}
+	</button>
+{/if}
 <!-- Outside the button so it isn't part of its name, and mounted empty so the prompt is read when it lands. -->
 <LiveRegion message={armed ? confirmPrompt : ""} />
 
@@ -209,95 +245,43 @@
 	@layer theme, base, components, utilities;
 
 	@layer components {
-		.hold-to-confirm {
+		:global(.hold-to-confirm) {
 			touch-action: none;
 		}
 
-		.hold-to-confirm:active:not(:disabled) {
-			transform: scale(0.97);
-		}
-
-		/* Fill: GPU-friendly scaleX. A vertical sheen survives the horizontal
-		   scale because it runs top-to-bottom, so the wipe keeps a crisp surface. */
+		/* The fill is cut, not scaled, so its words and its sheen never stretch. A step darker than
+		   the red itself, because white words on that are 4.1:1, and 3.7:1 in dark. */
 		.hold-to-confirm-fill {
-			transform: scaleX(var(--progress, 0));
-			background-image: linear-gradient(
-				to bottom,
-				color-mix(in oklch, var(--color-destructive-foreground) 14%, transparent),
-				transparent 55%
-			);
-			transition: transform var(--duration-quick) var(--ease-smooth-out);
+			clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0);
+			color: var(--color-destructive-foreground);
+			background: linear-gradient(
+					to bottom,
+					color-mix(in oklch, var(--color-destructive-foreground) 14%, transparent),
+					transparent 55%
+				)
+				color-mix(in oklab, var(--color-destructive) 85%, black);
+			transition: clip-path var(--duration-quick) var(--ease-smooth-out);
 		}
 
 		.hold-to-confirm-fill.is-holding {
 			transition: none;
 		}
 
-		/* Leading edge: a full-width layer slid along, not scaled, so its glow stays crisp at any
-		   width. The sliver on its right rides the head of the fill and fades in while held. */
-		.hold-to-confirm-edge {
-			transform: translateX(calc((var(--progress, 0) - 1) * 100%));
-			opacity: 0;
-			transition:
-				transform var(--duration-quick) var(--ease-smooth-out),
-				opacity var(--duration-quick) var(--ease-out);
-		}
-
-		.hold-to-confirm-edge::after {
-			content: "";
-			position: absolute;
-			inset-block: 0;
-			right: 0;
-			width: 2px;
-			background: color-mix(
-				in oklch,
-				var(--color-destructive-foreground) 65%,
-				var(--color-destructive)
-			);
-			box-shadow: 0 0 4px 0 color-mix(in oklch, var(--color-destructive) 92%, transparent);
-		}
-
-		.hold-to-confirm-edge.is-holding {
-			opacity: 1;
-			transition: opacity var(--duration-quick) var(--ease-out);
-		}
-
-		.hold-to-confirm-text {
-			animation: holdTextFadeIn var(--duration-quick) var(--ease-out);
-		}
-
+		/* The fill still tracks the hold, since it's how long is left. Letting go empties it at once. */
 		@media (prefers-reduced-motion: reduce) {
-			.hold-to-confirm:active:not(:disabled) {
-				transform: none;
-			}
-
 			.hold-to-confirm-fill {
 				transition: none;
-				transform: scaleX(var(--progress, 0));
-				background-image: none;
-				opacity: 0.5;
-			}
-
-			.hold-to-confirm-edge {
-				transition: none;
-			}
-
-			.hold-to-confirm-edge::after {
-				box-shadow: none;
-			}
-
-			.hold-to-confirm-text {
-				animation: none;
 			}
 		}
-	}
 
-	@keyframes holdTextFadeIn {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
+		/* High contrast mode paints every fill the page's colour, so the hold showed nothing.
+		   A picked menu row is already in the Highlight colour. */
+		@media (forced-colors: active) {
+			.hold-to-confirm-fill {
+				forced-color-adjust: none;
+				color: Canvas;
+				background: CanvasText;
+			}
 		}
 	}
 </style>

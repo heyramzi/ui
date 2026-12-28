@@ -57,6 +57,35 @@ describe("HoldToConfirm keyboard", () => {
     });
   }
 
+  // The fill lands at 800ms with the key still down, and its repeats started a second hold.
+  it("confirms once however long the key stays down", async () => {
+    const { onConfirm, key, done } = render();
+    await holdWithRepeat(key, " ", 3000);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    done();
+  });
+
+  it("confirms for the main mouse button only", async () => {
+    const { button, onConfirm, done } = render();
+    const press = (at: number) =>
+      button.dispatchEvent(new PointerEvent("pointerdown", { button: at, bubbles: true }));
+    press(2);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(onConfirm).not.toHaveBeenCalled();
+    press(0);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    done();
+  });
+
+  it("never confirms once it has left the page", async () => {
+    const { onConfirm, key, done } = render();
+    key("keydown", " ");
+    done();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
   it("cancels when the key is let go early", async () => {
     const { button, onConfirm, key, done } = render();
     await holdWithRepeat(key, " ", 400);
