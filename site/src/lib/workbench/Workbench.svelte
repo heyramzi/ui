@@ -1,13 +1,22 @@
 <script lang="ts">
-	import { onMount, type Snippet } from "svelte";
+	import { onMount, tick, type Snippet } from "svelte";
 	import { browser } from "$app/env";
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
 	import { ListMagnifyingGlass, SidebarSimple } from "phosphor-svelte";
 	import { EmptyState, PrevNext, stepTo } from "@heyramzi/ui/components/list-page";
+	import { AnimatedTabs } from "@heyramzi/ui/components/segmented";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import * as Sheet from "@heyramzi/ui/shadcn/sheet";
+	import { Switch } from "@heyramzi/ui/shadcn/switch";
+	import * as Tabs from "@heyramzi/ui/shadcn/tabs";
 	import { examplesOf } from "#lib/examples/index.js";
+	import CodeSheet from "#lib/playground/CodeSheet.svelte";
+	import Controls from "#lib/playground/Controls.svelte";
+	import { keepInUrl } from "#lib/playground/link.svelte.js";
+	import { openPlayground } from "#lib/playground/open.js";
+	import { hasPlay } from "#lib/playground/play.js";
+	import type { Playground } from "#lib/playground/playground.svelte.js";
 	import Brand from "#lib/workbench/Brand.svelte";
 	import Inspector from "#lib/workbench/Inspector.svelte";
 	import { shortcutOf } from "#lib/workbench/keys.js";
@@ -26,8 +35,7 @@
 	import Rail from "#lib/workbench/Rail.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
 	import Stage from "#lib/workbench/Stage.svelte";
-	import StageControls from "#lib/workbench/StageControls.svelte";
-	import { StageSettings } from "#lib/workbench/stage.svelte.js";
+	import { StageSettings, type Panel } from "#lib/workbench/stage.svelte.js";
 	import Verdict from "#lib/workbench/Verdict.svelte";
 	import { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
@@ -43,6 +51,44 @@
 	const queue = new Queue(verdicts, () => slug, unused);
 	const settings = new StageSettings();
 
+	// ========================= THE LIVE PART
+
+	const playable = $derived(slug !== undefined && hasPlay(slug));
+	let opened = $state.raw<Playground | null>(null);
+	// The last one opened stays until the next is ready, so it's held to the slug on screen.
+	const playground = $derived(opened?.slug === slug ? (opened ?? undefined) : undefined);
+	$effect(() => {
+		if (!slug || !hasPlay(slug)) return;
+		let current = true;
+		void openPlayground(slug, new URLSearchParams(location.search)).then((next) => {
+			if (current) opened = next;
+		});
+		return () => {
+			current = false;
+		};
+	});
+	keepInUrl(() => playground);
+
+	/** Every example at once is the demo page, which no control drives. */
+	const live = $derived(playable && !settings.examples);
+
+	const PANELS = [
+		{ value: "design", label: "Design" },
+		{ value: "review", label: "Review" },
+	] as const;
+	// Each part opens on the tab in use, or on Review when it has no controls.
+	let tab = $derived.by((): Panel => {
+		void slug;
+		return live ? settings.panel : "review";
+	});
+	function pickTab(next: Panel) {
+		if (playable) {
+			if (next === "design") settings.examples = false;
+			settings.panel = next;
+		}
+		tab = next;
+	}
+
 	// The map: a rule held lit, and the one under the pointer, which wins.
 	let rule = $state<string>();
 	let hovered = $state<string>();
@@ -51,8 +97,11 @@
 	let judged = $state<string>();
 	let spoken = $state("");
 	let listOpen = $state(false);
+	let codeOpen = $state(false);
 	let stage = $state<Stage>();
 	let verdictPanel = $state<Verdict>();
+
+	const wideLabel = $derived(settings.wide ? "Show the panels" : "Hide the panels");
 
 	// J and K walk what the rail shows. A search that hides this one leads on from it, and one that
 	// hides everything leaves the whole kit to walk.
@@ -89,12 +138,16 @@
 		spoken = `${titleOf(done)} approved`;
 	}
 
-	function flag() {
+	async function flag() {
 		if (!item) return;
 		settings.wide = false;
 		judged = item.slug;
+		pickTab("review");
+		await tick();
 		verdictPanel?.flag();
 	}
+
+	const PANE = "min-h-0 flex-1 lg:overflow-y-auto lg:[scrollbar-width:thin]";
 
 	const SHORTCUTS: Record<string, () => void> = {
 		j: () => step(1),
@@ -104,7 +157,7 @@
 		r: settings.replay,
 	};
 	function onkeydown(event: KeyboardEvent) {
-		if (listOpen || event.repeat) return;
+		if (listOpen || codeOpen || event.repeat) return;
 		const run = SHORTCUTS[shortcutOf(event) ?? ""];
 		if (!run) return;
 		event.preventDefault();
@@ -176,9 +229,7 @@
 
 {#snippet review()}
 	{#if item && slug}
-		<header
-			class="flex flex-wrap items-center gap-x-3 border-b border-border px-2 lg:pr-3 lg:pl-5 xl:min-h-13 xl:flex-nowrap"
-		>
+		<header class="flex min-h-13 items-center gap-x-3 border-b border-border px-2 lg:pr-3 lg:pl-5">
 			<Sheet.Root bind:open={listOpen}>
 				<Sheet.Trigger>
 					{#snippet child({ props })}
@@ -192,7 +243,7 @@
 					<Rail {verdicts} {queue} current={slug} {judged} onnavigate={() => (listOpen = false)} />
 				</Sheet.Content>
 			</Sheet.Root>
-			<div class="flex min-w-0 flex-1 items-baseline gap-2 py-2 max-xl:order-1">
+			<div class="flex min-w-0 flex-1 items-baseline gap-2 py-2">
 				<h1 class="truncate text-lg font-semibold tracking-tight">{titleOf(slug)}</h1>
 				<span class="text-xs text-muted-foreground max-sm:hidden">
 					{LAYER_TITLE[item.layer].slice(0, -1)}
@@ -201,47 +252,94 @@
 					</span>
 				</span>
 			</div>
-			<div
-				class="flex items-center gap-2 max-xl:order-3 max-xl:w-full max-xl:py-2 max-lg:-mx-2 max-lg:w-[calc(100%+1rem)] max-lg:overflow-x-auto max-lg:border-t max-lg:border-border max-lg:px-3 max-lg:[scrollbar-width:none]"
+			{#if examplesOf(slug).length}
+				<label
+					class="flex shrink-0 items-center gap-2 text-xs font-medium whitespace-nowrap text-muted-foreground any-pointer-coarse:h-11"
+				>
+					<Switch size="sm" bind:checked={settings.examples} />
+					All examples
+				</label>
+			{/if}
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				class="text-muted-foreground max-lg:hidden"
+				aria-label={wideLabel}
+				title={wideLabel}
+				onclick={() => (settings.wide = !settings.wide)}
 			>
-				<StageControls {settings} examples={examplesOf(slug).length} />
-			</div>
-			<div class="max-xl:order-2 xl:ml-1 xl:border-l xl:border-border xl:pl-3">
+				<SidebarSimple aria-hidden="true" weight={settings.wide ? "regular" : "fill"} />
+			</Button>
+			<div class="lg:border-l lg:border-border lg:pl-3">
 				<PrevNext {ids} current={slug} onSelect={open} keys={false} />
 			</div>
 		</header>
 		<div class="lg:flex lg:min-h-0 lg:flex-1">
-			<div class="h-[56svh] min-w-0 lg:h-auto lg:flex-1">
+			<!-- On a phone the stage stays up while the controls scroll under it. -->
+			<div class="h-[50svh] min-w-0 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:h-auto lg:flex-1">
 				<Stage
 					bind:this={stage}
 					{slug}
 					{settings}
+					{live}
+					playground={live ? playground : undefined}
 					{onkeydown}
 					onplayed={(next) => (played = next)}
 				/>
 			</div>
-			{#key slug}
-				<aside
-					aria-label="Inspector"
-					class={[
-						"relative border-border max-lg:border-t lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-l lg:[scrollbar-width:thin]",
-						settings.wide && "lg:hidden",
-					]}
+			<aside
+				aria-label="Inspector"
+				class={[
+					"relative flex flex-col border-border max-lg:border-t lg:w-88 lg:shrink-0 lg:border-l",
+					settings.wide && "lg:hidden",
+				]}
+			>
+				<AnimatedTabs
+					tabs={PANELS}
+					bind:value={() => tab, pickTab}
+					block
+					ariaLabel="Panel"
+					class="min-h-0 flex-1 gap-0"
+					listWrapperClass="shrink-0 px-4 pt-4 pb-1"
 				>
-					<Inspector {item} {verdicts} {played} onclear={() => stage?.clear()}>
-						{#snippet verdict()}
-							<Verdict
-								bind:this={verdictPanel}
-								{item}
-								{verdicts}
-								seen={settings.seen}
-								onapprove={approve}
-								onnext={() => advance(item.slug)}
-							/>
-						{/snippet}
-					</Inspector>
-				</aside>
-			{/key}
+					{#key slug}
+						<Tabs.Content value="design" class={PANE}>
+							<div class="p-4 pb-8">
+								{#if playground}
+									<Controls {playground} />
+								{:else if !playable}
+									<p class="text-(length:--text-control) text-muted-foreground">
+										No controls yet. The stage shows its demo.
+									</p>
+								{/if}
+							</div>
+						</Tabs.Content>
+						<Tabs.Content value="review" class={PANE}>
+							<Inspector {item} {verdicts} {played} onclear={() => stage?.clear()}>
+								{#snippet verdict()}
+									<Verdict
+										bind:this={verdictPanel}
+										{item}
+										{verdicts}
+										seen={settings.seen}
+										onapprove={approve}
+										onnext={() => advance(item.slug)}
+									/>
+								{/snippet}
+							</Inspector>
+						</Tabs.Content>
+					{/key}
+				</AnimatedTabs>
+				<!-- Review has its own two buttons, so these stay with the controls. -->
+				{#if playground && tab === "design"}
+					<footer
+						class="shrink-0 border-t border-border bg-card p-4 max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:py-3"
+					>
+						<CodeSheet {playground} bind:open={codeOpen} />
+					</footer>
+				{/if}
+			</aside>
 		</div>
 	{/if}
 {/snippet}

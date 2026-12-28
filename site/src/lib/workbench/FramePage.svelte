@@ -2,12 +2,11 @@
 	import { page } from "$app/state";
 	import { browser } from "$app/env";
 	import { loadExamples } from "#lib/examples/index.js";
-	import type { ApiPart } from "#lib/ComponentApi.svelte";
 	import { cardBySlug } from "#lib/nav.js";
 	import { receive } from "#lib/playground/link.svelte.js";
+	import { openPlayground } from "#lib/playground/open.js";
 	import Play from "#lib/playground/Play.svelte";
-	import { hasPlay, loadPlay } from "#lib/playground/play.js";
-	import { Playground } from "#lib/playground/playground.svelte.js";
+	import { hasPlay } from "#lib/playground/play.js";
 	import { loadEntry } from "#lib/registry.js";
 
 	// One component alone, for the workbench's iframe: the frame's width is the viewport, so
@@ -20,12 +19,8 @@
 	const playing = $derived(live ? open(slug, page.url.searchParams) : null);
 
 	async function open(name: string, params: Pick<URLSearchParams, "get">) {
-		const [play, api] = await Promise.all([loadPlay(name), import("#lib/component-api.json")]);
-		if (!play) throw new Error(`playground: "${name}" has no instance`);
-		const pages: Record<string, ApiPart[]> = api.default;
-		const title = cardBySlug(name)?.title ?? name;
-		const playground = new Playground({ slug: name, title, parts: pages[name] ?? [], play });
-		playground.read(params);
+		const playground = await openPlayground(name, params);
+		if (!playground) throw new Error(`playground: "${name}" has no instance`);
 		return playground;
 	}
 

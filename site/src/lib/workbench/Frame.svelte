@@ -13,6 +13,8 @@
 		theme,
 		speed,
 		onkeydown,
+		onwheel,
+		onheight,
 		onplayed,
 		link,
 	}: {
@@ -22,6 +24,10 @@
 		speed: number;
 		/** A key pressed inside the frame, once the component has had its turn at it. */
 		onkeydown: (event: KeyboardEvent) => void;
+		/** A wheel turned over the frame, before the page inside scrolls. */
+		onwheel: (event: WheelEvent) => void;
+		/** The height the component takes, its padding included. */
+		onheight: (height: number) => void;
 		onplayed: (played: Played[]) => void;
 		/** Keeps the page inside on a playground's values. */
 		link?: Attachment<HTMLIFrameElement>;
@@ -50,6 +56,30 @@
 	/** Waits for the dispatch to end, so a component that takes the key has already said so. */
 	const pass = (event: KeyboardEvent) => setTimeout(() => onkeydown(event));
 
+	/** Reports the height of what's drawn. The page itself is always as tall as the frame. */
+	function measure(page: HTMLElement) {
+		const sizes = new ResizeObserver(() => {
+			const boxes = [...page.children].map((child) => child.getBoundingClientRect());
+			if (!boxes.length) return;
+			const { paddingTop, paddingBottom } = getComputedStyle(page);
+			const drawn =
+				Math.max(...boxes.map((box) => box.bottom)) - Math.min(...boxes.map((box) => box.top));
+			onheight(Math.ceil(drawn + parseFloat(paddingTop) + parseFloat(paddingBottom)));
+		});
+		const watch = () => {
+			sizes.disconnect();
+			for (const child of page.children) sizes.observe(child);
+		};
+		// A part that replays is swapped for a new one.
+		const swaps = new MutationObserver(watch);
+		swaps.observe(page, { childList: true });
+		watch();
+		return () => {
+			sizes.disconnect();
+			swaps.disconnect();
+		};
+	}
+
 	function open(win: Window) {
 		const target = win.document;
 		paint(target, theme);
@@ -61,22 +91,28 @@
 		const held = new MutationObserver(() => paint(target, theme));
 		held.observe(target.documentElement, { attributeFilter: ["class", "style"] });
 
+		let unmeasure: (() => void) | undefined;
 		const drawn = new MutationObserver(check);
 		function check() {
-			if (!target.querySelector("[data-frame-ready]")) return;
+			const page = target.querySelector<HTMLElement>("[data-frame-ready]");
+			if (!page) return;
 			ready = true;
+			unmeasure = measure(page);
 			drawn.disconnect();
 		}
 		drawn.observe(target.body, { childList: true, subtree: true });
 		check();
 
 		win.addEventListener("keydown", pass);
+		win.addEventListener("wheel", onwheel, { passive: false });
 
 		return () => {
 			recorder?.stop();
 			held.disconnect();
 			drawn.disconnect();
+			unmeasure?.();
 			win.removeEventListener("keydown", pass);
+			win.removeEventListener("wheel", onwheel);
 		};
 	}
 
