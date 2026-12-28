@@ -385,7 +385,7 @@
 					failed &&
 						"border-destructive focus-visible:shadow-(--ring-focus-error) focus-visible:outline-destructive",
 				)}
-				aria-label={tags.length > 0 ? `${label}: ${tags.join(", ")}` : label}
+				aria-label={`${label}: ${tags.length > 0 ? tags.join(", ") : text.add}`}
 				aria-describedby={failed ? errorId : undefined}
 				{disabled}
 				onclick={start}

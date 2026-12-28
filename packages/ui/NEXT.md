@@ -36,6 +36,10 @@
 * An open outline or dashed `Button` keeps its hover look, in dark too. An on `Toggle` answers hover.
 * `CopyButton` shows a red cross when a copy fails and reads out `failedLabel`, so translate it. Its small kinds are easier to tap.
 * High contrast mode shows an on `Toggle`, all four sides of a `Button` and the sliding `ThemeToggle`.
+* A stacked `Field` has 8px between its parts, down from 12px, like `SimpleField`. Its label fades with a disabled control wherever that control sits.
+* `SimpleField` without `for` names its controls as a group, and its hint or error reaches a radio group.
+* A click beside the buttons of an `InputGroup` puts the cursor in its textarea.
+* `TagsInput` shows `labels.failed` when `onValueChange` throws, so translate it. It catches the error, so report it yourself before you throw.
 * An `Alert` shows its whole title, where it stopped after one line, and its links are underlined.
 * An `Item` that is a link or a button answers hover, press and keyboard focus, and fades when disabled. Its corners are rounder.
 * High contrast mode shows the edge of a `Card` and of anything with `shadow-card`.

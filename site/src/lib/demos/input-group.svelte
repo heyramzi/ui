@@ -127,6 +127,7 @@
 			<InputGroup.Addon align="inline-end">
 				<CopyButton
 					size="sm"
+					class="size-6"
 					value="https://studio.example/portal/morel"
 					label="Copy the portal link"
 				/>

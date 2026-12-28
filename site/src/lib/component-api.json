@@ -6789,6 +6789,68 @@
       ]
     },
     {
+      "name": "Label",
+      "file": "packages/ui/src/ui/field/field-label.svelte",
+      "props": [
+        {
+          "name": "variant",
+          "type": "LabelVariant",
+          "values": ["\"default\"", "\"muted\""],
+          "default": "\"default\""
+        },
+        {
+          "name": "ref",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "component",
+          "label": "Label"
+        }
+      ]
+    },
+    {
+      "name": "Error",
+      "file": "packages/ui/src/ui/field/field-error.svelte",
+      "props": [
+        {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
+          "name": "errors",
+          "type": "Array<{ message?: string } | undefined>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Set",
       "file": "packages/ui/src/shadcn/field/field-set.svelte",
       "props": [
@@ -6902,37 +6964,6 @@
       ]
     },
     {
-      "name": "Label",
-      "file": "packages/ui/src/ui/field/field-label.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "LabelVariant",
-          "values": ["\"default\"", "\"muted\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "component",
-          "label": "Label"
-        }
-      ]
-    },
-    {
       "name": "Title",
       "file": "packages/ui/src/ui/field/field-title.svelte",
       "props": [
@@ -6993,37 +7024,6 @@
         {
           "name": "children",
           "type": "Snippet"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Error",
-      "file": "packages/ui/src/ui/field/field-error.svelte",
-      "props": [
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "errors",
-          "type": "Array<{ message?: string } | undefined>"
         },
         {
           "name": "ref",
@@ -7942,6 +7942,9 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "onclick"
         }
       ],
       "bases": [
@@ -15151,7 +15154,7 @@
           "name": "onValueChange",
           "type": "(next: string[]) => void | Promise<void>",
           "required": true,
-          "description": "Called with the whole next list. Throw to refuse: the list reverts."
+          "description": "Called with the whole next list. Throw to refuse: the list goes back, and the field says so."
         },
         {
           "name": "options",
