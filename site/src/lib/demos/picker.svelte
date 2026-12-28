@@ -98,9 +98,7 @@
 <!-- A property row: what it is on the left, the picker on the right. -->
 {#snippet property(label: string, part: Snippet)}
 	<div class="grid grid-cols-[6rem_minmax(0,1fr)] items-center">
-		<span
-			class="text-(length:--text-control) text-muted-foreground has-[+div_:disabled]:opacity-50"
-		>
+		<span class="text-(length:--text-control) text-muted-foreground">
 			{label}
 		</span>
 		<div class="min-w-0">{@render part()}</div>
