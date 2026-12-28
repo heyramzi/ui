@@ -19,6 +19,7 @@
     font-size: 10px;
     font-variant-numeric: tabular-nums;
     dominant-baseline: central;
+    text-anchor: middle;
     /* A halo in the card's colour, since a series runs under the numbers. */
     paint-order: stroke;
     stroke: var(--background, white);

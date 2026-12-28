@@ -99,7 +99,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 ## Other languages
 
-`FunnelChart`, `WaterfallChart`, `HeatmapChart`, `TreemapChart`, `SankeyChart`, `RadarChart`, `RadialBarChart` and `ScatterChart` take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns.
+The charts take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns. `RingChart` and `GaugeChart` write one word, their `defaultLabel`.
 
 ```svelte
 <HeatmapChart

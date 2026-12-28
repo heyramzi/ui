@@ -19,6 +19,7 @@
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { curveMonotoneX } from "d3-shape";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
@@ -28,6 +29,7 @@
 	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
+	import { labelTicks } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
 	import TailClip from "#src/charts/tail-clip.svelte";
@@ -77,6 +79,10 @@
 		formatX?: (v: unknown) => string;
 		/** The chart's accessible name. Its data range and values are read after it. */
 		label?: string;
+		/** Column header for the x values in the hidden table. Defaults to xKey. */
+		xLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -101,6 +107,8 @@
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		label = "Line chart",
+		xLabel,
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -134,6 +142,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const series = $derived(
 		seriesInput && seriesInput.length > 0
 			? seriesInput.map((s, i) => ({
@@ -154,7 +163,7 @@
 	const fallback = $derived(data.length > 0 ? data[data.length - 1] : null);
 	const display = $derived(active ?? fallback);
 
-	const tick = $derived(valueTick(formatValue));
+	const tick = $derived(valueTick(formatValue, axis.domain));
 	const tailFrom = $derived(
 		dashFromIndex != null && dashFromIndex >= 0 && dashFromIndex < data.length - 1
 			? data[dashFromIndex]
@@ -171,7 +180,7 @@
 			(d) => formatX(d[xKey]),
 			series.map((s) => ({ label: s.label, value: (d: TData) => d[s.key] })),
 			formatValue,
-			{ xLabel: xKey },
+			{ xLabel: xLabel ?? xKey, labels: words },
 		),
 	);
 </script>
@@ -181,11 +190,16 @@
 <!-- =========================== -->
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="hr-line-chart {className ?? ''}" onpointerleave={() => (active = null)}>
+<div
+	class="hr-line-chart {className ?? ''}"
+	onpointerleave={(e) => {
+		if (e.pointerType !== "touch") active = null;
+	}}
+>
 	{#if figureRows && display}
 		<Figure series={figureRows} eyebrow={formatX(display[xKey])} format={formatValue} size="md" />
 	{:else}
-		<Figure value="—" eyebrow="Latest" size="md" />
+		<Figure value="—" eyebrow={words.latest} size="md" />
 	{/if}
 
 	{#snippet strokes(s: (typeof series)[number])}
@@ -214,7 +228,7 @@
 
 	<ChartPlot class="hr-chart-body" height="{height}px" {label} {table} onStep={step}>
 		{#if data.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<Chart
 				{data}
@@ -229,7 +243,7 @@
 			>
 				<Svg aria-hidden="true">
 					<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
-					<Axis placement="bottom" format={(v) => formatX(v)} />
+					<Axis placement="bottom" format={(v) => formatX(v)} ticks={labelTicks(formatX)} />
 					{#if backdrop}
 						<Backdrop pattern={backdrop} />
 					{:else}

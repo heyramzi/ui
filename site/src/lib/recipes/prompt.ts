@@ -20,7 +20,7 @@ Rules:
 - Swap the sample data for the project's own. Keep the layout, the colours and the number formats.
 - Use the components from the package. Don't copy their source or rebuild them.
 - Colours come from the kit's tokens, such as \`var(--chart-1)\`, so dark mode works.
-- If the project doesn't have \`@heyramzi/ui\` yet, set it up first: ${SITE}/docs.md
+- If the project doesn't have \`@heyramzi/ui\` yet, set it up first: ${SITE}/docs/installation.md
 
 Read about all the props at ${SITE}/components/${variant.part}.md
 `;

@@ -10,12 +10,14 @@
 	import BarLines from "#src/charts/bar-lines.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand, type ScaleBand } from "d3-scale";
 	import { dualAxis } from "#src/charts/dual-axis.js";
 	import Figure from "#src/charts/figure.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
+	import { labelTicks } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import { stackSeries } from "#src/charts/stack.js";
 	import { valueAxis } from "#src/charts/value-axis.js";
@@ -67,6 +69,8 @@
 		xLabel?: string;
 		/** Column header for the y values in the sr-only table, and the tooltip's label. */
 		yLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 		/** Extra tooltip rows under the value, for a second measure of the same row. */
 		details?: (d: TData) => { label: string; value: string }[];
 		/** Show the value/label figure above the chart. */
@@ -96,6 +100,7 @@
 		label,
 		xLabel,
 		yLabel,
+		labels,
 		details,
 		showFigure = true,
 		class: className,
@@ -159,6 +164,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const horizontal = $derived(orientation === "horizontal");
 	const lines = $derived(
 		horizontal
@@ -192,18 +198,18 @@
 		});
 	});
 	const rightScale = $derived(axes ? axes.left.max / axes.right.max : 1);
-	// Below zero the ticks spread both ways, so on a narrow plot 4 of them run into each other.
+	// On a narrow plot 4 values run into each other.
 	const tickCount = $derived(
-		horizontal && low < 0 && context
-			? Math.max(2, Math.min(4, Math.floor(context.width / 72)))
-			: undefined,
+		horizontal && context ? Math.max(2, Math.min(4, Math.floor(context.width / 72))) : undefined,
 	);
 	const axis = $derived(
 		axes
 			? { domain: [axes.left.min, axes.left.max], nice: false, ticks: axes.left.ticks }
 			: valueAxis(low, high, tickCount),
 	);
-	const rightTick = $derived(valueTick(rightLines[0]?.format ?? formatValue));
+	const rightTick = $derived(
+		valueTick(rightLines[0]?.format ?? formatValue, axes ? [axes.right.min, axes.right.max] : []),
+	);
 	const barSeries = $derived(
 		series?.map((s) => ({ ...s, at: (d: TData) => Number(d[s.key] ?? 0) })) ?? [
 			{ key: "value", label: yLabel ?? String(yKey ?? "value"), color, at: valueOf },
@@ -243,7 +249,7 @@
 		return at < 0 ? color : paint(at, d);
 	});
 
-	const tick = $derived(valueTick(formatValue));
+	const tick = $derived(valueTick(formatValue, axis.domain));
 	const table = $derived(
 		chartTable(
 			data,
@@ -259,7 +265,7 @@
 				})),
 			],
 			formatValue,
-			{ xLabel: xLabel ?? xKey },
+			{ xLabel: xLabel ?? xKey, labels: words },
 		),
 	);
 </script>
@@ -280,7 +286,9 @@
 		},
 	]}
 	style:--hr-bar-zero={zeroAt === undefined ? undefined : `${zeroAt}px`}
-	onpointerleave={() => (active = null)}
+	onpointerleave={(e) => {
+		if (e.pointerType !== "touch") active = null;
+	}}
 >
 	{#if showFigure && reading}
 		<Figure
@@ -298,7 +306,7 @@
 		<Figure
 			value={active ? valueOf(active) : total}
 			color="var(--chart-series-1)"
-			eyebrow={active ? formatX(active[xKey]) : "Total"}
+			eyebrow={active ? formatX(active[xKey]) : words.total}
 			format={formatValue}
 			size="md"
 		/>
@@ -312,7 +320,7 @@
 		onStep={step}
 	>
 		{#if data.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<Chart
 				{data}
@@ -339,7 +347,11 @@
 						{/if}
 					{:else}
 						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
-						<Axis placement="bottom" format={(v) => (formatTick ?? formatX)(v)} />
+						<Axis
+							placement="bottom"
+							format={(v) => (formatTick ?? formatX)(v)}
+							ticks={labelTicks(formatTick ?? formatX)}
+						/>
 						{#if !backdrop}
 							<g class="hr-bar-grid">
 								<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />

@@ -45,18 +45,24 @@ const compact = new Intl.NumberFormat(undefined, {
 });
 
 /**
- * An axis tick formatter. "1,000,000" overflows the 48px gutter and the gap between ticks, so a
- * label over 6 characters falls back to "1M"; the tooltip keeps the full value. A minus sign isn't
- * counted, so -$2,000 and $2,000 read alike, and a short label keeps its currency sign.
+ * An axis tick formatter. "1,000,000" overflows the 48px gutter and the gap between ticks, so when a
+ * label passes 6 characters it falls back to "1M"; the tooltip keeps the full value. Pass the axis'
+ * `domain` and its longest label decides for all of them, so $5K never sits under $10,000. A minus
+ * sign isn't counted, and a short label keeps its currency sign.
  */
-export function valueTick(format: (v: number) => string): (v: number) => string {
+export function valueTick(
+  format: (v: number) => string,
+  domain: readonly number[] = [],
+): (v: number) => string {
+  const unsigned = (v: number) => format(v).replace(/^[-−]/, "");
+  const long = (v: number) => unsigned(v).length > 6 && Number.isFinite(v);
+  const all = domain.some(long);
   return (v) => {
-    const full = format(v);
-    const minus = /^[-−]/.test(full) ? full[0] : "";
-    const rest = full.slice(minus.length);
-    if (rest.length <= 6 || !Number.isFinite(v)) return full;
-    const currency = /^\p{Sc}/u.test(rest) ? rest[0] : "";
-    return minus + currency + compact.format(Math.abs(v));
+    if (!Number.isFinite(v) || !(all || long(v))) return format(v);
+    const full = unsigned(v);
+    const before = /^\p{Sc}/u.exec(full)?.[0] ?? "";
+    const after = /\s?\p{Sc}$/u.exec(full)?.[0] ?? "";
+    return `${v < 0 ? "-" : ""}${before}${compact.format(Math.abs(v))}${after}`;
   };
 }
 

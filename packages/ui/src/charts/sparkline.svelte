@@ -17,16 +17,10 @@
 	} from "layerchart";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { curveMonotoneX } from "d3-shape";
 	import Reveal from "#src/charts/reveal.svelte";
-	import {
-		NO_DATA,
-		averageLabel,
-		averageTo,
-		smoothSeries,
-		weekOf,
-		type Smoothing,
-	} from "#src/charts/smoothing.js";
+	import { smoothSeries, type Smoothing } from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
 
 	// =========================
@@ -59,6 +53,12 @@
 		smoothing?: Smoothing;
 		/** The accessible name. Its range and values are read after it. Unused when bare. */
 		label?: string;
+		/** Column header for the x values in the hidden table. Defaults to xKey. */
+		xLabel?: string;
+		/** Column header for the values in the hidden table, and the tooltip's label. Defaults to yKey. */
+		yLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -79,6 +79,9 @@
 		formatX = (v) => String(v),
 		smoothing,
 		label = "Sparkline",
+		xLabel,
+		yLabel,
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -100,7 +103,8 @@
 
 	function pointLabel(d: TData): string {
 		const x = formatX(d[xKey]);
-		return mode === "weekly" ? weekOf(x) : mode === "rolling" ? averageTo(x, smoothed.window) : x;
+		if (mode === "weekly") return words.weekOf(x);
+		return mode === "rolling" ? words.averageTo(x, smoothed.window) : x;
 	}
 
 	function step(i: number | null) {
@@ -115,6 +119,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const uid = `hr-spark-${Math.random().toString(36).slice(2, 8)}`;
 	const smoothed = $derived(
 		smoothing
@@ -123,7 +128,9 @@
 	);
 	const data = $derived(smoothed.points);
 	const mode = $derived(smoothed.mode);
-	const valueLabel = $derived(mode === "rolling" ? averageLabel(smoothed.window) : String(yKey));
+	const valueLabel = $derived(
+		mode === "rolling" ? words.average(smoothed.window) : (yLabel ?? yKey),
+	);
 	const table = $derived(
 		chartTable(
 			data,
@@ -131,8 +138,8 @@
 			[{ label: valueLabel, value: (d: TData) => d[yKey] }],
 			formatValue,
 			{
-				xLabel: xKey,
-				empty: NO_DATA,
+				xLabel: xLabel ?? xKey,
+				labels: words,
 			},
 		),
 	);
@@ -160,7 +167,9 @@
 	class="hr-sparkline {className ?? ''}"
 	aria-hidden={bare ? "true" : undefined}
 	data-bare={bare ? "" : undefined}
-	onpointerleave={() => (active = null)}
+	onpointerleave={(e) => {
+		if (e.pointerType !== "touch") active = null;
+	}}
 >
 	{#if data.length > 0}
 		<ChartPlot
@@ -207,7 +216,7 @@
 							<Tooltip.List>
 								<Tooltip.Item
 									label={valueLabel}
-									value={d[yKey] == null ? NO_DATA : formatValue(Number(d[yKey]))}
+									value={d[yKey] == null ? words.noData : formatValue(Number(d[yKey]))}
 								/>
 							</Tooltip.List>
 						{/snippet}

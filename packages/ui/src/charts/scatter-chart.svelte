@@ -172,8 +172,8 @@
 	const fill = $derived(height === "fill");
 	const active = $derived(context?.tooltip.data ?? null);
 
-	const xTick = $derived(valueTick(formatX));
-	const yTick = $derived(valueTick(formatY));
+	const xTick = $derived(valueTick(formatX, xAxis.domain));
+	const yTick = $derived(valueTick(formatY, yAxis.domain));
 	const table = $derived(
 		chartTable(
 			rows,

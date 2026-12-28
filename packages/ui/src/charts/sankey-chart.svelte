@@ -97,21 +97,9 @@
 		else context?.tooltip.show({ data: points[i] });
 	}
 
-	/**
-	 * The click is for touch, where a lifted finger leaves before its tap clicks. LayerChart hides
-	 * the tooltip on that leave and the click shows it again, but it can only call off one hide.
-	 */
 	function point(kind: Stop["kind"], at: number) {
 		const show = () => step(stopOf(kind, at));
-		return { onpointerenter: show, onclick: show, onpointerleave: leave };
-	}
-
-	function leave(e: PointerEvent) {
-		if (e.pointerType !== "touch") step(null);
-	}
-
-	function tapAway(e: PointerEvent) {
-		if (active && !root?.contains(e.target as Node)) step(null);
+		return { onpointerenter: show, onclick: show, onpointerleave: () => step(null) };
 	}
 
 	function stopOf(kind: Stop["kind"], at: number): number {
@@ -206,8 +194,6 @@
 		{/each}
 	{/if}
 {/snippet}
-
-<svelte:document onpointerdown={tapAway} />
 
 <!-- =========================== -->
 <!-- SANKEY CHART -->

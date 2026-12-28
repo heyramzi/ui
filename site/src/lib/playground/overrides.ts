@@ -87,9 +87,9 @@ const charts: Record<string, Override> = {
     order: [
       "backdrop",
       "reveal",
-      "area",
       "smooth",
       "showMarkers",
+      "area",
       "edgeFade",
       "dashFromIndex",
       "dashArray",

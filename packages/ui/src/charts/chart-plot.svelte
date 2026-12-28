@@ -47,6 +47,9 @@
 	// =========================
 	const uid = $props.id();
 	let at = $state(-1);
+	let plot = $state<HTMLElement>();
+	/** A tap left a tooltip up. */
+	let tapped = false;
 
 	// =========================
 	// FUNCTIONS
@@ -65,6 +68,29 @@
 		onStep?.(null);
 	}
 
+	/** A lifted finger leaves the plot, which would take the tooltip its tap just opened. */
+	function keepTap(e: PointerEvent) {
+		if (e.pointerType !== "touch" || !onStep) return;
+		e.stopPropagation();
+		tapped = true;
+	}
+
+	function dropTap() {
+		if (!tapped) return;
+		tapped = false;
+		onStep?.(null);
+	}
+
+	/** The finger turned out to be scrolling. */
+	function onpointercancel() {
+		tapped = false;
+		onStep?.(null);
+	}
+
+	function tapAway(e: PointerEvent) {
+		if (!plot?.contains(e.target as Node)) dropTap();
+	}
+
 	// =========================
 	// DERIVED
 	// =========================
@@ -73,12 +99,15 @@
 	const announce = $derived(at >= 0 ? rowSummary(table, at) : "");
 </script>
 
+<svelte:document onpointerdown={tapAway} />
+
 <!-- =========================== -->
 <!-- CHART PLOT -->
 <!-- =========================== -->
 <!-- WHY application: a screen reader in browse mode keeps the arrow keys for itself on an img. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
+	bind:this={plot}
 	class={cn("hr-chart-plot", className)}
 	style:height
 	role={shown ? (count > 0 ? "application" : "img") : undefined}
@@ -88,6 +117,8 @@
 	tabindex={count > 0 ? 0 : undefined}
 	{onkeydown}
 	{onfocusout}
+	onpointerleavecapture={keepTap}
+	{onpointercancel}
 >
 	{@render children()}
 </div>

@@ -129,6 +129,8 @@
 		),
 	);
 	const edge = $derived(rings[rings.length - 1]);
+	/** Ring values sit halfway between the first 2 axes, where no point can cover them. */
+	const between = $derived(Math.PI / rows.length);
 	const width = $derived(context?.width ?? 0);
 	const tall = $derived(context?.height ?? 0);
 	const layout = $derived(polarLayout({ names, width, height: tall }));
@@ -145,7 +147,7 @@
 		})),
 	);
 
-	const tick = $derived(valueTick(formatValue));
+	const tick = $derived(valueTick(formatValue, [edge]));
 	/** The tooltip opens away from the centre, off the shapes. */
 	const leftward = $derived(context?.tooltip.data ? tip(context.tooltip.data).x < -1 : false);
 	const table = $derived(
@@ -232,7 +234,12 @@
 							{/each}
 							{#if showRingValues}
 								{#each rings.slice(0, -1) as ring (ring)}
-									<text class="hr-radar-tick" x={6} y={-(ring / edge) * layout.radius}>
+									{const out = $derived((ring / edge) * layout.radius * Math.cos(between))}
+									<text
+										class="hr-radar-tick"
+										x={out * Math.sin(between)}
+										y={-out * Math.cos(between)}
+									>
 										{tick(ring)}
 									</text>
 								{/each}

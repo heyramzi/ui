@@ -20,6 +20,7 @@
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
@@ -33,15 +34,7 @@
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
 	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
-	import {
-		NO_DATA,
-		averageLabel as averageName,
-		averageTo,
-		smoothSeries,
-		weekOf,
-		ticksForWidth,
-		type Smoothing,
-	} from "#src/charts/smoothing.js";
+	import { smoothSeries, ticksForWidth, type Smoothing } from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks, stackSeries } from "#src/charts/stack.js";
 	import { valueAxis } from "#src/charts/value-axis.js";
@@ -106,6 +99,10 @@
 		smoothing?: Smoothing;
 		/** The chart's accessible name. Its data range and values are read after it. */
 		label?: string;
+		/** Column header for the x values in the hidden table. Defaults to xKey. */
+		xLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -132,6 +129,8 @@
 		resting,
 		smoothing,
 		label = "Area chart",
+		xLabel,
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -156,12 +155,13 @@
 	/** What a drawn point is: a day, the week it opens, or the end of a 7 or 28-day average. */
 	function pointLabel(d: TData): string {
 		const x = formatX(d[xKey]);
-		return mode === "weekly" ? weekOf(x) : mode === "rolling" ? averageTo(x, smoothed.window) : x;
+		if (mode === "weekly") return words.weekOf(x);
+		return mode === "rolling" ? words.averageTo(x, smoothed.window) : x;
 	}
 
-	/** A missing point reads "No data", never the 0 Number(null) would claim. */
+	/** A missing point reads as no data, never the 0 Number(null) would claim. */
 	function shown(value: unknown): string {
-		return value == null ? NO_DATA : formatValue(Number(value));
+		return value == null ? words.noData : formatValue(Number(value));
 	}
 
 	function step(i: number | null) {
@@ -176,6 +176,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const series = $derived(
 		seriesInput && seriesInput.length > 0
 			? seriesInput.map((s, i) => ({
@@ -203,7 +204,7 @@
 	const data = $derived(smoothed.points);
 	const mode = $derived(smoothed.mode);
 	// The series label in the readout, unless the point is an average of the days before it.
-	const averageLabel = $derived(mode === "rolling" ? averageName(smoothed.window) : null);
+	const averageLabel = $derived(mode === "rolling" ? words.average(smoothed.window) : null);
 	const stack = $derived(
 		stacked
 			? stackSeries(
@@ -265,7 +266,7 @@
 	const fallback = $derived(data.length > 0 ? data[data.length - 1] : null);
 	const display = $derived(active ?? fallback);
 
-	const tick = $derived(valueTick(formatValue));
+	const tick = $derived(valueTick(formatValue, axis.domain));
 	const figureRows = $derived(
 		display
 			? series.map((s) => ({
@@ -281,7 +282,7 @@
 			pointLabel,
 			series.map((s) => ({ label: averageLabel ?? s.label, value: (d: TData) => d[s.key] })),
 			formatValue,
-			{ xLabel: xKey, empty: NO_DATA },
+			{ xLabel: xLabel ?? xKey, labels: words },
 		),
 	);
 </script>
@@ -291,7 +292,12 @@
 <!-- =========================== -->
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="hr-area-chart {className ?? ''}" onpointerleave={() => (active = null)}>
+<div
+	class="hr-area-chart {className ?? ''}"
+	onpointerleave={(e) => {
+		if (e.pointerType !== "touch") active = null;
+	}}
+>
 	{#if resting?.values && !active}
 		<Figure
 			series={series
@@ -309,16 +315,16 @@
 			size="md"
 		/>
 	{:else if display && series.every((s) => display[s.key] == null)}
-		<Figure value={NO_DATA} eyebrow={pointLabel(display)} size="md" />
+		<Figure value={words.noData} eyebrow={pointLabel(display)} size="md" />
 	{:else if figureRows && display}
 		<Figure series={figureRows} eyebrow={pointLabel(display)} format={formatValue} size="md" />
 	{:else}
-		<Figure value="—" eyebrow="Latest" size="md" />
+		<Figure value="—" eyebrow={words.latest} size="md" />
 	{/if}
 
 	<ChartPlot class="hr-chart-body" height="{height}px" {label} {table} onStep={step}>
 		{#if data.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<Chart
 				data={plotData}

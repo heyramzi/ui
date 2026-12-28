@@ -20,6 +20,7 @@
 	import AxisPill from "#src/charts/axis-pill.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
@@ -62,6 +63,8 @@
 		edgeFade?: boolean | number;
 		/** The chart's accessible name. Its date range and values are read after it. */
 		ariaLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 	}
 
 	// =========================
@@ -80,6 +83,7 @@
 		yMin,
 		edgeFade = true,
 		ariaLabel = label,
+		labels,
 	}: Props = $props();
 
 	// =========================
@@ -109,6 +113,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const fade = $derived(resolveEdgeFade(edgeFade));
 	const fadeMask = $derived(fade > 0 ? `url(#${gradientId}-fade)` : undefined);
 
@@ -130,7 +135,7 @@
 					: []),
 			],
 			formatValue,
-			{ xLabel: "Date" },
+			{ xLabel: words.date, labels: words },
 		),
 	);
 
@@ -167,7 +172,7 @@
 <!-- =========================== -->
 <ChartPlot class="hr-ts-chart" height="{height}px" label={ariaLabel} {table} onStep={step}>
 	{#if chartData.length === 0}
-		<div class="empty"><p>No historical data yet</p></div>
+		<div class="empty"><p>{words.noData}</p></div>
 	{:else}
 		<Chart
 			data={chartData}

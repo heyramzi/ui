@@ -1,3 +1,5 @@
+import { averageLabel, averageTo, NO_DATA, weekOf } from "#src/charts/smoothing.js";
+
 /** What a series' spoken summary is made from. The figures are already formatted. */
 export type SeriesTrend = { name: string; first: string; last: string; low: string; high: string };
 
@@ -14,7 +16,7 @@ export type ChartLabels = {
   trend: (series: SeriesTrend) => string;
   /** The summary of a series with no value at all. */
   emptySeries: (name: string) => string;
-  /** The figure of HeatmapChart and RadialBarChart while nothing is hovered. */
+  /** The figure of BarChart, DonutChart, HeatmapChart and RadialBarChart while nothing is hovered. */
   total: string;
   /** The two ends of HeatmapChart's legend. */
   less: string;
@@ -33,11 +35,19 @@ export type ChartLabels = {
   flow: (source: string, target: string) => string;
   /** The name of a ScatterChart point that has none. */
   point: (n: number) => string;
+  /** AreaChart's and LineChart's figure while there's no point to read. */
+  latest: string;
+  /** The first column of TimeSeriesChart's hidden table. */
+  date: string;
+  /** A smoothed line's name, the point a trailing average ends on, and the week a point opens. */
+  average: (days: number) => string;
+  averageTo: (end: string, days: number) => string;
+  weekOf: (start: string) => string;
 };
 
 export const DEFAULT_CHART_LABELS: ChartLabels = {
   chart: "chart",
-  noData: "No data",
+  noData: NO_DATA,
   range: (first, last) => `${first} to ${last}`,
   trend: ({ name, first, last, low, high }) =>
     `${name}: first ${first}, last ${last}, low ${low}, high ${high}.`,
@@ -52,6 +62,11 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   shareOf: (name) => `Share of ${name}`,
   flow: (source, target) => `${source} to ${target}`,
   point: (n) => `Point ${n}`,
+  latest: "Latest",
+  date: "Date",
+  average: averageLabel,
+  averageTo,
+  weekOf,
 };
 
 export const chartLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({

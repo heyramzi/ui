@@ -21,6 +21,7 @@
 			{ key: "opened", label: "Opened", color: "var(--chart-3)" },
 			{ key: "closed", label: "Closed", color: "var(--chart-2)" },
 		]}
+		area={false}
 		backdrop="dots"
 		height={260}
 		label="Requests opened and closed each week"

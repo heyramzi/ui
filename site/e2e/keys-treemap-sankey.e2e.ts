@@ -50,14 +50,32 @@ test("bars and their line read out as one row", async ({ page }) => {
 test.describe("on touch", () => {
   test.use({ hasTouch: true });
 
-  for (const [slug, part] of [
-    ["treemap-chart", ".hr-treemap-tile rect"],
-    ["sankey-chart", ".hr-sankey-node"],
+  for (const slug of [
+    "treemap-chart",
+    "sankey-chart",
+    "area-chart",
+    "line-chart",
+    "bar-chart",
+    "time-series-chart",
+    "waterfall-chart",
+    "heatmap-chart",
+    "scatter-chart",
+    "radar-chart",
+    "radial-bar-chart",
   ]) {
     test(`a tap keeps the ${slug}'s tooltip until a tap elsewhere`, async ({ page }) => {
       await page.goto(`/components/${slug}`, { waitUntil: "networkidle" });
       const tooltip = page.locator(".lc-tooltip-container");
-      await page.locator(part).first().tap();
+      const part = { "treemap-chart": ".hr-treemap-tile rect", "sankey-chart": ".hr-sankey-node" }[
+        slug
+      ];
+      if (part) await page.locator(part).first().tap();
+      else {
+        const plot = page.getByRole("application").first();
+        const box = await plot.boundingBox();
+        if (!box) throw new Error(`${slug} has no plot`);
+        await plot.tap({ position: { x: box.width * 0.4, y: box.height * 0.5 } });
+      }
       // WHY the wait: the hide this guards against comes a tick after the tap.
       await page.waitForTimeout(300);
       await expect(tooltip).toBeVisible();

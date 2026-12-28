@@ -109,7 +109,7 @@
 	const leaning = $derived(width > 0 && longest + 4 > (width - LEFT - RIGHT) / rows.length);
 	const bottom = $derived(leaning ? Math.ceil(longest * Math.SQRT1_2) + 20 : 28);
 
-	const tick = $derived(valueTick(formatValue));
+	const tick = $derived(valueTick(formatValue, scale.domain));
 	const table = $derived(
 		chartTable(
 			rows,

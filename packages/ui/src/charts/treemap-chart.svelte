@@ -79,18 +79,6 @@
 		else context?.tooltip.show({ data: tiles[i] });
 	}
 
-	/**
-	 * A lifted finger leaves before its tap clicks. LayerChart hides the tooltip on that leave and
-	 * the click shows it again, but it can only call off one hide.
-	 */
-	function leave(e: PointerEvent) {
-		if (e.pointerType !== "touch") step(null);
-	}
-
-	function tapAway(e: PointerEvent) {
-		if (active && !root?.contains(e.target as Node)) step(null);
-	}
-
 	function tone(d: TreemapTile): string {
 		const share = LIGHTEST + d.weight * (100 - LIGHTEST);
 		return `color-mix(in oklab, ${d.color} ${share}%, var(--card, var(--background)))`;
@@ -120,8 +108,6 @@
 		),
 	);
 </script>
-
-<svelte:document onpointerdown={tapAway} />
 
 <!-- =========================== -->
 <!-- TREEMAP CHART -->
@@ -163,7 +149,7 @@
 								style:--hr-treemap-i={d.i}
 								style:--hr-treemap-tone={tone(d)}
 								onpointerenter={() => step(d.i)}
-								onpointerleave={leave}
+								onpointerleave={() => step(null)}
 								onclick={() => step(d.i)}
 							>
 								<g class={["hr-treemap-face", { dimmed: active !== null && active.i !== d.i }]}>

@@ -24,5 +24,12 @@ describe("valueTick", () => {
     expect(money(-2000)).toBe("-$2,000");
     expect(money(20_000)).toBe("$20K");
     expect(money(-20_000)).toBe("-$20K");
+    const euros = valueTick((v) => `${v.toLocaleString("en-US")} €`);
+    expect(euros(20_000)).toBe("20K €");
+  });
+
+  it("writes every label of an axis one way", () => {
+    const money = valueTick((v) => `$${v.toLocaleString("en-US")}`, [0, 10_000]);
+    expect([0, 2500, 5000, 10_000].map(money)).toEqual(["$0", "$2.5K", "$5K", "$10K"]);
   });
 });

@@ -11,6 +11,7 @@
 	import { DITHER_CELL, rampDensity } from "#src/charts/dither.js";
 	import DitherTile from "#src/charts/dither-tile.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { REVEAL_MS, tokenMs } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { playOver } from "#src/charts/reveal/enter.js";
@@ -32,6 +33,8 @@
 		reveal?: "particles";
 		/** Center label shown when nothing is hovered */
 		centerLabel?: string;
+		/** Translates the words the chart writes itself. */
+		labels?: Partial<ChartLabels>;
 		/** Format the center value */
 		formatValue?: (v: number) => string;
 		class?: string;
@@ -51,6 +54,7 @@
 		fill,
 		reveal,
 		centerLabel,
+		labels,
 		formatValue = (v) => v.toLocaleString(),
 		class: className,
 	}: Props = $props();
@@ -125,6 +129,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const half = $derived(Math.ceil(outerRadius / DITHER_CELL) * DITHER_CELL);
 	const filtered = $derived(data.filter((d) => Number(d[valueKey] ?? 0) > 0));
 	const total = $derived(filtered.reduce((sum, d) => sum + Number(d[valueKey] ?? 0), 0));
@@ -142,12 +147,13 @@
 	class="hr-donut-chart {className ?? ''}"
 	style:height="{height}px"
 	role="img"
-	aria-label="{centerLabel ?? 'Donut chart'}: {formatValue(total)} total"
+	aria-roledescription={words.chart}
+	aria-label="{centerLabel ?? words.total}: {formatValue(total)}"
 	{@attach reveal === "particles" && withParticles}
 >
 	{#if filtered.length === 0}
 		<div class="empty">
-			<p>No data</p>
+			<p>{words.noData}</p>
 		</div>
 	{:else}
 		<Chart
@@ -215,7 +221,7 @@
 						class="hr-donut-center-value"
 					/>
 					<Text
-						value={hoveredItem ? String(hoveredItem[labelKey]) : (centerLabel ?? "Total")}
+						value={hoveredItem ? String(hoveredItem[labelKey]) : (centerLabel ?? words.total)}
 						textAnchor="middle"
 						dy={14}
 						class="hr-donut-center-label"
