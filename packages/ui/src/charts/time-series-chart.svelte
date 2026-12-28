@@ -158,7 +158,7 @@
 			? valueAxis(low, yMax, 6)
 			: { domain: [low, yMax] as [number, number], nice: true, ticks: 6 };
 	});
-	const under = $derived(sinks(data, "value"));
+	const under = $derived(sinks(chartData, "value"));
 	const zero = () => 0;
 </script>
 
