@@ -114,16 +114,18 @@ export const blocks: Record<string, string> = {
 </Reasoning>`,
 
   confirmation: `
-<Confirmation {kind}>
-  <ConfirmationTitle>Delete 3 stale views?</ConfirmationTitle>
-  <ConfirmationState when="requested">
-    <ConfirmationActions>
-      <ConfirmationAction variant="outline" onclick={() => (kind = "rejected")}>Cancel</ConfirmationAction>
-      <ConfirmationAction onclick={() => (kind = "accepted")}>Delete</ConfirmationAction>
-    </ConfirmationActions>
-  </ConfirmationState>
-  <ConfirmationState when="accepted">Deleted 3 views.</ConfirmationState>
-  <ConfirmationState when="rejected">Kept the views.</ConfirmationState>
+<Confirmation {kind} {executing}>
+  <ConfirmationTitle>Delete 3 old views?</ConfirmationTitle>
+  <ConfirmationState when="requested">You can't get them back.</ConfirmationState>
+  <ConfirmationState when="failed">The views are still there.</ConfirmationState>
+  <ConfirmationState when="accepted">3 views are gone.</ConfirmationState>
+  <ConfirmationState when="rejected">You kept all 3 views.</ConfirmationState>
+  <ConfirmationActions>
+    <ConfirmationAction variant="destructive" onclick={remove}>
+      {kind === "failed" ? "Try again" : "Delete views"}
+    </ConfirmationAction>
+    <ConfirmationAction variant="ghost" onclick={() => (kind = "rejected")}>Keep them</ConfirmationAction>
+  </ConfirmationActions>
 </Confirmation>`,
 
   "generation-progress": `

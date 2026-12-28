@@ -79,9 +79,9 @@ export const chatNotes: Record<string, A11yNote> = {
     ],
     notes: [
       "Enter does nothing while an input method is still composing, or while the submit button is disabled.",
-      "When Stop leaves the box empty, the send button turns off and focus goes to the box.",
       'The submit button is named "Submit", then "Stop" while a reply runs. submitLabel and stopLabel change them.',
       "Enter in the box while a reply runs does nothing, and the text stays. Use the Stop button.",
+      "When Stop leaves the box empty, the send button turns off and focus goes to the box.",
       'The box is named "Message" by default. label changes it.',
       "A send error is an alert, so it's read out right away. It describes the box until it's cleared.",
     ],
@@ -110,9 +110,10 @@ export const chatNotes: Record<string, A11yNote> = {
       { keys: ["Space", "Enter"], does: "Runs the focused action." },
     ],
     notes: [
-      'The box is a region named "Confirmation". It reports busy while the action runs.',
+      'The box is a region named by its title, or "Confirmation" without one. It reports busy while the action runs.',
       "It's a polite live region from the moment it shows, so the result is read out.",
       "While the action runs the buttons report disabled and focus stays put. Once it resolves the buttons go away and focus moves to the box.",
+      "After a failure the actions stay. Put them outside the states, and focus stays on the one that was pressed.",
       "With reduced motion on, the state swap doesn't animate.",
     ],
   },

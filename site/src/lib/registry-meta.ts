@@ -752,7 +752,7 @@ export const meta: Record<string, Meta> = {
     title: "Confirmation",
     icon: "dialog",
     description: "An agent asks before a risky step, then shows what was decided.",
-    height: 300,
+    height: 1200,
   },
   "loading-state": {
     title: "Pixel loader",
