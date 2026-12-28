@@ -163,7 +163,7 @@
 				aria-hidden="true"
 				class="flex shrink-0 items-center gap-1.5 text-(length:--text-control) font-medium tracking-normal text-muted-foreground transition-colors duration-(--duration-quick) group-hover:text-foreground"
 			>
-				Docs <ArrowRight class="size-3.5" />
+				Docs <ArrowRight aria-hidden="true" class="size-3.5" />
 			</span>
 		</a>
 		<p class="text-pretty text-(length:--text-control) leading-5 text-muted-foreground">{blurb}</p>

@@ -8093,6 +8093,10 @@
           "name": "readonly"
         },
         {
+          "name": "disabled",
+          "type": "boolean"
+        },
+        {
           "name": "children",
           "type": "Snippet"
         },
