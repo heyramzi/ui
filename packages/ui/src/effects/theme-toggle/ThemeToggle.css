@@ -20,14 +20,24 @@
       --theme-toggle-track,
       color-mix(in oklch, var(--color-foreground) 10%, transparent)
     );
+    /* `.t-press`, written out for an add-on that loads this file without the kit's tokens. No
+       box-shadow, because the focus ring is one and it never fades. */
     transition:
-      background-color var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out),
-      box-shadow var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out),
-      transform var(--duration-fast, 250ms) var(--ease-smooth-out, ease-out);
+      background-color var(--duration-quick, 150ms) var(--ease-smooth-out, ease-out),
+      transform var(--duration-micro, 80ms) var(--ease-smooth-out, ease-out);
   }
 
   .theme-toggle-slide--lg {
     --tt-thumb: 2rem;
+  }
+
+  /* 44px tall under a thumb, at the same size to look at. */
+  @media (any-pointer: coarse) {
+    .theme-toggle-slide::after {
+      content: "";
+      position: absolute;
+      inset: calc((100% - 2.75rem) / 2) 0;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -46,11 +56,13 @@
   }
 
   .theme-toggle-slide:active {
-    transform: scale(0.97);
+    transform: translateY(1px);
   }
 
+  /* High contrast mode drops the shadow and draws the clear outline. */
   .theme-toggle-slide:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ring-focus);
   }
 
@@ -147,11 +159,29 @@
     transform: scale(1) rotate(0);
   }
 
+  /* High contrast mode drops every fill, which left two loose icons. */
+  @media (forced-colors: active) {
+    .theme-toggle-slide {
+      border: 1px solid;
+    }
+
+    .theme-toggle-slide .theme-toggle-slide__thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  /* The thumb and the icons jump. Colour and opacity still fade. */
   @media (prefers-reduced-motion: reduce) {
     .theme-toggle-slide,
     .theme-toggle-slide * {
-      animation: none !important;
-      transition: none !important;
+      transition-property: background-color, opacity;
+    }
+
+    .theme-toggle-slide:active,
+    .theme-toggle-slide .theme-toggle-slide__mark {
+      transform: none;
     }
   }
 }

@@ -2,7 +2,8 @@
 	import type { Snippet } from "svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button, type ButtonSize, type ButtonVariant } from "@heyramzi/ui/shadcn/button";
-	import { Plus } from "phosphor-svelte";
+	import * as DropdownMenu from "@heyramzi/ui/shadcn/dropdown-menu";
+	import { CaretDown, Plus } from "phosphor-svelte";
 
 	// Keyed by the kit's own names, so a new variant or size fails the typecheck until it's drawn here.
 	const roles: Record<NonNullable<ButtonVariant>, { label: string; use: string }> = {
@@ -46,6 +47,27 @@
 
 {#snippet rest()}
 	<Button>Save changes</Button>
+{/snippet}
+
+{#snippet open()}
+	<DropdownMenu.Root>
+		<DropdownMenu.Trigger>
+			{#snippet child({ props })}
+				<Button {...props} variant="outline">
+					Export
+					<CaretDown aria-hidden="true" data-icon="inline-end" />
+				</Button>
+			{/snippet}
+		</DropdownMenu.Trigger>
+		<DropdownMenu.Content align="start">
+			<DropdownMenu.Item>PDF</DropdownMenu.Item>
+			<DropdownMenu.Item>Spreadsheet</DropdownMenu.Item>
+		</DropdownMenu.Content>
+	</DropdownMenu.Root>
+{/snippet}
+
+{#snippet link()}
+	<Button href="/components/badge" variant="outline" disabled>Next page</Button>
 {/snippet}
 
 {#snippet disabled()}
@@ -108,7 +130,9 @@
 		<SectionHeader title="States" />
 		<ul class="flex flex-col gap-5">
 			{@render row(rest, "Rest", "Hover it, press it or tab to it.")}
+			{@render row(open, "Open", "Click it. It keeps the hover look while its menu is open.")}
 			{@render row(disabled, "Disabled", "The action can't run yet.")}
+			{@render row(link, "Disabled link", "It fades like a button, and Tab skips it.")}
 			{@render row(loading, "Loading", "Click it to run a 1.6\u00a0s save.")}
 		</ul>
 	</section>

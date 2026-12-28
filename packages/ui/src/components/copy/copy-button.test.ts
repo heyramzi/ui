@@ -1,8 +1,8 @@
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import CopyButton from "#src/components/copy/copy-button.svelte";
+import CopyButton, { type CopyButtonProps } from "#src/components/copy/copy-button.svelte";
 
-type Props = { value: string; [key: string]: unknown };
+type Props = Pick<CopyButtonProps, "value"> & { [key: string]: unknown };
 
 // jsdom ships no clipboard, so the write is stubbed and asserted on directly.
 function stubClipboard(result: Promise<void> = Promise.resolve()) {
@@ -108,20 +108,34 @@ describe("CopyButton", () => {
     done();
   });
 
-  it("keeps the resting state when the browser refuses the clipboard", async () => {
-    const writeText = stubClipboard(Promise.reject(new Error("denied")));
+  it("says it failed when the browser refuses the clipboard, then rests", async () => {
+    stubClipboard(Promise.reject(new Error("denied")));
     const onCopied = vi.fn();
     const { button, done } = render({
       value: "x",
       label: "Copy x",
       copiedLabel: "x copied",
+      failedLabel: "x not copied",
       announce: "name",
       onCopied,
     });
     await click(button);
-    expect(writeText).toHaveBeenCalled();
-    expect(button.getAttribute("aria-label")).toBe("Copy x");
+    expect(button.getAttribute("aria-label")).toBe("x not copied");
     expect(onCopied).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1500);
+    flushSync();
+    expect(button.getAttribute("aria-label")).toBe("Copy x");
+    done();
+  });
+
+  it("says it failed when the value can't be built", async () => {
+    const writeText = stubClipboard();
+    const { button, target, done } = render({
+      value: () => Promise.reject(new Error("offline")),
+    });
+    await click(button);
+    expect(writeText).not.toHaveBeenCalled();
+    expect(target.querySelector("[aria-live]")?.textContent).toBe("Couldn't copy");
     done();
   });
 });

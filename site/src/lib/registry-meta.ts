@@ -187,7 +187,7 @@ export const meta: Record<string, Meta> = {
     title: "Button",
     icon: "click",
     description: "The button comes in 6 variants and 3 sizes. Each size has an icon-only form.",
-    height: 1120,
+    height: 1240,
   },
   badge: {
     title: "Badge",
@@ -326,8 +326,20 @@ export const meta: Record<string, Meta> = {
   "copy-button": {
     title: "Copy button",
     icon: "click",
-    description: "An icon or a chip that copies a value, then shows a check.",
-    height: 200,
+    description: "An icon or a chip that copies a value, then shows a check or a cross.",
+    height: 680,
+  },
+  toggle: {
+    title: "Toggle",
+    icon: "click",
+    description: "A button that stays pressed, in 2 variants and 3 sizes.",
+    height: 640,
+  },
+  "toggle-group": {
+    title: "Toggle group",
+    icon: "click",
+    description: "A set of toggles that picks one choice or several.",
+    height: 760,
   },
   "success-check": {
     title: "Success check",
@@ -498,7 +510,7 @@ export const meta: Record<string, Meta> = {
     icon: "click",
     description:
       "A sun, moon and monitor button, or a sliding pill, that wipes the new theme out from the click.",
-    height: 200,
+    height: 720,
   },
   "image-comparison": {
     title: "Image comparison",

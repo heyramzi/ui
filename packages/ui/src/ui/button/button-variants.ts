@@ -18,6 +18,11 @@ export const buttonChanges = tv(
       FOCUS_RING,
       "drop:focus-visible:border-ring drop:active:not-aria-[haspopup]:translate-y-px drop:in-data-[slot=button-group]:rounded-md drop:bg-clip-padding",
       "drop:transition-all",
+      // An error is a red edge. shadcn's halo goes, because a halo means focus.
+      "drop:aria-invalid:ring-3 drop:aria-invalid:ring-destructive/20 drop:dark:aria-invalid:ring-destructive/40 drop:dark:aria-invalid:border-destructive/50",
+      "aria-invalid:focus-visible:shadow-(--ring-focus-error)",
+      // A disabled link has no `disabled`, so it looked live. `:where` lets a caller's opacity win.
+      "[:where(&[aria-disabled=true]:not([aria-busy=true]))]:opacity-50 [a]:aria-disabled:not-aria-busy:pointer-events-none",
       "t-press rounded-lg",
     ],
     variants: {
@@ -26,12 +31,14 @@ export const buttonChanges = tv(
       variant: {
         // No border above or below: `shadow-key`'s lit edge is inset, so it drew a pixel under
         // the top. The sides stay, so swapping variants keeps the width.
+        // High contrast mode drops the fill, so there all four sides draw.
         default:
-          "border-y-0 shadow-key hover:bg-primary/90 not-aria-disabled:active:shadow-none [a]:hover:bg-primary/80",
+          "border-y-0 forced-colors:border-y shadow-key hover:bg-primary/90 not-aria-disabled:active:shadow-none",
         // `bg-card`, not `bg-background`: the background is the grey canvas now, so an
-        // outline button on a white panel read as a grey slab.
+        // outline button on a white panel read as a grey slab. Open looks like hover. In dark both
+        // keep the resting edge: 15% of the text colour is darker than the fill there.
         outline:
-          "drop:shadow-xs bg-card bg-clip-padding shadow-btn hover:border-foreground/15 not-aria-disabled:active:shadow-none",
+          "drop:shadow-xs bg-card bg-clip-padding shadow-btn [--edge-on:color-mix(in_oklab,var(--color-foreground)_15%,transparent)] dark:[--edge-on:var(--color-input)] hover:border-(--edge-on) aria-expanded:border-(--edge-on) dark:aria-expanded:bg-input/50 not-aria-disabled:active:shadow-none",
         ghost: WASH,
         destructive: "text-destructive-ink",
         // Quiet text that opens an editor or a menu: a ghost that wraps to as many lines as its
@@ -39,7 +46,7 @@ export const buttonChanges = tv(
         text: WASH,
         // An empty slot the click fills ("add a step"). Nothing else in the set has a dashed edge.
         dashed:
-          "drop:dark:hover:bg-muted/50 drop:aria-expanded:bg-muted drop:aria-expanded:text-foreground border-dashed border-border bg-clip-padding text-muted-foreground hover:border-muted-foreground/40 hover:bg-muted/40",
+          "drop:dark:hover:bg-muted/50 drop:aria-expanded:bg-muted drop:aria-expanded:text-foreground border-dashed border-border bg-clip-padding text-muted-foreground hover:border-muted-foreground/40 hover:bg-muted/40 aria-expanded:border-muted-foreground/40 aria-expanded:bg-muted/40",
       },
       // Three heights, each authored for a mouse. Under a thumb Apple's floor is 44px, so each
       // grows wherever a coarse pointer exists: any-pointer, see the note in tokens/base.css.
