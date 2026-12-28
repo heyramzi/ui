@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChatText, Code } from "phosphor-svelte";
+	import { ChatCircle, Code } from "phosphor-svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import * as Sheet from "@heyramzi/ui/shadcn/sheet";
@@ -36,7 +36,7 @@
 		Code
 	</Button>
 	<Button size="lg" variant="outline" aria-haspopup="dialog" onclick={() => show("prompt")}>
-		<ChatText aria-hidden="true" weight="bold" />
+		<ChatCircle aria-hidden="true" weight="bold" />
 		Prompt
 	</Button>
 </div>
