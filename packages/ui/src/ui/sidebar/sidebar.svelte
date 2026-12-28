@@ -110,10 +110,12 @@
 			)}
 			{...restProps}
 		>
+			<!-- Slid out it goes invisible too, or Tab walked every row nobody could see. Sidebar.Rail
+			     says `visible` for itself, since it opens the panel again. -->
 			<div
 				data-sidebar="sidebar"
 				data-slot="sidebar-inner"
-				class="bg-sidebar group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-card flex size-full flex-col"
+				class="group-data-[collapsible=offcanvas]:invisible transition-[visibility] duration-[var(--duration-fast)] bg-sidebar group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-card flex size-full flex-col"
 			>
 				{@render children?.()}
 			</div>
