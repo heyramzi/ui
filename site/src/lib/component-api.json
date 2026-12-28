@@ -7870,6 +7870,10 @@
           "type": "string",
           "default": "\"Hide value\"",
           "description": "The same button's name while the value shows."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean"
         }
       ],
       "bases": [

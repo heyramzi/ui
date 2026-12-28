@@ -16,6 +16,10 @@
 	/** shadcn takes no class for the thumb. Dark keeps shadcn's own colours for it. */
 	const THUMB =
 		"not-dark:*:data-[slot=switch-thumb]:bg-card *:data-[slot=switch-thumb]:duration-[var(--duration-medium)] *:data-[slot=switch-thumb]:ease-[var(--ease-smooth-out)]";
+
+	/** High contrast mode drops every fill, so on and off looked the same. It keeps system colours. */
+	const HIGH_CONTRAST =
+		"forced-colors:data-checked:bg-[Highlight]! forced-colors:*:data-[slot=switch-thumb]:bg-[ButtonText]! forced-colors:data-checked:*:data-[slot=switch-thumb]:bg-[HighlightText]!";
 </script>
 
 <script lang="ts">
@@ -30,4 +34,4 @@
 	}: ComponentProps<typeof RawSwitch> = $props();
 </script>
 
-<RawSwitch bind:ref bind:checked class={[TRACK, THUMB, className]} {...restProps} />
+<RawSwitch bind:ref bind:checked class={[TRACK, THUMB, HIGH_CONTRAST, className]} {...restProps} />

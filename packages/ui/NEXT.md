@@ -27,6 +27,10 @@
 * `Drawer` takes focus when it opens, and its backdrop, edge and title match a `Sheet`.
 * `Sheet.Body` scrolls right up to the title and the footer. The close button of a `Sheet` and a `Dialog` sits on the title's line.
 * High contrast mode shows the open tab, the picked `Command` row and the edge of every dialog, sheet and drawer.
+* Fields use 16px text on any touch screen, an iPad included. The words beside a checkbox, radio or switch are taller to tap.
+* `ScrollArea`'s bar fades in and out, answers hover, and shows in high contrast mode. A disabled `SecretInput` can't be revealed.
+* High contrast mode shows whether a `Switch` is on, and the focus of a plain button or link.
+* A focused toast has the kit's ring, in dark too. High contrast mode shows it, and the shape of a `Skeleton`.
 * `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.

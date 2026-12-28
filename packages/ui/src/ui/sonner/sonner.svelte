@@ -48,6 +48,24 @@
 		box-shadow: var(--ring-focus);
 	}
 
+	/* A toast takes focus too, and keeps the shadow it floats on. */
+	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"]:focus-visible) {
+		box-shadow:
+			var(--ring-focus),
+			0 4px 12px rgb(0 0 0 / 0.1);
+	}
+
+	/* High contrast mode drops shadows, so there the ring is an outline. */
+	@media (forced-colors: active) {
+		:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"]:focus-visible),
+		:global(
+			[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]:focus-visible
+		) {
+			outline: 2px solid Highlight;
+			outline-offset: 1px;
+		}
+	}
+
 	/* The button draws 24px tall, so on touch its hit area grows to 44. */
 	@media (any-pointer: coarse) {
 		:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]) {
