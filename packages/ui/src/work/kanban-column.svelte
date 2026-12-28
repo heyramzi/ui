@@ -77,8 +77,8 @@
 			transition: opacity var(--duration-quick) var(--ease-smooth-out);
 		}
 
-		/* A board under 40rem wide (a phone, a side panel) shows one column and a peek of the next, as 82vw did on a phone. */
-		@container kanban-board (width < 40rem) {
+		/* A board as narrow as a phone shows one column and a peek of the next. Any wider, and 88% passes the 420px cap. */
+		@container kanban-board (width < 28rem) {
 			.kanban-column {
 				flex: 0 0 88cqw;
 				min-width: 0;
