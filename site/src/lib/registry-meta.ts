@@ -711,6 +711,12 @@ export const meta: Record<string, Meta> = {
       "A whole table from a list of columns and a list of rows. It sorts, picks and groups rows, and has a look for loading and for no rows.",
     height: 4000,
   },
+  "code-block": {
+    title: "Code block",
+    icon: "square",
+    description: "Code, terminal output or changes, with a name, line numbers and a copy button.",
+    height: 2900,
+  },
   "side-panel": {
     title: "Side panel",
     icon: "sidepanel",

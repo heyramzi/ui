@@ -1,0 +1,51 @@
+@layer theme, base, components, utilities;
+
+/* What a code block needs on parts that stay shadcn's. In `utilities`, with the second attribute to
+   outrank their own classes. */
+
+@layer utilities {
+  /* A long path has no space in it, so `break-word` alone let it run past the edge. */
+  [data-slot="code-block-content"][data-wrap] {
+    overflow-wrap: anywhere;
+  }
+
+  /* Buttons that float over the code keep a strip of their own, and a tinted line still runs under
+     them to the edge. */
+  [data-slot="code-block"]:has(> [data-slot="code-block-actions"]) {
+    --code-actions: 3rem;
+
+    > [data-slot="code-block-content"] {
+      padding-inline-end: var(--code-actions);
+    }
+
+    [data-slot="code-block-line"] {
+      margin-inline-end: calc(var(--code-actions) * -1);
+      padding-inline-end: var(--code-actions);
+    }
+  }
+
+  /* Under a thumb the button is 44px tall, as tall as a one-line block. */
+  @media (any-pointer: coarse) {
+    [data-slot="code-block"]:has(> [data-slot="code-block-actions"]) {
+      --code-actions: 3.75rem;
+    }
+
+    [data-slot="code-block"] > [data-slot="code-block-actions"] {
+      top: calc(var(--spacing) * 1.5);
+      inset-inline-end: calc(var(--spacing) * 1.5);
+    }
+
+    [data-slot="code-block"][data-size="sm"] > [data-slot="code-block-actions"] {
+      top: calc(var(--spacing) * 0.5);
+      inset-inline-end: calc(var(--spacing) * 0.5);
+    }
+  }
+
+  /* High contrast mode drops the tint, so a line that stands out takes a bar at its start. */
+  @media (forced-colors: active) {
+    [data-slot="code-block-line"][data-variant="highlighted"] {
+      border-inline-start: 4px solid Highlight;
+      padding-inline-start: calc(var(--spacing) * 4 - 4px);
+    }
+  }
+}

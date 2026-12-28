@@ -16,6 +16,7 @@
 </script>
 
 <script lang="ts">
+	import "#src/ui/code-block/code-block.css";
 	import type { ComponentProps } from "svelte";
 	import { CodeBlock as RawCodeBlock } from "#src/shadcn/code-block/index.js";
 
