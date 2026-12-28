@@ -356,11 +356,23 @@ export const meta: Record<string, Meta> = {
     description: "A check that draws itself once, when something worked.",
     height: 520,
   },
+  breadcrumb: {
+    title: "Breadcrumb",
+    icon: "move",
+    description: "The path to the page you're on. Each step but the last is a link.",
+    height: 820,
+  },
+  pagination: {
+    title: "Pagination",
+    icon: "hash",
+    description: "The numbers under a long list, to go from one page to the next.",
+    height: 820,
+  },
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",
-    description: "Press and hold to confirm a destructive action.",
-    height: 200,
+    description: "A button you keep pressed for a moment, so nothing is deleted by a slip.",
+    height: 780,
   },
   field: {
     title: "Field",
@@ -677,9 +689,8 @@ export const meta: Record<string, Meta> = {
   "tag-chip": {
     title: "Tag chip",
     icon: "tag",
-    description:
-      "A label the user wrote: a grey rectangle at the chip radius, an optional mark, and a remove button with a 24px hit area.",
-    height: 160,
+    description: "A small grey label for a tag, a category or a linked thing.",
+    height: 700,
   },
   "work-parts": {
     title: "Work parts",
