@@ -51,7 +51,13 @@
 * `Picker` opens on the current value, and Enter on a button in its footer presses that button. `MarkPicker`'s spoken name has its value.
 * `StarRatingInput` has empty stars you can see and no glow. Only the stars a press adds pop.
 * `FileDropZone` keeps the browser from opening a file dropped on a disabled zone, and reads out what was added.
-* A failed `Attachment`'s message is easier to read.
+* `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
+* A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
+* `StatusDot`, `StatusBadge` and `StatusIcon` stay still when they appear and move only when the status changes, so remove `animate={false}` where that's all it was for. High contrast mode shows them.
+* Code reads inside a filled `Message` bubble. A bubble you can press has 44px on touch.
+* The button on a picture `Attachment` is solid, and a failed one's message is easier to read.
+* `MessageScroller.Button` is solid in dark, and the thread shows its focus. Put a "Show earlier" button above `MessageScroller.Content`, or the thread jumps.
+* A waiting step in a `Trace` is easier to read. Rows you can press have 44px on touch, so remove your own `min-h-11`.
 * An `Alert` shows its whole title, where it stopped after one line, and its links are underlined.
 * An `Item` that is a link or a button answers hover, press and keyboard focus, and fades when disabled. Its corners are rounder.
 * High contrast mode shows the edge of a `Card` and of anything with `shadow-card`.

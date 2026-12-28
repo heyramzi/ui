@@ -1303,66 +1303,6 @@
       ]
     },
     {
-      "name": "Attachment.Group",
-      "file": "packages/ui/src/shadcn/attachment/attachment-group.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Attachment.Media",
-      "file": "packages/ui/src/shadcn/attachment/attachment-media.svelte",
-      "props": [
-        {
-          "name": "variant",
-          "type": "AttachmentMediaVariant",
-          "values": ["\"icon\"", "\"image\""],
-          "default": "\"icon\""
-        },
-        {
-          "name": "ref",
-          "type": "HTMLDivElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Attachment.Content",
       "file": "packages/ui/src/shadcn/attachment/attachment-content.svelte",
       "props": [
@@ -1449,38 +1389,6 @@
       ]
     },
     {
-      "name": "Attachment.Trigger",
-      "file": "packages/ui/src/ui/attachment/attachment-trigger.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLButtonElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "type",
-          "type": "\"button\" | \"submit\" | \"reset\"",
-          "default": "\"button\""
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLButtonAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Attachment.Actions",
       "file": "packages/ui/src/shadcn/attachment/attachment-actions.svelte",
       "props": [
@@ -1547,6 +1455,10 @@
           "bindable": true
         },
         {
+          "name": "class",
+          "type": "string"
+        },
+        {
           "name": "aria-label"
         }
       ],
@@ -1559,6 +1471,98 @@
         {
           "kind": "package",
           "label": "HTMLAnchorAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Media",
+      "file": "packages/ui/src/shadcn/attachment/attachment-media.svelte",
+      "props": [
+        {
+          "name": "variant",
+          "type": "AttachmentMediaVariant",
+          "values": ["\"icon\"", "\"image\""],
+          "default": "\"icon\""
+        },
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Trigger",
+      "file": "packages/ui/src/ui/attachment/attachment-trigger.svelte",
+      "props": [
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLButtonAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Attachment.Group",
+      "file": "packages/ui/src/shadcn/attachment/attachment-group.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLDivElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLDivElement>",
           "from": "svelte/elements"
         }
       ]
@@ -10008,8 +10012,36 @@
       ]
     },
     {
+      "name": "MessageScroller.Item",
+      "file": "packages/ui/src/shadcn/message-scroller/message-scroller-item.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "scrollAnchor",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "MessageScroller.Item",
+          "from": "@shadcn-svelte/primitives/message-scroller"
+        }
+      ]
+    },
+    {
       "name": "MessageScroller.Root",
-      "file": "packages/ui/src/shadcn/message-scroller/message-scroller.svelte",
+      "file": "packages/ui/src/ui/message-scroller/message-scroller.svelte",
       "props": [
         {
           "name": "class",
@@ -10077,34 +10109,6 @@
       ]
     },
     {
-      "name": "MessageScroller.Item",
-      "file": "packages/ui/src/shadcn/message-scroller/message-scroller-item.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "scrollAnchor",
-          "type": "boolean",
-          "default": "false"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "MessageScroller.Item",
-          "from": "@shadcn-svelte/primitives/message-scroller"
-        }
-      ]
-    },
-    {
       "name": "MessageScroller.Button",
       "file": "packages/ui/src/ui/message-scroller/message-scroller-button.svelte",
       "props": [
@@ -10140,6 +10144,9 @@
           "name": "size",
           "type": "string",
           "default": "\"icon-sm\""
+        },
+        {
+          "name": "behavior"
         },
         {
           "name": "onclick"
@@ -11480,45 +11487,6 @@
       "bases": []
     },
     {
-      "name": "SectionHeader",
-      "file": "packages/ui/src/components/section-header/section-header.svelte",
-      "props": [
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "count",
-          "type": "number",
-          "description": "How many things the section holds. Drawn as a chip next to the title."
-        },
-        {
-          "name": "countLabel",
-          "type": "string",
-          "default": "\"items\"",
-          "description": "What the count counts, for a screen reader: \"lines\"."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "description": "One line under the title."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet",
-          "description": "A control at the far end of the row."
-        },
-        {
-          "name": "level",
-          "type": "2 | 3",
-          "default": "2",
-          "description": "The heading level. Sections under a page title are 2."
-        }
-      ],
-      "bases": []
-    },
-    {
       "name": "FieldRow",
       "file": "packages/ui/src/components/field-row/field-row.svelte",
       "props": [
@@ -11555,6 +11523,45 @@
           "name": "action",
           "type": "Snippet",
           "description": "The button that acts on the control. Same height as the control, bottom of the row."
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "SectionHeader",
+      "file": "packages/ui/src/components/section-header/section-header.svelte",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "description": "How many things the section holds. Drawn as a chip next to the title."
+        },
+        {
+          "name": "countLabel",
+          "type": "string",
+          "default": "\"items\"",
+          "description": "What the count counts, for a screen reader: \"lines\"."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "One line under the title, at the title's size and never over it."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "description": "A control at the far end of the row."
+        },
+        {
+          "name": "level",
+          "type": "2 | 3",
+          "default": "2",
+          "description": "The heading level. Sections under a page title are 2."
         }
       ],
       "bases": []
@@ -14144,7 +14151,8 @@
         {
           "name": "animate",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "description": "Draws the new shape in when the status changes. It never moves on arrival."
         },
         {
           "name": "class",
@@ -14177,7 +14185,8 @@
         {
           "name": "animate",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "description": "Brings the new icon in when the status changes. It never moves on arrival."
         },
         {
           "name": "label",
@@ -16324,6 +16333,33 @@
       ]
     },
     {
+      "name": "Trace.Icon",
+      "file": "packages/ui/src/shadcn/trace/trace-icon.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLSpanElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLSpanElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Trace.Line",
       "file": "packages/ui/src/ui/trace/trace-line.svelte",
       "props": [
@@ -16356,8 +16392,8 @@
       ]
     },
     {
-      "name": "Trace.Icon",
-      "file": "packages/ui/src/shadcn/trace/trace-icon.svelte",
+      "name": "Trace.Title",
+      "file": "packages/ui/src/shadcn/trace/trace-title.svelte",
       "props": [
         {
           "name": "ref",
@@ -16383,8 +16419,8 @@
       ]
     },
     {
-      "name": "Trace.Title",
-      "file": "packages/ui/src/shadcn/trace/trace-title.svelte",
+      "name": "Trace.Description",
+      "file": "packages/ui/src/ui/trace/trace-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -16491,33 +16527,6 @@
           "label": "Collapsible.Content",
           "from": "bits-ui",
           "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "Trace.Description",
-      "file": "packages/ui/src/ui/trace/trace-description.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLSpanElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLSpanElement>",
-          "from": "svelte/elements"
         }
       ]
     }
