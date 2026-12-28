@@ -12,9 +12,11 @@
 		hoveredId: string | null;
 		/** The id being dragged. */
 		draggingId: string | null;
+		/** Draws the week lines and the today dot. On the well the weekend bands carry the weeks. */
+		flat: boolean;
 	}
 
-	let { layout, days, arrows, rowCount, hoveredId, draggingId }: Props = $props();
+	let { layout, days, arrows, rowCount, hoveredId, draggingId, flat }: Props = $props();
 </script>
 
 <!-- The layer behind every row: weekends, week lines, the today line and arrows. -->
@@ -31,7 +33,7 @@
 				style:width="{layout.dayWidth}px"
 			></div>
 		{/if}
-		{#if d.wd === 1}
+		{#if flat && d.wd === 1}
 			<div
 				class="absolute inset-y-0 w-px bg-border/70"
 				style:left="{d.i * layout.dayWidth}px"
@@ -43,7 +45,10 @@
 			class="g-today absolute inset-y-0 w-px bg-primary"
 			style:left="{dayX(layout, layout.todayDay) + layout.dayWidth / 2}px"
 		>
-			<span class={cn("absolute -top-1 -left-[3px] size-[7px] bg-primary", ganttLooks.day)}></span>
+			{#if flat}
+				<span class={cn("absolute -top-1 -left-[3px] size-[7px] bg-primary", ganttLooks.day)}
+				></span>
+			{/if}
 		</div>
 	{/if}
 	<svg

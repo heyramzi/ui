@@ -31,6 +31,7 @@
 		noDatesLabel: string;
 		hovered: boolean;
 		tipBelow: boolean;
+		viewLeft: number;
 		drag: Drag | null;
 		setDrag: (drag: Drag | null) => void;
 		onHover: (id: string, on: boolean) => void;
@@ -56,6 +57,7 @@
 		noDatesLabel,
 		hovered,
 		tipBelow,
+		viewLeft,
 		drag,
 		setDrag,
 		onHover,
@@ -167,6 +169,7 @@
 				{staggerCap}
 				{inlineTitleMin}
 				{tipBelow}
+				{viewLeft}
 				{drag}
 				{setDrag}
 				{onHover}

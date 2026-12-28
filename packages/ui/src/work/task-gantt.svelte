@@ -1,5 +1,6 @@
 <script lang="ts" generics="T">
-	import { workLooks } from "#src/components/work-parts/looks.js";
+	import { ganttLooks } from "#src/components/work-parts/looks.js";
+	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
@@ -76,7 +77,7 @@
 		/** What a screen reader calls the list of bars. */
 		timelineLabel?: string;
 		locale?: string;
-		/** Drops the card chrome (border, radius, fill) so the chart sits flat on the page. */
+		/** Drops the grey well and its white card, so the chart sits flat on a page that is already a panel. */
 		flat?: boolean;
 		class?: string;
 	}
@@ -123,6 +124,7 @@
 	let corner = $state<HTMLDivElement>();
 	let drag = $state<Drag | null>(null);
 	let hoveredId = $state<string | null>(null);
+	let viewLeft = $state(0);
 	let live: LiveRegion | undefined = $state();
 	let scrolledToToday = false;
 	// svelte-ignore state_referenced_locally
@@ -205,64 +207,95 @@
 	}
 </script>
 
-<div
-	bind:this={scroller}
-	class={cn(
-		"task-gantt relative min-h-0 flex-1 overflow-auto overscroll-x-contain",
-		flat ? "bg-card" : workLooks.panel,
-		drag && "select-none",
-		className,
-	)}
-	style:--g-label="min({labelWidth}px, 40vw)"
-	style:--g-day="{dayWidth}px"
-	style:--g-row="{rowHeight}px"
->
-	<div class="relative" style:width="calc(var(--g-label) + {layout.timelineWidth}px)">
-		<GanttHeader {layout} {days} {months} {labelHeading} {locale} bind:corner />
-
-		<div class="relative">
-			<GanttGrid
-				{layout}
-				{days}
-				{arrows}
-				rowCount={rows.length}
-				{hoveredId}
-				draggingId={drag?.id ?? null}
-			/>
-
-			<div role="list" aria-label={timelineLabel}>
-				{#each rows as row, index (row.kind === "group" ? `g:${row.group.id}` : row.id)}
-					{#if row.kind === "group"}
-						<GanttGroupRow {row} {index} {layout} staggerCap={STAGGER_CAP} />
-					{:else}
-						<GanttTaskRow
-							{row}
-							{layout}
-							title={getTitle(row.item)}
-							hue={hueOf(row.item)}
-							progress={Math.max(0, Math.min(1, getProgress?.(row.item) ?? 0))}
-							milestone={isMilestone?.(row.item) ?? false}
-							nested={!!getParent}
-							indent={INDENT}
-							staggerCap={STAGGER_CAP}
-							inlineTitleMin={INLINE_TITLE_MIN}
-							{noDatesLabel}
-							hovered={hoveredId === row.id}
-							tipBelow={row.order === 0 && !groups}
-							{drag}
-							setDrag={(next) => (drag = next)}
-							onHover={hover}
-							onToggle={toggle}
-							{onDatesChange}
-							{onSelect}
-							onKeyMove={(id, span) => void onKeyMove(id, span)}
-							{renderLabel}
-							{describe}
-						/>
-					{/if}
-				{/each}
+{#if flat}
+	{@render chart(cn("task-gantt flex-1 bg-card", className))}
+{:else}
+	<WorkWell
+		class={cn(
+			"task-gantt max-h-full w-full min-w-0 flex-initial overflow-hidden",
+			ganttLooks.well,
+			className,
+		)}
+	>
+		<div class="relative flex min-h-0 flex-col">
+			{@render chart("isolate")}
+			<!-- The card's edge lies over the scroller, so its corners stay round wherever the rows are. -->
+			<div class="pointer-events-none absolute inset-x-0 top-16 bottom-0" aria-hidden="true">
+				<div class="absolute inset-0 overflow-hidden">
+					<div class={cn("absolute inset-0", ganttLooks.corners)}></div>
+				</div>
+				<div class={cn("absolute inset-0", ganttLooks.frame)}></div>
 			</div>
 		</div>
+	</WorkWell>
+{/if}
+
+{#snippet chart(rootClass: string)}
+	<div
+		bind:this={scroller}
+		class={cn(
+			"relative min-h-0 overflow-auto overscroll-x-contain",
+			drag && "select-none",
+			rootClass,
+		)}
+		onscroll={(e) => (viewLeft = e.currentTarget.scrollLeft)}
+		style:--g-label="min({labelWidth}px, 40vw)"
+		style:--g-day="{dayWidth}px"
+		style:--g-row="{rowHeight}px"
+	>
+		<div
+			class={cn("relative", !flat && "min-w-full")}
+			style:width="calc(var(--g-label) + {layout.timelineWidth}px)"
+		>
+			<GanttHeader {layout} {days} {months} {labelHeading} {locale} {flat} bind:corner />
+
+			<!-- One row tall at least, so a chart with no tasks still shows its card. -->
+			<div class={cn("relative", !flat && "min-h-(--g-row) bg-card")}>
+				<GanttGrid
+					{layout}
+					{days}
+					{arrows}
+					rowCount={rows.length}
+					{hoveredId}
+					draggingId={drag?.id ?? null}
+					{flat}
+				/>
+
+				<div role="list" aria-label={timelineLabel}>
+					{#each rows as row, index (row.kind === "group" ? `g:${row.group.id}` : row.id)}
+						{#if row.kind === "group"}
+							<GanttGroupRow {row} {index} {layout} staggerCap={STAGGER_CAP} />
+						{:else}
+							<GanttTaskRow
+								{row}
+								{layout}
+								title={getTitle(row.item)}
+								hue={hueOf(row.item)}
+								progress={Math.max(0, Math.min(1, getProgress?.(row.item) ?? 0))}
+								milestone={isMilestone?.(row.item) ?? false}
+								nested={!!getParent}
+								indent={INDENT}
+								staggerCap={STAGGER_CAP}
+								inlineTitleMin={INLINE_TITLE_MIN}
+								{noDatesLabel}
+								hovered={hoveredId === row.id}
+								{viewLeft}
+								tipBelow={row.order === 0 && !groups}
+								{drag}
+								setDrag={(next) => (drag = next)}
+								onHover={hover}
+								onToggle={toggle}
+								{onDatesChange}
+								{onSelect}
+								onKeyMove={(id, span) => void onKeyMove(id, span)}
+								{renderLabel}
+								{describe}
+							/>
+						{/if}
+					{/each}
+				</div>
+			</div>
+		</div>
+		<LiveRegion bind:this={live} />
 	</div>
-	<LiveRegion bind:this={live} />
-</div>
+{/snippet}

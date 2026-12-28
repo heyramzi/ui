@@ -20,6 +20,8 @@
 		inlineTitleMin: number;
 		/** The first row has no room above it, so its drag tip opens below. */
 		tipBelow: boolean;
+		/** Where the timeline's visible part starts, in px. A bar left of it runs under the label column. */
+		viewLeft: number;
 		drag: Drag | null;
 		setDrag: (drag: Drag | null) => void;
 		onHover: (id: string, on: boolean) => void;
@@ -41,6 +43,7 @@
 		staggerCap,
 		inlineTitleMin,
 		tipBelow,
+		viewLeft,
 		drag,
 		setDrag,
 		onHover,
@@ -54,6 +57,9 @@
 	let dragging = $derived(drag?.id === id);
 	let width = $derived(barWidth(span, layout));
 	let left = $derived(dayX(layout, span.start) + layout.inset);
+	// The part of the bar the label column doesn't cover. The title fits itself to that part.
+	let shown = $derived(width - Math.max(0, viewLeft - left));
+	let inlineTitle = $derived(shown >= inlineTitleMin);
 
 	function onPointerDown(e: PointerEvent, mode: Drag["mode"]): void {
 		if (!editable || e.button !== 0) return;
@@ -126,14 +132,17 @@
 	onkeydown={(e) => void onKeyDown(e)}
 >
 	{#if progress > 0}
-		<!-- The clip keeps the bar's rounded corners while the fill scales. -->
-		<span class={cn("absolute inset-0 overflow-hidden", ganttLooks.bar)} aria-hidden="true">
-			<span class="g-progress absolute inset-0 origin-left" style:transform="scaleX({progress})"
-			></span>
-		</span>
+		<span class="g-progress absolute inset-0" style:--g-progress={progress} aria-hidden="true"
+		></span>
 	{/if}
-	{#if width >= inlineTitleMin}
-		<span class="relative truncate px-2.5 text-xs font-medium text-foreground">{title}</span>
+	{#if inlineTitle}
+		<!-- Sticky holds the title at the label column's edge, and the cap leaves it room to slide. -->
+		<span
+			class="sticky left-(--g-label) truncate px-2.5 text-xs font-medium text-foreground"
+			style:max-width={shown < width ? `${shown}px` : undefined}
+		>
+			{title}
+		</span>
 	{/if}
 	{#if editable}
 		<span
@@ -156,7 +165,7 @@
 		</span>
 	{/if}
 </div>
-{#if width < inlineTitleMin}
+{#if !inlineTitle}
 	<span
 		class={cn(
 			"pointer-events-none absolute top-1/2 -translate-y-1/2 truncate",
@@ -206,7 +215,9 @@
 
 		.g-progress {
 			background: color-mix(in oklab, var(--g-hue) 32%, var(--color-card, white));
-			transition: transform var(--duration-fast) var(--ease-smooth-out);
+			/* Clipped, never scaled: a scaled fill ends square, or with its corners squashed. */
+			clip-path: inset(0 calc((1 - var(--g-progress)) * 100%) 0 0 round var(--radius-lg));
+			transition: clip-path var(--duration-fast) var(--ease-smooth-out);
 		}
 
 		/* Resize grips: a wide invisible hit area, a slim pill that shows on hover. */

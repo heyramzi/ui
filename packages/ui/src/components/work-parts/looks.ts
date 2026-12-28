@@ -40,6 +40,12 @@ export const ganttLooks = {
   outsideLabel: "rounded-sm bg-card/90 px-1 text-xs text-muted-foreground",
   track: "rounded-full",
   day: "rounded-full",
+  /** The kanban's grey, mixed solid: rows scroll under the pinned header, so it can't be see-through. */
+  well: "[--g-well:color-mix(in_oklab,var(--color-muted)_70%,var(--color-card))] dark:[--g-well:color-mix(in_oklab,var(--color-muted)_60%,var(--color-card))] bg-(--g-well) dark:bg-(--g-well)",
+  /** The white card's edge, drawn over the rows so it holds still while they scroll. */
+  frame: "rounded-xl shadow-card",
+  /** Paints the well back over the card's four corners. */
+  corners: "rounded-xl outline-8 outline-(--g-well)",
 } as const;
 
 /**
