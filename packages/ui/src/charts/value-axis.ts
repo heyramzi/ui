@@ -21,7 +21,7 @@ export function valueAxis(low: number, high: number, count = 4): ValueAxis {
 /** The top of the scale. With an outlier, it stops a little over the usual values, so one wild day can't flatten the rest. */
 export function softTop(values: number[]): number {
   const top = Math.max(0, ...values);
-  const above = values.filter((v) => v > 0).toSorted((a, b) => a - b);
+  const above = values.filter((v) => v > 0).sort((a, b) => a - b);
   if (above.length < 10) return top;
   const usual = above[Math.floor(above.length * 0.95)];
   return top > usual * 2 ? usual * 1.3 : top;
