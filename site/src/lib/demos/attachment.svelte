@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, type Snippet } from "svelte";
 	import {
-		ArrowClockwise,
+		ArrowsClockwise,
 		DownloadSimple,
 		FileCsv,
 		FilePdf,
@@ -185,7 +185,7 @@
 					: `${upload.state === "done" ? "Remove" : "Stop uploading"} contract-2026.pdf`}
 				onclick={down ? send : stop}
 			>
-				{#if down}<ArrowClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}
+				{#if down}<ArrowsClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}
 			</Attachment.Action>
 		</Attachment.Actions>
 	</Attachment.Root>

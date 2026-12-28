@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { ArrowRight, CheckCircle, Clock, PencilSimple, WarningCircle } from "phosphor-svelte";
+	import { ArrowRight, CheckCircle, Clock, PencilSimple, XCircle } from "phosphor-svelte";
 	import { StatusBadge, defineStatuses } from "@heyramzi/ui/status";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Button } from "@heyramzi/ui/shadcn/button";
@@ -10,7 +10,7 @@
 		draft: { label: "Draft", tone: "neutral", icon: PencilSimple },
 		sent: { label: "Sent", tone: "info", icon: Clock },
 		paid: { label: "Paid", tone: "success", icon: CheckCircle },
-		late: { label: "Late", tone: "destructive", icon: WarningCircle },
+		late: { label: "Late", tone: "destructive", icon: XCircle },
 	});
 	const tones = [
 		{ tone: "neutral", label: "Paused" },

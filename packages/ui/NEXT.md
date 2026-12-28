@@ -51,6 +51,10 @@
 * `Picker` opens on the current value, and Enter on a button in its footer presses that button. `MarkPicker`'s spoken name has its value.
 * `StarRatingInput` has empty stars you can see and no glow. Only the stars a press adds pop.
 * `FileDropZone` keeps the browser from opening a file dropped on a disabled zone, and reads out what was added.
+* `PromptInput` has the same edge, focus and error look as every field, with 16px text on touch. Its `class` lands on the box inside the form. A failed send keeps the send icon, and Stop returns the keyboard to the box.
+* `Suggestions` wrap, and a `Suggestion` has a button's corners in place of the pill.
+* `AiButton` shows a check when `status="done"` and reads its `label` out.
+* `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
 * `StatusDot`, `StatusBadge` and `StatusIcon` stay still when they appear and move only when the status changes, so remove `animate={false}` where that's all it was for. High contrast mode shows them.

@@ -583,7 +583,8 @@
           "name": "status",
           "type": "AiStatus",
           "values": ["\"idle\"", "\"processing\"", "\"done\""],
-          "default": "\"idle\""
+          "default": "\"idle\"",
+          "description": "`done` swaps the sparkle for a check and reads `label` out, so say what worked in it."
         },
         {
           "name": "label",
@@ -3872,6 +3873,11 @@
         {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "ctx.titleId"
         }
       ],
       "bases": [
@@ -3932,7 +3938,8 @@
         {
           "name": "busyWhen",
           "type": "\"always\" | \"default\" | \"never\"",
-          "default": "\"default\""
+          "default": "\"default\"",
+          "description": "`default` spins the action that was pressed, or the main one when no press started it."
         },
         {
           "name": "variant",
@@ -3951,7 +3958,7 @@
           "name": "size",
           "type": "ButtonSize",
           "values": ["\"sm\"", "\"default\"", "\"lg\""],
-          "default": "\"sm\""
+          "default": "\"default\""
         },
         {
           "name": "icon",
@@ -3965,10 +3972,6 @@
         {
           "name": "ref",
           "type": "HTMLButtonElement | HTMLAnchorElement | null"
-        },
-        {
-          "name": "class",
-          "type": "string"
         },
         {
           "name": "disabled",

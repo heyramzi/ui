@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { ArrowsClockwise, Plus, Users } from "phosphor-svelte";
+	import { ArrowsClockwise, Plus, UsersThree } from "phosphor-svelte";
 	import { FieldRow } from "@heyramzi/ui/components/field-row";
 	import { EmptyState } from "@heyramzi/ui/components/list-page";
 	import { SectionCard } from "@heyramzi/ui/components/section-card";
@@ -131,7 +131,7 @@
 		<p class="text-sm" role="status">{guest && `${guest} can see the project now.`}</p>
 		{#if !guest}
 			<EmptyState
-				icon={Users}
+				icon={UsersThree}
 				title="Invite a client to see their project"
 				actionLabel="Invite Harbour Bakery"
 				onAction={() => (guest = "Harbour Bakery")}
