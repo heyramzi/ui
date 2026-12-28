@@ -17,12 +17,14 @@ export type Override = {
   hide?: string[];
   /** Plain names for props whose own name says little. */
   labels?: Record<string, string>;
+  /** A choice's options in plain words, by value. `auto` names the one that leaves the prop unset. */
+  says?: Record<string, Record<string, string>>;
   order?: string[];
   /** Shows a control only while others have the values it needs. */
   when?: Record<string, (now: Record<string, ControlValue | undefined>) => boolean>;
   /** A chart's made-up rows. */
   sample?: {
-    kind: "rows" | "dates" | "steps" | "slices" | "rings";
+    kind: "rows" | "dates" | "days" | "steps" | "stages" | "changes" | "slices" | "rings";
     points: Range;
     series?: Range;
   };
@@ -49,21 +51,65 @@ const charts: Record<string, Override> = {
   "area-chart": {
     sample: { kind: "rows", points: [2, 40, 8], series: [1, 6, 2] },
     range: { height: [120, 600, 10], xTicks: [2, 12, 1] },
-    order: ["stacked", "smooth", "edgeFade", "color", "height", "xTicks"],
+    order: [
+      "stacked",
+      "fill",
+      "backdrop",
+      "reveal",
+      "smooth",
+      "edgeFade",
+      "color",
+      "height",
+      "xTicks",
+    ],
+    says: { fill: { auto: "Gradient" }, backdrop: { auto: "None" }, reveal: { auto: "None" } },
     when: { color: alone, stacked: (now) => !alone(now) },
   },
   "line-chart": {
     sample: { kind: "rows", points: [2, 40, 8], series: [1, 6, 2] },
     range: { height: [120, 600, 10], dashFromIndex: [0, 39, 1] },
     options: { dashArray: ["5 4", "2 4", "10 6"] },
-    order: ["smooth", "showMarkers", "edgeFade", "dashFromIndex", "dashArray", "color", "height"],
+    order: [
+      "backdrop",
+      "reveal",
+      "smooth",
+      "showMarkers",
+      "edgeFade",
+      "dashFromIndex",
+      "dashArray",
+      "color",
+      "height",
+    ],
+    says: { backdrop: { auto: "None" }, reveal: { auto: "None" } },
     when: { color: alone, dashArray: (now) => now.dashFromIndex !== undefined },
   },
   "bar-chart": {
     sample: { kind: "rows", points: [2, 24, 6], series: [1, 6, 1] },
     range: { height: [120, 600, 10], leftPadding: [0, 200, 5] },
-    order: ["orientation", "color", "showFigure", "height", "leftPadding"],
+    order: ["orientation", "fill", "backdrop", "color", "showFigure", "height", "leftPadding"],
+    says: { fill: { auto: "Solid" }, backdrop: { auto: "None" } },
     when: { color: alone, leftPadding: (now) => now.orientation === "horizontal" },
+  },
+  "funnel-chart": {
+    sample: { kind: "stages", points: [2, 7, 5] },
+    start: { yLabel: "Deals" },
+    range: { height: [160, 600, 10] },
+    order: ["yLabel", "xLabel", "label", "orientation", "reveal", "color", "height"],
+    says: { reveal: { auto: "None" } },
+  },
+  "waterfall-chart": {
+    sample: { kind: "changes", points: [3, 10, 7] },
+    start: { totalLabel: "Balance" },
+    range: { height: [160, 600, 10] },
+    order: ["totalLabel", "yLabel", "xLabel", "label", "color", "showFigure", "height"],
+  },
+  "heatmap-chart": {
+    sample: { kind: "days", points: [28, 364, 182] },
+    start: { yLabel: "Tasks" },
+    range: { height: [120, 400, 10] },
+    order: ["yLabel", "xLabel", "label", "color", "weekStart", "showFigure", "showLegend"],
+    labels: { "data.points": "Days", weekStart: "First weekday" },
+    says: { weekStart: { 0: "Sunday", 1: "Monday" } },
   },
   "time-series-chart": {
     sample: { kind: "dates", points: [7, 180, 60], series: [1, 2, 2] },
@@ -76,6 +122,8 @@ const charts: Record<string, Override> = {
     sample: { kind: "slices", points: [2, 6, 4] },
     start: { centerLabel: "Visits" },
     range: { height: [120, 480, 10], innerRadius: [0, 95, 5], outerRadius: [40, 200, 5] },
+    order: ["centerLabel", "fill", "reveal"],
+    says: { fill: { auto: "Solid" }, reveal: { auto: "None" } },
   },
   "ring-chart": {
     sample: { kind: "rings", points: [1, 6, 3] },
@@ -86,6 +134,8 @@ const charts: Record<string, Override> = {
       ringGap: [0, 20, 1],
       baseInnerRadius: [10, 90, 2],
     },
+    order: ["defaultLabel", "fill", "reveal"],
+    says: { fill: { auto: "Solid" }, reveal: { auto: "None" } },
     hide: ["minWidth"],
   },
   "gauge-chart": {

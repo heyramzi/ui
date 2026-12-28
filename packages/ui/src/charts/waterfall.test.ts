@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { waterfallDomain, waterfallJoins, waterfallRows } from "#src/charts/waterfall.js";
+import {
+  waterfallDomain,
+  waterfallJoins,
+  waterfallRows,
+  waterfallScale,
+} from "#src/charts/waterfall.js";
 
 const levels = (rows: ReturnType<typeof waterfallRows>) => rows.map((d) => [d.start, d.end]);
 
@@ -51,6 +56,27 @@ describe("waterfallDomain", () => {
   it("keeps zero in view, and a height when there is nothing to show", () => {
     expect(waterfallDomain(waterfallRows([{ label: "a", value: -5 }]))).toEqual([-5, 0]);
     expect(waterfallDomain([])).toEqual([0, 1]);
+  });
+});
+
+describe("waterfallScale", () => {
+  const scale = (...values: number[]) =>
+    waterfallScale(waterfallRows(values.map((value, i) => ({ label: `${i}`, value }))));
+
+  it("puts a tick under zero when a bar goes there, with room for the bar", () => {
+    const { domain, ticks } = scale(62_700, -71_250);
+    expect(ticks).toEqual([-20_000, 0, 20_000, 40_000, 60_000]);
+    expect(domain).toEqual([-20_000, 62_700]);
+  });
+
+  it("keeps the lowest bar off the names when it's as low as the last tick", () => {
+    const { domain, ticks } = scale(60, -80);
+    expect(ticks).toContain(-20);
+    expect(domain[0]).toBeLessThan(-20);
+  });
+
+  it("starts at zero when nothing goes under it", () => {
+    expect(scale(100, -40)).toEqual({ domain: [0, 100], ticks: [0, 20, 40, 60, 80, 100] });
   });
 });
 

@@ -9,6 +9,9 @@ const chartKeys: A11yNote["keys"] = [
   { keys: ["Esc"], does: "Hides the tooltip." },
 ];
 
+const LABELS =
+  "labels translates every word the chart writes itself, the summary and the hidden table included.";
+
 export const chartNotes: Record<string, A11yNote> = {
   // Charts
   "area-chart": {
@@ -52,6 +55,7 @@ export const chartNotes: Record<string, A11yNote> = {
       'The plot is named by label, "Funnel chart" by default. A summary follows the name: the range, then the first, last, low and high of the values and of the shares.',
       "The keys read out the stage they land on and show the same tooltip as hover.",
       "A hidden table lists every stage with its value and its share of the first. xLabel and yLabel name its columns.",
+      LABELS,
       "With reduced motion on, the stages show without growing in.",
     ],
   },
@@ -62,6 +66,7 @@ export const chartNotes: Record<string, A11yNote> = {
       "The keys read out the bar they land on, its change and the running total after it.",
       "A rise reads with a plus and a fall with a minus, so green and red are never the only sign.",
       "A hidden table lists every bar for a screen reader to browse. xLabel, yLabel and totalLabel name its columns.",
+      LABELS,
       "With reduced motion on, the bars show without growing in.",
     ],
   },
@@ -83,6 +88,7 @@ export const chartNotes: Record<string, A11yNote> = {
       'The plot is named by label, "Calendar heatmap" or "Heatmap" by default. A summary follows the name: the range, then the first, last, low and high value.',
       'The keys read out the cell they land on and show the same tooltip as hover. A cell with no row reads "No data", and a zero reads as 0.',
       "A hidden table lists every cell for a screen reader to browse. xLabel and yLabel name its columns.",
+      LABELS,
       "With reduced motion on, the cells show without the reveal.",
     ],
   },

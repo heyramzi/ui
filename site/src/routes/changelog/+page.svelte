@@ -12,7 +12,7 @@
 	<title>Changelog | heyramzi/ui</title><meta name="description" content={description} />
 </svelte:head>
 
-<article class="max-w-3xl pb-12">
+<article class="max-w-3xl">
 	<PageHeading title="Changelog" lede={description} />
 
 	{#each releases as release (release.id)}

@@ -15,8 +15,11 @@ export function funnelStages(data: FunnelStage[]): FunnelRow[] {
 
 /** 0.124 reads "12%". Under 10% keeps one decimal, so 1.4% and 0.6% don't both read "1%". */
 export function shareText(share: number): string {
-  const pct = share * 100;
-  return `${pct >= 10 ? Math.round(pct) : Math.round(pct * 10) / 10}%`;
+  // The reader's own locale, like the values beside it: "8.5%" is "8,5 %" in French.
+  return share.toLocaleString(undefined, {
+    style: "percent",
+    maximumFractionDigits: share >= 0.1 ? 0 : 1,
+  });
 }
 
 /** The closed shape between two stages, flat where it leaves and meets a bar. */

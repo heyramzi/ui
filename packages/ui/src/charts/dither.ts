@@ -125,41 +125,54 @@ export function flattenLine(d: string): EdgePoint[][] {
   return runs;
 }
 
-/** The highest point the line reaches inside each cell-wide column. */
-function columnTops(run: EdgePoint[], cell: number): Map<number, number> {
-  const tops = new Map<number, number>();
+/** How high and how low the line runs inside each cell-wide column, as `[top, bottom]`. */
+function columnSpans(run: EdgePoint[], cell: number): Map<number, [number, number]> {
+  const spans = new Map<number, [number, number]>();
   for (let i = 1; i < run.length; i++) {
     const [a, b] = [run[i - 1], run[i]];
     const width = b.x - a.x;
     if (width <= 0) continue;
     const yAt = (x: number) => a.y + (b.y - a.y) * unit((x - a.x) / width);
     for (let col = Math.floor(a.x / cell); col < Math.ceil(b.x / cell); col++) {
-      const top = Math.min(yAt(col * cell), yAt((col + 1) * cell));
-      tops.set(col, Math.min(tops.get(col) ?? Infinity, top));
+      const ys = [yAt(col * cell), yAt((col + 1) * cell), ...(spans.get(col) ?? [])];
+      spans.set(col, [Math.min(...ys), Math.max(...ys)]);
     }
   }
-  return tops;
+  return spans;
 }
 
 /** How much of the density follows depth under the line; the rest follows height in the plot. */
 const BY_DEPTH = 0.35;
 
 /**
- * Cells under a line, thinning to nothing at `baseline`.
- * They cross the line by up to one cell, so clip them to the area.
+ * Cells between a line and its floor, thinning to nothing at the floor. The floor is one height, or
+ * one line per run for an area stacked on another, and a line may run under it.
+ * They cross both edges by up to one cell, so clip them to the area.
  */
-export function areaDitherPath(runs: EdgePoint[][], baseline: number, cell = DITHER_CELL): string {
-  const peak = Math.min(baseline, ...runs.flatMap((run) => run.map((p) => p.y)));
-  const span = Math.max(1, baseline - peak);
+export function areaDitherPath(
+  runs: EdgePoint[][],
+  floor: number | EdgePoint[][],
+  cell = DITHER_CELL,
+): string {
+  const columns = runs.flatMap((run, i) => {
+    const under = typeof floor === "number" ? null : columnSpans(floor[i] ?? [], cell);
+    return [...columnSpans(run, cell)].map(([col, line]) => {
+      const base = typeof floor === "number" ? [floor, floor] : (under?.get(col) ?? line);
+      const rises = line[0] + line[1] <= base[0] + base[1];
+      return { col, near: rises ? line[0] : line[1], far: rises ? base[1] : base[0] };
+    });
+  });
+  const span = Math.max(1, ...columns.map(({ near, far }) => Math.abs(far - near)));
   let path = "";
-  for (const run of runs) {
-    for (const [col, top] of columnTops(run, cell)) {
-      const depth = Math.max(1, baseline - top);
-      path += columnPath(col, Math.floor(top / cell), Math.ceil(baseline / cell), cell, (cy) => {
-        const above = baseline - cy;
-        return unit((above / span) * (1 - BY_DEPTH) + unit(above / depth) * BY_DEPTH);
-      });
-    }
+  for (const { col, near, far } of columns) {
+    const depth = Math.max(1, Math.abs(far - near));
+    const side = near <= far ? 1 : -1;
+    const first = Math.floor(Math.min(near, far) / cell);
+    const end = Math.ceil(Math.max(near, far) / cell);
+    path += columnPath(col, first, end, cell, (cy) => {
+      const above = (far - cy) * side;
+      return unit((above / span) * (1 - BY_DEPTH) + unit(above / depth) * BY_DEPTH);
+    });
   }
   return path;
 }

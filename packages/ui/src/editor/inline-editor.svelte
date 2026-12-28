@@ -144,9 +144,8 @@
 				const paint = () => {
 					li.dataset.checked = String(current.attrs.checked);
 					input.checked = current.attrs.checked === true;
-					// The rich editor's library TaskItem names its box with the same words.
-					const text = current.textContent || "empty task item";
-					input.setAttribute("aria-label", `Task item checkbox for ${text}`);
+					// The rich editor names its boxes the same way.
+					input.setAttribute("aria-label", current.firstChild?.textContent || "Task");
 				};
 				paint();
 				input.addEventListener("change", () => {
@@ -266,7 +265,9 @@
 			onUpdate: ({ editor: ed, transaction }) => {
 				if (transaction.docChanged) onDocChange(ed.getJSON());
 			},
-			onTransaction: () => onState?.(),
+			// Next microtask: closing the field blurs the text while Svelte removes it, and a host
+			// that sets state right then throws `state_unsafe_mutation`.
+			onTransaction: () => queueMicrotask(() => !editor.isDestroyed && onState?.()),
 		});
 
 		const hit = at ? editor.view.posAtCoords({ left: at.x, top: at.y }) : null;

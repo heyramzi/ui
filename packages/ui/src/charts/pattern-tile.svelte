@@ -14,19 +14,27 @@
 		color: string;
 		/** Opacity of the solid colour under the pattern. */
 		tint?: number;
+		/** Undoes a rotation the shape sits under, so the pattern stays upright. */
+		transform?: string;
 	}
 
 	// =========================
 	// PROPS
 	// =========================
-	let { id, tile, color, tint = 0 }: Props = $props();
+	let { id, tile, color, tint = 0, transform }: Props = $props();
 </script>
 
 <!-- =========================== -->
 <!-- PATTERN TILE -->
 <!-- =========================== -->
 <defs>
-	<pattern {id} patternUnits="userSpaceOnUse" width={tile.size} height={tile.size}>
+	<pattern
+		{id}
+		patternUnits="userSpaceOnUse"
+		patternTransform={transform}
+		width={tile.size}
+		height={tile.size}
+	>
 		{#if tint > 0}
 			<rect width={tile.size} height={tile.size} style:fill={color} fill-opacity={tint} />
 		{/if}

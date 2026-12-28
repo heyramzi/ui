@@ -2,7 +2,6 @@ import { Node as TiptapNode, mergeAttributes, type Extensions } from "@tiptap/co
 import { StarterKit } from "@tiptap/starter-kit";
 import { Image } from "@tiptap/extension-image";
 import { Placeholder } from "@tiptap/extension-placeholder";
-import { DragHandle } from "@tiptap/extension-drag-handle";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import { BlockIdExtension } from "#src/editor/block-id.js";
@@ -114,8 +113,6 @@ function dedupeExtensions(extensions: Extensions): Extensions {
   });
 }
 
-const DRAG_DOTS = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="2.5" cy="2.5" r="1" fill="currentColor"/><circle cx="2.5" cy="6" r="1" fill="currentColor"/><circle cx="2.5" cy="9.5" r="1" fill="currentColor"/><circle cx="6" cy="2.5" r="1" fill="currentColor"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="9.5" r="1" fill="currentColor"/></svg>`;
-
 /** The stock Image has no align, so the image toolbar's choice was dropped. content.css reads data-align. */
 const AlignedImage = Image.extend({
   addAttributes() {
@@ -130,23 +127,15 @@ const AlignedImage = Image.extend({
   },
 });
 
-function dragHandle() {
-  return DragHandle.configure({
-    render() {
-      const el = document.createElement("div");
-      el.classList.add("drag-handle");
-      el.innerHTML = DRAG_DOTS;
-      return el;
-    },
-  });
-}
-
 /** `full` is the CMS editor, `notes` the lighter one. */
 export type EditorPreset = "full" | "notes";
 
 export type ExtensionOptions = {
   preset: EditorPreset;
+  /** On the empty line that holds the caret. */
   placeholder: string;
+  /** In an empty heading, by its level. */
+  headingPlaceholder?: (level: number) => string;
   blockIds: boolean;
   /** A document page: heading anchors with a hover "Copy link", and the label for it. */
   anchors?: { label: string; onCopy?: (url: string, id: string) => void } | false;
@@ -156,6 +145,7 @@ export type ExtensionOptions = {
 export function buildExtensions({
   preset,
   placeholder,
+  headingPlaceholder = (level) => `Heading ${level}`,
   blockIds,
   anchors = false,
 }: ExtensionOptions): Extensions {
@@ -164,6 +154,7 @@ export function buildExtensions({
     StarterKit.configure({
       heading: { levels: full ? [1, 2, 3, 4] : [1, 2, 3] },
       link: { openOnClick: false },
+      dropcursor: { color: "var(--color-brand)", width: 2 },
     }),
     ...(full
       ? [
@@ -171,7 +162,11 @@ export function buildExtensions({
           Youtube,
           AlignedImage.configure({ inline: false }),
           TaskList,
-          TaskItem.configure({ nested: true }),
+          TaskItem.configure({
+            nested: true,
+            // Its own line only. The stock name runs every nested task into one word.
+            a11y: { checkboxLabel: (node) => node.firstChild?.textContent || "Task" },
+          }),
           Table.configure({ resizable: false }),
           TableRow,
           TableHeader,
@@ -180,8 +175,14 @@ export function buildExtensions({
         ]
       : []),
     ...(anchors ? [HeadingAnchors.configure(anchors)] : []),
-    Placeholder.configure({ placeholder }),
-    dragHandle(),
+    // An empty heading always says what it is. A paragraph only speaks under the caret.
+    Placeholder.configure({
+      showOnlyCurrent: false,
+      placeholder: ({ node, hasAnchor }) => {
+        if (node.type.name === "heading") return headingPlaceholder(Number(node.attrs.level));
+        return node.type.name === "paragraph" && hasAnchor ? placeholder : "";
+      },
+    }),
     BlockMove,
     ...(blockIds ? [BlockIdExtension] : []),
   ]);

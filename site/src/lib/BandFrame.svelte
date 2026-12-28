@@ -1,15 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 
-	// A framed block with a control band on top: the live preview, the install command. The card
-	// sits under the band as well as the body, because the band's tint is see-through and turned a
-	// second grey wherever the page canvas showed behind it.
+	// A grey bar with a white panel set into it: the live preview, the install command. The panel is
+	// one radius step inside the frame, so the two curves run parallel.
 	let { id, band, children }: { id?: string; band: Snippet; children: Snippet } = $props();
 </script>
 
-<section {id} class="overflow-hidden rounded-(--radius-xl) border border-border bg-card">
-	<header class="flex h-11 items-center gap-2 border-b border-border bg-muted/40 px-1.5">
+<section {id} class="@container scroll-mt-24 rounded-(--radius-2xl) bg-muted/70 p-1">
+	<header class="flex flex-wrap items-center gap-x-2 gap-y-1 px-1.5 pt-1.5 pb-2.5">
 		{@render band()}
 	</header>
-	{@render children()}
+	<div class="overflow-hidden rounded-(--radius-xl) bg-card shadow-card">
+		{@render children()}
+	</div>
 </section>

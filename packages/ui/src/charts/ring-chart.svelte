@@ -168,6 +168,7 @@
 							tile={FILL_TILES[fill]}
 							color={ring.color}
 							tint={FILL_TINT}
+							transform="rotate(90 {center} {center})"
 						/>
 					{/if}
 				{/each}

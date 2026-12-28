@@ -6,18 +6,17 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 
-	// The top of every page. It owns the gap under the nav, so a page adds no top padding of its
-	// own and the title sits at one height on all of them. The title's centre line is the
-	// sidebar's first row.
+	// The top of every page, so the title sits at one height on all of them. `actions` holds what
+	// the page offers, at the right of the title and under the lede on a phone.
 	let {
 		title,
 		lede,
 		crumbs = [],
-		meta,
-	}: { title: string; lede?: string; crumbs?: Crumb[]; meta?: Snippet } = $props();
+		actions,
+	}: { title: string; lede?: string; crumbs?: Crumb[]; actions?: Snippet } = $props();
 </script>
 
-<header class="mb-10 pt-5 print:hidden">
+<header class="mb-10 print:hidden sm:mb-12">
 	<!-- The row keeps its height when it's empty: a page with no parent starts where the rest do. -->
 	<div class="mb-2 h-5 text-[13px] leading-5 text-muted-foreground">
 		{#if crumbs.length}
@@ -37,13 +36,17 @@
 			</nav>
 		{/if}
 	</div>
-	<h1 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-	{#if lede}
-		<p class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
-			{lede}
-		</p>
-	{/if}
-	{#if meta}
-		<div class="mt-5 flex flex-wrap gap-2">{@render meta()}</div>
-	{/if}
+	<div class="flex flex-col items-start gap-x-8 gap-y-5 sm:flex-row sm:justify-between">
+		<div class="min-w-0">
+			<h1 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+			{#if lede}
+				<p
+					class="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+				>
+					{lede}
+				</p>
+			{/if}
+		</div>
+		{#if actions}<div class="shrink-0 sm:pt-1">{@render actions()}</div>{/if}
+	</div>
 </header>

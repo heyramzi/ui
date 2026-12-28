@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ArrowRight } from "phosphor-svelte";
+	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { StatusIcon } from "@heyramzi/ui/status";
 	import { cn } from "@heyramzi/ui/lib/utils.js";
 	import ItemLink, { type Relation } from "#lib/workbench/ItemLink.svelte";
@@ -102,7 +103,6 @@
 				<ItemLink
 					{item}
 					state={verdicts.stateOf(item)}
-					tile
 					relation={lit.get(item.slug)}
 					dim={lit.size > 0 && !lit.has(item.slug)}
 				/>
@@ -141,10 +141,9 @@
 						{const half = own.filter(holds)}
 						{#if half.length}
 							<div>
-								<h3 class="pb-1.5 text-xs text-muted-foreground tabular-nums">
-									{title}
-									{half.length}
-								</h3>
+								<div class="pb-1.5">
+									<SectionHeader {title} count={half.length} countLabel="components" level={3} />
+								</div>
 								{const libraries = key === "ours" ? librariesOf(half) : []}
 								{#if libraries.length > 1}
 									<div class="space-y-2">

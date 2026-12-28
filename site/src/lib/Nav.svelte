@@ -26,7 +26,7 @@
 
 <div class="sticky top-0 z-40 flex justify-center px-4 pt-4">
 	<div
-		class="flex max-w-full items-center gap-1 rounded-full border border-border bg-background/80 p-1.5 shadow-sm backdrop-blur-xl"
+		class="flex max-w-full items-center gap-1 rounded-full border border-border bg-card/80 p-1.5 dark:bg-background/80 shadow-sm backdrop-blur-xl"
 	>
 		<Sheet.Root bind:open={menuOpen}>
 			<Sheet.Trigger

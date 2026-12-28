@@ -1210,7 +1210,8 @@
         {
           "name": "stacked",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "description": "Sits each left-axis series on the one before it, so the top edge is their sum. Negative values pile down from zero. The tooltip and the figures keep each series' own value."
         },
         {
           "name": "smooth",
@@ -7087,6 +7088,11 @@
           "description": "Column header for the values in the hidden table, and the tooltip's label."
         },
         {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
+        },
+        {
           "name": "class",
           "type": "string"
         }
@@ -7355,6 +7361,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the shades from less to more under the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",
@@ -11414,7 +11425,8 @@
         {
           "name": "placeholder",
           "type": "string",
-          "default": "\"Start writing...\""
+          "default": "\"Type / for commands\"",
+          "description": "Shows on the empty line that holds the caret."
         },
         {
           "name": "minHeight",
@@ -11461,6 +11473,11 @@
           "type": "string",
           "default": "\"Text editor\"",
           "description": "The editable region's accessible name."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<EditorLabels>",
+          "description": "The words in the selection toolbar, the block menu and the slash menu, for an app that translates."
         }
       ],
       "bases": []
@@ -11922,6 +11939,13 @@
           "type": "boolean",
           "default": "false",
           "description": "An option with an `image` or `icon` draws the mark alone; its label moves to `aria-label` and the title. For a cramped toolbar of well-known brand marks."
+        },
+        {
+          "name": "variant",
+          "type": "SegmentedVariant",
+          "values": ["\"pill\"", "\"underline\""],
+          "default": "\"pill\"",
+          "description": "`pill`, or `underline` for a second strip beside a pill one."
         },
         {
           "name": "class",
@@ -13147,7 +13171,7 @@
     },
     {
       "name": "Sidebar.MenuBadge",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-badge.svelte",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-badge.svelte",
       "props": [
         {
           "name": "ref",
@@ -17012,6 +17036,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",

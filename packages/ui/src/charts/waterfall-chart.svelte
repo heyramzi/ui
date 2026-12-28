@@ -9,12 +9,13 @@
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import Figure from "#src/charts/figure.svelte";
+	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import {
-		waterfallDomain,
 		waterfallJoins,
 		waterfallRows,
+		waterfallScale,
 		type WaterfallKind,
 		type WaterfallRow,
 		type WaterfallStep,
@@ -43,6 +44,8 @@
 		totalLabel?: string;
 		/** Show the value/label figure above the chart. */
 		showFigure?: boolean;
+		/** Translates the words the chart writes itself, screen reader text included. */
+		labels?: Partial<ChartLabels>;
 		class?: string;
 	}
 
@@ -59,6 +62,7 @@
 		yLabel = "Change",
 		totalLabel = "Running total",
 		showFigure = true,
+		labels,
 		class: className,
 	}: Props = $props();
 
@@ -88,10 +92,9 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const words = $derived(chartLabels(labels));
 	const rows = $derived(waterfallRows(data));
-	const domain = $derived(waterfallDomain(rows));
-	// Keeps a bar under zero off the names below it.
-	const below = $derived(domain[0] < 0 ? (domain[1] - domain[0]) * 0.05 : 0);
+	const scale = $derived(waterfallScale(rows));
 	const fill = $derived(height === "fill");
 	const active = $derived(context?.tooltip.data ?? null);
 	const shown = $derived(active ?? rows.at(-1));
@@ -115,7 +118,7 @@
 				{ label: totalLabel, value: (d) => d.end },
 			],
 			formatValue,
-			{ xLabel, empty: "none" },
+			{ xLabel, labels: words, empty: words.noChange },
 		),
 	);
 </script>
@@ -159,30 +162,30 @@
 		onStep={step}
 	>
 		{#if rows.length === 0}
-			<div class="empty"><p>No data</p></div>
+			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
 			<Chart
 				data={rows}
 				x="i"
 				y="end"
 				xScale={scaleBand().padding(0.3)}
-				yDomain={[domain[0] - below, domain[1]]}
+				yDomain={scale.domain}
 				padding={{ left: LEFT, bottom, top: 8, right: RIGHT }}
 				tooltipContext={{ mode: "band" }}
 				bind:context
 			>
 				{#snippet children({ context: ctx })}
 					<Svg aria-hidden="true">
-						<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
+						<Axis placement="left" format={(v) => tick(Number(v))} ticks={scale.ticks} />
 						<Axis
 							placement="bottom"
 							format={(v) => rows[Number(v)].label}
 							tickLabelProps={leaning ? { rotate: -45, textAnchor: "end" } : undefined}
 						/>
 						<g class="hr-waterfall-grid">
-							<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+							<Axis placement="left" grid rule={false} ticks={scale.ticks} format={() => ""} />
 						</g>
-						{#if domain[0] < 0}
+						{#if scale.domain[0] < 0}
 							<line
 								class="hr-waterfall-zero"
 								x1={0}

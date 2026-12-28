@@ -43,6 +43,7 @@
 		type Smoothing,
 	} from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
+	import { sinks, stackSeries } from "#src/charts/stack.js";
 
 	// =========================
 	// TYPES
@@ -65,6 +66,10 @@
 		series?: Series[];
 		color?: string;
 		height?: number;
+		/**
+		 * Sits each left-axis series on the one before it, so the top edge is their sum. Negative values
+		 * pile down from zero. The tooltip and the figures keep each series' own value.
+		 */
 		stacked?: boolean;
 		smooth?: boolean;
 		/**
@@ -163,7 +168,7 @@
 			active = null;
 			return;
 		}
-		context?.tooltip.show({ data: data[i] });
+		context?.tooltip.show({ data: plotData[i] });
 	}
 
 	// =========================
@@ -197,37 +202,50 @@
 	const mode = $derived(smoothed.mode);
 	// The series label in the readout, unless the point is an average of the days before it.
 	const averageLabel = $derived(mode === "rolling" ? averageName(smoothed.window) : null);
-	const dataMax = $derived.by(() => {
-		if (stacked) {
-			return Math.max(
-				0,
-				...data.map((d) => leftSeries.reduce((s, k) => s + Number(d[k.key] ?? 0), 0)),
-			);
-		}
-		return Math.max(0, ...data.flatMap((d) => leftSeries.map((s) => Number(d[s.key] ?? 0))));
-	});
-	// A target above every point would sit off the plot.
-	const yMax = $derived(Math.max(dataMax, reference?.value ?? 0));
+	const stack = $derived(
+		stacked
+			? stackSeries(
+					data,
+					leftSeries.map((s) => s.key),
+				)
+			: null,
+	);
+	const levels = $derived(
+		stack
+			? [stack.low, stack.high]
+			: data.flatMap((d) => leftSeries.map((s) => Number(d[s.key] ?? 0))),
+	);
+	// A target past every point would sit off the plot.
+	const yMax = $derived(Math.max(0, reference?.value ?? 0, ...levels));
+	const yMin = $derived(Math.min(0, reference?.value ?? 0, ...levels));
 	// A right-axis series lives on the chart's one y scale, rescaled so its domain fills the same
 	// height; the right axis labels that height in the series' own unit.
 	const axes = $derived.by(() => {
 		if (rightSeries.length === 0) return null;
-		const rightMax = Math.max(
-			0,
-			...data.flatMap((d) => rightSeries.map((s) => Number(d[s.key] ?? 0))),
-		);
-		return dualAxis(yMax, rightMax);
+		const right = data.flatMap((d) => rightSeries.map((s) => Number(d[s.key] ?? 0)));
+		return dualAxis(yMax, Math.max(0, ...right), {
+			leftMin: yMin,
+			rightMin: Math.min(0, ...right),
+		});
 	});
+	/** The key a series' line is drawn from: its own values, or where they land on the plot. */
 	const plotKey = (s: { key: string; axis: "left" | "right" }) =>
-		s.axis === "right" ? `__hr_right_${s.key}` : s.key;
+		s.axis === "right" ? `__hr_right_${s.key}` : stack ? `__hr_top_${s.key}` : s.key;
+	/** The key an area stands on. */
+	const baseKey = (key: string) => `__hr_base_${key}`;
+	const zero = () => 0;
 	const plotData = $derived.by((): TData[] => {
-		if (!axes) return data;
-		const factor = axes.left.max / axes.right.max;
-		return data.map((d) => {
+		if (!axes && !stack) return data;
+		const factor = axes ? axes.left.max / axes.right.max : 1;
+		return data.map((d, i) => {
 			const row: Record<string, unknown> = { ...d };
 			// A gap stays a gap: null times a factor would draw a 0.
 			for (const s of rightSeries)
 				row[plotKey(s)] = d[s.key] == null ? null : Number(d[s.key]) * factor;
+			for (const [key, band] of Object.entries(stack?.rows[i] ?? {})) {
+				row[`__hr_top_${key}`] = band?.to ?? null;
+				row[baseKey(key)] = band?.from ?? null;
+			}
 			return row as TData;
 		});
 	});
@@ -299,7 +317,7 @@
 				data={plotData}
 				x={xKey}
 				y={series[0] ? plotKey(series[0]) : undefined}
-				yDomain={[0, axes ? axes.left.max : yMax || 1]}
+				yDomain={axes ? [axes.left.min, axes.left.max] : [yMin, yMax || (yMin ? 0 : 1)]}
 				yNice={!axes}
 				padding={{ left: 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
 				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
@@ -318,7 +336,7 @@
 						<g class="hr-axis-tone" style:--hr-axis-tone={rightTone}>
 							<Axis
 								placement="right"
-								domain={[0, axes.right.max]}
+								domain={[axes.right.min, axes.right.max]}
 								format={(v) => tick(Number(v))}
 								ticks={axes.right.ticks}
 							/>
@@ -349,10 +367,11 @@
 						<Reveal effect={reveal}>
 							{#each series as s, i (s.key)}
 								{#if !fill}
+									{const under = $derived(sinks(data, s.key))}
 									<LinearGradient id="{uid}-{i}" vertical>
 										{#snippet stopsContent()}
-											<stop offset="0%" stop-color={s.color} stop-opacity="0.45" />
-											<stop offset="100%" stop-color={s.color} stop-opacity="0.04" />
+											<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.04 : 0.45} />
+											<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.45 : 0.04} />
 										{/snippet}
 									</LinearGradient>
 								{:else if fill !== "dither"}
@@ -367,9 +386,22 @@
 							     series drew the first series' shape and the gradients stacked on
 							     one path. See `Area.shared.svelte.js`. -->
 								{#if s.axis === "left" && fill === "dither"}
-									<AreaDither id="{uid}-{i}" y={s.key} color={s.color} {curve} mask={fadeMask} />
+									<AreaDither
+										id="{uid}-{i}"
+										y={plotKey(s)}
+										base={stack ? baseKey(s.key) : undefined}
+										color={s.color}
+										{curve}
+										mask={fadeMask}
+									/>
 								{:else if s.axis === "left"}
-									<Area y1={s.key} {curve} fill="url(#{uid}-{i})" mask={fadeMask} />
+									<Area
+										y0={stack ? baseKey(s.key) : zero}
+										y1={plotKey(s)}
+										{curve}
+										fill="url(#{uid}-{i})"
+										mask={fadeMask}
+									/>
 								{/if}
 								<Spline
 									y={plotKey(s)}

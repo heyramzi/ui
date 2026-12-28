@@ -7,7 +7,8 @@
 	import { EmptyState, PrevNext, stepTo } from "@heyramzi/ui/components/list-page";
 	import { AnimatedTabs } from "@heyramzi/ui/components/segmented";
 	import { Button } from "@heyramzi/ui/shadcn/button";
-	import * as Sheet from "@heyramzi/ui/shadcn/sheet";
+	import { Separator } from "@heyramzi/ui/shadcn/separator";
+	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
 	import { Switch } from "@heyramzi/ui/shadcn/switch";
 	import * as Tabs from "@heyramzi/ui/shadcn/tabs";
 	import { examplesOf } from "#lib/examples/index.js";
@@ -96,7 +97,6 @@
 	let played = $state.raw<Played[]>([]);
 	let judged = $state<string>();
 	let spoken = $state("");
-	let listOpen = $state(false);
 	let codeOpen = $state(false);
 	let stage = $state<Stage>();
 	let verdictPanel = $state<Verdict>();
@@ -157,12 +157,15 @@
 		r: settings.replay,
 	};
 	function onkeydown(event: KeyboardEvent) {
-		if (listOpen || codeOpen || event.repeat) return;
+		if (codeOpen || event.repeat) return;
 		const run = SHORTCUTS[shortcutOf(event) ?? ""];
 		if (!run) return;
 		event.preventDefault();
 		run();
 	}
+	/** The phone's list and the Filter menu open over the page, so their keys are theirs. */
+	const inPopup = (event: KeyboardEvent) =>
+		event.target instanceof Element && event.target.closest('[role="dialog"]') !== null;
 </script>
 
 <svelte:head>
@@ -170,48 +173,44 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<svelte:window {onkeydown} />
+<svelte:window onkeydown={(event) => !inPopup(event) && onkeydown(event)} />
 
 <p class="sr-only" role="status">{spoken}</p>
 
-{#snippet panel(content: Snippet)}
-	<div
-		class={[
-			"flex min-w-0 flex-col bg-card lg:m-2 lg:min-h-0 lg:overflow-hidden lg:rounded-3xl lg:shadow-card",
-			!settings.wide && "lg:ml-0",
-		]}
+{#if browser}
+	<!-- Not `persist`: every app on localhost reads the same sidebar cookie. -->
+	<Sidebar.Provider
+		persist={false}
+		bind:open={() => !settings.wide, (open) => (settings.wide = !open)}
+		style="--sidebar-width: 17rem"
+		class={[!item && "max-lg:flex-col max-lg:overflow-y-auto"]}
+	>
+		{#if item}
+			<Rail {verdicts} {queue} current={slug} {judged} />
+			{@render inset(review)}
+		{:else}
+			<Overview
+				{verdicts}
+				next={queue.left[0]}
+				left={queue.left.length}
+				bind:rule
+				onhover={(id) => (hovered = id)}
+			/>
+			{@render inset(slug ? missing : map)}
+		{/if}
+	</Sidebar.Provider>
+{/if}
+
+{#snippet inset(content: Snippet)}
+	<!-- On a phone the map runs on under the overview, and the page around both scrolls. -->
+	<Sidebar.Inset
+		id="content"
+		tabindex={-1}
+		class={["min-w-0 bg-card outline-none lg:overflow-hidden", !item && "max-lg:flex-none"]}
 	>
 		{@render content()}
-	</div>
+	</Sidebar.Inset>
 {/snippet}
-
-{#if browser}
-	<div
-		class={[
-			"min-h-dvh lg:grid lg:h-dvh lg:grid-rows-[minmax(0,1fr)]",
-			settings.wide && item ? "lg:grid-cols-[minmax(0,1fr)]" : "lg:grid-cols-[17rem_minmax(0,1fr)]",
-		]}
-	>
-		{#if item && slug}
-			<aside class={["min-h-0 max-lg:hidden", settings.wide && "lg:hidden"]}>
-				<Rail {verdicts} {queue} current={slug} {judged} />
-			</aside>
-			{@render panel(review)}
-		{:else}
-			<aside class="flex min-h-0 flex-col">
-				<Brand />
-				<Overview
-					{verdicts}
-					next={queue.left[0]}
-					left={queue.left.length}
-					bind:rule
-					onhover={(id) => (hovered = id)}
-				/>
-			</aside>
-			{@render panel(slug ? missing : map)}
-		{/if}
-	</div>
-{/if}
 
 {#snippet map()}
 	<KitMap {verdicts} rule={hovered ?? rule} />
@@ -230,19 +229,7 @@
 {#snippet review()}
 	{#if item && slug}
 		<header class="flex min-h-13 items-center gap-x-3 border-b border-border px-2 lg:pr-3 lg:pl-5">
-			<Sheet.Root bind:open={listOpen}>
-				<Sheet.Trigger>
-					{#snippet child({ props })}
-						<Button {...props} variant="ghost" icon class="lg:hidden" aria-label="Components">
-							<SidebarSimple aria-hidden="true" />
-						</Button>
-					{/snippet}
-				</Sheet.Trigger>
-				<Sheet.Content side="left" class="gap-0 bg-background" showCloseButton={false}>
-					<Sheet.Title class="sr-only">Components</Sheet.Title>
-					<Rail {verdicts} {queue} current={slug} {judged} onnavigate={() => (listOpen = false)} />
-				</Sheet.Content>
-			</Sheet.Root>
+			<Sidebar.Trigger class="lg:hidden" aria-label="Components" />
 			<div class="flex min-w-0 flex-1 items-baseline gap-2 py-2">
 				<h1 class="truncate text-lg font-semibold tracking-tight">{titleOf(slug)}</h1>
 				<span class="text-xs text-muted-foreground max-sm:hidden">
@@ -271,11 +258,10 @@
 			>
 				<SidebarSimple aria-hidden="true" weight={settings.wide ? "regular" : "fill"} />
 			</Button>
-			<div class="lg:border-l lg:border-border lg:pl-3">
-				<PrevNext {ids} current={slug} onSelect={open} keys={false} />
-			</div>
+			<Separator orientation="vertical" class="h-5 max-lg:hidden" />
+			<PrevNext {ids} current={slug} onSelect={open} keys={false} />
 		</header>
-		<div class="lg:flex lg:min-h-0 lg:flex-1">
+		<div class="min-h-0 flex-1 max-lg:overflow-y-auto lg:flex">
 			<!-- On a phone the stage stays up while the controls scroll under it. -->
 			<div class="h-[50svh] min-w-0 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:h-auto lg:flex-1">
 				<Stage

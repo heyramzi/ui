@@ -57,10 +57,13 @@
 * `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
-* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
-* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
-* A scrolling `Table`'s focus ring follows the card's corners.
-* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* `RichEditor` has a toolbar on selected text, a plus and a menu beside each block, and a grouped slash menu. Translate their words with `labels`. The framed editor has 56px on its left for them, and lost its bottom bar.
+* `RichEditor` shows `placeholder` on the empty line under the caret, "Type / for commands" by default, so write yours for any line. An empty heading says its level. `DocEditorPage` takes `labels.linePlaceholder`.
+* `RichEditor` and `RichRenderer` share one type scale, checklists included. Tables have column lines and a plain first column. Set `--content-size` on a parent to size it all.
+* `DocEditorPage` has a larger title and a wider left margin.
+* `tiptapToMarkdown` and `markdownToTiptap` keep underline (as `<u>`), images, tables, checklists and lists of any depth. Give the result to the `full` preset: `notes` has no images, tables or checklists.
+* `@tiptap/extension-drag-handle` and its collaboration packages are gone.
+* `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
 * A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
 * `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
 * A scrolling `Table`'s focus ring follows the card's corners.
@@ -101,6 +104,14 @@
 * `LineChart`'s fill stays on its line where the dashed tail starts.
 * On a text x axis, the charts pick the point under the pointer, where they often picked its neighbour. The bright stretch of a hovered line is centred on that point.
 * `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. Every series gets a dot in its own colour, where only the last one had a dot.
+* `AreaChart` with `stacked` stacks its areas, where it only made room for the sum before. Each line sits on the one below, and the tooltip keeps each series' own value.
+* `AreaChart` shows values below zero, where they ran off the plot. A `reference` below zero shows too.
+* `WaterfallChart` has a tick below zero when a bar goes there, so its plot reaches a little lower.
+* `HeatmapChart`'s lighter shades are stronger, so the lightest no longer passes for zero.
+* `hatch` and `lines` stay upright in `RingChart`, as in `DonutChart`.
+* `FunnelChart` writes its shares in the reader's own locale, like its values: "8,5 %" in French.
+* The arrow keys show the dot of a right-axis series in `AreaChart`, as hover does.
+* A number that counts up keeps the decimals of its final value, where it used to flicker through $8,099.926.
 
 ### Removed, because no app used it
 
@@ -114,6 +125,7 @@
 
 ### New to use
 
+* `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
 * `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
 * `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.

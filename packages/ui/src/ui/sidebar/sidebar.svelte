@@ -3,7 +3,7 @@
 	import { cn, type WithElementRef } from "#src/lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { SIDEBAR_WIDTH_MOBILE } from "#src/shadcn/sidebar/constants.js";
-	import { useSidebar } from "#src/shadcn/sidebar/index.js";
+	import { useSidebar } from "#src/ui/sidebar/sidebar-state.svelte.js";
 	import { getSidebarId } from "#src/ui/sidebar/sidebar-id.js";
 
 	let {
@@ -27,12 +27,18 @@
 <!-- Built here, not on shadcn's: its class reaches one box of the four, and we change all of them.
      It stands beside the page from `lg` up, on the kit's motion, and the phone's drawer is our Sheet. -->
 {#if collapsible === "none"}
+	<!-- `peer` and the variant tell Sidebar.Inset what it stands beside, as they do below. -->
 	<div
 		{id}
 		class={cn(
-			"bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col",
+			"bg-sidebar text-sidebar-foreground peer flex h-full w-(--sidebar-width) shrink-0 flex-col",
+			variant !== "sidebar" && "p-2",
 			className,
 		)}
+		data-slot="sidebar"
+		data-state="expanded"
+		data-variant={variant}
+		data-side={side}
 		bind:this={ref}
 		{...restProps}
 	>
@@ -104,10 +110,12 @@
 			)}
 			{...restProps}
 		>
+			<!-- Slid out it goes invisible too, or Tab walked every row nobody could see. Sidebar.Rail
+			     says `visible` for itself, since it opens the panel again. -->
 			<div
 				data-sidebar="sidebar"
 				data-slot="sidebar-inner"
-				class="bg-sidebar group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-card flex size-full flex-col"
+				class="group-data-[collapsible=offcanvas]:invisible transition-[visibility] duration-[var(--duration-fast)] bg-sidebar group-data-[variant=floating]:rounded-xl group-data-[variant=floating]:shadow-card flex size-full flex-col"
 			>
 				{@render children?.()}
 			</div>
