@@ -15,6 +15,7 @@
 	import Figure from "#src/charts/figure.svelte";
 	import GaugeChart from "#src/charts/gauge-chart.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -101,7 +102,9 @@
 	// at 0.65 tension; the line card uses curveBasis (a smoother, approximating spline) so the line flows instead of kinking through every point.
 	const areaCurve = $derived(smooth ? curveCardinal.tension(0.65) : undefined);
 	const lineCurve = $derived(smooth ? curveBasis : undefined);
-	const yMax = $derived(yKey ? Math.max(0, ...data.map((d) => Number(d[yKey] ?? 0))) : 0);
+	const levels = $derived(yKey ? data.map((d) => Number(d[yKey] ?? 0)) : []);
+	const yMin = $derived(Math.min(0, ...levels));
+	const yMax = $derived(Math.max(0, ...levels));
 	const arcValue = $derived(gaugeValue ?? (typeof value === "number" ? value : 0));
 	// WHY: one prop drives both ends. The stroke ramp is half the fill's so the
 
@@ -175,14 +178,15 @@
 						x={xKey}
 						xScale={scaleBand().padding(0.28)}
 						y={yKey}
-						yDomain={[0, yMax || 1]}
+						yDomain={[yMin, yMin < 0 ? yMax : yMax || 1]}
 						padding={{ top: 6, bottom: 0, left: 0, right: 0 }}
 						tooltipContext={{ mode: "band" }}
 					>
 						<Svg>
-							<Bars rounded="top" radius={2} style="fill: {color}" class="hr-stat-bars" />
+							<Bars rounded="edge" radius={2} style="fill: {color}" class="hr-stat-bars" />
+							<ZeroLine />
 							<Highlight
-								bar={{ rounded: "top", radius: 2, fill: color, class: "hr-stat-bar-active" }}
+								bar={{ rounded: "edge", radius: 2, fill: color, class: "hr-stat-bar-active" }}
 							/>
 						</Svg>
 						<Tooltip.Root>

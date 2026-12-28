@@ -65,6 +65,8 @@
 		backdrop?: ChartBackdrop;
 		/** `"light"` runs a glow in the series colours along the edge of the entrance. */
 		reveal?: "light";
+		/** The gradient under each line. Turn it off when several lines cross. */
+		area?: boolean;
 		/** Draw a ring marker at every data point. */
 		showMarkers?: boolean;
 		/** Inclusive index where a dashed "in progress" tail begins (e.g. the latest, still-open period). */
@@ -92,6 +94,7 @@
 		edgeFade = true,
 		backdrop,
 		reveal,
+		area = true,
 		showMarkers = false,
 		dashFromIndex,
 		dashArray = "5 4",
@@ -245,22 +248,24 @@
 					<HoverFocus>
 						<Reveal effect={reveal}>
 							{#each series as s, i (s.key)}
-								{const under = $derived(sinks(data, s.key))}
-								<LinearGradient id="{uid}-{i}" vertical>
-									{#snippet stopsContent()}
-										<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
-										<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.22 : 0.01} />
-									{/snippet}
-								</LinearGradient>
-								<Area
-									y0={zero}
-									y1={s.key}
-									{curve}
-									fill="url(#{uid}-{i})"
-									mask={fadeMask}
-									line={false}
-									class="hr-line-area"
-								/>
+								{#if area}
+									{const under = $derived(sinks(data, s.key))}
+									<LinearGradient id="{uid}-{i}" vertical>
+										{#snippet stopsContent()}
+											<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
+											<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.22 : 0.01} />
+										{/snippet}
+									</LinearGradient>
+									<Area
+										y0={zero}
+										y1={s.key}
+										{curve}
+										fill="url(#{uid}-{i})"
+										mask={fadeMask}
+										line={false}
+										class="hr-line-area"
+									/>
+								{/if}
 								{@render strokes(s)}
 								{#if showMarkers}
 									<Points
