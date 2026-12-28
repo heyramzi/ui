@@ -155,7 +155,7 @@
 
 		if (!softMax || allValues.length < 10) return absMax;
 
-		const sorted = allValues.filter((v) => v > 0).toSorted((a, b) => a - b);
+		const sorted = allValues.filter((v) => v > 0).sort((a, b) => a - b);
 		if (sorted.length === 0) return absMax;
 
 		const p95 = sorted[Math.floor(sorted.length * 0.95)];

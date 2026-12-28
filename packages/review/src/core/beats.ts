@@ -35,7 +35,7 @@ export const beatsOf = (
 ): Beat[] =>
   model.beats
     .filter((beat) => !pass?.kinds || pass.kinds.includes(beat.kind))
-    .toSorted((a, b) => a.seconds - b.seconds);
+    .sort((a, b) => a.seconds - b.seconds);
 
 /** The pass whose `kinds` include this beat's kind, or undefined. */
 export const ownerOf = (model: Pick<ReviewModel, "passes">, kind: string): Pass | undefined =>

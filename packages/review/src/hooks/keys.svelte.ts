@@ -74,7 +74,7 @@ export function useKeys(root: () => HTMLElement | null) {
     if (!inside && target !== document.body && target !== document.documentElement) return;
     const combo = comboOf(event);
     const typing = isTyping(target);
-    for (const binding of bindings.toReversed()) {
+    for (const binding of [...bindings].reverse()) {
       if (!binding.keys.includes(combo)) continue;
       if (typing && !binding.inInput) continue;
       if (binding.enabled && !binding.enabled()) continue;

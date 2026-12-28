@@ -144,7 +144,7 @@ export function smoothSeries<TData extends Record<string, unknown>>(
   if (times[0] > oldestStart && buckets.size > 1) buckets.delete(oldest);
 
   const points = [...buckets.entries()]
-    .toSorted(([a], [b]) => b - a)
+    .sort(([a], [b]) => b - a)
     .map(([index, rows]) => {
       const row: Record<string, unknown> = { ...rows[rows.length - 1] };
       row[xKey] = sameForm(data[0][xKey], last - (index * WEEK + WEEK - 1) * DAY);

@@ -72,7 +72,7 @@ export function sortParentsFirst<T extends { id: string; parentId?: string }>(no
   }
 
   const sorted: T[] = [];
-  const stack = roots.toReversed();
+  const stack = [...roots].reverse();
   for (let node = stack.pop(); node !== undefined; node = stack.pop()) {
     sorted.push(node);
     const children = childrenOf.get(node.id);

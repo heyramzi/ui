@@ -143,7 +143,7 @@
 	let groups = $derived.by(() => {
 		const byGroup = new Map<number, typeof visible>();
 		for (const item of visible) byGroup.set(item.group, [...(byGroup.get(item.group) ?? []), item]);
-		return [...byGroup.entries()].toSorted((a, b) => a[0] - b[0]).map(([, items]) => items);
+		return [...byGroup.entries()].sort((a, b) => a[0] - b[0]).map(([, items]) => items);
 	});
 	// Built only while the copy list is showing: the Markdown of a long doc isn't free.
 	let copies = $derived(

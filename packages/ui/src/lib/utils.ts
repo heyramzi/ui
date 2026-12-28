@@ -14,11 +14,11 @@ export function cn(...inputs: ClassValue[]) {
   if (!classes.includes(DROP)) return twMerge(classes);
   const dropped = new Set<string>();
   const kept: string[] = [];
-  for (const name of classes.split(/\s+/).toReversed()) {
+  for (const name of classes.split(/\s+/).reverse()) {
     if (name.startsWith(DROP)) dropped.add(name.slice(DROP.length));
     else if (!dropped.has(name)) kept.push(name);
   }
-  return twMerge(kept.toReversed().join(" "));
+  return twMerge(kept.reverse().join(" "));
 }
 
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {

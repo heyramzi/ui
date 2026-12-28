@@ -25,7 +25,7 @@
 		return model?.beats.find((beat) => beat.id === t.beat)?.seconds ?? 0;
 	};
 	const list = $derived(
-		app.notes.filter((note) => stageOf(note) === app.stage).toSorted((a, b) => at(a) - at(b)),
+		app.notes.filter((note) => stageOf(note) === app.stage).sort((a, b) => at(a) - at(b)),
 	);
 	const items = $derived(
 		STAGE_ORDER.map((id) => ({ id, label: STAGES[id].label, count: app.counts[id], mark: id })),

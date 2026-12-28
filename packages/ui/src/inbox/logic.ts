@@ -52,7 +52,7 @@ export function threadsOf(entries: InboxEntry[], options: ThreadsOptions = {}): 
 
   const threads: InboxThread[] = [];
   for (const [key, rows] of groups) {
-    const ordered = rows.toSorted((a, b) => {
+    const ordered = [...rows].sort((a, b) => {
       const aBad = Number.isNaN(a.time);
       const bBad = Number.isNaN(b.time);
       if (aBad !== bBad) return aBad ? 1 : -1;
@@ -60,7 +60,7 @@ export function threadsOf(entries: InboxEntry[], options: ThreadsOptions = {}): 
     });
     const newest = ordered.findLast((row) => !Number.isNaN(row.time)) ?? ordered[0];
     const list = ordered.map((row) => row.entry);
-    const pending = list.filter(isPending).toReversed();
+    const pending = list.filter(isPending).reverse();
     threads.push({
       key,
       // The newest entry carries the freshest title and status.
@@ -75,7 +75,7 @@ export function threadsOf(entries: InboxEntry[], options: ThreadsOptions = {}): 
 
   return threads
     .map((thread, index) => ({ thread, index }))
-    .toSorted((a, b) => {
+    .sort((a, b) => {
       if (options.unreadFirst) {
         const unread = Number(b.thread.unread > 0) - Number(a.thread.unread > 0);
         if (unread) return unread;

@@ -131,7 +131,7 @@ function sortByOrder<T extends { id: string }>(items: T[], order: string[] | und
   if (!order) return items;
   const rank = new Map(order.map((id, index) => [id, index]));
   const at = (item: T) => rank.get(item.id) ?? order.length;
-  return items.toSorted((a, b) => at(a) - at(b));
+  return [...items].sort((a, b) => at(a) - at(b));
 }
 
 /** Only a child ahead of its parent breaks SvelteFlow, so a valid order is never regrouped. */

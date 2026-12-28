@@ -21,7 +21,7 @@ function time(comment: ThreadComment): number {
 function byTime(comments: ThreadComment[]): ThreadComment[] {
   return comments
     .map((comment, index) => ({ comment, index }))
-    .toSorted((a, b) => time(a.comment) - time(b.comment) || a.index - b.index)
+    .sort((a, b) => time(a.comment) - time(b.comment) || a.index - b.index)
     .map((row) => row.comment);
 }
 
@@ -76,7 +76,7 @@ export function interleave(nodes: ThreadNode[], events: ThreadEvent[]): ThreadIt
   const timed = [
     ...nodes.map((node, index) => ({ at: at(node.comment.createdAt), index, node })),
     ...events.map((event, index) => ({ at: at(event.at), index: nodes.length + index, event })),
-  ].toSorted((a, b) => a.at - b.at || a.index - b.index);
+  ].sort((a, b) => a.at - b.at || a.index - b.index);
   const items: ThreadItem[] = [];
   for (const row of timed) {
     if ("node" in row) {

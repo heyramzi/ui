@@ -23,6 +23,19 @@ describe("cn", () => {
   });
 });
 
+// Safari before 16 and Chrome before 110 lack them, and `cn` runs in every component (3.21.0).
+it("the shipped source calls no toSorted, toReversed or toSpliced", () => {
+  const calls = ["ui", "review"].flatMap((name) => {
+    const src = join(root, "..", name, "src");
+    return readdirSync(src, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.(svelte|ts)$/.test(file) && !/test/.test(file))
+      .filter((file) =>
+        /\.to(Sorted|Reversed|Spliced)\(/.test(readFileSync(join(src, file), "utf8")),
+      );
+  });
+  expect(calls).toEqual([]);
+});
+
 describe("a wrapper", () => {
   it.each(wrapped.map((entry) => entry.name))(
     "%s wraps a raw part and is what apps get",
