@@ -62,4 +62,21 @@ describe("defineTours", () => {
       defineTours([{ id: "home", route: "/(app)", kind: "intro", title: "", body: "x" }]),
     ).toThrow(/intro/);
   });
+
+  it("counts the steps of every page against the limit", () => {
+    const away = steps(4).map((s) => ({ ...s, route: "/(app)/other" }));
+    expect(() => defineTours([board({ steps: [...steps(2), ...away] })])).not.toThrow();
+    expect(() => defineTours([board({ steps: [...steps(3), ...away] })])).toThrow(/7 steps/);
+  });
+
+  it("rejects a step on a page the tour can't open", () => {
+    const record = { ...step(2), route: "/(app)/projects/[id]" };
+    const pair = (first: Step, second: Step) => () =>
+      defineTours([board({ steps: [first, second] })]);
+    expect(pair(step(1), { ...step(2), route: "other" })).toThrow(/step 2.*not a route id/);
+    expect(pair({ ...step(1), route: "/(app)/other" }, step(2))).toThrow(/step 1/);
+    expect(pair(step(1), record)).toThrow(/needs an href/);
+    expect(pair(step(1), { ...record, href: "/projects/demo" })).not.toThrow();
+    expect(pair({ ...step(1), advanceOn: "click" }, record)).not.toThrow();
+  });
 });

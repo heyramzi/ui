@@ -1,47 +1,28 @@
 <script lang="ts">
 	import { Button } from "#src/ui/button/index.js";
 	import { X } from "phosphor-svelte";
-	import type { HTMLAttributes } from "svelte/elements";
-	import type { Strings } from "#src/onboarding/types.js";
+	import type { Strings, TourCardProps } from "#src/onboarding/types.js";
 
-	type Attrs = HTMLAttributes<HTMLElement>;
-
-	// The card is plain markup. The engine hands it the attribute bags that wire it to the machine.
+	// The default card body. The engine hands it the attribute bags that wire it to the machine.
 	let {
-		title,
-		body,
-		image,
-		intro = false,
+		step,
+		intro,
 		index,
 		total,
+		next,
+		back,
+		close,
 		strings,
 		titleAttrs,
 		bodyAttrs,
-		onClose,
-		onPrev,
-		onNext,
-	}: {
-		title: string;
-		body: string;
-		image?: string;
-		intro?: boolean;
-		index: number;
-		total: number;
-		strings: Strings;
-		titleAttrs: Attrs;
-		bodyAttrs: Attrs;
-		onClose: () => void;
-		onPrev: () => void;
-		/** The last step's button reads "done", and this closes the tour. */
-		onNext: () => void;
-	} = $props();
+	}: TourCardProps & { strings: Strings } = $props();
 
 	const last = $derived(index === total - 1);
 </script>
 
-{#if image}
+{#if step.image}
 	<img
-		src={image}
+		src={step.image}
 		alt=""
 		class="aspect-video w-full rounded-t-[inherit] object-cover outline -outline-offset-1 outline-black/10 dark:outline-white/10"
 	/>
@@ -52,10 +33,10 @@
 			{...titleAttrs}
 			class={["font-semibold leading-snug text-balance", intro ? "text-base" : "text-sm"]}
 		>
-			{title}
+			{step.title}
 		</h2>
 		<Button
-			onclick={onClose}
+			onclick={close}
 			variant="ghost"
 			size="sm"
 			icon
@@ -65,7 +46,7 @@
 			<X aria-hidden="true" weight="bold" />
 		</Button>
 	</div>
-	<p {...bodyAttrs} class="text-muted-foreground text-sm text-pretty">{body}</p>
+	<p {...bodyAttrs} class="text-muted-foreground text-sm text-pretty">{step.body}</p>
 </div>
 <div class="flex items-center justify-between gap-3 px-4 pb-4">
 	{#if total > 1}
@@ -87,9 +68,11 @@
 		<span></span>
 	{/if}
 	<div class="flex items-center gap-2">
-		{#if index > 0}
-			<Button onclick={onPrev} variant="ghost" size="sm">{strings.back}</Button>
+		{#if back}
+			<Button onclick={back} variant="ghost" size="sm">{strings.back}</Button>
 		{/if}
-		<Button onclick={onNext} size="sm">{last ? strings.done : strings.next}</Button>
+		{#if next}
+			<Button onclick={next} size="sm">{last ? strings.done : strings.next}</Button>
+		{/if}
 	</div>
 </div>
