@@ -1,11 +1,22 @@
 <script lang="ts" module>
+	import type { Snippet } from "svelte";
 	import type { Entry } from "#lib/registry.js";
 
 	import { exampleEntry, type LoadedExample } from "#lib/examples/index.js";
 
 	/** One look at a part: its tab in the bar, and the demo, code and prompt behind it. Copy prompt
 	 *  shows `tag` and is named by `what`, which holds the tag's words for a voice user. */
-	export type Variant = { name: string; title: string; tag: string; what: string; entry: Entry };
+	export type Variant = {
+		name: string;
+		title: string;
+		tag: string;
+		what: string;
+		entry: Entry;
+		/** The prompt, where it isn't built from the entry. */
+		prompt?: string;
+		/** Drawn instead of the entry's component: the part on the settings someone turned. */
+		live?: Snippet;
+	};
 
 	/** A named example of a part, as a variant. */
 	export const exampleVariant = (part: Entry, example: LoadedExample): Variant => ({
@@ -31,7 +42,18 @@
 		id,
 		height = 240,
 		label = "View",
-	}: { variants: Variant[]; id?: string; height?: number; label?: string } = $props();
+		picked = $bindable(),
+		below,
+	}: {
+		variants: Variant[];
+		id?: string;
+		height?: number;
+		label?: string;
+		/** The variant on show. The first one until somebody picks. */
+		picked?: string;
+		/** A second panel under the preview. */
+		below?: Snippet;
+	} = $props();
 
 	const views = [
 		{ value: "preview", label: "Preview" },
@@ -40,11 +62,12 @@
 	] as const;
 
 	let tab = $state<(typeof views)[number]["value"]>("preview");
-	let picked = $state<string>();
 	let run = $state(0);
 	const shown = $derived(variants.find((variant) => variant.name === picked) ?? variants[0]);
 	const options = $derived(variants.map(({ name, title }) => ({ value: name, label: title })));
 	const Demo = $derived(shown.entry.component);
+	// `height` is the whole demo's. One example, or the part on its own, sits in a smaller stage.
+	const stage = $derived(shown === variants[0] && !shown.live ? height : Math.min(height, 320));
 
 	function replay() {
 		tab = "preview";
@@ -52,7 +75,7 @@
 	}
 </script>
 
-<BandFrame {id}>
+<BandFrame {id} {below}>
 	{#snippet band()}
 		<SegmentedFilter options={views} bind:value={tab} ariaLabel={label} block={false} />
 		{#if options.length > 1}
@@ -73,7 +96,7 @@
 				<ArrowCounterClockwise aria-hidden="true" />
 			</Button>
 			<CopyPrompt
-				value={() => buildAiContext(shown.entry)}
+				value={() => shown.prompt ?? buildAiContext(shown.entry)}
 				what={shown.what}
 				tag={shown.tag}
 				compact
@@ -85,17 +108,27 @@
 		<div
 			data-demo-stage
 			class="grid grid-cols-1 place-items-center overflow-x-auto px-4 py-10 sm:px-10 sm:py-14"
-			style="min-height:{height}px"
+			style="min-height:{stage}px"
 			{@attach scrollFocus}
 		>
 			{#key `${shown.name} ${run}`}
-				<div class="flex w-full min-w-0 justify-center"><Demo /></div>
+				<!-- A chart redraws at the first setting turned, without its entrance. Replay plays it. -->
+				<div
+					class={[
+						"flex w-full min-w-0 justify-center",
+						shown.live && !run && "**:[--chart-motion-reveal:0ms]",
+					]}
+				>
+					{#if shown.live}{@render shown.live()}{:else}<Demo />{/if}
+				</div>
 			{/key}
 		</div>
 	{:else}
 		{#await import("#lib/ViewerCode.svelte") then { default: ViewerCode }}
 			{#if tab === "code"}
 				<ViewerCode source={shown.entry.source} {height} />
+			{:else if shown.prompt}
+				<ViewerCode source={shown.prompt} lang="markdown" {height} />
 			{:else}
 				{#await buildAiContext(shown.entry) then prompt}
 					<ViewerCode source={prompt} lang="markdown" {height} />

@@ -120,7 +120,9 @@
 			{/snippet}
 		</PageHeading>
 
-		{#key entry.slug}<Viewer {entry} examples={data.examples} />{/key}
+		{#key entry.slug}
+			<Viewer {entry} examples={data.examples} settings={data.settings} />
+		{/key}
 
 		<section aria-labelledby="installation" class="mt-16">
 			<DocHeading id="installation">Installation</DocHeading>
