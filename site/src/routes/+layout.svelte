@@ -18,6 +18,10 @@
 	const bare = $derived(
 		page.url.pathname === "/" || page.url.pathname.startsWith("/slides/presenter"),
 	);
+
+	// A section's cards share one grid and lift to white, so that page sits on the canvas. Every
+	// other page is a white sheet between the sidebar and its contents list.
+	const sheet = $derived(page.route.id !== "/[section]");
 </script>
 
 <!-- No description here: Svelte keeps every <meta> a page and its layout add, so a layout
@@ -56,13 +60,23 @@
 	{:else if tool || bare}
 		<main id="content" tabindex="-1" class="outline-none">{@render children()}</main>
 	{:else}
-		<div class="mx-auto flex max-w-[88rem] gap-10 px-6">
+		<div class="mx-auto flex max-w-[90rem] gap-6 px-3 pt-5 sm:px-6">
 			<aside
-				class="sticky top-20 hidden h-[calc(100dvh-5rem)] w-56 shrink-0 overflow-y-auto mask-y-from-[calc(100%-2.5rem)] py-10 [scrollbar-width:thin] lg:block print:hidden"
+				class="sticky top-20 hidden h-[calc(100dvh-5rem)] w-54 shrink-0 overflow-y-auto mask-y-from-[calc(100%-2rem)] pt-6 pb-10 [scrollbar-width:thin] lg:block print:hidden"
 			>
 				<Sidebar />
 			</aside>
-			<main id="content" tabindex="-1" class="min-w-0 flex-1 outline-none">
+			<!-- A page with a contents list hangs it off the sheet's right edge, so the sheet makes room. -->
+			<main
+				id="content"
+				tabindex="-1"
+				class={[
+					"relative min-w-0 flex-1 outline-none",
+					sheet
+						? "rounded-(--radius-3xl) bg-card px-5 py-8 shadow-card sm:px-10 sm:py-10 xl:has-data-toc:mr-54 print:p-0 print:shadow-none"
+						: "pt-8 sm:pt-10",
+				]}
+			>
 				{@render children()}
 			</main>
 		</div>
@@ -70,7 +84,7 @@
 </TooltipProvider>
 {#if !tool}
 	<footer
-		class="mx-auto mt-24 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-8 text-sm text-muted-foreground print:hidden"
+		class="mx-auto mt-16 flex max-w-[90rem] flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-muted-foreground print:hidden"
 	>
 		<span>This MIT library runs on Bits UI and Tailwind.</span>
 		<nav aria-label="Footer" class="flex items-center gap-5">

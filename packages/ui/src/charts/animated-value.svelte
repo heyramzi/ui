@@ -4,6 +4,7 @@
 	// =========================
 	import "#src/charts/animated-value.css";
 	import { untrack } from "svelte";
+	import { tokenMs } from "#src/charts/motion.js";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -49,6 +50,7 @@
 	// =========================
 	// STATE
 	// =========================
+	let root = $state<HTMLSpanElement>();
 	let displayed = $state(0);
 	let started = $state(false);
 
@@ -84,7 +86,10 @@
 			// WHY: snap (no tween) when motion is off, the delta is tiny, or the tab
 
 			// is hidden. rAF is paused in background tabs, so animating there would leave the number stale until the tab is shown; snapping keeps it correct.
-			if (reduced || document.hidden || Math.abs(target - from) < 0.005) {
+			// A chart told to skip its entrance (`--chart-motion-reveal: 0ms`) skips the count too.
+			const skip = root && !tokenMs(root, "--chart-motion-reveal", duration);
+
+			if (reduced || skip || document.hidden || Math.abs(target - from) < 0.005) {
 				displayed = target;
 				return;
 			}
@@ -105,6 +110,6 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<span class={cn("hr-animated-value tabular-nums", className)} {style}>
+<span bind:this={root} class={cn("hr-animated-value tabular-nums", className)} {style}>
 	{prefix ?? ""}{text}{suffix ?? ""}
 </span>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { buildAiContext } from "#lib/ai-context.js";
 	import { cards, categoryId } from "#lib/nav.js";
 	import { importLinesOf } from "#lib/registry.js";
 	import { a11yNotes } from "#lib/a11y-notes.js";
@@ -9,6 +10,7 @@
 	import ExampleViewer from "#lib/ExampleViewer.svelte";
 	import InstallCommand from "#lib/InstallCommand.svelte";
 	import OnThisPage, { type TocItem } from "#lib/OnThisPage.svelte";
+	import PageActions, { type PageLink } from "#lib/PageActions.svelte";
 	import PageHeading from "#lib/PageHeading.svelte";
 	import Viewer from "#lib/Viewer.svelte";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
@@ -56,7 +58,7 @@
 				icon: ArrowSquareOut,
 			})),
 			{ href: `/components/${entry.slug}.md`, label: "Markdown", icon: MarkdownLogo },
-		].filter((link) => !!link),
+		].filter((link) => !!link) as PageLink[],
 	);
 
 	const toc: TocItem[] = $derived([
@@ -103,8 +105,8 @@
 {/snippet}
 
 <!-- At least one viewport tall less the nav band, so a short page's pager sits at the bottom. -->
-<div class="flex min-h-[calc(100dvh-5rem)] gap-12 pb-10">
-	<article class="flex min-w-0 max-w-4xl flex-1 flex-col">
+<div>
+	<article class="mx-auto flex min-h-[calc(100dvh-12rem)] max-w-4xl flex-col">
 		<PageHeading
 			title={entry.title}
 			lede={entry.description}
@@ -113,22 +115,14 @@
 				{ label: entry.category, href: `/${section.id}#${categoryId(entry.category)}` },
 			]}
 		>
-			{#snippet meta()}
-				{#each links as link (link.label)}
-					<a
-						href={link.href}
-						class="flex h-7 items-center gap-1.5 rounded-(--radius-md) border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors duration-(--duration-quick) hover:border-foreground/20 hover:text-foreground"
-					>
-						<link.icon class="size-3.5" aria-hidden="true" />
-						{link.label}
-					</a>
-				{/each}
+			{#snippet actions()}
+				<PageActions value={() => buildAiContext(entry)} what={entry.title} {links} />
 			{/snippet}
 		</PageHeading>
 
-		{#key entry.slug}<Viewer {entry} />{/key}
+		{#key entry.slug}<Viewer {entry} examples={data.examples} />{/key}
 
-		<section aria-labelledby="installation" class="mt-14">
+		<section aria-labelledby="installation" class="mt-16">
 			<DocHeading id="installation">Installation</DocHeading>
 			<div class="mt-4">
 				<InstallCommand {packages} />
@@ -136,7 +130,7 @@
 		</section>
 
 		{#if usage}
-			<section aria-labelledby="usage" class="mt-14">
+			<section aria-labelledby="usage" class="mt-16">
 				<DocHeading id="usage">Usage</DocHeading>
 				{#key entry.slug}
 					<div class="mt-4">
@@ -152,18 +146,18 @@
 		{/if}
 
 		{#if data.examples.length}
-			<section aria-labelledby="examples" class="mt-14">
+			<section aria-labelledby="examples" class="mt-16">
 				<DocHeading id="examples">Examples</DocHeading>
 				{#key entry.slug}
 					{#each data.examples as example (example.name)}
-						<div class="mt-8 first-of-type:mt-5">
+						<div class="mt-10 first-of-type:mt-6">
 							<DocHeading id={exampleAnchor(example.name)} level={3} mono={false}>
 								{example.title}
 							</DocHeading>
 							<p class="mt-1 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground">
 								{example.note}
 							</p>
-							<div class="mt-4"><ExampleViewer {example} /></div>
+							<div class="mt-4"><ExampleViewer {entry} {example} /></div>
 						</div>
 					{/each}
 				{/key}
@@ -171,7 +165,7 @@
 		{/if}
 
 		{#if a11y}
-			<section aria-labelledby="accessibility" class="mt-14">
+			<section aria-labelledby="accessibility" class="mt-16">
 				<DocHeading id="accessibility">Keyboard and accessibility</DocHeading>
 				{#if a11y.keys?.length}
 					<div class="mt-4 overflow-hidden rounded-(--radius-xl) border border-border">
@@ -257,10 +251,5 @@
 		</div>
 	</article>
 
-	<!-- pt-14 puts the first line level with the title and the sidebar's first row. -->
-	<aside class="hidden w-48 shrink-0 pt-14 xl:block print:hidden">
-		<div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto [scrollbar-width:thin]">
-			{#key entry.slug}<OnThisPage items={toc} />{/key}
-		</div>
-	</aside>
+	{#key entry.slug}<OnThisPage items={toc} />{/key}
 </div>

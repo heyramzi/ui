@@ -11916,6 +11916,13 @@
           "description": "An option with an `image` or `icon` draws the mark alone; its label moves to `aria-label` and the title. For a cramped toolbar of well-known brand marks."
         },
         {
+          "name": "variant",
+          "type": "SegmentedVariant",
+          "values": ["\"pill\"", "\"underline\""],
+          "default": "\"pill\"",
+          "description": "`pill`, or `underline` for a second strip beside a pill one."
+        },
+        {
           "name": "class",
           "type": "string"
         }
