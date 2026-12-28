@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Keyboard behaviour from the picker entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
-// The demo has 4 options, so there's no search box: focus lands on the list.
+// The first picker, Priority, has 4 options, so there's no search box: focus lands on the list.
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
@@ -11,7 +11,7 @@ const PAGE = "/components/picker";
 
 async function openWith(page: Page, key: string) {
   await page.goto(PAGE, { waitUntil: "networkidle" });
-  const trigger = page.getByRole("button", { name: "Normal", exact: true });
+  const trigger = page.getByRole("button", { name: "Priority: Normal", exact: true });
   await trigger.focus();
   await page.keyboard.press(key);
   const list = page.getByRole("listbox");
@@ -30,6 +30,8 @@ for (const key of ["Enter", "Space"]) {
   test(`${key} on the trigger opens the menu`, async ({ page }) => {
     await openWith(page, key);
     await expect(page.getByRole("option")).toHaveCount(4);
+    // It opens on the current value, and the list points a screen reader at it.
+    await expect(highlighted(page)).toContainText("Normal");
   });
 }
 
@@ -63,7 +65,7 @@ test("Enter picks the highlighted option, closes and returns focus", async ({ pa
   await expect(highlighted(page)).toContainText("High");
   await page.keyboard.press("Enter");
   await expect(list).toBeHidden();
-  const trigger = page.getByRole("button", { name: "High", exact: true });
+  const trigger = page.getByRole("button", { name: "Priority: High", exact: true });
   await expect(trigger).toBeFocused();
 });
 
@@ -73,5 +75,5 @@ test("Esc closes without picking and returns focus to the trigger", async ({ pag
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
   await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveAccessibleName("Normal");
+  await expect(trigger).toHaveAccessibleName("Priority: Normal");
 });

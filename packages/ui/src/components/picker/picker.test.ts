@@ -8,13 +8,17 @@ const options = ["Urgent", "High", "Medium", "Low"].map((label) => ({
   label,
 }));
 
-async function render() {
+const footer = createRawSnippet<[{ close: () => void }]>(() => ({
+  render: () => `<button id="clear">Clear</button>`,
+}));
+
+async function render(value: string | null = null, foot?: typeof footer) {
   const onSelect = vi.fn();
   const target = document.createElement("div");
   document.body.appendChild(target);
   const app = mount(Picker<string>, {
     target,
-    props: { options, value: null, onSelect, trigger, triggerLabel: "Priority" },
+    props: { options, value, onSelect, trigger, triggerLabel: "Priority", footer: foot },
   });
   flushSync();
   target.querySelector("button")?.click();
@@ -46,10 +50,14 @@ async function settle() {
 describe("Picker keyboard without a search field", () => {
   it("takes focus into the list so arrows, Home, End and Enter work", async () => {
     const { onSelect, press, highlighted, done } = await render();
-    expect(document.activeElement?.getAttribute("data-slot")).toBe("command");
+    const list = document.activeElement;
+    expect(list?.getAttribute("role")).toBe("listbox");
+    const pointed = () =>
+      document.getElementById(list?.getAttribute("aria-activedescendant") ?? "")?.textContent;
     expect(highlighted()).toBe("Urgent");
     await press("ArrowDown");
     expect(highlighted()).toBe("High");
+    expect(pointed()?.trim()).toBe("High");
     await press("End");
     expect(highlighted()).toBe("Low");
     await press("Home");
@@ -57,6 +65,23 @@ describe("Picker keyboard without a search field", () => {
     await press("ArrowDown");
     await press("Enter");
     expect(onSelect).toHaveBeenCalledWith("high");
+    done();
+  });
+
+  it("opens on the current value, and says which row that is", async () => {
+    const { highlighted, done } = await render("medium");
+    expect(highlighted()).toBe("Medium");
+    const checked = [...document.querySelectorAll('[role="option"][aria-checked="true"]')];
+    expect(checked.map((row) => row.textContent?.trim())).toEqual(["Medium"]);
+    done();
+  });
+
+  // Enter on the footer's button picked the highlighted row instead.
+  it("keeps the footer out of Command's keys", async () => {
+    const { done } = await render("low", footer);
+    const clear = document.querySelector("#clear");
+    expect(clear).not.toBeNull();
+    expect(clear?.closest("[data-command-root]")).toBeNull();
     done();
   });
 

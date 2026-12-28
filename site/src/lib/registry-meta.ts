@@ -312,8 +312,8 @@ export const meta: Record<string, Meta> = {
   picker: {
     title: "Picker",
     icon: "select",
-    description: "A command palette at popover scale: search, groups, hints and a footer.",
-    height: 340,
+    description: "A small button that shows a value and opens a list to change it.",
+    height: 900,
   },
   toolbar: {
     title: "Toolbar",

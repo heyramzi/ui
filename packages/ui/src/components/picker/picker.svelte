@@ -1,5 +1,5 @@
 <script lang="ts" generics="V extends string">
-	import type { Snippet } from "svelte";
+	import { untrack, type Snippet } from "svelte";
 	import type { Command as CommandPrimitive } from "bits-ui";
 	import * as Command from "#src/ui/command/index.js";
 	import * as Popover from "#src/ui/popover/index.js";
@@ -95,14 +95,27 @@
 		return [option.label, option.hint, option.keywords].filter(Boolean) as string[];
 	}
 
-	let commandRef = $state<HTMLElement | null>(null);
+	let listRef = $state<HTMLElement | null>(null);
 	let commandApi = $state<CommandPrimitive.Root | null>(null);
 
-	// Command's keys live on its root. With no search field, Popover focused its own content outside that root, so arrows and Enter were dead.
+	// The menu opens on the current value, as Select does, and the highlight moves from there.
+	let highlighted = $state("");
+	$effect.pre(() => {
+		if (open) highlighted = untrack(() => (Array.isArray(value) ? value[0] : value) ?? "");
+	});
+
+	// With no search field the list takes the focus, inside Command's root where its keys live. It
+	// points at the highlighted row, or a screen reader hears nothing as the arrows move.
+	const uid = $props.id();
+	let ids = $derived(
+		new Map<string, string>(
+			resolved.flatMap((g) => g.options).map((o, i) => [o.value, `${uid}-option-${i}`]),
+		),
+	);
 	function focusList(event: Event) {
 		if (showSearch) return;
 		event.preventDefault();
-		commandRef?.focus();
+		listRef?.focus();
 	}
 
 	let labels = $derived(new Map(resolved.flatMap((g) => g.options.map((o) => [o.value, o.label]))));
@@ -141,16 +154,21 @@
 		<Command.Root
 			{filter}
 			loop
-			bind:ref={commandRef}
+			bind:value={highlighted}
 			bind:api={commandApi}
 			onkeydown={typeahead}
 			label={triggerLabel}
-			class="focus-visible:outline-hidden"
 		>
 			{#if showSearch}
 				<Command.Input placeholder={searchPlaceholder} />
 			{/if}
-			<Command.List class={cn(!showSearch && "py-1.5")}>
+			<Command.List
+				bind:ref={listRef}
+				aria-label={triggerLabel}
+				tabindex={showSearch ? undefined : -1}
+				aria-activedescendant={showSearch ? undefined : ids.get(highlighted)}
+				class={cn(!showSearch && "py-1.5 focus-visible:shadow-none focus-visible:outline-hidden")}
+			>
 				{#if showSearch}
 					<Command.Empty>{emptyLabel}</Command.Empty>
 				{/if}
@@ -159,15 +177,17 @@
 						{#each group.options as option (option.value)}
 							{const active = $derived(isChecked(option))}
 							<Command.Item
+								id={ids.get(option.value)}
 								value={option.value}
 								keywords={keywordsFor(option)}
 								disabled={option.disabled}
 								data-checked={active ? "true" : undefined}
+								aria-checked={active}
 								onSelect={() => pick(option.value)}
 							>
 								{#if option.icon}
 									{const Icon = $derived(option.icon)}
-									<Icon aria-hidden="true" class={cn("size-4", option.tone)} weight="bold" />
+									<Icon aria-hidden="true" class={cn("size-4", option.tone)} />
 								{:else if lead}
 									{@render lead(option)}
 								{/if}
@@ -184,11 +204,12 @@
 					</Command.Group>
 				{/each}
 			</Command.List>
-			{#if footer}
-				<div class="border-border/70 border-t p-1.5">
-					{@render footer({ close: () => (open = false) })}
-				</div>
-			{/if}
 		</Command.Root>
+		<!-- Outside Command, whose root answers Enter by picking the highlighted row. -->
+		{#if footer}
+			<div class="border-border/70 border-t p-1.5">
+				{@render footer({ close: () => (open = false) })}
+			</div>
+		{/if}
 	</Popover.Content>
 </Popover.Root>

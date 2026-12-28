@@ -15,10 +15,10 @@ import { tv } from "tailwind-variants";
 export const pickerTriggerClass = tv({
   base: [
     // `length:` stops tailwind-merge reading `text-control` as a colour (craft.css, Type).
-    "t-press inline-flex min-w-0 items-center gap-1.5 rounded-lg text-(length:--text-control) font-medium whitespace-nowrap select-none",
+    "group/picker t-press inline-flex min-w-0 items-center gap-1.5 rounded-lg text-(length:--text-control) font-medium whitespace-nowrap select-none",
     // The hover box is a foreground tint: property rows sit on the canvas too, where bg-muted
     // is 0.005 L away and vanished. Radius is the control step, 10px.
-    "transition-colors duration-quick ease-smooth-out hover:bg-foreground/6 data-[state=open]:bg-foreground/6 motion-reduce:transition-none",
+    "transition-colors duration-quick ease-smooth-out hover:bg-foreground/6 data-[state=open]:bg-foreground/6",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
