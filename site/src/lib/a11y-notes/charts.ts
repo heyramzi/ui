@@ -46,6 +46,15 @@ export const chartNotes: Record<string, A11yNote> = {
       "A hidden table lists every day for a screen reader to browse.",
     ],
   },
+  "funnel-chart": {
+    keys: chartKeys,
+    notes: [
+      'The plot is named by label, "Funnel chart" by default. A summary follows the name: the range, then the first, last, low and high of the values and of the shares.',
+      "The keys read out the stage they land on and show the same tooltip as hover.",
+      "A hidden table lists every stage with its value and its share of the first. xLabel and yLabel name its columns.",
+      "With reduced motion on, the stages show without growing in.",
+    ],
+  },
   "donut-chart": {
     notes: [
       'The chart is an image named by centerLabel and the total, like "Revenue: 12,400 total". The slices aren\'t in the name, so list them in text or a legend.',

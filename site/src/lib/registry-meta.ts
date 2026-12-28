@@ -119,6 +119,12 @@ export const meta: Record<string, Meta> = {
     description: "Vertical or horizontal bars, stacked series, and a screen reader data table.",
     height: 380,
   },
+  "funnel-chart": {
+    title: "Funnel chart",
+    icon: "funnel",
+    description: "Stages joined by smooth curves, each with its value and its share of the first.",
+    height: 690,
+  },
   "donut-chart": {
     title: "Donut chart",
     icon: "pie",

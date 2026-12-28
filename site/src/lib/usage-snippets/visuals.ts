@@ -95,6 +95,17 @@ export const visuals: Record<string, string> = {
   height={280}
 />`,
 
+  "funnel-chart": `
+<FunnelChart
+  data={[
+    { label: "Leads", value: 320 },
+    { label: "Calls", value: 140 },
+    { label: "Won", value: 32 },
+  ]}
+  yLabel="Deals"
+  height={260}
+/>`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

@@ -9,6 +9,7 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/charts/area-chart.svelte",
     "../../../packages/ui/src/charts/line-chart.svelte",
     "../../../packages/ui/src/charts/bar-chart.svelte",
+    "../../../packages/ui/src/charts/funnel-chart.svelte",
     "../../../packages/ui/src/charts/donut-chart.svelte",
     "../../../packages/ui/src/charts/ring-chart.svelte",
     "../../../packages/ui/src/charts/gauge-chart.svelte",

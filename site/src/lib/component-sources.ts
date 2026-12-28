@@ -3,6 +3,7 @@ export const componentSources: Record<string, string[]> = {
   "area-chart": ["packages/ui/src/charts/area-chart.svelte"],
   "line-chart": ["packages/ui/src/charts/line-chart.svelte"],
   "bar-chart": ["packages/ui/src/charts/bar-chart.svelte"],
+  "funnel-chart": ["packages/ui/src/charts/funnel-chart.svelte"],
   "donut-chart": ["packages/ui/src/charts/donut-chart.svelte"],
   "ring-chart": ["packages/ui/src/charts/ring-chart.svelte"],
   "gauge-chart": ["packages/ui/src/charts/gauge-chart.svelte"],

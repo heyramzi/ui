@@ -6974,6 +6974,64 @@
       "bases": []
     }
   ],
+  "funnel-chart": [
+    {
+      "name": "FunnelChart",
+      "file": "packages/ui/src/charts/funnel-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "FunnelStage[]",
+          "required": true,
+          "description": "The stages, first to last. A stage's `color` overrides the chart's."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 240."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "\"horizontal\"",
+          "description": "The way the stages run. Vertical leaves long labels more room on a phone."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Stage\"",
+          "description": "Column header for the stages in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "gauge-chart": [
     {
       "name": "GaugeChart",

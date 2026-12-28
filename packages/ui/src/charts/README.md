@@ -56,6 +56,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | Export | What it is |
 | --- | --- |
 | `AreaChart`, `LineChart`, `BarChart` | Cartesian charts with a crosshair, soft edges and an entrance sweep |
+| `FunnelChart` | Pipeline stages joined by smooth curves, horizontal or vertical, each with its share of the first |
 | `TimeSeriesChart` | Dates on the x axis, a comparison line and a tooltip |
 | `DonutChart`, `RingChart`, `GaugeChart` | Round charts, with a hover readout in the middle |
 | `Sparkline` | A tiny trend line for tables and cards |
