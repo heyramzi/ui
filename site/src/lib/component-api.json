@@ -1236,6 +1236,11 @@
           "description": "A faded pattern behind the series, in place of the grid lines."
         },
         {
+          "name": "reveal",
+          "type": "\"light\"",
+          "description": "`\"light\"` runs a glow in the series colours along the edge of the entrance."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -5653,6 +5658,11 @@
           "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
         },
         {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
+        },
+        {
           "name": "centerLabel",
           "type": "string",
           "description": "Center label shown when nothing is hovered"
@@ -7048,6 +7058,11 @@
           "type": "\"horizontal\" | \"vertical\"",
           "default": "\"horizontal\"",
           "description": "The way the stages run. Vertical leaves long labels more room on a phone."
+        },
+        {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
         },
         {
           "name": "formatValue",
@@ -8900,6 +8915,11 @@
           "type": "ChartBackdrop",
           "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
           "description": "A faded pattern behind the series, in place of the grid lines."
+        },
+        {
+          "name": "reveal",
+          "type": "\"light\"",
+          "description": "`\"light\"` runs a glow in the series colours along the edge of the entrance."
         },
         {
           "name": "showMarkers",
@@ -11506,6 +11526,11 @@
           "type": "boolean",
           "default": "true",
           "description": "Animate arcs on mount."
+        },
+        {
+          "name": "reveal",
+          "type": "\"particles\"",
+          "description": "`\"particles\"` gathers particles into the shape as it enters."
         },
         {
           "name": "showGlow",
