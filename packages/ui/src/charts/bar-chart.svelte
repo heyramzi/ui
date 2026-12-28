@@ -15,6 +15,9 @@
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
+	import { stackSeries } from "#src/charts/stack.js";
+	import { valueAxis } from "#src/charts/value-axis.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -122,13 +125,9 @@
 
 	/** Where one series' segment starts and ends inside its stacked bar. */
 	function span(d: TData, key: string): [number, number] {
-		let at = 0;
-		for (const s of series ?? []) {
-			const next = at + Number(d[s.key] ?? 0);
-			if (s.key === key) return [at, next];
-			at = next;
-		}
-		return [0, 0];
+		const [row] = stackSeries([d], seriesKeys).rows;
+		const band = row[key];
+		return band ? [band.from, band.to] : [0, 0];
 	}
 
 	/** What paints one row's bar: a dither has a pattern per bar, the others share one per layer. */
@@ -141,12 +140,19 @@
 	// =========================
 	// DERIVED
 	// =========================
-	const yMax = $derived(Math.max(0, ...data.map(valueOf)));
+	const seriesKeys = $derived((series ?? []).map((s) => s.key));
+	const stack = $derived(series ? stackSeries(data, seriesKeys) : null);
+	const levels = $derived(stack ? [stack.low, stack.high] : data.map(valueOf));
+	const axis = $derived(valueAxis(Math.min(0, ...levels), Math.max(0, ...levels)));
+	/** Where zero sits in px once bars go under it, for them to grow from. */
+	const zeroAt = $derived.by(() => {
+		if (axis.domain[0] >= 0 || !context) return undefined;
+		return Number(horizontal ? context.xScale(0) : context.yScale(0));
+	});
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
 	const grows = $derived(height === "fill");
 	const horizontal = $derived(orientation === "horizontal");
-	const radius = $derived(horizontal ? "right" : "top");
 	// One Bars layer per fill: a stacked series, a colorOf group, or the single color.
 	const layers = $derived.by(() => {
 		if (series) {
@@ -197,8 +203,10 @@
 			"hr-bar-horizontal": horizontal,
 			"hr-bar-fill": grows,
 			"hr-bar-has-active": active !== null && !series,
+			"hr-bar-signed": zeroAt !== undefined,
 		},
 	]}
+	style:--hr-bar-zero={zeroAt === undefined ? undefined : `${zeroAt}px`}
 	onpointerleave={() => (active = null)}
 >
 	{#if showFigure}
@@ -227,10 +235,10 @@
 				y={horizontal ? xKey : valueOf}
 				xScale={horizontal ? undefined : scaleBand().padding(0.3)}
 				yScale={horizontal ? scaleBand().padding(0.3) : undefined}
-				xDomain={horizontal ? [0, yMax || 1] : undefined}
-				yDomain={horizontal ? undefined : [0, yMax || 1]}
-				xNice={horizontal}
-				yNice={!horizontal}
+				xDomain={horizontal ? axis.domain : undefined}
+				yDomain={horizontal ? undefined : axis.domain}
+				xNice={horizontal && axis.nice}
+				yNice={!horizontal && axis.nice}
 				padding={{ left: horizontal ? leftPadding : 48, bottom: 28, top: 8, right: 12 }}
 				tooltipContext={{ mode: "band" }}
 				bind:context
@@ -238,24 +246,25 @@
 				<Svg aria-hidden="true">
 					{#if horizontal}
 						<Axis placement="left" format={(v) => (formatTick ?? formatX)(v)} />
-						<Axis placement="bottom" format={(v) => tick(Number(v))} ticks={4} />
+						<Axis placement="bottom" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 						{#if !backdrop}
 							<g class="hr-bar-grid">
-								<Axis placement="bottom" grid rule={false} ticks={4} format={() => ""} />
+								<Axis placement="bottom" grid rule={false} ticks={axis.ticks} format={() => ""} />
 							</g>
 						{/if}
 					{:else}
-						<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
+						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 						<Axis placement="bottom" format={(v) => (formatTick ?? formatX)(v)} />
 						{#if !backdrop}
 							<g class="hr-bar-grid">
-								<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+								<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
 							</g>
 						{/if}
 					{/if}
 					{#if backdrop}
 						<Backdrop pattern={backdrop} />
 					{/if}
+					<ZeroLine {horizontal} />
 					{#each layers as layer, i (layer.key)}
 						{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
 						{const style = $derived(`fill: ${fill ? `url(#${uid}-${i})` : layer.color}`)}
@@ -281,7 +290,7 @@
 									<Bar
 										data={d}
 										{...layer.at ? span : {}}
-										rounded={radius}
+										rounded="edge"
 										radius={layer.at ? 0 : 4}
 										style="fill: {paint(i, d)}"
 										class="hr-bar-bars"
@@ -291,7 +300,7 @@
 						{:else if layer.at}
 							<Bars {...span} {style} class="hr-bar-bars" />
 						{:else}
-							<Bars data={layer.rows} rounded={radius} radius={4} {style} class="hr-bar-bars" />
+							<Bars data={layer.rows} rounded="edge" radius={4} {style} class="hr-bar-bars" />
 						{/if}
 					{/each}
 					<!-- WHY: the band tooltip layer eats pointer events, so bar :hover never
@@ -300,7 +309,7 @@
 					{#if !series}
 						<Highlight
 							motion="none"
-							bar={{ rounded: radius, radius: 4, fill: activePaint, class: "hr-bar-active" }}
+							bar={{ rounded: "edge", radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
 					{/if}
 				</Svg>

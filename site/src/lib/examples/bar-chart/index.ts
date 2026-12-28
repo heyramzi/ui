@@ -11,4 +11,9 @@ export default [
     title: "Backdrop",
     note: "Set backdrop to hatch, dots or grid to put a faded pattern behind the bars in place of the grid lines.",
   },
+  {
+    name: "below-zero",
+    title: "Below zero",
+    note: "Bars under zero hang from a zero line. In a stacked bar, the losses pile down on their own, so they never hide a gain.",
+  },
 ] satisfies Example[];

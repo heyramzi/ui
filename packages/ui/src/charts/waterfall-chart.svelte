@@ -20,6 +20,7 @@
 		type WaterfallRow,
 		type WaterfallStep,
 	} from "#src/charts/waterfall.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -185,15 +186,7 @@
 						<g class="hr-waterfall-grid">
 							<Axis placement="left" grid rule={false} ticks={scale.ticks} format={() => ""} />
 						</g>
-						{#if scale.domain[0] < 0}
-							<line
-								class="hr-waterfall-zero"
-								x1={0}
-								x2={ctx.width}
-								y1={ctx.yScale(0)}
-								y2={ctx.yScale(0)}
-							/>
-						{/if}
+						<ZeroLine />
 						<g class={["hr-waterfall-marks", { dimmed: active !== null }]}>
 							{#each rows as d (d.i)}
 								{#if waterfallJoins(rows, d.i)}

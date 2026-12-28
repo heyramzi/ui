@@ -106,6 +106,8 @@
 * `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. Every series gets a dot in its own colour, where only the last one had a dot.
 * `AreaChart` with `stacked` stacks its areas, where it only made room for the sum before. Each line sits on the one below, and the tooltip keeps each series' own value.
 * `AreaChart` shows values below zero, where they ran off the plot. A `reference` below zero shows too.
+* `LineChart` and `BarChart` show values below zero, where they ran off the plot. In a stacked bar, the negatives pile down from zero on their own.
+* `AreaChart`, `LineChart` and `BarChart` draw a line at zero, and a tick under it, when a value goes there.
 * `WaterfallChart` has a tick below zero when a bar goes there, so its plot reaches a little lower.
 * `HeatmapChart`'s lighter shades are stronger, so the lightest no longer passes for zero.
 * `hatch` and `lines` stay upright in `RingChart`, as in `DonutChart`.

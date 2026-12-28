@@ -32,6 +32,9 @@
 	import Reveal from "#src/charts/reveal.svelte";
 	import TailClip from "#src/charts/tail-clip.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
+	import { sinks } from "#src/charts/stack.js";
+	import { valueAxis } from "#src/charts/value-axis.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -136,9 +139,9 @@
 				? [{ key: yKey, label: yKey, color }]
 				: [],
 	);
-	const yMax = $derived(
-		Math.max(0, ...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0)))),
-	);
+	const levels = $derived(data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))));
+	const axis = $derived(valueAxis(Math.min(0, ...levels), Math.max(0, ...levels)));
+	const zero = () => 0;
 	const curve = $derived(smooth ? curveMonotoneX : undefined);
 	const fade = $derived(resolveEdgeFade(edgeFade));
 	const fadeMask = $derived(fade > 0 ? `url(#${uid}-fade)` : undefined);
@@ -211,23 +214,24 @@
 				{data}
 				x={xKey}
 				y={series[0]?.key}
-				yDomain={[0, yMax || 1]}
-				yNice
+				yDomain={axis.domain}
+				yNice={axis.nice}
 				padding={{ left: 48, bottom: 28, top: 8, right: 12 }}
 				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 				motion={DOMAIN_MOTION}
 				bind:context
 			>
 				<Svg aria-hidden="true">
-					<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
+					<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 					<Axis placement="bottom" format={(v) => formatX(v)} />
 					{#if backdrop}
 						<Backdrop pattern={backdrop} />
 					{:else}
 						<g class="hr-line-grid">
-							<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+							<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
 						</g>
 					{/if}
+					<ZeroLine />
 					{#if tailFrom}
 						<TailClip id={uid} from={tailFrom} />
 					{/if}
@@ -238,13 +242,15 @@
 					<HoverFocus>
 						<Reveal>
 							{#each series as s, i (s.key)}
+								{const under = $derived(sinks(data, s.key))}
 								<LinearGradient id="{uid}-{i}" vertical>
 									{#snippet stopsContent()}
-										<stop offset="0%" stop-color={s.color} stop-opacity="0.22" />
-										<stop offset="100%" stop-color={s.color} stop-opacity="0.01" />
+										<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
+										<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.22 : 0.01} />
 									{/snippet}
 								</LinearGradient>
 								<Area
+									y0={zero}
 									y1={s.key}
 									{curve}
 									fill="url(#{uid}-{i})"
