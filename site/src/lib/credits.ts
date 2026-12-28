@@ -38,6 +38,11 @@ const magicUi = (name: string, slug: string): Credit => ({
   by: "Magic UI",
   href: `https://magicui.design/docs/components/${slug}`,
 });
+const bklit = (name: string): Credit => ({
+  name,
+  by: "Bklit UI (uixmat)",
+  href: "https://bklit.com",
+});
 
 /** The parts that started as someone's component, by page. shadcn's are on `originOf`. */
 export const PART_CREDIT: Record<string, Credit | undefined> = {
@@ -55,6 +60,12 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "magic-card": magicUi("Magic card", "magic-card"),
   "animated-beam": magicUi("Animated beam", "animated-beam"),
   "interactive-hover-button": magicUi("Interactive hover button", "interactive-hover-button"),
+  "area-chart": bklit("Dither, patterns, backdrop and date pill"),
+  "bar-chart": bklit("Dither, patterns and backdrop"),
+  "ring-chart": bklit("Dither and patterns"),
+  "donut-chart": bklit("Dither and patterns"),
+  "line-chart": bklit("Backdrop and date pill"),
+  "time-series-chart": bklit("Date pill"),
   spotlight: {
     name: "Spotlight",
     by: "Aceternity UI",
