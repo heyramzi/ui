@@ -51,7 +51,7 @@ test("a panel in use stays where it is when the preview over it shrinks", async 
 });
 
 test("a recipe's looks each carry their own code and prompt", async ({ page }) => {
-  // 16 charts take a moment: a click before they listen does nothing.
+  // 30 recipes take a moment: a click before they listen does nothing.
   await page.goto("/recipes", { waitUntil: "networkidle" });
   await page.getByRole("navigation", { name: "Chart types" }).getByText("Heatmap").click();
   await expect(page.locator("#heatmap")).toBeInViewport();
@@ -67,4 +67,38 @@ test("a recipe's looks each carry their own code and prompt", async ({ page }) =
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain('Add the "Revenue against target" chart as the bar version');
   await page.screenshot({ path: test.info().outputPath("recipes.png") });
+});
+
+test("the recipe search filters the page and its contents list, and clears", async ({ page }) => {
+  await page.goto("/recipes", { waitUntil: "networkidle" });
+  const search = page.getByRole("search");
+  const field = search.getByRole("textbox", { name: "Search recipes" });
+  const titles = page.locator("article h3").filter({ visible: true });
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  const all = await titles.count();
+
+  // The slash goes to this page's field, and the site search stays closed.
+  await page.keyboard.press("/");
+  await expect(field).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await field.pressSequentially("treemap service");
+  await expect(titles).toHaveText(["Revenue by service and client"]);
+  await expect(search.getByRole("status")).toHaveText(`1 of ${all} recipes match`);
+  await expect(contents.getByRole("link")).toHaveText([
+    "Sankey and treemap",
+    "Revenue by service and client",
+  ]);
+  await expect(page.locator("#heatmap")).toBeHidden();
+
+  // A slash typed in the field is a letter.
+  await field.fill("");
+  await field.pressSequentially("in/out");
+  await expect(field).toHaveValue("in/out");
+  await expect(search.getByRole("status")).toHaveText("No recipe matches");
+  await expect(titles).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath("search-empty.png") });
+  await page.getByRole("button", { name: `Show all ${all} recipes` }).click();
+  await expect(titles).toHaveCount(all);
+  await expect(field).toBeFocused();
 });

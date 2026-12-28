@@ -31,8 +31,15 @@
 	});
 </script>
 
-<!-- Hung off the sheet's right edge, in the room the layout keeps for a page that has one. -->
-<aside data-toc class="absolute inset-y-0 left-full ml-6 hidden w-48 xl:block print:hidden">
+<!-- Hung off the sheet's right edge, in the room the layout keeps for a page that has one. An empty
+     list goes out of sight and keeps that room, so the sheet stays as wide. -->
+<aside
+	data-toc
+	class={[
+		"absolute inset-y-0 left-full ml-6 hidden w-48 xl:block print:hidden",
+		!items.length && "invisible",
+	]}
+>
 	<div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-4 [scrollbar-width:thin]">
 		<nav aria-labelledby="on-this-page" class="text-[13px]">
 			<p id="on-this-page" class="mb-3 font-medium">On this page</p>

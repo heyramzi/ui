@@ -48,6 +48,7 @@
 							recipesTitle,
 							group.title,
 							"chart",
+							...(recipe.effects ?? []),
 							...recipe.variants.map((variant) => variant.title),
 						],
 					})),

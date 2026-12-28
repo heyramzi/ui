@@ -36,6 +36,7 @@
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { ArrowCounterClockwise } from "phosphor-svelte";
+	import { prefersReducedMotion } from "svelte/motion";
 
 	let {
 		variants,
@@ -44,6 +45,7 @@
 		label = "View",
 		picked = $bindable(),
 		below,
+		enterOnSight = false,
 	}: {
 		variants: Variant[];
 		id?: string;
@@ -53,6 +55,8 @@
 		picked?: string;
 		/** A second panel under the preview. */
 		below?: Snippet;
+		/** Plays the entrance again as the preview scrolls into view, for a page of many charts. */
+		enterOnSight?: boolean;
 	} = $props();
 
 	const views = [
@@ -72,6 +76,25 @@
 	function replay() {
 		tab = "preview";
 		run++;
+	}
+
+	/** One replay, the first time a preview that mounted below the fold reaches the window. */
+	let seen = false;
+	function sight(node: HTMLElement) {
+		if (!enterOnSight || seen || prefersReducedMotion.current) return;
+		// The observer's first report says where the preview is as it mounts.
+		let away = false;
+		const observer = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) {
+				away = true;
+				return;
+			}
+			seen = true;
+			observer.disconnect();
+			if (away) run++;
+		});
+		observer.observe(node);
+		return () => observer.disconnect();
 	}
 </script>
 
@@ -110,6 +133,7 @@
 			class="grid grid-cols-1 place-items-center overflow-x-auto px-4 py-10 sm:px-10 sm:py-14"
 			style="min-height:{stage}px"
 			{@attach scrollFocus}
+			{@attach sight}
 		>
 			{#key `${shown.name} ${run}`}
 				<!-- A chart redraws at the first setting turned, without its entrance. Replay plays it. -->
