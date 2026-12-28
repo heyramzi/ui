@@ -16,6 +16,10 @@
 
 <Raw
 	bind:ref
-	class={["tabular-nums", wrap && "whitespace-normal [overflow-wrap:anywhere]", className]}
+	class={[
+		"tabular-nums any-pointer-coarse:h-11",
+		wrap && "whitespace-normal [overflow-wrap:anywhere]",
+		className,
+	]}
 	{...restProps}
 />

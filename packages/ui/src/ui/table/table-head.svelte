@@ -9,4 +9,8 @@
 	}: ComponentProps<typeof Raw> = $props();
 </script>
 
-<Raw bind:ref class={["h-8 text-xs text-muted-foreground", className]} {...restProps} />
+<Raw
+	bind:ref
+	class={["h-8 text-xs text-muted-foreground any-pointer-coarse:has-[button]:h-11", className]}
+	{...restProps}
+/>

@@ -10,13 +10,20 @@
 	}: ComponentProps<typeof Raw> = $props();
 
 	// WHY: Safari never focuses a scroller by itself, so a keyboard couldn't reach the hidden
-	// columns. A table that fits gets no tab stop.
+	// columns. A table that fits gets no tab stop. The stop says the table's name.
 	function tabStopWhileScrolling(table: HTMLTableElement) {
 		const box = table.parentElement;
 		if (!box) return;
 		const sync = () => {
-			if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
-			else box.removeAttribute("tabindex");
+			const name = table.ariaLabel ?? table.caption?.textContent.trim();
+			if (box.scrollWidth <= box.clientWidth) {
+				for (const attribute of ["tabindex", "role", "aria-label"]) box.removeAttribute(attribute);
+				return;
+			}
+			box.tabIndex = 0;
+			if (!name) return;
+			box.role = "group";
+			box.ariaLabel = name;
 		};
 		const sizes = new ResizeObserver(sync);
 		sizes.observe(box);

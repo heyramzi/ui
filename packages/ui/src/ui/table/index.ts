@@ -1,8 +1,7 @@
-import { TableBody, TableCaption, TableFooter } from "#src/shadcn/table/index.js";
+import { TableBody, TableCaption, TableFooter, TableHeader } from "#src/shadcn/table/index.js";
 import Root from "#src/ui/table/table.svelte";
 import Cell from "#src/ui/table/table-cell.svelte";
 import Head from "#src/ui/table/table-head.svelte";
-import Header from "#src/ui/table/table-header.svelte";
 import Row from "#src/ui/table/table-row.svelte";
 
 export {
@@ -12,7 +11,7 @@ export {
   Cell,
   TableFooter as Footer,
   Head,
-  Header,
+  TableHeader as Header,
   Row,
   //
   Root as Table,
@@ -21,6 +20,6 @@ export {
   Cell as TableCell,
   TableFooter,
   Head as TableHead,
-  Header as TableHeader,
+  TableHeader,
   Row as TableRow,
 };

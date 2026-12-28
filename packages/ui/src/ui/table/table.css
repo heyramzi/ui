@@ -1,12 +1,21 @@
 @layer theme, base, components, utilities;
 
-/* What a table needs on boxes that take no class: shadcn's scroller, and a link inside a cell. */
+/* What a table needs on boxes that take no class: shadcn's scroller and caption, and a link inside a
+   cell. */
 
 @layer components {
   /* The focus ring itself is in tokens/primitives.css. */
   [data-slot="table-container"] {
     overscroll-behavior-x: contain;
     outline-style: none;
+  }
+
+  /* Centred under the table, and held inside the scroller, or a phone shows half of it. */
+  [data-slot="table-caption"] {
+    position: sticky;
+    inset-inline: calc(var(--spacing) * 2);
+    width: fit-content;
+    margin-inline: auto;
   }
 
   /* A cell's link is 20px tall, so on a coarse pointer it grows a 44px hit box here, unless it
@@ -26,6 +35,32 @@
       width: max(100%, 2.75rem);
       height: max(100%, 2.75rem);
       transform: translate(-50%, -50%);
+    }
+  }
+
+  /* High contrast mode drops the fills and the shadows, so the picked row, the row under the pointer
+     and the focus ring each take a line. WHY !important: the parts turn their own outline off. */
+  @media (forced-colors: active) {
+    [data-slot="table"] > tbody > tr:hover:not([aria-hidden], :has(> th)) {
+      outline: 2px solid;
+      outline-offset: -2px;
+    }
+
+    [data-slot="table"] > tbody > tr[data-state="selected"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [data-slot="table-container"]:focus-visible,
+    [data-slot="table"] > tbody > tr:focus-visible,
+    [data-slot="table"] :is(td > .absolute, th > button):focus-visible {
+      outline: 3px solid !important;
+      outline-offset: -3px;
+    }
+
+    /* A sort button is as small as its word, so its ring stands off it. */
+    [data-slot="table"] th > button.inline-flex:focus-visible {
+      outline-offset: 2px;
     }
   }
 }

@@ -705,6 +705,12 @@ export const meta: Record<string, Meta> = {
       "A settings page kit: a panel with a 44px header and a line under it, a section header with a count chip, and a field row whose action sits at the control's height.",
     height: 380,
   },
+  table: {
+    title: "Table",
+    icon: "list",
+    description: "Rows and columns, with a heading, a total and a caption. You write each cell.",
+    height: 2900,
+  },
   "table-view": {
     title: "Table view",
     icon: "list",

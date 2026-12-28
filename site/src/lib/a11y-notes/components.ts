@@ -144,6 +144,18 @@ export const componentNotes: Record<string, A11yNote> = {
       'The copy button is the kit\'s copy button, named "Copy" and announcing "Copied".',
     ],
   },
+  table: {
+    keys: [
+      {
+        keys: ["Tab"],
+        does: "Moves focus to a table that is wider than its box, then to the controls in its cells.",
+      },
+      { keys: ["ArrowLeft", "ArrowRight"], does: "With the table focused, scrolls it sideways." },
+    ],
+    notes: [
+      "A table that fits takes no focus. One that scrolls is read out with its caption or its aria-label.",
+    ],
+  },
   "table-view": {
     keys: [
       {
