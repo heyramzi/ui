@@ -39,6 +39,12 @@ const magicUi = (name: string, slug: string): Credit => ({
   href: `https://magicui.design/docs/components/${slug}`,
 });
 
+const bklit = (name: string, slug: string): Credit => ({
+  name,
+  by: "Bklit UI",
+  href: `https://bklit.com/docs/components/${slug}`,
+});
+
 const aiElements = (name: string, slug: string): Credit => ({
   name,
   by: "Vercel's AI Elements",
@@ -61,6 +67,9 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   "magic-card": magicUi("Magic card", "magic-card"),
   "animated-beam": magicUi("Animated beam", "animated-beam"),
   "interactive-hover-button": magicUi("Interactive hover button", "interactive-hover-button"),
+  "funnel-chart": bklit("Funnel chart", "funnel-chart"),
+  "waterfall-chart": bklit("Waterfall chart", "waterfall-chart"),
+  "heatmap-chart": bklit("Heatmap chart", "heatmap-chart"),
   "ai-prompt": aiElements("Prompt input", "prompt-input"),
   suggestion: aiElements("Suggestion", "suggestion"),
   confirmation: aiElements("Confirmation", "confirmation"),

@@ -135,7 +135,18 @@ export const sections: Section[] = [
     id: "charts",
     title: "Charts",
     categories: [
-      { title: "Cartesian", items: ["area-chart", "line-chart", "bar-chart", "time-series-chart"] },
+      {
+        title: "Cartesian",
+        items: [
+          "area-chart",
+          "line-chart",
+          "bar-chart",
+          "time-series-chart",
+          "funnel-chart",
+          "waterfall-chart",
+          "heatmap-chart",
+        ],
+      },
       { title: "Radial", items: ["donut-chart", "ring-chart", "gauge-chart"] },
       { title: "Figures", items: ["number-chart", "sparkline", "stat-card"] },
       { title: "Parts", items: ["chart-variants"] },

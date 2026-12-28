@@ -95,6 +95,40 @@ export const visuals: Record<string, string> = {
   height={280}
 />`,
 
+  "funnel-chart": `
+<FunnelChart
+  data={[
+    { label: "Leads", value: 320 },
+    { label: "Calls", value: 140 },
+    { label: "Won", value: 32 },
+  ]}
+  yLabel="Deals"
+  height={260}
+/>`,
+
+  "waterfall-chart": `
+<WaterfallChart
+  data={[
+    { label: "Opening", value: 42000, total: true },
+    { label: "Retainers", value: 31500 },
+    { label: "Payroll", value: -28400 },
+    { label: "Closing", total: true },
+  ]}
+  totalLabel="Balance"
+  formatValue={(v) => \`$\${v.toLocaleString()}\`}
+/>`,
+
+  "heatmap-chart": `
+<HeatmapChart
+  data={[
+    { date: "2026-06-01", value: 6 },
+    { date: "2026-06-02", value: 0 },
+    { date: "2026-06-04", value: 11 },
+  ]}
+  yLabel="Tasks"
+/>
+<HeatmapChart data={[{ x: "9:00", y: "Mon", value: 12 }]} yLabel="Messages" height={220} />`,
+
   "donut-chart": `
 <DonutChart
   data={[{ source: "Direct", visits: 4200, color: "var(--chart-1)" }]}

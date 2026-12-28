@@ -17,6 +17,8 @@
 		table: ChartTable;
 		/** Shows point `i`'s tooltip, or clears it on `null`. */
 		onStep?: (i: number | null) => void;
+		/** Points the left and right keys move by, for a grid whose points run down its columns. */
+		stride?: number;
 		/** Any CSS length. */
 		height?: string | null;
 		class?: string;
@@ -26,7 +28,7 @@
 	// =========================
 	// PROPS
 	// =========================
-	let { label, table, onStep, height, class: className, children }: Props = $props();
+	let { label, table, onStep, stride = 1, height, class: className, children }: Props = $props();
 
 	// =========================
 	// STATE
@@ -38,7 +40,7 @@
 	// FUNCTIONS
 	// =========================
 	function onkeydown(e: KeyboardEvent) {
-		const next = nextPoint(e.key, at, count);
+		const next = nextPoint(e.key, at, count, stride);
 		if (next === undefined) return;
 		e.preventDefault();
 		at = next ?? -1;
