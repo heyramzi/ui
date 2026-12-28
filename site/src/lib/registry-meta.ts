@@ -306,9 +306,8 @@ export const meta: Record<string, Meta> = {
   segmented: {
     title: "Segmented control",
     icon: "tabs",
-    description:
-      "Tabs, filter or nav links on one bordered track, with a sliding pill, a badge note on a segment, an underline variant and an overflow menu.",
-    height: 380,
+    description: "Tabs, a filter or links in one row, with a pill that slides to the one you pick.",
+    height: 1100,
   },
   picker: {
     title: "Picker",

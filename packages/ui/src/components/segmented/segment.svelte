@@ -31,7 +31,6 @@
 	// =========================
 	import { cn } from "#src/lib/utils.js";
 	import { Mark } from "#src/components/mark/index.js";
-	import CountChip from "#src/components/chip/count-chip.svelte";
 
 	// =========================
 	// TYPES
@@ -80,15 +79,9 @@
 {/if}
 
 {#if count != null}
-	<!-- WHY 16px, not 18: inside a 22px segment, 18 read as a chip nested in the pill. -->
-	<CountChip
-		{count}
-		size="sm"
-		tone={on ? "brand" : "neutral"}
-		class={auto
-			? "group-data-[state=active]/segment:bg-brand/12 group-data-[state=active]/segment:text-brand dark:group-data-[state=active]/segment:text-brand-light"
-			: undefined}
-	/>
+	<!-- A bare number, as in Tabs (DESIGN.md, Counts beside tabs and headings): a chip in here read
+	     as a pill inside the pill. -->
+	<span class="text-xs text-muted-foreground tabular-nums">{count.toLocaleString()}</span>
 {:else if done}
 	<span
 		class={cn(

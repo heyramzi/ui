@@ -20,7 +20,7 @@ export const segmentedTrackClass = tv({
     // `pill`: grey track, sliding white thumb. `underline`: bare
     // labels over one hairline, the active one marked by a rule that travels.
     variant: {
-      pill: "overflow-hidden rounded-lg bg-foreground/6 p-0.5",
+      pill: "overflow-hidden rounded-lg bg-foreground/6 p-[3px]",
       underline: "gap-5 border-b border-border",
     },
     // Fill the row rather than sit at its natural width. For a narrow rail.
@@ -45,17 +45,20 @@ export const segmentedTriggerClass = tv({
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     // WHY an inset focus ring: the track clips to its rounded corners, so an
-    // outside ring was cut in half on the end segments.
-    "focus-visible:shadow-(--ring-focus-inset) focus-visible:outline-none",
+    // outside ring was cut in half on the end segments. The outline is for high contrast mode.
+    "focus-visible:shadow-(--ring-focus-inset) focus-visible:outline-hidden forced-colors:focus-visible:-outline-offset-2",
+    // A click counts over the track's full height, its 3px padding too, as on Tabs.
+    "after:absolute after:inset-x-0 after:-inset-y-[3px]",
     // WHY no height on the trigger: an icon makes a segment taller than a word.
     // `h-full` against the track's `items-stretch` keeps every segment the same box.
-    "h-full text-xs",
+    // `length:` stops tailwind-merge reading `text-control` as a colour.
+    "h-full text-(length:--text-control)",
   ],
   variants: {
-    // The pill sits concentric in the track's 2px inset , so 8px; the underline has no well, so
-    // no padding, and its rule is as wide as the label.
+    // The pill sits concentric in the track's 3px inset, so 7px, as Tabs has it; the underline has
+    // no well, so no padding, and its rule is as wide as the label.
     variant: {
-      pill: "rounded-[calc(var(--radius-lg)-2px)] px-2.5 any-pointer-coarse:px-3.5",
+      pill: "rounded-[calc(var(--radius-lg)-3px)] px-2 any-pointer-coarse:px-3.5",
       underline: "rounded-sm px-0",
     },
     // WHY `min-w-fit flex-auto`, not equal fractions: fractions cut "Approved" to
