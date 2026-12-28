@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, type Snippet } from "svelte";
-	import { ArrowClockwise, CheckCircle, FilePdf, Warning, X } from "phosphor-svelte";
+	import { ArrowsClockwise, CheckCircle, FilePdf, Warning, X } from "phosphor-svelte";
 	import { FileDropZone } from "@heyramzi/ui/components/file-drop-zone";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import * as Attachment from "@heyramzi/ui/shadcn/attachment";
@@ -168,7 +168,7 @@
 			: `${failed.state === "done" ? "Remove" : "Stop sending"} ${failed.name}`}
 		onclick={down ? retry : fail}
 	>
-		{#if down}<ArrowClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}
+		{#if down}<ArrowsClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}
 	</Attachment.Action>
 {/snippet}
 

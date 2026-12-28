@@ -1423,7 +1423,7 @@
     },
     {
       "name": "Attachment.Description",
-      "file": "packages/ui/src/shadcn/attachment/attachment-description.svelte",
+      "file": "packages/ui/src/ui/attachment/attachment-description.svelte",
       "props": [
         {
           "name": "ref",
@@ -11931,6 +11931,56 @@
       "bases": []
     },
     {
+      "name": "SegmentedNav",
+      "file": "packages/ui/src/components/segmented/segmented-nav.svelte",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly SegmentedNavItem[]",
+          "required": true
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "required": true,
+          "description": "The href that is current. Compared after trailing slashes are dropped."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "block",
+          "type": "boolean",
+          "default": "false",
+          "description": "Fill the row rather than sit at its natural width."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "SectionRuns",
+      "file": "packages/ui/src/components/segmented/section-runs.svelte",
+      "props": [
+        {
+          "name": "strip",
+          "type": "SectionStrip",
+          "required": true
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "The host row's own constraints: order, width, container queries."
+        }
+      ],
+      "bases": []
+    },
+    {
       "name": "SegmentedTrack",
       "file": "packages/ui/src/components/segmented/segmented-track.svelte",
       "props": [
@@ -11960,56 +12010,6 @@
           "name": "after",
           "type": "Snippet",
           "description": "A last segment that isn't an item: today the overflow trigger. It's inside the track but outside the ARIA container, so a `tablist` owns only tabs."
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "SectionRuns",
-      "file": "packages/ui/src/components/segmented/section-runs.svelte",
-      "props": [
-        {
-          "name": "strip",
-          "type": "SectionStrip",
-          "required": true
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "description": "The host row's own constraints: order, width, container queries."
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "SegmentedNav",
-      "file": "packages/ui/src/components/segmented/segmented-nav.svelte",
-      "props": [
-        {
-          "name": "items",
-          "type": "readonly SegmentedNavItem[]",
-          "required": true
-        },
-        {
-          "name": "current",
-          "type": "string",
-          "required": true,
-          "description": "The href that is current. Compared after trailing slashes are dropped."
-        },
-        {
-          "name": "ariaLabel",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "block",
-          "type": "boolean",
-          "default": "false",
-          "description": "Fill the row rather than sit at its natural width."
-        },
-        {
-          "name": "class",
-          "type": "string"
         }
       ],
       "bases": []

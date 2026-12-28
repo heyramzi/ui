@@ -1,7 +1,6 @@
 import {
   AttachmentActions,
   AttachmentContent,
-  AttachmentDescription,
   AttachmentGroup,
   AttachmentMedia,
   attachmentVariants,
@@ -10,6 +9,7 @@ import {
   type AttachmentState,
 } from "#src/shadcn/attachment/index.js";
 import Action from "#src/ui/attachment/attachment-action.svelte";
+import AttachmentDescription from "#src/ui/attachment/attachment-description.svelte";
 import Title from "#src/ui/attachment/attachment-title.svelte";
 import Trigger from "#src/ui/attachment/attachment-trigger.svelte";
 import Root from "#src/ui/attachment/attachment.svelte";

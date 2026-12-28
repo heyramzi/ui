@@ -40,6 +40,14 @@
 * `SimpleField` without `for` names its controls as a group, and its hint or error reaches a radio group.
 * A click beside the buttons of an `InputGroup` puts the cursor in its textarea.
 * `TagsInput` shows `labels.failed` when `onValueChange` throws, so translate it. It catches the error, so report it yourself before you throw.
+* A `Table` draws its own row lines, so drop `border-b last:border-0` from your rows. Rows are 44px tall under a finger, and a wide table's scrolling box is named by the table's `aria-label` or caption.
+* `TableView` folds a row's details open, shows its empty state when rows are grouped, and tints a pinned cell with its row.
+* `CodeBlock` wraps a long path and keeps its text clear of the copy button.
+* `Segmented` looks like `Tabs`: 13px words, a bare number for a count, and the picked one stays in view when the row scrolls.
+* `Picker` opens on the current value, and Enter on a button in its footer presses that button. `MarkPicker`'s spoken name has its value.
+* `StarRatingInput` has empty stars you can see and no glow. Only the stars a press adds pop.
+* `FileDropZone` keeps the browser from opening a file dropped on a disabled zone, and reads out what was added.
+* A failed `Attachment`'s message is easier to read.
 * An `Alert` shows its whole title, where it stopped after one line, and its links are underlined.
 * An `Item` that is a link or a button answers hover, press and keyboard focus, and fades when disabled. Its corners are rounder.
 * High contrast mode shows the edge of a `Card` and of anything with `shadow-card`.
