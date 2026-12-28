@@ -1,4 +1,4 @@
-import type { Step, Tour } from "#src/onboarding/types.js";
+import type { Tour } from "#src/onboarding/types.js";
 
 export type SeenMap = Record<string, number>;
 
@@ -28,12 +28,4 @@ export function pickForReplay(
 ): Tour | undefined {
   if (tourId) return tours.find((tour) => tour.id === tourId);
   return toursForRoute(tours, routeId)[0];
-}
-
-/** Keeps the steps whose target is on the page. A tour with none left starts nothing. */
-export function keepFoundSteps(
-  steps: readonly Step[],
-  exists: (selector: string) => boolean,
-): Step[] {
-  return steps.filter((step) => exists(step.target));
 }
