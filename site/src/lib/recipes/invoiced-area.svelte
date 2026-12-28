@@ -27,7 +27,7 @@
 
 <Card.Root class="w-full max-w-md">
 	<Card.Header>
-		<Card.Description>Invoiced over 12 weeks</Card.Description>
+		<Card.Description>12 weeks of invoices</Card.Description>
 		<Card.Title class="text-3xl leading-tight font-semibold tracking-tight tabular-nums">
 			{money(total)}
 		</Card.Title>
