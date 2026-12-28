@@ -214,7 +214,7 @@
 			)}
 			{@render row(image, "A picture", "The picture is the card, with the name under it.")}
 			{@render row(group, "Several", "They stay on one line, and you scroll sideways.")}
-			{@render row(scale, "Sizes", "Three sizes. The small ones fit in a message box.")}
+			{@render row(scale, "Sizes", "It comes in 3 sizes. The small ones fit in a message box.")}
 		</ul>
 	</section>
 
