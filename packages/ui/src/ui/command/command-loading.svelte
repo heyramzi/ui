@@ -11,12 +11,14 @@
 	}: Omit<ComponentProps<typeof RawLoading>, "child" | "progress"> = $props();
 </script>
 
-<!-- WHY an option: a list box may only hold options, and Bits puts a progress bar in it. The arrow keys skip it. -->
+<!-- WHY an option: a list box may only hold options, and Bits puts a progress bar in it. The arrow keys skip it.
+     Its own words name it: Bits calls every one "Loading...". -->
 <RawLoading bind:ref {...restProps}>
 	{#snippet child({ props })}
 		<div
 			{...props}
 			role="option"
+			aria-label={restProps["aria-label"]}
 			aria-valuenow={undefined}
 			aria-valuemin={undefined}
 			aria-valuemax={undefined}

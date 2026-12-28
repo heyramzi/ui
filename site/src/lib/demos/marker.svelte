@@ -39,7 +39,7 @@
 {#snippet link()}
 	<Marker.Root class="any-pointer-coarse:min-h-11">
 		{#snippet child({ props })}
-			<a href="#usage" {...props}>
+			<a href="#marker-kinds" {...props}>
 				<Marker.Icon><FileText aria-hidden="true" /></Marker.Icon>
 				<Marker.Content>Open the signed contract</Marker.Content>
 			</a>
@@ -55,7 +55,7 @@
 {/snippet}
 
 <div class="@container flex w-full max-w-3xl flex-col gap-12">
-	<section class="flex flex-col gap-5">
+	<section id="marker-kinds" class="flex flex-col gap-5">
 		<SectionHeader title="Kinds" />
 		<ul class="flex flex-col gap-8">
 			{@render row(note, "A note", "It says what happened between two messages.")}
