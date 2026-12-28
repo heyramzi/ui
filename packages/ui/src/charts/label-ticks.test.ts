@@ -15,6 +15,11 @@ describe("labelTicks", () => {
     expect(ticks(band(280))).toEqual(["Jan", "Mar", "May", "Jul", "Sep", "Nov"]);
   });
 
+  it("keeps short names beside a long one that still fits", () => {
+    const ages = ["Not due", "1-30", "31-60", "60+"];
+    expect(ticks(scaleBand().domain(ages).range([0, 170]))).toEqual(ages);
+  });
+
   it("leaves an unmeasured plot and a single label alone", () => {
     expect(ticks(band(0))).toEqual(months);
     expect(ticks(scaleBand().domain(["A very long name indeed"]).range([0, 40]))).toHaveLength(1);
