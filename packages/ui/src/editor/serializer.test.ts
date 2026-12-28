@@ -189,3 +189,26 @@ describe("youtube node", () => {
     expect(html).not.toContain("<script>");
   });
 });
+
+describe("checklists", () => {
+  const item = (text: string, checked: boolean, ...nested: unknown[]) => ({
+    type: "taskItem",
+    attrs: { checked },
+    content: [{ type: "paragraph", content: [{ type: "text", text }] }, ...nested],
+  });
+
+  it("draws each item's box ticked or not, read-only, named by its own words", () => {
+    const nested = { type: "taskList", content: [item("Ask for the logo", false)] };
+    const html = renderTiptapContent({
+      type: "doc",
+      content: [{ type: "taskList", content: [item('Send the "final" quote', true, nested)] }],
+    });
+    expect(html).toContain(
+      '<ul data-type="taskList"><li data-type="taskItem" data-checked="true">',
+    );
+    expect(html).toContain(
+      '<input type="checkbox" disabled checked aria-label="Send the &quot;final&quot; quote" />',
+    );
+    expect(html).toContain('<input type="checkbox" disabled aria-label="Ask for the logo" />');
+  });
+});
