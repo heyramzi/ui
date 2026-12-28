@@ -57,6 +57,14 @@
 * `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
+* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
+* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
+* A scrolling `Table`'s focus ring follows the card's corners.
+* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
+* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
+* A scrolling `Table`'s focus ring follows the card's corners.
+* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
 * `StatusDot`, `StatusBadge` and `StatusIcon` stay still when they appear and move only when the status changes, so remove `animate={false}` where that's all it was for. High contrast mode shows them.
 * Code reads inside a filled `Message` bubble. A bubble you can press has 44px on touch.
 * The button on a picture `Attachment` is solid, and a failed one's message is easier to read.
