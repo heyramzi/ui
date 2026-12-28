@@ -1,4 +1,5 @@
 import type { Component } from "svelte";
+import type { Entry } from "#lib/registry.js";
 
 /** One named example: the list in `<slug>/index.ts` sets the order, the file holds the demo. */
 export type Example = { name: string; title: string; note: string };
@@ -40,3 +41,12 @@ export async function loadExamples(slug: string): Promise<LoadedExample[]> {
     }),
   );
 }
+
+/** An example dressed as its part's entry, so it previews and copies like the part itself. */
+export const exampleEntry = (entry: Entry, example: LoadedExample): Entry => ({
+  ...entry,
+  title: `${entry.title}: ${example.title}`,
+  description: example.note,
+  component: example.component,
+  source: example.source,
+});

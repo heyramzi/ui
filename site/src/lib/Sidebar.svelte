@@ -41,36 +41,42 @@
 	});
 </script>
 
-<nav bind:this={nav} aria-label="Library" class="flex flex-col gap-7 text-[13px]">
+<nav bind:this={nav} aria-label="Library" class="flex flex-col gap-8 text-sm">
 	{#each tree as section (section.id)}
 		<div>
 			<a
 				href={section.href}
 				aria-current={current(section.href) && section.id !== "docs" ? "page" : undefined}
-				class="-mt-0.5 mb-1.5 block px-2 py-0.5 text-sm font-semibold {current(section.href)
-					? 'text-foreground'
-					: 'text-foreground/90 hover:text-foreground'}"
+				class={[
+					"mb-1 flex h-8 items-center rounded-(--radius-lg) px-3 font-semibold transition-colors duration-(--duration-quick)",
+					current(section.href) && section.id !== "docs"
+						? "bg-foreground/6"
+						: "hover:bg-foreground/4",
+				]}
 			>
 				{section.title}
 			</a>
 			{#each section.categories as category (category.title)}
 				{#if category.title}
-					<p class="mb-1 mt-3 px-2 text-2xs font-medium text-muted-foreground">
+					<p class="mt-4 mb-1 px-3 text-xs leading-5 font-medium text-foreground">
 						{category.title}
 					</p>
 				{/if}
-				<ul class="flex flex-col">
+				<ul class="flex flex-col gap-px">
 					{#each category.items as item (item.href)}
 						<li>
 							<a
 								href={item.href}
 								onclick={onnavigate}
 								aria-current={current(item.href) ? "page" : undefined}
-								class="block rounded-md px-2 py-1 transition-colors {current(item.href)
-									? 'bg-foreground/6 font-medium text-foreground'
-									: 'text-muted-foreground hover:text-foreground'}"
+								class={[
+									"flex h-8 items-center rounded-(--radius-lg) px-3 transition-colors duration-(--duration-quick)",
+									current(item.href)
+										? "bg-foreground/6 font-medium text-foreground"
+										: "text-muted-foreground hover:bg-foreground/4 hover:text-foreground",
+								]}
 							>
-								{item.title}
+								<span class="truncate">{item.title}</span>
 							</a>
 						</li>
 					{/each}

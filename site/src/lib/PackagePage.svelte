@@ -16,9 +16,9 @@
 	{#if blurb}<meta name="description" content={blurb} />{/if}
 </svelte:head>
 
-<div class="pb-12">
+<div>
 	<PageHeading {title} lede={blurb} crumbs={[{ label: "Blocks", href: "/blocks" }]}>
-		{#snippet meta()}
+		{#snippet actions()}
 			<code
 				class="flex h-7 items-center rounded-(--radius-md) border border-border px-2.5 font-mono text-xs text-muted-foreground"
 			>

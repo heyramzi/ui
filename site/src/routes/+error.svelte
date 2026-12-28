@@ -10,7 +10,7 @@
 	<title>{missing ? "Page not found" : "Something broke"} | heyramzi/ui</title>
 </svelte:head>
 
-<div class="min-h-[60dvh] pb-16">
+<div class="min-h-[60dvh]">
 	<PageHeading
 		title={missing ? "This page isn't here." : "This page didn't load."}
 		lede={missing

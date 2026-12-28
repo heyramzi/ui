@@ -37,7 +37,7 @@
 <!-- The raw destructive red reads 3.7:1 on the page grey; mixed toward the ground it clears 4.5. -->
 <section
 	aria-labelledby="api"
-	class="mt-14 [--required:color-mix(in_oklab,var(--destructive)_72%,black)] dark:[--required:color-mix(in_oklab,var(--destructive)_75%,white)]"
+	class="mt-16 [--required:color-mix(in_oklab,var(--destructive)_72%,black)] dark:[--required:color-mix(in_oklab,var(--destructive)_75%,white)]"
 >
 	<DocHeading id="api">API reference</DocHeading>
 	{#each parts as part (part.file)}

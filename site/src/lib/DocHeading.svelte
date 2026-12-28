@@ -17,7 +17,7 @@
 	this={level === 2 ? "h2" : "h3"}
 	{id}
 	class="group scroll-mt-24 {level === 2
-		? 'text-xl font-semibold tracking-tight'
+		? 'text-2xl font-semibold tracking-tight'
 		: mono
 			? 'font-mono text-sm font-medium'
 			: 'text-base font-semibold tracking-tight'} {className}"
