@@ -116,7 +116,10 @@
 		const press = (e: PointerEvent) => (touch = e.pointerType !== "mouse");
 		// Typing is not the moment for buttons beside the line.
 		const type = (e: KeyboardEvent) => {
-			if (!menuOpen && !e.metaKey && !e.ctrlKey && !e.altKey) index = -1;
+			if (menuOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+			cancelAnimationFrame(frameRequest);
+			frameRequest = 0;
+			index = -1;
 		};
 		// The frame, so a tap on the handle keeps the handle.
 		const focus = () => (focused = true);
@@ -216,7 +219,6 @@
 		touch = false;
 		if (frameRequest || !editor.isEditable) return;
 		const target = e.target as Node;
-		cancelAnimationFrame(frameRequest);
 		frameRequest = requestAnimationFrame(() => {
 			frameRequest = 0;
 			if (editor.isDestroyed || menuOpen || dragging) return;

@@ -38,6 +38,13 @@ export type EditorLabels = {
   linkCopied: string;
   copyFailed: string;
   delete: string;
+  // Slash menu
+  commands: string;
+  noResults: string;
+  groupBasic: string;
+  groupLists: string;
+  groupMedia: string;
+  groupAdvanced: string;
 };
 
 export const EDITOR_LABELS: EditorLabels = {
@@ -76,4 +83,10 @@ export const EDITOR_LABELS: EditorLabels = {
   linkCopied: "Link copied",
   copyFailed: "The link was not copied",
   delete: "Delete",
+  commands: "Commands",
+  noResults: "No results",
+  groupBasic: "Basic",
+  groupLists: "Lists",
+  groupMedia: "Media",
+  groupAdvanced: "Advanced",
 };
