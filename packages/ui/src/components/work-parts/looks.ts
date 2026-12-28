@@ -22,6 +22,12 @@ export const workLooks = {
   panel: "rounded-xl bg-card text-card-foreground shadow-card",
   /** A list of wells that scrolls: it takes a well's corners, so what it cuts at the top stays round. */
   wellScroller: "rounded-2xl",
+  /**
+   * A side list's grey, mixed solid like a well's, so a head and its rows meet with no seam. The
+   * rail's own card shadow stays round it: on the grey canvas that edge is what still shows.
+   */
+  railWell:
+    "bg-[color-mix(in_oklab,var(--color-muted)_70%,var(--color-card))] dark:bg-[color-mix(in_oklab,var(--color-muted)_60%,var(--color-card))]",
   /** The top edge of a `panel`, redrawn under a sticky head that the panel scrolls beneath. */
   cardEdge: "rounded-t-xl shadow-card",
 } as const;

@@ -27,6 +27,7 @@
 	import { filterSectionClass } from "#src/components/list-page/filter-section.js";
 	import { queueRailClass, queueRailWidth } from "#src/components/list-page/queue-rail.js";
 	import SegmentedFilter from "#src/components/segmented/segmented-filter.svelte";
+	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import { Button } from "#src/ui/button/index.js";
 	import { Kbd, KbdGroup } from "#src/ui/kbd/index.js";
 	import { cn } from "#src/lib/utils.js";
@@ -555,15 +556,22 @@
 					</div>
 				{/if}
 
+				<!-- The well marks the card that a, d, s and e act on, always the first one waiting.
+				     WHY not the card's `selected`: its black ring is for a list whose cursor moves
+				     card to card, and here nothing moves, so it only shouted over the open row. -->
 				{#each current.pending as entry (entry.id)}
-					<InboxCard
-						bind:this={cards[entry.id]}
-						item={entry.proposal!}
-						selected={entry === pinned}
-						onVerdict={(verdict) => onDecide?.(verdict, current)}
-						{renderProposal}
-						when={(at) => when(at)}
-					/>
+					<WorkWell
+						scrolls={false}
+						class={entry === pinned ? "p-1.5" : "overflow-visible bg-transparent dark:bg-transparent"}
+					>
+						<InboxCard
+							bind:this={cards[entry.id]}
+							item={entry.proposal!}
+							onVerdict={(verdict) => onDecide?.(verdict, current)}
+							{renderProposal}
+							when={(at) => when(at)}
+						/>
+					</WorkWell>
 				{/each}
 
 				{#if comments.length + events.length > 0}

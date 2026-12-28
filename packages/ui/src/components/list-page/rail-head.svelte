@@ -4,6 +4,7 @@
 	// =========================
 	import type { Snippet } from "svelte";
 	import SectionLabel from "#src/components/section-header/section-label.svelte";
+	import { workLooks } from "#src/components/work-parts/looks.js";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -30,7 +31,8 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div class={cn("shrink-0 space-y-2 border-b border-border px-3 py-2.5", className)}>
+<!-- No line under it: the head and the rows sit on one grey surface, and space parts them. -->
+<div class={cn("shrink-0 space-y-2 px-3 pt-2.5 pb-1.5", workLooks.railWell, className)}>
 	{#if label || action}
 		<div class="flex min-h-7 items-center justify-between gap-2 pl-1">
 			{#if label}

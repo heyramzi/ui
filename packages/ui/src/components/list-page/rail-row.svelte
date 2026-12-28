@@ -5,6 +5,7 @@
 	import { revealInScroller } from "#src/lib/reveal-in-scroller.js";
 	import type { Snippet } from "svelte";
 	import { getContext } from "svelte";
+	import { workLooks } from "#src/components/work-parts/looks.js";
 	import { cn } from "#src/lib/utils.js";
 	import {
 		MASTER_DETAIL_PANE,
@@ -87,22 +88,23 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<!-- The hairline belongs to the row, so grouped and flat rails draw it the same.
-     `first:border-t-0` keeps each group's top row clean under its header. -->
+<!-- Rows part by space, and only the open one is a card (DESIGN.md, List rows). p-px holds that
+     card's 1px shadow edge inside the row, so no scroller cuts it and `revealInScroller`
+     brings the whole edge into view. -->
 <div
 	bind:this={row}
 	class={cn(
 		// `hover-row`: a caller's `row-action` (CopyHandoff) reveals on it. DESIGN.md Patterns.
-		"group group/row hover-row relative border-t border-border first:border-t-0",
-		"transition-colors duration-quick ease-smooth-out motion-reduce:transition-none",
-		selected ? "bg-accent" : "hover:bg-foreground/4",
+		"group group/row hover-row relative p-px",
 		className,
 	)}
 >
 	<button
 		type="button"
 		class={cn(
-			"t-press flex w-full items-start gap-3 px-4 py-3 text-left any-pointer-coarse:py-3.5",
+			"t-press flex w-full items-start gap-3 px-3 py-3 text-left any-pointer-coarse:py-3.5",
+			workLooks.row,
+			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
 			"focus-visible:outline-none focus-visible:shadow-(--ring-focus-inset)",
 			// Room for the actions only where they always show; a hover-only reserve
 			// cost every title 96px. The overlay below sits on its own surface instead.
@@ -121,7 +123,6 @@
 				class={cn(
 					"text-sm font-medium leading-snug",
 					titleLines === 2 ? "line-clamp-2" : "truncate",
-					selected && "text-accent-foreground",
 				)}
 				{title}
 			>
@@ -165,7 +166,7 @@
 		<!-- WHY visible on a coarse pointer: there is no hover on a touchscreen, so
 		     the row's actions would be unreachable there. -->
 		<div
-			class="absolute right-2 top-2 hidden items-center gap-1 rounded-md bg-card shadow-btn group-hover:flex group-focus-within:flex any-pointer-coarse:flex"
+			class="absolute right-2 top-2 hidden items-center gap-1 rounded-lg bg-card shadow-btn group-hover:flex group-focus-within:flex any-pointer-coarse:flex"
 		>
 			{@render actions()}
 		</div>

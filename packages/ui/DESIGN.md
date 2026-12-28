@@ -186,14 +186,18 @@ rule 12.
 - **List rows.** A list is rows, never a card per row (rule 19). One line is 32px, 44px on
   touch. A two-line row holds a name over one muted meta line (`text-xs`), and the meta
   line never repeats a column. Carried by `TableView` and `GroupedList`; `RailRow` is the
-  exception, for a master and detail rail.
+  exception, for a master and detail rail: the rail is one grey surface, head included, and
+  only the open row is a white card on it, its corners concentric with the rail's (rule 14).
+  Hover is the same shape in a quiet grey. Rows part by space, never a line, and fade under the
+  head once the list scrolls.
 - **Wells.** A surface that groups work items puts each group in a grey well: the head sits on
   the grey, the items on white inside it, and the corners are concentric (rule 14). The kanban
-  puts a card per item in its well; the task list puts one card of rows in each (rule 19). A
+  puts a card per item in its well; the task list and `GroupedList` put one card of rows in each (rule 19). A
   gantt is one well: its dates sit on the grey, its rows on one white card. A plain table, a
   settings card and a stat card never do: they hold facts, and their own surface is the frame.
   Neither does anything already on the grey canvas, such as `list-page`, where a grey well
-  vanishes; `flat` is the task list's way out on a page that is already a panel. A well rests
+  vanishes; `flat` is the way out of both on a surface that is already a panel or a rail. In
+  the threaded inbox a well marks the one card the keys act on. A well rests
   grey and takes its group's hue only while something is held over it. Carried by `WorkWell`,
   with `scrolls={false}` when a sticky head inside must stick to the scroller outside.
 - **Logo and avatar tiles in a row.** One tile per row, 24px in a list and 40px in a header,
