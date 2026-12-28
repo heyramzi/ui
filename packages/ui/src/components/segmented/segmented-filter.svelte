@@ -13,7 +13,10 @@
 		resolveSegmentMax,
 		splitSegments,
 	} from "#src/components/segmented/collapse.js";
-	import { segmentedTriggerClass } from "#src/components/segmented/segmented.js";
+	import {
+		segmentedTriggerClass,
+		type SegmentedVariant,
+	} from "#src/components/segmented/segmented.js";
 	import { Mark } from "#src/components/mark/index.js";
 	import { CaretDown } from "phosphor-svelte";
 	import { Picker } from "#src/components/picker/index.js";
@@ -52,6 +55,8 @@
 		/** An option with an `image` or `icon` draws the mark alone; its label moves to
 		 *  `aria-label` and the title. For a cramped toolbar of well-known brand marks. */
 		iconOnly?: boolean;
+		/** `pill`, or `underline` for a second strip beside a pill one. */
+		variant?: SegmentedVariant;
 		class?: string;
 	}
 
@@ -68,6 +73,7 @@
 		max = SEGMENT_MAX,
 		moreLabel,
 		iconOnly = false,
+		variant = "pill",
 		class: className,
 	}: Props = $props();
 
@@ -152,13 +158,13 @@
 		class={cn("no-scrollbar flex max-w-full min-w-0 overflow-x-auto", className)}
 		aria-label={ariaLabel}
 	>
-		<SegmentedTrack fill={block}>
+		<SegmentedTrack fill={block} {variant}>
 			{#each split.visible as option (option.value)}
 				{const active = $derived(value === option.value)}
 				{const markOnly = $derived(iconOnly && Boolean(option.image || option.icon))}
 				<ToggleGroup.Item
 					value={option.value}
-					class={segmentedTriggerClass({ fill: block, active })}
+					class={segmentedTriggerClass({ fill: block, active, variant })}
 					aria-label={markOnly ? option.label : undefined}
 					title={markOnly ? option.label : undefined}
 				>

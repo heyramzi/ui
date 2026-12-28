@@ -8,7 +8,7 @@
 	import { scaleOrdinal } from "d3-scale";
 	import { expoInOut } from "svelte/easing";
 	import { prefersReducedMotion, Tween } from "svelte/motion";
-	import { REVEAL_MS } from "#src/charts/motion.js";
+	import { REVEAL_MS, tokenMs } from "#src/charts/motion.js";
 
 	// =========================
 	// TYPES
@@ -50,6 +50,7 @@
 	let hovered = $state<string | null>(null);
 	// Milliseconds into the entrance; each slice sweeps on its own offset.
 	const clock = new Tween(0);
+	let root = $state<HTMLDivElement>();
 	let swept = $state(false);
 	let started = false;
 
@@ -73,7 +74,9 @@
 		if (started || filtered.length === 0) return;
 		started = true;
 		const end = SLICE_DELAY + (filtered.length - 1) * SLICE_STEP + REVEAL_MS;
-		const duration = prefersReducedMotion.current ? 0 : end;
+		const still =
+			prefersReducedMotion.current || (root && !tokenMs(root, "--chart-motion-reveal", REVEAL_MS));
+		const duration = still ? 0 : end;
 		clock.set(end, { duration }).then(() => (swept = true));
 	});
 
@@ -92,6 +95,7 @@
 <!-- DONUT CHART -->
 <!-- =========================== -->
 <div
+	bind:this={root}
 	class="hr-donut-chart {className ?? ''}"
 	style:height="{height}px"
 	role="img"
