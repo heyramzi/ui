@@ -32,6 +32,10 @@
 * High contrast mode shows whether a `Switch` is on, and the focus of a plain button or link.
 * High contrast mode shows separators, avatar badges, accordion focus, the edge of every menu, popover and tooltip, and the picked row of a menu or a `Select`.
 * `Accordion` questions are 2px shorter, and the page no longer dips when one answer replaces another. `Avatar` initials fade off the photo.
+* A `Button` with `aria-disabled` fades like a disabled one, links included. Add `opacity-100` to keep yours solid. An error on a `Button` is a red edge with no halo.
+* An open outline or dashed `Button` keeps its hover look, in dark too. An on `Toggle` answers hover.
+* `CopyButton` shows a red cross when a copy fails and reads out `failedLabel`, so translate it. Its small kinds are easier to tap.
+* High contrast mode shows an on `Toggle`, all four sides of a `Button` and the sliding `ThemeToggle`.
 * A focused toast has the kit's ring, in dark too. High contrast mode shows it, and the shape of a `Skeleton`.
 * `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.

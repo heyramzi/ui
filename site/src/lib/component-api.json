@@ -4459,6 +4459,12 @@
           "description": "Announced when the write lands; see `announce`."
         },
         {
+          "name": "failedLabel",
+          "type": "string",
+          "default": "\"Couldn't copy\"",
+          "description": "Announced when the browser refuses the write or `value` throws; see `announce`."
+        },
+        {
           "name": "text",
           "type": "string",
           "description": "The chip's visible text. Its presence is what makes this a chip."
@@ -4485,7 +4491,7 @@
           "name": "announce",
           "type": "\"region\" | \"name\"",
           "default": "\"region\"",
-          "description": "`region` announces `copiedLabel` in a live region; `name` swaps the button's name to it (write it in full), for a page rendering hundreds of these."
+          "description": "`region` announces `copiedLabel` or `failedLabel` in a live region; `name` swaps the button's name to it (write it in full), for a page rendering hundreds of these."
         },
         {
           "name": "onCopied",
