@@ -4,33 +4,30 @@
 	// =========================
 	import "#src/effects/reveal/reveal.css";
 	import { cn } from "#src/lib/utils.js";
-	import { observeInView } from "#src/effects/reveal/observe.js";
-	import type { RevealPer, RevealTiming, RevealViewOptions } from "#src/effects/reveal/types.js";
+	import { revealOnScroll } from "#src/effects/reveal/observe.js";
+	import type { RevealPer, RevealPreset } from "#src/effects/reveal/types.js";
 
 	// =========================
 	// TYPES
 	// =========================
-	interface TextEffectProps extends RevealTiming, RevealViewOptions {
-		/** The line to reveal. Plain text only; `\n` splits lines when `per="line"`. */
+	interface TextEffectProps {
+		/** The line to reveal. Plain text only. */
 		text: string;
-		/** What one staggered step is. Default `word`. */
+		/** What arrives one at a time. Default `word`. */
 		per?: RevealPer;
 		/** Tag to render. Default `p`. */
 		as?: string;
 		class?: string;
-		/** Play on mount instead of waiting for the text to scroll into view. */
-		onMount?: boolean;
+		/** How each word or letter arrives. Default `fade`. */
+		preset?: RevealPreset;
+		/** Wait before the first one starts, in ms. */
+		delay?: number;
 	}
-
-	type Token =
-		| { kind: "plain"; text: string }
-		| { kind: "item"; text: string; i: number; block: boolean }
-		| { kind: "word"; chars: Array<{ text: string; i: number }> };
 
 	// =========================
 	// CONSTANTS
 	// =========================
-	const DEFAULT_STAGGER: Record<RevealPer, number> = { char: 25, word: 40, line: 80 };
+	const STAGGER: Record<RevealPer, number> = { char: 25, word: 40 };
 
 	// =========================
 	// PROPS
@@ -42,64 +39,24 @@
 		class: className,
 		preset = "fade",
 		delay,
-		duration,
-		stagger,
-		once = true,
-		amount,
-		margin,
-		onMount = false,
 	}: TextEffectProps = $props();
-
-	// =========================
-	// STATE
-	// =========================
-	let rootEl = $state<HTMLElement | null>(null);
-	let inView = $state(false);
 
 	// =========================
 	// DERIVED
 	// =========================
-	let tokens = $derived(split(text, per));
-
-	let styleVars = $derived(
-		[
-			delay !== undefined && `--hr-reveal-delay:${delay}ms`,
-			duration !== undefined && `--hr-reveal-duration:${duration}ms`,
-			`--hr-reveal-stagger:${stagger ?? DEFAULT_STAGGER[per]}ms`,
-		]
-			.filter(Boolean)
-			.join(";"),
-	);
-
-	// =========================
-	// FUNCTIONS
-	// =========================
-	function split(value: string, mode: RevealPer): Token[] {
-		if (mode === "line") {
-			return value.split("\n").map((line, i) => ({ kind: "item", text: line, i, block: true }));
-		}
-
-		// WHY: the capturing split keeps the whitespace runs as their own pieces, so
-		// spacing survives without any piece being animated.
+	// The capturing split keeps the spaces as their own pieces. They stay plain text, so a line
+	// wraps and centres the way it would without the effect.
+	let pieces = $derived.by(() => {
 		let i = 0;
-		return value.split(/(\s+)/).flatMap<Token>((piece) => {
-			if (piece === "") return [];
-			if (/^\s+$/.test(piece)) return [{ kind: "plain", text: piece }];
-			if (mode === "word") return [{ kind: "item", text: piece, i: i++, block: false }];
-			return [{ kind: "word", chars: Array.from(piece).map((c) => ({ text: c, i: i++ })) }];
-		});
-	}
-
-	// =========================
-	// EFFECTS
-	// =========================
-	$effect(() => {
-		if (onMount) {
-			inView = true;
-			return;
-		}
-		if (!rootEl) return;
-		return observeInView(rootEl, { once, amount, margin }, (v) => (inView = v));
+		return text
+			.split(/(\s+)/)
+			.filter(Boolean)
+			.map((piece) => ({
+				piece,
+				units: piece.trim()
+					? (per === "char" ? Array.from(piece) : [piece]).map((unit) => ({ unit, i: i++ }))
+					: null,
+			}));
 	});
 </script>
 
@@ -108,39 +65,22 @@
 <!-- =========================== -->
 <svelte:element
 	this={as}
-	bind:this={rootEl}
 	class={cn("hr-reveal", className)}
-	style={styleVars}
+	style:--hr-reveal-delay={delay === undefined ? undefined : `${delay}ms`}
+	style:--hr-reveal-stagger={`${STAGGER[per]}ms`}
 	data-preset={preset}
-	data-reveal={inView ? "in" : undefined}
+	{@attach revealOnScroll}
 >
-	{#if per !== "line"}
-		<!-- The split spans are decorative; a screen reader gets the whole line once. -->
-		<span class="hr-reveal__sr">{text}</span>
-	{/if}
-	{#each tokens as token, t (t)}
-		{#if token.kind === "plain"}
-			<span class="hr-reveal__segment">{token.text}</span>
-		{:else if token.kind === "item"}
-			<span
-				aria-hidden={per === "line" ? undefined : "true"}
-				class={cn(
-					"hr-reveal__segment",
-					token.block && "hr-reveal__segment--line",
-					"hr-reveal__item",
-				)}
-				style="--i:{token.i}"
-			>
-				{token.text}
-			</span>
-		{:else}<span class="hr-reveal__segment" aria-hidden="true">
-				{#each token.chars as char, c (c)}<span
-						class="hr-reveal__segment hr-reveal__item"
-						style="--i:{char.i}"
-					>
-						{char.text}
-					</span>{/each}
-			</span>
-		{/if}
-	{/each}
+	<!-- The pieces are for the eye. A screen reader gets the whole line once. -->
+	<span class="hr-reveal__sr">{text}</span>
+	<span aria-hidden="true">
+		{#each pieces as { piece, units }, p (p)}{#if units}<span class="hr-reveal__word">
+					{#each units as { unit, i } (i)}<span
+							class="hr-reveal__unit hr-reveal__item"
+							style:--i={i}
+						>
+							{unit}
+						</span>{/each}
+				</span>{:else}{piece}{/if}{/each}
+	</span>
 </svelte:element>

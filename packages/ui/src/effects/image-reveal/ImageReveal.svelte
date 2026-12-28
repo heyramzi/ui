@@ -1,42 +1,4 @@
-<script lang="ts" module>
-	import type { ImageRevealProps } from "#src/effects/image-reveal/types.js";
-
-	type Phase = "idle" | "reveal" | "visible" | "hide";
-
-	// WHY: one shared decode cache across every instance so a pool of images is
-	// only fetched and downsampled once per URL for the whole page.
-	const imageCache = new Map<string, Promise<HTMLImageElement>>();
-
-	function loadImage(src: string): Promise<HTMLImageElement> {
-		let p = imageCache.get(src);
-		if (!p) {
-			p = new Promise((resolve, reject) => {
-				const img = new Image();
-				img.onload = () => resolve(img);
-				img.onerror = reject;
-				img.src = src;
-			});
-			imageCache.set(src, p);
-		}
-		return p;
-	}
-
-	function easeOutCubic(t: number): number {
-		return 1 - (1 - t) ** 3;
-	}
-
-	// WHY: cover-fit source rect so the pixel-cell mosaic frames the image exactly
-	// like the crisp draw, keeping cells aligned with the final picture.
-	function coverRect(iw: number, ih: number, w: number, h: number) {
-		const scale = Math.max(w / iw, h / ih);
-		const sw = w / scale;
-		const sh = h / scale;
-		return { sx: (iw - sw) / 2, sy: (ih - sh) / 2, sw, sh };
-	}
-</script>
-
 <script lang="ts">
-	import { fromAction } from "svelte/attachments";
 	// =========================
 	// IMPORTS
 	// =========================
@@ -44,315 +6,178 @@
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
+	// TYPES
+	// =========================
+	interface ImageRevealProps {
+		/** The picture. While there's none, the tiles wait for it, then resolve into it. */
+		src?: string;
+		/** What the picture shows, for a screen reader. */
+		alt: string;
+		/** Gives the picture its shape, such as `aspect-video rounded-xl`. */
+		class?: string;
+	}
+
+	// =========================
 	// PROPS
 	// =========================
-	let {
-		src,
-		autoReveal = false,
-		revealDelayRange = [2, 4],
-		revealHoldMs = 2000,
-		revealDurationMs = 1300,
-		revealFadeOutMs = 320,
-		cell = 14,
-		borderRadius,
-		paused = false,
-		strength = 1,
-		class: className,
-		style: userStyle,
-	}: ImageRevealProps = $props();
+	let { src, alt, class: className }: ImageRevealProps = $props();
+
+	// =========================
+	// CONSTANTS
+	// =========================
+	const REVEAL_MS = 1300;
+	/** The part of the run one tile takes. The rest is the wave crossing the picture. */
+	const TILE = 0.4;
+	const TILE_PX = 14;
+	const MAX_COLUMNS = 48;
 
 	// =========================
 	// STATE
 	// =========================
-	let motionOK = true;
-
-	const SOFT = 0.28;
-	let pool = $derived(Array.isArray(src) ? src : [src]);
+	let imageEl = $state<HTMLImageElement | null>(null);
+	/** The tiles cover the picture. False on the server, so with no script the picture just shows. */
+	let covered = $state(false);
 
 	// =========================
 	// FUNCTIONS
 	// =========================
-	function start(node: HTMLCanvasElement) {
-		const context2d = node.getContext("2d");
-		if (!context2d) return;
-		// WHY: narrowing on a const doesn't reach hoisted inner functions, so they read this typed alias.
-		const ctx: CanvasRenderingContext2D = context2d;
+	const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-		motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const dark = () => {
-			const root = document.documentElement;
-			if (root.classList.contains("dark")) return true;
-			if (root.classList.contains("light")) return false;
-			return window.matchMedia("(prefers-color-scheme: dark)").matches;
-		};
-
-		let cssW = 0;
-		let cssH = 0;
-		let dpr = 1;
-		let cols = 0;
-		let rows = 0;
-		let cellColors = new Float32Array(0); // rgb per cell, 0..1
-		let thresholds = new Float32Array(0);
-		let radius = borderRadius ?? 0;
-
-		let phase: Phase = "idle";
-		let phaseStart = 0;
-		let idleUntil = 0;
-		let holdMode: "auto" | "manual" = "auto";
-		let lastIdx = -1;
-		let currentImg: HTMLImageElement | null = null;
-		let rafId = 0;
-		let lastFrame = 0;
-		let visible = true;
-
-		function detectRadius() {
-			if (borderRadius != null) {
-				radius = borderRadius;
-				return;
-			}
-			const cs = getComputedStyle(node);
-			const r = parseFloat(cs.borderTopLeftRadius);
-			radius = isNaN(r) ? 0 : r;
+	/** Paints the tiles until the picture is there and on screen, then opens them once. */
+	function tiles(canvas: HTMLCanvasElement) {
+		const ctx = canvas.getContext("2d");
+		if (!ctx) {
+			covered = false;
+			return;
 		}
+		const ratio = Math.min(2, window.devicePixelRatio || 1);
+		let columns = 0;
+		let rows = 0;
+		let starts: number[] = [];
+		/** Where each tile is in the light that crosses the wait. */
+		let phases: number[] = [];
+		/** The picture at one pixel a tile. */
+		let small: HTMLCanvasElement | null = null;
+		let openedAt = 0;
+		let onScreen = false;
+		let frame = 0;
 
 		function resize() {
-			const rect = node.getBoundingClientRect();
-			cssW = Math.max(1, rect.width);
-			cssH = Math.max(1, rect.height);
-			dpr = Math.min(2, window.devicePixelRatio || 1);
-			node.width = Math.round(cssW * dpr);
-			node.height = Math.round(cssH * dpr);
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-			cols = Math.max(2, Math.round(cssW / cell));
-			rows = Math.max(2, Math.round(cssH / cell));
-			cellColors = new Float32Array(cols * rows * 3);
-			thresholds = new Float32Array(cols * rows);
-			// WHY: a per-cell random threshold drives the dissolve order so cells
-			// resolve in a scattered "generating" pattern rather than a flat wipe.
-			for (let i = 0; i < thresholds.length; i++) thresholds[i] = Math.random();
-			detectRadius();
-			if (currentImg) sampleCells(currentImg);
+			canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+			canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+			columns = Math.min(MAX_COLUMNS, Math.max(2, Math.round(canvas.clientWidth / TILE_PX)));
+			rows = Math.max(2, Math.round((columns * canvas.height) / canvas.width));
+			// The wave runs from the top left corner, with enough chance in it to look scattered.
+			starts = Array.from({ length: columns * rows }, (_, i) => {
+				const across = (i % columns) / columns;
+				const down = Math.floor(i / columns) / rows;
+				return ((across + down) * 0.35 + Math.random() * 0.3) * (1 - TILE);
+			});
+			phases = starts.map((start) => start * 9 + Math.random() * 1.5);
+			small = null;
 		}
 
-		function sampleCells(img: HTMLImageElement) {
-			const off = document.createElement("canvas");
-			off.width = cols;
-			off.height = rows;
-			const octx = off.getContext("2d");
-			if (!octx) return;
-			const { sx, sy, sw, sh } = coverRect(img.naturalWidth, img.naturalHeight, cols, rows);
-			octx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
-			const data = octx.getImageData(0, 0, cols, rows).data;
-			for (let i = 0; i < cols * rows; i++) {
-				cellColors[i * 3] = data[i * 4] / 255;
-				cellColors[i * 3 + 1] = data[i * 4 + 1] / 255;
-				cellColors[i * 3 + 2] = data[i * 4 + 2] / 255;
-			}
+		/** Never reads the pixels back: a picture from another domain would throw. */
+		function shrink(image: HTMLImageElement) {
+			const target = document.createElement("canvas");
+			target.width = columns;
+			target.height = rows;
+			const { naturalWidth: w, naturalHeight: h } = image;
+			const scale = Math.max(columns / w, rows / h);
+			const [sw, sh] = [columns / scale, rows / scale];
+			target
+				.getContext("2d")
+				?.drawImage(image, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, columns, rows);
+			return target;
 		}
 
-		function roundPath() {
-			ctx.beginPath();
-			const r = Math.min(radius, cssW / 2, cssH / 2);
-			ctx.roundRect(0, 0, cssW, cssH, r);
-		}
-
-		function shimmerColor(cx: number, cy: number, t: number, isDark: boolean): string {
-			const time = motionOK ? t : 0;
-			const n = Math.sin(cx * 0.55 + time * 0.0009) * Math.cos(cy * 0.5 - time * 0.0007);
-			const hue = (215 + n * 55 + time * 0.012) % 360;
-			const light = isDark ? 24 + (n + 1) * 9 : 78 + n * 7;
-			return `hsl(${hue} 65% ${light}%)`;
-		}
-
-		function render(now: number) {
-			const isDark = dark();
-			const cw = cssW / cols;
-			const ch = cssH / rows;
-
-			// phase scalars
-			let reveal = 0;
-			let crisp = 0;
-			let layer = 1;
-			const el = now - phaseStart;
-			if (phase === "reveal") {
-				reveal = easeOutCubic(Math.min(1, el / (motionOK ? revealDurationMs : 1)));
-			} else if (phase === "visible") {
-				reveal = 1;
-				crisp = easeOutCubic(Math.min(1, el / 250));
-			} else if (phase === "hide") {
-				reveal = 1;
-				crisp = 1;
-				layer = 1 - Math.min(1, el / (motionOK ? revealFadeOutMs : 1));
-			}
-
-			ctx.save();
-			roundPath();
-			ctx.clip();
-
-			// base shimmer
-			ctx.globalAlpha = 1;
-			for (let cy = 0; cy < rows; cy++) {
-				for (let cx = 0; cx < cols; cx++) {
-					ctx.fillStyle = shimmerColor(cx, cy, now, isDark);
-					ctx.fillRect(cx * cw, cy * ch, cw + 1, ch + 1);
-				}
-			}
-
-			// pixel-cell reveal layer
-			if (reveal > 0 && layer > 0) {
-				for (let cy = 0; cy < rows; cy++) {
-					for (let cx = 0; cx < cols; cx++) {
-						const idx = cy * cols + cx;
-						const amt = Math.max(0, Math.min(1, (reveal * (1 + SOFT) - thresholds[idx]) / SOFT));
-						if (amt <= 0) continue;
-						const r = cellColors[idx * 3];
-						const g = cellColors[idx * 3 + 1];
-						const b = cellColors[idx * 3 + 2];
-						ctx.globalAlpha = amt * layer;
-						ctx.fillStyle = `rgb(${(r * 255) | 0} ${(g * 255) | 0} ${(b * 255) | 0})`;
-						ctx.fillRect(cx * cw, cy * ch, cw + 1, ch + 1);
-					}
-				}
-			}
-
-			// crisp full-resolution image
-			if (crisp > 0 && layer > 0 && currentImg) {
-				const { sx, sy, sw, sh } = coverRect(
-					currentImg.naturalWidth,
-					currentImg.naturalHeight,
-					cssW,
-					cssH,
-				);
-				ctx.globalAlpha = crisp * layer;
-				ctx.drawImage(currentImg, sx, sy, sw, sh, 0, 0, cssW, cssH);
-			}
-
-			ctx.globalAlpha = 1;
-			ctx.restore();
-		}
-
-		function pickSrc(): string | null {
-			if (pool.length === 0) return null;
-			if (pool.length === 1) {
-				lastIdx = 0;
-				return pool[0];
-			}
-			let idx = Math.floor(Math.random() * pool.length);
-			if (idx === lastIdx) idx = (idx + 1) % pool.length;
-			lastIdx = idx;
-			return pool[idx];
-		}
-
-		async function beginReveal(mode: "auto" | "manual") {
-			const chosen = pickSrc();
-			if (!chosen) return;
-			holdMode = mode;
-			try {
-				const img = await loadImage(chosen);
-				currentImg = img;
-				sampleCells(img);
-				phase = "reveal";
-				phaseStart = performance.now();
-			} catch {
-				// WHY: a broken URL just leaves the shimmer running, no reveal.
-				scheduleIdle();
-			}
-		}
-
-		function beginHide() {
-			phase = "hide";
-			phaseStart = performance.now();
-		}
-
-		function scheduleIdle() {
-			phase = "idle";
-			const [lo, hi] = revealDelayRange;
-			idleUntil = performance.now() + (lo + Math.random() * Math.max(0, hi - lo)) * 1000;
-		}
-
-		function tick(now: number) {
-			rafId = requestAnimationFrame(tick);
-			if (paused || !visible) {
-				lastFrame = now;
+		function paint(now: number) {
+			if (!ctx) return;
+			const image = imageEl;
+			if (!openedAt && image?.complete && image.naturalWidth) openedAt = now;
+			const run = openedAt ? (now - openedAt) / REVEAL_MS : 0;
+			if (run >= 1) {
+				covered = false;
 				return;
 			}
-			// WHY: 30 fps cap matches the slow drift; rendering faster wastes paint.
-			if (now - lastFrame < 33) return;
-			lastFrame = now;
+			if (openedAt && image && !small) small = shrink(image);
 
-			const el = now - phaseStart;
-			if (phase === "idle") {
-				if (autoReveal && pool.length && now >= idleUntil) beginReveal("auto");
-			} else if (phase === "reveal" && el >= (motionOK ? revealDurationMs : 1)) {
-				phase = "visible";
-				phaseStart = now;
-			} else if (phase === "visible" && holdMode === "auto" && el >= revealHoldMs) {
-				beginHide();
-			} else if (phase === "hide" && el >= (motionOK ? revealFadeOutMs : 1)) {
-				currentImg = null;
-				scheduleIdle();
+			const ink = getComputedStyle(canvas).color;
+			const ground = getComputedStyle(canvas.parentElement ?? canvas).backgroundColor;
+			const [w, h] = [canvas.width / columns, canvas.height / rows];
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.imageSmoothingEnabled = false;
+			for (let i = 0; i < columns * rows; i++) {
+				const cx = i % columns;
+				const cy = Math.floor(i / columns);
+				// Each tile takes the picture's colour, then clears to show the picture under it.
+				const t = clamp((run - starts[i]) / TILE);
+				const gone = clamp(t * 2 - 1);
+				if (gone === 1) continue;
+				const x = Math.round(cx * w);
+				const y = Math.round(cy * h);
+				const width = Math.round((cx + 1) * w) - x;
+				const height = Math.round((cy + 1) * h) - y;
+				const light = Math.sin(phases[i] - now * 0.002) * 0.5 + 0.5;
+				ctx.globalAlpha = 1 - gone;
+				ctx.fillStyle = ground;
+				ctx.fillRect(x, y, width, height);
+				ctx.globalAlpha = (1 - gone) * (0.02 + light * 0.08);
+				ctx.fillStyle = ink;
+				ctx.fillRect(x, y, width, height);
+				if (small && t > 0) {
+					ctx.globalAlpha = (1 - gone) * clamp(t * 2);
+					ctx.drawImage(small, cx, cy, 1, 1, x, y, width, height);
+				}
 			}
-
-			node.style.opacity = String(Math.max(0, Math.min(1, strength)));
-			render(now);
+			frame = onScreen ? requestAnimationFrame(paint) : 0;
 		}
 
-		// lifecycle
 		resize();
-		scheduleIdle();
-		const ro = new ResizeObserver(() => resize());
-		ro.observe(node);
-		const io = new IntersectionObserver(
-			([e]) => {
-				visible = e.isIntersecting;
+		const sizes = new ResizeObserver(resize);
+		sizes.observe(canvas);
+		const views = new IntersectionObserver(
+			(entries) => {
+				onScreen = entries[entries.length - 1].isIntersecting;
+				if (onScreen && !frame) frame = requestAnimationFrame(paint);
 			},
-			{ rootMargin: "64px" },
+			{ threshold: 0.1 },
 		);
-		io.observe(node);
-		rafId = requestAnimationFrame(tick);
+		views.observe(canvas);
 
-		// expose imperative controls to the component scope
-		api = {
-			triggerReveal(opts) {
-				if (phase === "idle") beginReveal(opts?.hold ?? "auto");
-			},
-			triggerHide() {
-				if (phase === "reveal" || phase === "visible") beginHide();
-			},
-			isImageActive() {
-				return phase !== "idle";
-			},
-		};
-
-		return {
-			destroy() {
-				cancelAnimationFrame(rafId);
-				ro.disconnect();
-				io.disconnect();
-				api = null;
-			},
+		return () => {
+			cancelAnimationFrame(frame);
+			sizes.disconnect();
+			views.disconnect();
 		};
 	}
 
 	// =========================
-	// IMPERATIVE HANDLE
+	// EFFECTS
 	// =========================
-	let api: import("#src/effects/image-reveal/types.js").ImageRevealHandle | null = null;
-
-	export function triggerReveal(opts?: { hold?: "auto" | "manual" }) {
-		api?.triggerReveal(opts);
-	}
-	export function triggerHide() {
-		api?.triggerHide();
-	}
-	export function isImageActive() {
-		return api?.isImageActive() ?? false;
-	}
+	// A picture the visitor already sees stays as it is. One that's still loading, or further down
+	// the page, gets its tiles.
+	$effect(() => {
+		if (!src) {
+			covered = true;
+			return;
+		}
+		const image = imageEl;
+		if (!image) return;
+		const box = image.getBoundingClientRect();
+		const seen = box.top < window.innerHeight && box.bottom > 0;
+		if (!seen || !image.complete) covered = true;
+	});
 </script>
 
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div class={cn("hr-image-reveal", className)} style={userStyle}>
-	<canvas {@attach fromAction(start)} aria-hidden="true"></canvas>
+<div class={cn("hr-image-reveal", className)}>
+	{#if src}
+		<img bind:this={imageEl} {src} {alt} onerror={() => (covered = false)} />
+	{/if}
+	{#if covered}
+		<canvas {@attach tiles} aria-hidden="true"></canvas>
+	{/if}
 </div>

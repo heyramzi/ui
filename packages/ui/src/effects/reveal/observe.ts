@@ -1,32 +1,38 @@
 import type { Action } from "svelte/action";
-import type { InViewActionOptions, RevealViewOptions } from "#src/effects/reveal/types.js";
+import type { Attachment } from "svelte/attachments";
+import type { InViewActionOptions } from "#src/effects/reveal/types.js";
+
+/** The fraction of a block that shows before it counts as seen. */
+const AMOUNT = 0.1;
 
 /**
- * Runs `onChange` when `el` enters or leaves the viewport. Returns the teardown.
- * Shared by InView, AnimatedGroup and TextEffect so there is one observer contract.
+ * Calls `onChange(true)` once `amount` of `el` shows, then stops watching. Until then it calls
+ * `onChange(false)` while no part of `el` is on screen.
  */
-export function observeInView(
+function observeInView(
   el: Element,
-  options: RevealViewOptions,
+  amount: number,
   onChange: (inView: boolean) => void,
 ): () => void {
-  // WHY: no IntersectionObserver means SSR or an ancient engine; reveal the
-  // content rather than leaving it stuck at the hidden keyframe.
   if (typeof IntersectionObserver === "undefined") {
     onChange(true);
     return () => {};
   }
 
+  // A block taller than the window can never show half of itself, so the fraction is of
+  // whichever is smaller. Without this a long block asked for 0.4 never arrived.
+  const height = el.getBoundingClientRect().height;
+  const share = height > window.innerHeight ? (amount * window.innerHeight) / height : amount;
+
   const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        onChange(true);
-        if (options.once !== false) observer.disconnect();
-        return;
-      }
-      if (options.once === false) onChange(false);
+    (entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry.isIntersecting) return onChange(false);
+      if (entry.intersectionRatio < share) return;
+      observer.disconnect();
+      onChange(true);
     },
-    { threshold: options.amount ?? 0, rootMargin: options.margin ?? "0px" },
+    { threshold: [0, share] },
   );
 
   observer.observe(el);
@@ -34,23 +40,23 @@ export function observeInView(
 }
 
 /**
- * Svelte action that calls back when the node enters or leaves the viewport.
- * Options are read at call time, so a `use:onInView={...}` update swaps the callbacks.
+ * Holds a block back only once it's known to be off screen, then lets it in when it scrolls into
+ * view. What's already on screen has played from CSS alone, so nothing waits for this script.
+ */
+export const revealOnScroll: Attachment<HTMLElement> = (node) =>
+  observeInView(node, AMOUNT, (inView) => {
+    node.dataset.reveal = inView ? "in" : "out";
+  });
+
+/**
+ * Svelte action that calls `onEnter` once, when the node scrolls into view. The callback is read
+ * when it fires, so a `use:onInView={...}` update swaps it.
  */
 export const onInView: Action<HTMLElement, InViewActionOptions | undefined> = (node, initial) => {
   let options = initial ?? {};
-  let entered = false;
 
-  const { amount = 0.1, margin, once } = options;
-
-  const stop = observeInView(node, { amount, margin, once }, (inView) => {
-    if (inView && !entered) {
-      entered = true;
-      options.onEnter?.();
-    } else if (!inView && entered) {
-      entered = false;
-      options.onLeave?.();
-    }
+  const stop = observeInView(node, options.amount ?? AMOUNT, (inView) => {
+    if (inView) options.onEnter?.();
   });
 
   return {

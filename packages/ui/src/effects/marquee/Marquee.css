@@ -31,8 +31,7 @@
     animation-direction: reverse;
   }
 
-  /* fit-content already stops at the parent's width. No max-width here: this sheet is unlayered, so
-     it would beat a caller's max-w-* utility and the line would never overflow its box. */
+  /* fit-content already stops at the parent's width, and a caller's max-w-* stops it sooner. */
   .marquee[data-overflow-only] {
     width: fit-content;
     padding: 0;
@@ -74,9 +73,24 @@
     animation-play-state: paused;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* Standing still, the strip scrolls by hand, or what's past its edge could never be read. */
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .marquee {
+      overflow: auto;
+      scrollbar-width: none;
+    }
+
+    .marquee[data-fade],
+    .marquee--vertical[data-fade] {
+      mask-image: none;
+    }
+
     .marquee__track {
       animation: none;
+    }
+
+    .marquee__track[aria-hidden] {
+      display: none;
     }
   }
 }

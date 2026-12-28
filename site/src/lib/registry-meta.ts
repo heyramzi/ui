@@ -466,8 +466,8 @@ export const meta: Record<string, Meta> = {
     title: "Marquee",
     icon: "move",
     description:
-      "An endless ticker that pauses on hover, or a line of text that scrolls only when it overflows.",
-    height: 200,
+      "An endless strip of names or logos, or a line of text that scrolls only when it's too long.",
+    height: 900,
   },
   "border-beam": {
     title: "Border beam",
@@ -478,8 +478,8 @@ export const meta: Record<string, Meta> = {
   "text-effect": {
     title: "Text effect",
     icon: "type",
-    description: "Words that fade in one after another.",
-    height: 200,
+    description: "A line of text whose words arrive one after another.",
+    height: 560,
   },
   spotlight: {
     title: "Spotlight",
@@ -516,14 +516,14 @@ export const meta: Record<string, Meta> = {
   "animated-group": {
     title: "Animated group",
     icon: "animate",
-    description: "Staggered entrances with one replay button.",
-    height: 220,
+    description: "A list or a grid whose items arrive one after another.",
+    height: 320,
   },
   "image-reveal": {
     title: "Image reveal",
     icon: "reveal",
-    description: "Photos that dissolve in through a pixel pass.",
-    height: 340,
+    description: "A photo that comes through a wave of tiles as it arrives.",
+    height: 620,
   },
   "kanban-board": {
     title: "Kanban board",
@@ -698,15 +698,20 @@ export const meta: Record<string, Meta> = {
   "in-view": {
     title: "In view",
     icon: "reveal",
-    description:
-      "A block that animates in as it scrolls into view, and again each time it comes back.",
-    height: 260,
+    description: "A block that rises into place the first time it scrolls into view.",
+    height: 380,
   },
   magnetic: {
     title: "Magnetic",
     icon: "click",
     description: "A button that leans toward the pointer.",
     height: 200,
+  },
+  marker: {
+    title: "Marker",
+    icon: "square",
+    description: "A quiet line in a conversation: a note, a date, a link or work in progress.",
+    height: 640,
   },
   "progressive-blur": {
     title: "Progressive blur",

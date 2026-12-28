@@ -5,61 +5,27 @@
 	import "#src/effects/reveal/reveal.css";
 	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
-	import { observeInView } from "#src/effects/reveal/observe.js";
-	import type { RevealTiming, RevealViewOptions } from "#src/effects/reveal/types.js";
+	import { revealOnScroll } from "#src/effects/reveal/observe.js";
+	import type { RevealPreset } from "#src/effects/reveal/types.js";
 
 	// =========================
 	// TYPES
 	// =========================
-	interface InViewProps extends RevealTiming, RevealViewOptions {
-		children: Snippet<[boolean]>;
+	interface InViewProps {
+		children: Snippet;
 		/** Tag to render. Default `div`. */
 		as?: string;
 		class?: string;
+		/** How it arrives. Default `fade`. */
+		preset?: RevealPreset;
+		/** Wait before it starts, in ms. */
+		delay?: number;
 	}
 
 	// =========================
 	// PROPS
 	// =========================
-	let {
-		children,
-		as = "div",
-		class: className,
-		preset = "fade",
-		delay,
-		duration,
-		once = true,
-		amount,
-		margin,
-	}: InViewProps = $props();
-
-	// =========================
-	// STATE
-	// =========================
-	let rootEl = $state<HTMLElement | null>(null);
-	let inView = $state(false);
-
-	// =========================
-	// DERIVED
-	// =========================
-	// WHY: emit only the props that were passed, so a `[--hr-reveal-blur:4px]`
-	// utility on the consumer's class still wins.
-	let styleVars = $derived(
-		[
-			delay !== undefined && `--hr-reveal-delay:${delay}ms`,
-			duration !== undefined && `--hr-reveal-duration:${duration}ms`,
-		]
-			.filter(Boolean)
-			.join(";"),
-	);
-
-	// =========================
-	// EFFECTS
-	// =========================
-	$effect(() => {
-		if (!rootEl) return;
-		return observeInView(rootEl, { once, amount, margin }, (v) => (inView = v));
-	});
+	let { children, as = "div", class: className, preset = "fade", delay }: InViewProps = $props();
 </script>
 
 <!-- =========================== -->
@@ -67,11 +33,10 @@
 <!-- =========================== -->
 <svelte:element
 	this={as}
-	bind:this={rootEl}
 	class={cn("hr-reveal hr-reveal__item", className)}
-	style={styleVars}
+	style:--hr-reveal-delay={delay === undefined ? undefined : `${delay}ms`}
 	data-preset={preset}
-	data-reveal={inView ? "in" : undefined}
+	{@attach revealOnScroll}
 >
-	{@render children(inView)}
+	{@render children()}
 </svelte:element>

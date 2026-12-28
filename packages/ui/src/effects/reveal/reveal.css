@@ -1,71 +1,91 @@
 @layer theme, base, components, utilities;
 
 /* Reveal engine shared by InView, AnimatedGroup and TextEffect. */
-/* Preset geometry from motion-primitives (MIT); timing from @heyramzi/ui/design. */
+/* The entrances come from motion-primitives (MIT); the values are the kit's motion tokens. */
+
+/* An item plays as soon as it's painted, with no script. `revealOnScroll` then marks a root that is
+   off screen `out`, which holds its items back, and `in` once it scrolls into view. So with no
+   script, or before it loads, everything is readable. */
 
 @layer components {
   .hr-reveal {
-    --hr-reveal-name: hr-reveal-fade;
-    --hr-reveal-play: paused;
-    --hr-reveal-duration: var(--duration-slow, 300ms);
-    --hr-reveal-ease: var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1));
+    --hr-reveal-name: hr-reveal-in;
+    --hr-reveal-play: running;
     --hr-reveal-stagger: var(--duration-stagger, 40ms);
     --hr-reveal-delay: 0ms;
-    --hr-reveal-distance: 20px;
-    --hr-reveal-blur: 12px;
-    --hr-reveal-scale: 0.9;
+    --hr-reveal-transform: none;
+    --hr-reveal-filter: none;
   }
 
-  /* WHY: every knob is an inherited custom property, so one attribute on the root
-     drives the root itself and every descendant item without a paired selector. */
-  .hr-reveal[data-reveal="in"] {
-    --hr-reveal-play: running;
+  /* Every knob is an inherited custom property, so one attribute on the root drives the root
+     itself and every item inside it without a paired selector. */
+  .hr-reveal[data-reveal="out"] {
+    --hr-reveal-name: hr-reveal-wait;
+    --hr-reveal-play: paused;
   }
 
-  .hr-reveal__item {
+  .hr-reveal[data-preset="slide"],
+  .hr-reveal[data-preset="blur-slide"] {
+    --hr-reveal-transform: translateY(var(--distance-medium, 12px));
+  }
+
+  .hr-reveal[data-preset="blur-slide"] {
+    --hr-reveal-filter: blur(var(--blur-medium, 3px));
+  }
+
+  .hr-reveal__item,
+  .hr-reveal--group > * {
     --i: 0;
-    animation-name: var(--hr-reveal-name);
-    animation-duration: var(--hr-reveal-duration);
-    animation-timing-function: var(--hr-reveal-ease);
-    animation-fill-mode: both;
+    animation: var(--hr-reveal-name) var(--duration-overlay, 500ms)
+      var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
     animation-play-state: var(--hr-reveal-play);
     animation-delay: calc(var(--hr-reveal-delay) + var(--i) * var(--hr-reveal-stagger));
   }
 
-  .hr-reveal[data-preset="fade"] {
-    --hr-reveal-name: hr-reveal-fade;
+  /* Counted in CSS so the order is there at first paint. From the 12th on they arrive together,
+     which also keeps a long list from trickling in. */
+  .hr-reveal--group > :nth-child(2) {
+    --i: 1;
+  }
+  .hr-reveal--group > :nth-child(3) {
+    --i: 2;
+  }
+  .hr-reveal--group > :nth-child(4) {
+    --i: 3;
+  }
+  .hr-reveal--group > :nth-child(5) {
+    --i: 4;
+  }
+  .hr-reveal--group > :nth-child(6) {
+    --i: 5;
+  }
+  .hr-reveal--group > :nth-child(7) {
+    --i: 6;
+  }
+  .hr-reveal--group > :nth-child(8) {
+    --i: 7;
+  }
+  .hr-reveal--group > :nth-child(9) {
+    --i: 8;
+  }
+  .hr-reveal--group > :nth-child(10) {
+    --i: 9;
+  }
+  .hr-reveal--group > :nth-child(11) {
+    --i: 10;
+  }
+  .hr-reveal--group > :nth-child(n + 12) {
+    --i: 11;
   }
 
-  .hr-reveal[data-preset="slide"] {
-    --hr-reveal-name: hr-reveal-slide;
-  }
-
-  .hr-reveal[data-preset="blur"] {
-    --hr-reveal-name: hr-reveal-blur;
-  }
-
-  .hr-reveal[data-preset="blur-slide"] {
-    --hr-reveal-name: hr-reveal-blur-slide;
-  }
-
-  .hr-reveal[data-preset="scale"] {
-    --hr-reveal-name: hr-reveal-scale;
-  }
-
-  .hr-reveal[data-preset="zoom"] {
-    --hr-reveal-name: hr-reveal-zoom;
-    --hr-reveal-ease: var(--ease-smooth-out);
-  }
-
-  /* Segment spans TextEffect emits; per-char needs the space kept and the box laid out. */
-  .hr-reveal__segment {
+  /* A transform needs a box, and a word's letters must not break across lines. */
+  .hr-reveal__word,
+  .hr-reveal__unit {
     display: inline-block;
-    white-space: pre;
   }
 
-  .hr-reveal__segment--line {
-    display: block;
-    white-space: normal;
+  .hr-reveal__word {
+    white-space: nowrap;
   }
 
   .hr-reveal__sr {
@@ -80,78 +100,25 @@
     border-width: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hr-reveal__item {
+  @media print, (prefers-reduced-motion: reduce) {
+    .hr-reveal__item,
+    .hr-reveal--group > * {
       animation: none;
-      opacity: 1;
-      filter: none;
-      transform: none;
     }
   }
 }
 
-@keyframes hr-reveal-fade {
+@keyframes hr-reveal-in {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
+    filter: var(--hr-reveal-filter);
+    transform: var(--hr-reveal-transform);
   }
 }
 
-@keyframes hr-reveal-slide {
-  from {
-    opacity: 0;
-    transform: translateY(var(--hr-reveal-distance));
-  }
+@keyframes hr-reveal-wait {
+  from,
   to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hr-reveal-blur {
-  from {
     opacity: 0;
-    filter: blur(var(--hr-reveal-blur));
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-  }
-}
-
-@keyframes hr-reveal-blur-slide {
-  from {
-    opacity: 0;
-    filter: blur(var(--hr-reveal-blur));
-    transform: translateY(var(--hr-reveal-distance));
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-@keyframes hr-reveal-scale {
-  from {
-    opacity: 0;
-    transform: scale(var(--hr-reveal-scale));
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes hr-reveal-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }

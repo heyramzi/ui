@@ -1,15 +1,16 @@
 /** Usage snippets for the Effects and Charts pages, by slug. */
 export const visuals: Record<string, string> = {
   marquee: `
-<Marquee repeat={4} pauseOnHover>
-  {#each items as item (item)}
-    <span>{item}</span>
+<Marquee bind:paused gap="2.5rem" speed={30} fade="12%">
+  {#each names as name (name)}
+    <span>{name}</span>
   {/each}
 </Marquee>
+<button onclick={() => (paused = !paused)}>{paused ? "Play" : "Pause"}</button>
 <Marquee overflowOnly class="max-w-56 whitespace-nowrap">{title}</Marquee>`,
 
   "text-effect": `
-<TextEffect text="Ship the thing." per="char" preset="blur-slide" as="h3" onMount />`,
+<TextEffect text="Ship the thing." per="char" preset="blur-slide" as="h1" />`,
 
   "animated-beam": `
 <div bind:this={container} class="relative">
@@ -25,19 +26,20 @@ export const visuals: Record<string, string> = {
   import { fromAction } from "svelte/attachments";
 </script>
 
-<InView preset="slide" amount={0.4}>
-  {#snippet children()}
-    <span>Block 1</span>
-  {/snippet}
+<InView preset="slide">
+  <h2>We listen</h2>
 </InView>
 <p {@attach fromAction(onInView, () => ({ amount: 0.6, onEnter: () => (seen = true) }))}>Keep scrolling.</p>`,
 
   "animated-group": `
-<AnimatedGroup preset="blur-slide" stagger={70} onMount>
+<AnimatedGroup as="ul" preset="blur-slide" stagger={70}>
   {#each rows as row (row)}
-    <span>{row}</span>
+    <li>{row}</li>
   {/each}
 </AnimatedGroup>`,
+
+  "image-reveal": `
+<ImageReveal src={photo?.url} alt="Pink chairs around a meeting table" class="aspect-video rounded-xl" />`,
 
   "image-comparison": `
 <ImageComparison

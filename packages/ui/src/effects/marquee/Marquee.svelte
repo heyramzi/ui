@@ -13,7 +13,13 @@
 		children: Snippet;
 		class?: string;
 		reverse?: boolean;
+		/** Holds still under a mouse. Default `true`. */
 		pauseOnHover?: boolean;
+		/**
+		 * Holds still while `true`. A tap flips it, so bind it to a pause button too: a keyboard
+		 * needs one on any loop that runs past 5 seconds.
+		 */
+		paused?: boolean;
 		vertical?: boolean;
 		repeat?: number;
 		duration?: string;
@@ -39,7 +45,8 @@
 		children,
 		class: className = "",
 		reverse = false,
-		pauseOnHover = false,
+		pauseOnHover = true,
+		paused = $bindable(false),
 		vertical = false,
 		repeat = 4,
 		duration,
@@ -66,7 +73,7 @@
 	// =========================
 	// WHY: pause the scroll whenever it can't be seen, so an offscreen or
 	// background-tab marquee stops burning paint/compositor budget.
-	let paused = $derived(!isVisible || !tabActive);
+	let unseen = $derived(!isVisible || !tabActive);
 
 	// WHY: the 0.5px slack absorbs the rounding between a fractional text width and its box.
 	let overflowing = $derived(trackSize > boxSize + 0.5);
@@ -88,6 +95,16 @@
 			.filter(Boolean)
 			.join(";"),
 	);
+
+	// =========================
+	// FUNCTIONS
+	// =========================
+	/** A finger can't hover, so a tap holds the strip still and the next one lets it go. */
+	function tap(event: PointerEvent) {
+		if (event.pointerType !== "touch" || still) return;
+		if (event.target instanceof Element && event.target.closest("a, button")) return;
+		paused = !paused;
+	}
 
 	// =========================
 	// EFFECTS
@@ -141,15 +158,18 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
+<!-- The tap is a finger's version of hover. The keyboard's way to pause is the button `paused` binds to. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	bind:this={rootEl}
 	class={cn("marquee", vertical && "marquee--vertical", className)}
 	style={styleVars}
 	data-pause-hover={pauseOnHover ? "" : undefined}
-	data-paused={paused ? "" : undefined}
+	data-paused={paused || unseen ? "" : undefined}
 	data-overflow-only={overflowOnly ? "" : undefined}
 	data-still={still ? "" : undefined}
 	data-fade={fade && !still ? "" : undefined}
+	onpointerup={tap}
 >
 	{#each Array(copies).fill(0) as _, i (i)}
 		<div
