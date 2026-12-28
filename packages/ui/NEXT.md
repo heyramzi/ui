@@ -63,6 +63,7 @@
 * `DocEditorPage` has a larger title and a wider left margin.
 * `tiptapToMarkdown` and `markdownToTiptap` keep underline (as `<u>`), images, tables, checklists and lists of any depth. Give the result to the `full` preset: `notes` has no images, tables or checklists.
 * `@tiptap/extension-drag-handle` and its collaboration packages are gone.
+* `PromptInputTextarea` keeps a text size you pass, such as `text-base`, at every width.
 * `InputOTP` takes the focus back when `disabled` goes off after a check, so a wrong code can be typed again at once.
 * `text-destructive-ink` and `text-success-ink` come with `./design` too. An app with its own colours had grey errors in `Button`, `Alert`, `Badge`, `Field` and menus.
 * `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
