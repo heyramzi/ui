@@ -35,7 +35,7 @@
 		<Button
 			variant="ghost"
 			size="sm"
-			class={!playground.sample && "-mr-2.5"}
+			class={!playground.sample ? "-mr-2.5" : undefined}
 			disabled={!playground.changed.length}
 			onclick={() => playground.reset()}
 		>

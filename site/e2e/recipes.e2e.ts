@@ -40,18 +40,19 @@ test("a setting changes the preview and the code, and Reset brings the demo back
 test("a panel in use stays where it is when the preview over it shrinks", async ({ page }) => {
   await page.goto("/components/button");
   const panel = page.locator("section#button [data-steady]");
-  const icon = panel.getByRole("switch", { name: "Icon" });
-  await icon.scrollIntoViewIfNeeded();
-  const top = async () => (await icon.boundingBox())?.y ?? 0;
+  const loading = panel.getByRole("switch", { name: "Loading" });
+  await loading.scrollIntoViewIfNeeded();
+  const top = async () => (await loading.boundingBox())?.y ?? 0;
   const before = await top();
-  await icon.click();
+  await loading.click();
   await expect(page.locator("section#button [data-demo-stage]").getByText("Roles")).toHaveCount(0);
   await expect.poll(async () => Math.abs((await top()) - before)).toBeLessThan(2);
   await page.screenshot({ path: test.info().outputPath("steady.png") });
 });
 
 test("a recipe's looks each carry their own code and prompt", async ({ page }) => {
-  await page.goto("/recipes");
+  // 16 charts take a moment: a click before they listen does nothing.
+  await page.goto("/recipes", { waitUntil: "networkidle" });
   await page.getByRole("navigation", { name: "Chart types" }).getByText("Heatmap").click();
   await expect(page.locator("#heatmap")).toBeInViewport();
 
@@ -61,7 +62,8 @@ test("a recipe's looks each carry their own code and prompt", async ({ page }) =
   await recipe.getByRole("radio", { name: "Code", exact: true }).click();
   await expect(recipe.locator("pre")).toContainText("BarChart");
   await recipe.getByRole("button", { name: "Copy prompt Bar for Revenue against target" }).click();
-  await expect(recipe.getByRole("status")).toHaveText("Prompt copied");
+  // The first of two: the code block has its own.
+  await expect(recipe.getByRole("status").first()).toHaveText("Prompt copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain('Add the "Revenue against target" chart as the bar version');
   await page.screenshot({ path: test.info().outputPath("recipes.png") });
