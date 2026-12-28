@@ -17,7 +17,7 @@
 	{variant}
 	class={[
 		"drop:gap-0.5 drop:text-left drop:*:[svg]:row-span-2",
-		"grid-cols-[0_1fr] items-start gap-y-0.5 has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4",
+		"grid-cols-[0_1fr] items-start wrap-anywhere gap-y-0.5 has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4",
 		variant === "destructive" &&
 			"text-destructive-ink *:data-[slot=alert-description]:text-destructive-ink",
 		className,

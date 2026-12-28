@@ -297,6 +297,12 @@ export const meta: Record<string, Meta> = {
     description: "A surface that holds one thing, with a title, content and buttons.",
     height: 1700,
   },
+  alert: {
+    title: "Alert",
+    icon: "square",
+    description: "A message that stays on the page, for a note, a warning or an error.",
+    height: 1300,
+  },
   tabs: {
     title: "Tabs",
     icon: "tabs",
