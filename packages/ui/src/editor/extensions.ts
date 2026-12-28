@@ -2,7 +2,6 @@ import { Node as TiptapNode, mergeAttributes, type Extensions } from "@tiptap/co
 import { StarterKit } from "@tiptap/starter-kit";
 import { Image } from "@tiptap/extension-image";
 import { Placeholder } from "@tiptap/extension-placeholder";
-import { DragHandle } from "@tiptap/extension-drag-handle";
 import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import { BlockIdExtension } from "#src/editor/block-id.js";
@@ -114,8 +113,6 @@ function dedupeExtensions(extensions: Extensions): Extensions {
   });
 }
 
-const DRAG_DOTS = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="2.5" cy="2.5" r="1" fill="currentColor"/><circle cx="2.5" cy="6" r="1" fill="currentColor"/><circle cx="2.5" cy="9.5" r="1" fill="currentColor"/><circle cx="6" cy="2.5" r="1" fill="currentColor"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="9.5" r="1" fill="currentColor"/></svg>`;
-
 /** The stock Image has no align, so the image toolbar's choice was dropped. content.css reads data-align. */
 const AlignedImage = Image.extend({
   addAttributes() {
@@ -129,17 +126,6 @@ const AlignedImage = Image.extend({
     };
   },
 });
-
-function dragHandle() {
-  return DragHandle.configure({
-    render() {
-      const el = document.createElement("div");
-      el.classList.add("drag-handle");
-      el.innerHTML = DRAG_DOTS;
-      return el;
-    },
-  });
-}
 
 /** `full` is the CMS editor, `notes` the lighter one. */
 export type EditorPreset = "full" | "notes";
@@ -164,6 +150,7 @@ export function buildExtensions({
     StarterKit.configure({
       heading: { levels: full ? [1, 2, 3, 4] : [1, 2, 3] },
       link: { openOnClick: false },
+      dropcursor: { color: "var(--color-brand)", width: 2 },
     }),
     ...(full
       ? [
@@ -181,7 +168,6 @@ export function buildExtensions({
       : []),
     ...(anchors ? [HeadingAnchors.configure(anchors)] : []),
     Placeholder.configure({ placeholder }),
-    dragHandle(),
     BlockMove,
     ...(blockIds ? [BlockIdExtension] : []),
   ]);

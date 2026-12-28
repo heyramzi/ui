@@ -48,9 +48,9 @@ describe("youtube node", () => {
     expect(allHaveIds(doc)).toBe(true);
   });
 
-  it("leaves a non-YouTube image alone (out of scope, dropped as before)", () => {
+  it("keeps any other image as an image", () => {
     const doc = markdownToTiptap("![A photo](https://example.com/photo.png)");
-    expect(blocks(doc)[0].type).toBe("paragraph");
+    expect(blocks(doc)[0].type).toBe("image");
   });
 
   it("round-trips: JSON -> markdown -> JSON keeps the same videoId, title and start", () => {
