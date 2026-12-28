@@ -21,6 +21,10 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+/* The docs page sits closer to white than an app does, so the sheet and the cards carry it. */
+html:not(.dark) body {
+  background: color-mix(in oklab, var(--background) 40%, var(--card));
+}
 /* The dotted canvas behind every live preview. */
 .canvas-dots {
   background-image: radial-gradient(
