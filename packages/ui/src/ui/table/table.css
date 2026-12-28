@@ -41,9 +41,11 @@
   /* High contrast mode drops the fills and the shadows, so the picked row, the row under the pointer
      and the focus ring each take a line. WHY !important: the parts turn their own outline off. */
   @media (forced-colors: active) {
-    [data-slot="table"] > tbody > tr:hover:not([aria-hidden], :has(> th)) {
-      outline: 2px solid;
-      outline-offset: -2px;
+    @media (hover: hover) and (pointer: fine) {
+      [data-slot="table"] > tbody > tr:hover:not([aria-hidden], :has(> th)) {
+        outline: 2px solid;
+        outline-offset: -2px;
+      }
     }
 
     [data-slot="table"] > tbody > tr[data-state="selected"] {
