@@ -8,7 +8,6 @@
 		Area,
 		Axis,
 		Chart,
-		Highlight,
 		LinearGradient,
 		Spline,
 		Svg,
@@ -16,15 +15,21 @@
 		type ChartState,
 	} from "layerchart";
 	import { curveMonotoneX } from "d3-shape";
+	import AreaDither from "#src/charts/area-dither.svelte";
+	import AxisPill from "#src/charts/axis-pill.svelte";
+	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
 	import Figure from "#src/charts/figure.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
+	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
 	import { dualAxis } from "#src/charts/dual-axis.js";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
 	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
@@ -37,6 +42,7 @@
 		ticksForWidth,
 		type Smoothing,
 	} from "#src/charts/smoothing.js";
+	import { pointerMode } from "#src/charts/plot-x.js";
 
 	// =========================
 	// TYPES
@@ -69,6 +75,10 @@
 		 * `true` fades 8% of the width per side, a number sets the fraction (0-0.45), `false` keeps the hard edges.
 		 */
 		edgeFade?: boolean | number;
+		/** Fills with a dither or a pattern in the series colour, in place of the gradient. */
+		fill?: ChartFill;
+		/** A faded pattern behind the series, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
 		xTicks?: number;
@@ -103,6 +113,8 @@
 		stacked = false,
 		smooth = true,
 		edgeFade = true,
+		fill,
+		backdrop,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		xTicks = 6,
@@ -116,6 +128,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-area-${propsId}`;
 	let active = $state<TData | null>(null);
 	let context = $state<ChartState<TData>>();
 
@@ -152,7 +166,6 @@
 	// =========================
 	// DERIVED
 	// =========================
-	const uid = `hr-area-${Math.random().toString(36).slice(2, 8)}`;
 	const series = $derived(
 		seriesInput && seriesInput.length > 0
 			? seriesInput.map((s, i) => ({
@@ -286,7 +299,7 @@
 				yDomain={[0, axes ? axes.left.max : yMax || 1]}
 				yNice={!axes}
 				padding={{ left: 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
-				tooltipContext={{ mode: "quadtree-x" }}
+				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 				motion={DOMAIN_MOTION}
 				bind:context
 			>
@@ -309,15 +322,19 @@
 						</g>
 					{/if}
 					<Axis placement="bottom" format={(v) => formatX(v)} ticks={ticksForWidth(xTicks)} />
-					<g class="hr-area-grid">
-						<Axis
-							placement="left"
-							grid
-							rule={false}
-							ticks={axes ? axes.left.ticks : 4}
-							format={() => ""}
-						/>
-					</g>
+					{#if backdrop}
+						<Backdrop pattern={backdrop} />
+					{:else}
+						<g class="hr-area-grid">
+							<Axis
+								placement="left"
+								grid
+								rule={false}
+								ticks={axes ? axes.left.ticks : 4}
+								format={() => ""}
+							/>
+						</g>
+					{/if}
 					{#if fade > 0}
 						<EdgeFade id="{uid}-fade" amount={fade} />
 					{/if}
@@ -328,16 +345,27 @@
 					<HoverFocus>
 						<Reveal>
 							{#each series as s, i (s.key)}
-								<LinearGradient id="{uid}-{i}" vertical>
-									{#snippet stopsContent()}
-										<stop offset="0%" stop-color={s.color} stop-opacity="0.45" />
-										<stop offset="100%" stop-color={s.color} stop-opacity="0.04" />
-									{/snippet}
-								</LinearGradient>
+								{#if !fill}
+									<LinearGradient id="{uid}-{i}" vertical>
+										{#snippet stopsContent()}
+											<stop offset="0%" stop-color={s.color} stop-opacity="0.45" />
+											<stop offset="100%" stop-color={s.color} stop-opacity="0.04" />
+										{/snippet}
+									</LinearGradient>
+								{:else if fill !== "dither"}
+									<PatternTile
+										id="{uid}-{i}"
+										tile={FILL_TILES[fill]}
+										color={s.color}
+										tint={FILL_TINT}
+									/>
+								{/if}
 								<!-- WHY `y1` and not `y`: layerchart's Area has no `y` prop, so every
 							     series drew the first series' shape and the gradients stacked on
 							     one path. See `Area.shared.svelte.js`. -->
-								{#if s.axis === "left"}
+								{#if s.axis === "left" && fill === "dither"}
+									<AreaDither id="{uid}-{i}" y={s.key} color={s.color} {curve} mask={fadeMask} />
+								{:else if s.axis === "left"}
 									<Area y1={s.key} {curve} fill="url(#{uid}-{i})" mask={fadeMask} />
 								{/if}
 								<Spline
@@ -359,17 +387,11 @@
 							{/each}
 						{/snippet}
 					</HoverFocus>
-					{#if axes}
-						<!-- WHY `data`: without it Highlight places dots from the tooltip's raw values, off the rescaled right series. -->
-						<Highlight lines={{ style: `stroke: url(#${uid}-cross)` }} />
-						{#if context?.tooltip.data}
-							{#each series as s (s.key)}
-								<Highlight data={context.tooltip.data} y={plotKey(s)} points={{ fill: s.color }} />
-							{/each}
-						{/if}
-					{:else}
-						<Highlight points lines={{ style: `stroke: url(#${uid}-cross)` }} />
-					{/if}
+					<HoverDots
+						cross="{uid}-cross"
+						series={series.map((s) => ({ key: plotKey(s), color: s.color }))}
+					/>
+					<AxisPill format={formatX} />
 				</Svg>
 				<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
 					{#snippet children({ data: d })}

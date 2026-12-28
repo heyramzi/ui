@@ -8,7 +8,6 @@
 		Area,
 		Axis,
 		Chart,
-		Highlight,
 		LinearGradient,
 		Points,
 		Spline,
@@ -16,6 +15,8 @@
 		Tooltip,
 		type ChartState,
 	} from "layerchart";
+	import AxisPill from "#src/charts/axis-pill.svelte";
+	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { curveMonotoneX } from "d3-shape";
@@ -23,10 +24,14 @@
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
 	import Figure from "#src/charts/figure.svelte";
+	import type { ChartBackdrop } from "#src/charts/fills.js";
+	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
+	import TailClip from "#src/charts/tail-clip.svelte";
+	import { pointerMode } from "#src/charts/plot-x.js";
 
 	// =========================
 	// TYPES
@@ -53,6 +58,8 @@
 		 * `true` fades 8% of the width per side, a number sets the fraction (0-0.45), `false` keeps the hard edges.
 		 */
 		edgeFade?: boolean | number;
+		/** A faded pattern behind the series, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
 		/** Draw a ring marker at every data point. */
 		showMarkers?: boolean;
 		/** Inclusive index where a dashed "in progress" tail begins (e.g. the latest, still-open period). */
@@ -78,6 +85,7 @@
 		height = 240,
 		smooth = true,
 		edgeFade = true,
+		backdrop,
 		showMarkers = false,
 		dashFromIndex,
 		dashArray = "5 4",
@@ -90,6 +98,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-line-${propsId}`;
 	let active = $state<TData | null>(null);
 	let context = $state<ChartState<TData>>();
 
@@ -115,7 +125,6 @@
 	// =========================
 	// DERIVED
 	// =========================
-	const uid = `hr-line-${Math.random().toString(36).slice(2, 8)}`;
 	const series = $derived(
 		seriesInput && seriesInput.length > 0
 			? seriesInput.map((s, i) => ({
@@ -137,13 +146,11 @@
 	const display = $derived(active ?? fallback);
 
 	const tick = $derived(valueTick(formatValue));
-	// WHY: a dashed tail is two splines sharing the boundary point so the solid
-	// and dashed segments meet without a gap.
-	const hasTail = $derived(
-		dashFromIndex != null && dashFromIndex >= 0 && dashFromIndex < data.length - 1,
+	const tailFrom = $derived(
+		dashFromIndex != null && dashFromIndex >= 0 && dashFromIndex < data.length - 1
+			? data[dashFromIndex]
+			: null,
 	);
-	const solidData = $derived(hasTail ? data.slice(0, (dashFromIndex as number) + 1) : data);
-	const tailData = $derived(hasTail ? data.slice(dashFromIndex as number) : []);
 	const figureRows = $derived(
 		display
 			? series.map((s) => ({ value: Number(display[s.key]), label: s.label, color: s.color }))
@@ -173,24 +180,8 @@
 	{/if}
 
 	{#snippet strokes(s: (typeof series)[number])}
-		{#if hasTail}
-			<Spline
-				data={solidData}
-				y={s.key}
-				{curve}
-				style="stroke: {s.color}; fill: none"
-				stroke-width="2"
-				stroke-linecap="round"
-			/>
-			<Spline
-				data={tailData}
-				y={s.key}
-				{curve}
-				style="stroke: {s.color}; fill: none"
-				stroke-width="2"
-				stroke-dasharray={dashArray}
-			/>
-		{:else}
+		<!-- WHY clips and not two shorter lines: a curve through fewer points bends differently, and the fill leaves it. -->
+		<g clip-path={tailFrom ? `url(#${uid}-solid)` : undefined}>
 			<Spline
 				y={s.key}
 				{curve}
@@ -198,6 +189,17 @@
 				stroke-width="2"
 				stroke-linecap="round"
 			/>
+		</g>
+		{#if tailFrom}
+			<g clip-path="url(#{uid}-tail)">
+				<Spline
+					y={s.key}
+					{curve}
+					style="stroke: {s.color}; fill: none"
+					stroke-width="2"
+					stroke-dasharray={dashArray}
+				/>
+			</g>
 		{/if}
 	{/snippet}
 
@@ -212,16 +214,23 @@
 				yDomain={[0, yMax || 1]}
 				yNice
 				padding={{ left: 48, bottom: 28, top: 8, right: 12 }}
-				tooltipContext={{ mode: "bisect-x" }}
+				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 				motion={DOMAIN_MOTION}
 				bind:context
 			>
 				<Svg aria-hidden="true">
 					<Axis placement="left" format={(v) => tick(Number(v))} ticks={4} />
 					<Axis placement="bottom" format={(v) => formatX(v)} />
-					<g class="hr-line-grid">
-						<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
-					</g>
+					{#if backdrop}
+						<Backdrop pattern={backdrop} />
+					{:else}
+						<g class="hr-line-grid">
+							<Axis placement="left" grid rule={false} ticks={4} format={() => ""} />
+						</g>
+					{/if}
+					{#if tailFrom}
+						<TailClip id={uid} from={tailFrom} />
+					{/if}
 					{#if fade > 0}
 						<EdgeFade id="{uid}-fade" amount={fade} />
 					{/if}
@@ -262,7 +271,8 @@
 							{/each}
 						{/snippet}
 					</HoverFocus>
-					<Highlight points lines={{ style: `stroke: url(#${uid}-cross)` }} />
+					<HoverDots cross="{uid}-cross" {series} />
+					<AxisPill format={formatX} />
 				</Svg>
 				<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
 					{#snippet children({ data: d })}

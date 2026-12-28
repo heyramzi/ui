@@ -8,7 +8,11 @@
 	import { scaleOrdinal } from "d3-scale";
 	import { expoInOut } from "svelte/easing";
 	import { prefersReducedMotion, Tween } from "svelte/motion";
+	import { DITHER_CELL, rampDensity } from "#src/charts/dither.js";
+	import DitherTile from "#src/charts/dither-tile.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
 	import { REVEAL_MS } from "#src/charts/motion.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
 
 	// =========================
 	// TYPES
@@ -21,6 +25,8 @@
 		height?: number;
 		innerRadius?: number;
 		outerRadius?: number;
+		/** Fills with a dither or a pattern in the series colour, in place of the solid colour. */
+		fill?: ChartFill;
 		/** Center label shown when nothing is hovered */
 		centerLabel?: string;
 		/** Format the center value */
@@ -39,6 +45,7 @@
 		height = 240,
 		innerRadius = 60,
 		outerRadius = 100,
+		fill,
 		centerLabel,
 		formatValue = (v) => v.toLocaleString(),
 		class: className,
@@ -47,6 +54,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-donut-${propsId}`;
 	let hovered = $state<string | null>(null);
 	// Milliseconds into the entrance; each slice sweeps on its own offset.
 	const clock = new Tween(0);
@@ -59,6 +68,16 @@
 	const SLICE_DELAY = 100;
 	const SLICE_STEP = 80;
 	const HOVER_OFFSET = 6;
+
+	function colorAt(d: TData, i: number): string {
+		return colorKey ? String(d[colorKey]) : `var(--chart-series-${(i % 6) + 1})`;
+	}
+
+	/** Dense at the rim, thin at the hole. The tile's corner is `half` from the centre. */
+	function rim(x: number, y: number): number {
+		const from = Math.hypot(x - half, y - half) - innerRadius;
+		return rampDensity(from / Math.max(1, outerRadius - innerRadius), 0.15, 1);
+	}
 
 	function sweep(i: number): number {
 		if (swept) return 1;
@@ -80,6 +99,7 @@
 	// =========================
 	// DERIVED
 	// =========================
+	const half = $derived(Math.ceil(outerRadius / DITHER_CELL) * DITHER_CELL);
 	const filtered = $derived(data.filter((d) => Number(d[valueKey] ?? 0) > 0));
 	const total = $derived(filtered.reduce((sum, d) => sum + Number(d[valueKey] ?? 0), 0));
 	const idAccessor = $derived((d: TData) => String(d[labelKey] ?? ""));
@@ -112,6 +132,28 @@
 		>
 			<Svg>
 				<Group center>
+					{#if fill}
+						{#each filtered as d, i (i)}
+							{#if fill === "dither"}
+								<DitherTile
+									id="{uid}-{i}"
+									color={colorAt(d, i)}
+									x={-half}
+									y={-half}
+									width={half * 2}
+									height={half * 2}
+									density={rim}
+								/>
+							{:else}
+								<PatternTile
+									id="{uid}-{i}"
+									tile={FILL_TILES[fill]}
+									color={colorAt(d, i)}
+									tint={FILL_TINT}
+								/>
+							{/if}
+						{/each}
+					{/if}
 					<Pie {innerRadius} {outerRadius} cornerRadius={3} padAngle={0.02} sort={null}>
 						{#snippet children({ arcs })}
 							{#each arcs as arc, i (i)}
@@ -128,9 +170,7 @@
 									{innerRadius}
 									{outerRadius}
 									cornerRadius={3}
-									fill={colorKey
-										? String((arc.data as TData)[colorKey])
-										: `var(--chart-series-${(i % 6) + 1})`}
+									fill={fill ? `url(#${uid}-${i})` : colorAt(arc.data as TData, i)}
 									class="hr-donut-arc"
 									data-hovered={isHovered ? "" : undefined}
 									style="opacity: {dimmed ? 0.4 : 1}; translate: {dx}px {dy}px"

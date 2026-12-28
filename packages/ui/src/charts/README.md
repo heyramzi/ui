@@ -63,6 +63,21 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `Legend`, `Figure`, `EdgeFade` | Legend rows, a captioned figure frame and an edge mask |
 | `ChartContainer`, `ChartTooltip`, `ChartStyle`, `useChart` | The shadcn-style wrapper, for a chart you build yourself on LayerChart |
 
+## Fills and backdrops
+
+| Prop | On | Values |
+| --- | --- | --- |
+| `fill` | `AreaChart`, `BarChart`, `RingChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
+| `backdrop` | `AreaChart`, `LineChart`, `BarChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
+
+```svelte
+<AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
+```
+
+`AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
+
+The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
+
 ## Dashboard
 
 `@heyramzi/ui/charts/dashboard` is the page kit around the charts: the parts a reporting page repeats. It sits on the segmented control, the data table pager and the panel label from the rest of `@heyramzi/ui`.
