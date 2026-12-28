@@ -1,1 +1,8 @@
-{}
+{
+  "/components/heatmap-chart": {
+    "scrollable-region-focusable": ["1280-dark", "1280-light", "390-dark", "390-light"]
+  },
+  "/components/rich-editor": {
+    "scrollable-region-focusable": ["390-dark", "390-light"]
+  }
+}

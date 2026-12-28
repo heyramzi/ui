@@ -1,4 +1,4 @@
-import { entityName, keyName, lookup, typeArgs, typeDecl, varInit } from "./source.ts";
+import { entityName, keyName, lookup, text, typeArgs, typeDecl, varInit } from "./source.ts";
 import { isNode, type Node, type Rec } from "./types.ts";
 
 // ========================= VARIANTS AND LITERALS
@@ -82,4 +82,21 @@ export function literalValues(rec: Rec, node: Node | undefined, depth = 0): stri
       .map((p) => JSON.stringify(keyName(p.key)));
   }
   return null;
+}
+
+const OPEN = new Set(["TSStringKeyword", "TSNumberKeyword", "TSBooleanKeyword"]);
+
+/** The members of a union mixing an alias's closed set with an open type: `InputSize | number`. */
+export function mixedValues(rec: Rec, node: Node | undefined): string[] | null {
+  if (node?.type !== "TSUnionType") return null;
+  const values: string[] = [];
+  let named = false;
+  for (const member of node.types ?? []) {
+    if (member.type === "TSUndefinedKeyword" || member.type === "TSNullKeyword") continue;
+    const inner = literalValues(rec, member);
+    if (inner && member.type === "TSTypeReference") named = true;
+    if (!inner && !OPEN.has(member.type)) return null;
+    values.push(...(inner ?? [text(rec, member)]));
+  }
+  return named ? values : null;
 }

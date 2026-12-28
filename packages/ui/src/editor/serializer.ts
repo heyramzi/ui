@@ -148,6 +148,19 @@ function renderOrderedList(node: Node, ctx: RenderContext): string {
   return `<ol${attrs}>${renderChildren(node.content, ctx) || ""}</ol>`;
 }
 
+// The editor's own markup, so one stylesheet draws both. The box is read-only here, and the
+// item's words are its name, which needs no translation.
+function renderTaskItem(node: Node, ctx: RenderContext): string {
+  const checked = node.attrs?.checked === true;
+  const own = (node.content ?? []).filter((child) => child.type === "paragraph");
+  const name = escapeAttr(extractText(own).trim());
+  return (
+    `<li data-type="taskItem" data-checked="${checked}">` +
+    `<label><input type="checkbox" disabled${checked ? " checked" : ""} aria-label="${name}" /></label>` +
+    `<div>${renderChildren(node.content, ctx)}</div></li>`
+  );
+}
+
 function renderCodeBlock(node: Node): string {
   const lang = strAttr(node.attrs, "language");
   const language = lang ? ` class="language-${escapeAttr(lang)}"` : "";
@@ -190,6 +203,8 @@ const RENDERERS: Record<string, Renderer> = {
   bulletList: wrapIn("ul"),
   orderedList: renderOrderedList,
   listItem: wrapIn("li"),
+  taskList: (node, ctx) => `<ul data-type="taskList">${renderChildren(node.content, ctx)}</ul>`,
+  taskItem: renderTaskItem,
   codeBlock: renderCodeBlock,
   horizontalRule: () => "<hr />",
   hardBreak: () => "<br />",

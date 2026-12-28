@@ -21,10 +21,6 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
-::selection {
-  background: color-mix(in oklab, var(--brand) 30%, transparent);
-}
-
 /* The dotted canvas behind every live preview. */
 .canvas-dots {
   background-image: radial-gradient(

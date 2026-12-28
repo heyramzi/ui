@@ -257,7 +257,12 @@ export const blocks: Record<string, string> = {
 />`,
 
   "rich-editor": `
-<RichEditor content={doc} onContentChange={(json) => (doc = json)} minHeight="14rem" />`,
+<RichEditor
+  content={doc}
+  onContentChange={(json) => (doc = json)}
+  variant="page"
+  placeholder="Type / for commands"
+/>`,
 
   "section-card": `
 <SectionCard title="General">

@@ -1,23 +1,28 @@
-type Replay = (tourId?: string) => Promise<boolean>;
+type Controls = { replay: (tourId?: string) => Promise<boolean>; stop: () => void };
 
 class Onboarding {
   /** True when the current page has a tour, so a menu item can hide itself. */
   hasTour = $state(false);
   /** True while a tour is on screen. */
   running = $state(false);
-  #replay: Replay | null = null;
+  #controls: Controls | null = null;
 
   /** The provider registers itself here. Returns the undo for cleanup. */
-  bind(replay: Replay): () => void {
-    this.#replay = replay;
+  bind(controls: Controls): () => void {
+    this.#controls = controls;
     return () => {
-      if (this.#replay === replay) this.#replay = null;
+      if (this.#controls === controls) this.#controls = null;
     };
   }
 
   /** Restarts this page's tour, or the one named. Writes no seen-state. False when nothing started. */
   replay(tourId?: string): Promise<boolean> {
-    return this.#replay ? this.#replay(tourId) : Promise.resolve(false);
+    return this.#controls ? this.#controls.replay(tourId) : Promise.resolve(false);
+  }
+
+  /** Ends the run in progress and forgets its step. Writes no seen-state. */
+  stop(): void {
+    this.#controls?.stop();
   }
 }
 

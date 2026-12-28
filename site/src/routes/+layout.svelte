@@ -12,6 +12,7 @@
 
 	// The workbench is a tool that fills the window, and its frame holds one component alone.
 	const tool = $derived(page.url.pathname.startsWith("/workbench"));
+	const shell = $derived(page.url.pathname === "/workbench");
 
 	// The home page and the full-screen slide presenter run without the docs tree.
 	const bare = $derived(
@@ -53,7 +54,10 @@
 {/if}
 <TooltipProvider>
 	{#if !tool}<Nav />{/if}
-	{#if tool || bare}
+	{#if shell}
+		<!-- It brings its own main: the panel beside its sidebar. -->
+		{@render children()}
+	{:else if tool || bare}
 		<main id="content" tabindex="-1" class="outline-none">{@render children()}</main>
 	{:else}
 		<div class="mx-auto flex max-w-[90rem] gap-6 px-3 pt-5 sm:px-6">

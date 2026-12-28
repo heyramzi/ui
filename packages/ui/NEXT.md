@@ -57,10 +57,13 @@
 * `Confirmation` keeps its actions after a failure, and spins the one that was pressed. `ConfirmationTitle` is 14px and dark, so use `SectionLabel` for a small heading.
 * `Toolbar` keeps its action in view: when space runs out, the menus scroll sideways. A folded search shows that it's on, and closing it returns focus. Its menus use 13px text.
 * A table in a `SectionCard` lines up with the title. `SectionHeader`'s description is 12px, down from 14px.
-* A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
-* `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
-* A scrolling `Table`'s focus ring follows the card's corners.
-* The canvas styles no longer dress Svelte Flow's label. Hide it with `proOptions={{ hideAttribution: true }}`.
+* `RichEditor` has a toolbar on selected text, a plus and a menu beside each block, and a grouped slash menu. Translate their words with `labels`. The framed editor has 56px on its left for them, and lost its bottom bar.
+* `RichEditor` shows `placeholder` on the empty line under the caret, "Type / for commands" by default, so write yours for any line. An empty heading says its level. `DocEditorPage` takes `labels.linePlaceholder`.
+* `RichEditor` and `RichRenderer` share one type scale, checklists included. Tables have column lines and a plain first column. Set `--content-size` on a parent to size it all.
+* `DocEditorPage` has a larger title and a wider left margin.
+* `tiptapToMarkdown` and `markdownToTiptap` keep underline (as `<u>`), images, tables, checklists and lists of any depth. Give the result to the `full` preset: `notes` has no images, tables or checklists.
+* `@tiptap/extension-drag-handle` and its collaboration packages are gone.
+* `Sidebar` is a drawer up to 1023px, where its trigger opened nothing from 768px. Tab skips a folded one, and a long row name stops before its badge. `useSidebar().isMobile` follows the same width.
 * A `LineChart` with `dashFromIndex` keeps its fill under the line, all the way through the dashes.
 * `InlineEditor` draws no ring of its own when you pass `focus-bare` in `class`. Put `focus-box` on the box around it.
 * A scrolling `Table`'s focus ring follows the card's corners.

@@ -9,10 +9,13 @@
 	} from "@heyramzi/ui/components/list-page";
 	import { SectionLabel } from "@heyramzi/ui/components/section-header";
 	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
+	import { revealInScroller } from "@heyramzi/ui/lib/reveal-in-scroller.js";
+	import { TONE_TEXT } from "@heyramzi/ui/lib/tone.js";
+	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
+	import { StatusIcon } from "@heyramzi/ui/status";
 	import { ORIGIN_LABEL, ORIGINS } from "#lib/origin.js";
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
-	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
 		HALVES,
 		isUnused,
@@ -21,6 +24,12 @@
 		LAYER_TITLE,
 		librariesOf,
 		originFor,
+		plural,
+		reviewUrl,
+		SEVERITY,
+		states,
+		titleOf,
+		worstOf,
 	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import { LAYERS, type AtlasItem } from "#lib/workbench/types.js";
@@ -31,16 +40,15 @@
 		queue,
 		current,
 		judged,
-		onnavigate,
 	}: {
 		verdicts: Verdicts;
 		queue: Queue;
 		current: string | undefined;
 		/** The component judged last, whose mark draws in. */
 		judged: string | undefined;
-		onnavigate?: () => void;
 	} = $props();
 
+	const sidebar = Sidebar.useSidebar();
 	const groups = $derived(
 		LAYERS.map((layer) => ({
 			layer,
@@ -66,6 +74,7 @@
 				? { icon: Flag, title: "Nothing flagged", actionLabel: "Show all" }
 				: { icon: CheckCircle, title: "All reviewed", actionLabel: "Show all" },
 	);
+	const reveal = (row: HTMLElement) => revealInScroller(row, "center");
 	function reset() {
 		if (queue.query) queue.query = "";
 		else {
@@ -76,24 +85,45 @@
 </script>
 
 {#snippet list(parts: AtlasItem[])}
-	<ul>
+	<Sidebar.Menu>
 		{#each parts as item (item.slug)}
-			<li>
-				<ItemLink
-					{item}
-					state={verdicts.stateOf(item)}
-					current={item.slug === current}
-					animate={item.slug === judged}
-					{onnavigate}
-				/>
-			</li>
+			{const active = $derived(item.slug === current)}
+			{const state = $derived(verdicts.stateOf(item))}
+			{const breaks = item.findings.length}
+			{const worst = worstOf(item.findings)}
+			<Sidebar.MenuItem>
+				<Sidebar.MenuButton isActive={active}>
+					{#snippet child({ props })}
+						<a
+							{...props}
+							href={reviewUrl(item.slug)}
+							aria-current={active ? "page" : undefined}
+							title={titleOf(item.slug)}
+							onclick={() => sidebar.setOpenMobile(false)}
+							{@attach active && reveal}
+						>
+							<StatusIcon statuses={states} status={state} animate={item.slug === judged} />
+							<span>
+								{titleOf(item.slug)}<span class="sr-only">
+									, {states.label(state)}{breaks ? `, ${plural(breaks, "break")}` : ""}
+								</span>
+							</span>
+						</a>
+					{/snippet}
+				</Sidebar.MenuButton>
+				{#if worst}
+					<Sidebar.MenuBadge aria-hidden="true" class={TONE_TEXT[SEVERITY[worst].tone]}>
+						{breaks}
+					</Sidebar.MenuBadge>
+				{/if}
+			</Sidebar.MenuItem>
 		{/each}
-	</ul>
+	</Sidebar.Menu>
 {/snippet}
 
-<div class="flex h-full min-h-0 flex-col">
-	<Brand />
-	<div class="space-y-2 px-3 pb-2">
+<Sidebar.Root variant="inset">
+	<Sidebar.Header>
+		<Brand />
 		<div class="flex items-center gap-2">
 			<ToolbarSearch
 				bind:value={queue.query}
@@ -121,48 +151,51 @@
 			</FilterPopover>
 		</div>
 		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />
-	</div>
-	<!-- `relative` on every scroller here: it holds the absolute `sr-only` labels, which stretch the
-	     document past the window when nothing between them and the page is positioned. -->
-	<nav
-		aria-label="Components"
-		class="relative min-h-0 flex-1 overflow-y-auto px-3 py-3 mask-y-from-[calc(100%-0.75rem)] [scrollbar-width:thin]"
-	>
-		{#each groups as { layer, own } (layer)}
-			<section class="not-first:mt-5">
-				<h2 class="flex items-baseline gap-1.5 px-2 pb-1 text-xs tabular-nums">
-					<SectionLabel>{LAYER_TITLE[layer]}</SectionLabel>
-					<span class="text-muted-foreground">{own.length}</span>
-					<span class="ml-auto truncate text-muted-foreground">{LAYER_MEANS[layer]}</span>
-				</h2>
-				{#each HALVES as { key, title, holds } (key)}
-					{const half = $derived(own.filter(holds))}
-					{#if half.length}
-						<h3
-							class="flex items-center gap-2 px-2 pt-2 pb-1 text-2xs text-muted-foreground tabular-nums"
-						>
-							{title}
-							<span>{half.length}</span>
-							<span class="h-px flex-1 bg-border" aria-hidden="true"></span>
-						</h3>
-						{const libraries = $derived(key === "ours" ? librariesOf(half) : [])}
-						{#if libraries.length > 1}
-							{#each libraries as { title: library, parts } (library)}
-								<h4 class="px-2 pt-2 pb-0.5 text-xs font-medium tabular-nums">
-									{library}
-									<span class="font-normal text-muted-foreground">{parts.length}</span>
-								</h4>
-								{@render list(parts)}
-							{/each}
-						{:else}
-							{@render list(half)}
+	</Sidebar.Header>
+	<Sidebar.Content class="mask-y-from-[calc(100%-0.75rem)] py-2">
+		<nav aria-label="Components" data-sveltekit-reset="false">
+			{#each groups as { layer, own } (layer)}
+				<Sidebar.Group class="not-first:mt-3">
+					<Sidebar.GroupLabel class="gap-1.5 tabular-nums">
+						{#snippet child({ props })}
+							<h2 {...props}>
+								<SectionLabel>{LAYER_TITLE[layer]}</SectionLabel>
+								{own.length}
+								<span class="ml-auto truncate font-normal">{LAYER_MEANS[layer]}</span>
+							</h2>
+						{/snippet}
+					</Sidebar.GroupLabel>
+					{#each HALVES as { key, title, holds } (key)}
+						{const half = $derived(own.filter(holds))}
+						{#if half.length}
+							<h3 class="flex items-center gap-2 px-2 py-1 text-2xs tabular-nums">
+								{title}
+								{half.length}
+								<Sidebar.Separator class="mx-0 flex-1" />
+							</h3>
+							{const libraries = $derived(key === "ours" ? librariesOf(half) : [])}
+							{#if libraries.length > 1}
+								{#each libraries as { title: library, parts } (library)}
+									<Sidebar.GroupLabel class="gap-1.5 tabular-nums">
+										{#snippet child({ props })}
+											<h4 {...props}>
+												{library}
+												<span class="font-normal">{parts.length}</span>
+											</h4>
+										{/snippet}
+									</Sidebar.GroupLabel>
+									{@render list(parts)}
+								{/each}
+							{:else}
+								{@render list(half)}
+							{/if}
 						{/if}
-					{/if}
-				{/each}
-			</section>
-		{:else}
-			<EmptyState size="sm" {...empty} onAction={reset} />
-		{/each}
-	</nav>
-	<div class="p-3"><CopyNotes {verdicts} /></div>
-</div>
+					{/each}
+				</Sidebar.Group>
+			{:else}
+				<EmptyState size="sm" {...empty} onAction={reset} />
+			{/each}
+		</nav>
+	</Sidebar.Content>
+	<Sidebar.Footer><CopyNotes {verdicts} /></Sidebar.Footer>
+</Sidebar.Root>

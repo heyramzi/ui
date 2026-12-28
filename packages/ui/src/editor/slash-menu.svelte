@@ -2,7 +2,12 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import type { SlashItem } from "#src/editor/slash-items.js";
+	import type { EditorLabels } from "#src/editor/editor-labels.js";
+	import { groupSlashItems, type SlashItem } from "#src/editor/slash-items.js";
+	import { topLayer } from "#src/editor/top-layer.js";
+	import { revealInScroller } from "#src/lib/reveal-in-scroller.js";
+	import { menuItemClass, menuLabelClass } from "#src/ui/menu-classes.js";
+	import * as Popover from "#src/ui/popover/index.js";
 
 	// =========================
 	// TYPES
@@ -10,161 +15,136 @@
 	interface Props {
 		/** The listbox id. Option `i` is `${id}-${i}`, which the text points at while it's highlighted. */
 		id: string;
+		open: boolean;
+		/** Where the slash sits in the window. */
+		anchor: { getBoundingClientRect: () => DOMRect } | null;
 		items: SlashItem[];
-		pos: { top: number; left: number };
+		labels: EditorLabels;
 		selectedIndex: number;
-		/** The menu element, so the parent can close it on an outside click. */
-		el?: HTMLDivElement;
 		onSelect: (item: SlashItem) => void;
+		onClose: () => void;
 	}
 
 	// =========================
 	// PROPS
 	// =========================
-	let { id, items, pos, selectedIndex = $bindable(), el = $bindable(), onSelect }: Props = $props();
+	let {
+		id,
+		open,
+		anchor,
+		items,
+		labels,
+		selectedIndex = $bindable(),
+		onSelect,
+		onClose,
+	}: Props = $props();
+
+	// =========================
+	// CONSTANTS
+	// =========================
+	// One row is lit: the picked one. A pointer resting on the list doesn't light a second.
+	const ROW = [
+		menuItemClass({ block: true }),
+		"h-8 gap-2 text-left any-pointer-coarse:h-11",
+		"hover:not-aria-selected:bg-transparent aria-selected:bg-accent aria-selected:text-accent-foreground",
+		// High contrast mode drops the fill, so the picked row takes the system's own highlight.
+		"forced-colors:outline-none forced-colors:aria-selected:forced-color-adjust-none forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-selected:*:text-[HighlightText]!",
+	];
+
+	// =========================
+	// STATE
+	// =========================
+	let content = $state<HTMLElement | null>(null);
+
+	// =========================
+	// DERIVED
+	// =========================
+	let groups = $derived(groupSlashItems(items, labels));
+
+	// =========================
+	// EFFECTS
+	// =========================
+	// The first row brings its heading with it, the last one the panel's bottom edge.
+	$effect(() => {
+		if (!open || !content) return;
+		if (selectedIndex === 0 || selectedIndex === items.length - 1) {
+			content.scrollTop = selectedIndex === 0 ? 0 : content.scrollHeight;
+			return;
+		}
+		const row = document.getElementById(`${id}-${selectedIndex}`);
+		if (row) revealInScroller(row);
+	});
 </script>
 
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div
-	bind:this={el}
-	{id}
-	class="slash-menu"
-	style="top: {pos.top}px; left: {pos.left}px;"
-	role="listbox"
-	aria-label="Commands"
+<!-- Not portaled, so a press in the menu is still a press in the editor. Focus stays in the text. -->
+<Popover.Root
+	bind:open={
+		() => open,
+		(next) => {
+			if (!next) onClose();
+		}
+	}
 >
-	{#each items as item, i}
-		<button
-			id="{id}-{i}"
-			tabindex="-1"
-			type="button"
-			class={["slash-item", { selected: i === selectedIndex }]}
-			onclick={() => onSelect(item)}
-			onpointerenter={() => (selectedIndex = i)}
-			role="option"
-			aria-selected={i === selectedIndex}
-		>
-			<span class="slash-icon">
-				<item.icon aria-hidden="true" size={16} />
-			</span>
-			<span class="slash-text">
-				<span class="slash-label">{item.label}</span>
-				<span class="slash-desc">{item.description}</span>
-			</span>
-		</button>
-	{/each}
-</div>
-
-<!-- =========================== -->
-<!-- STYLE -->
-<!-- =========================== -->
-<style>
-	@layer theme, base, components, utilities;
-
-	@layer components {
-		/* ---- SLASH COMMAND MENU ---- */
-		.slash-menu {
-			position: absolute;
-			z-index: 50;
-			min-width: 260px;
-			max-height: 340px;
-			overflow-y: auto;
-			padding: 6px;
-			background: var(--color-popover);
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius-xl);
-			box-shadow: var(--elev-overlay);
-			animation: slash-enter var(--duration-fast) var(--ease-out);
-		}
-
-		.slash-item {
-			display: flex;
-			align-items: center;
-			gap: 0.75rem;
-			width: 100%;
-			padding: 0.5rem 0.625rem;
-			border: none;
-			border-radius: var(--radius-md);
-			background: transparent;
-			color: var(--color-foreground);
-			cursor: pointer;
-			text-align: left;
-			transition: background-color var(--duration-micro) var(--ease-smooth-out);
-		}
-
-		.slash-item.selected {
-			background: var(--color-accent);
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.slash-item:hover {
-				background: var(--color-accent);
-			}
-		}
-
-		.slash-icon {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 2rem;
-			height: 2rem;
-			border-radius: var(--radius-sm);
-			background: var(--color-muted);
-			color: var(--color-muted-foreground);
-			flex-shrink: 0;
-			transition:
-				background-color var(--duration-micro) var(--ease-smooth-out),
-				color var(--duration-micro) var(--ease-smooth-out);
-		}
-
-		.slash-item.selected .slash-icon {
-			background: oklch(from var(--color-brand) l c h / 0.1);
-			color: var(--color-brand);
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.slash-item:hover .slash-icon {
-				background: oklch(from var(--color-brand) l c h / 0.1);
-				color: var(--color-brand);
-			}
-		}
-
-		.slash-text {
-			display: flex;
-			flex-direction: column;
-			gap: 0;
-			min-width: 0;
-		}
-
-		.slash-label {
-			font-size: 0.8125rem;
-			font-weight: 500;
-			line-height: 1.3;
-		}
-
-		.slash-desc {
-			font-size: 0.6875rem;
-			color: var(--color-muted-foreground);
-			line-height: 1.3;
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			.slash-menu {
-				animation: none;
-			}
-		}
-	}
-
-	@keyframes slash-enter {
-		from {
-			opacity: 0;
-			transform: translateY(-3px) scale(0.98);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0) scale(1);
-		}
-	}
-</style>
+	<Popover.Content
+		{@attach topLayer}
+		{id}
+		bind:ref={content}
+		customAnchor={anchor}
+		side="bottom"
+		align="start"
+		sideOffset={6}
+		trapFocus={false}
+		portalProps={{ disabled: true }}
+		onOpenAutoFocus={(e) => e.preventDefault()}
+		onCloseAutoFocus={(e) => e.preventDefault()}
+		class="max-h-[min(20rem,var(--bits-floating-available-height,100svh))] w-64 scroll-py-1 rounded-xl p-1"
+	>
+		{#snippet child({ props, wrapperProps })}
+			<div {...wrapperProps}>
+				{#if items.length > 0}
+					<div
+						{...props}
+						role="listbox"
+						tabindex="-1"
+						aria-label={labels.commands}
+						onmousedown={(e) => e.preventDefault()}
+					>
+						{#each groups as group (group.id)}
+							<div role="group" aria-labelledby="{id}-{group.id}" class="not-first:mt-1.5">
+								<div id="{id}-{group.id}" class={menuLabelClass}>{group.label}</div>
+								{#each group.items as item (item.id)}
+									{const index = $derived(items.indexOf(item))}
+									<button
+										id="{id}-{index}"
+										type="button"
+										role="option"
+										tabindex="-1"
+										aria-selected={index === selectedIndex}
+										class={ROW}
+										onclick={() => onSelect(item)}
+										onpointermove={() => (selectedIndex = index)}
+									>
+										<item.icon aria-hidden="true" class="text-muted-foreground" />
+										<span class="min-w-0 flex-1 truncate">{item.label}</span>
+										{#if item.mark}
+											<span aria-hidden="true" class="font-mono text-xs text-muted-foreground">
+												{item.mark}
+											</span>
+										{/if}
+									</button>
+								{/each}
+							</div>
+						{/each}
+					</div>
+				{:else}
+					<div {...props} role="status" aria-label={undefined}>
+						<p class="px-1.5 py-1.5 text-sm text-muted-foreground">{labels.noResults}</p>
+					</div>
+				{/if}
+			</div>
+		{/snippet}
+	</Popover.Content>
+</Popover.Root>
