@@ -6,6 +6,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
+		orientation = "vertical",
 		...restProps
 	}: ComponentProps<typeof Raw> = $props();
 
@@ -13,9 +14,15 @@
 	const role = isInLabel() ? undefined : "group";
 </script>
 
+<!-- Stacked, the parts stand 8px apart, as in SimpleField, so the two mix in one form. -->
 <Raw
 	bind:ref
 	{role}
-	class={["data-[invalid=true]:text-destructive-ink", className]}
+	{orientation}
+	class={[
+		"data-[invalid=true]:text-destructive-ink",
+		orientation === "vertical" && "gap-2",
+		className,
+	]}
 	{...restProps}
 />

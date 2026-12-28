@@ -353,11 +353,17 @@ export const meta: Record<string, Meta> = {
     description: "Press and hold to confirm a destructive action.",
     height: 200,
   },
+  field: {
+    title: "Field",
+    icon: "form",
+    description: "The parts of a form row: a label, a control, a hint, an error, a group.",
+    height: 2300,
+  },
   "simple-field": {
     title: "Simple field",
     icon: "form",
     description: "A label, a hint or an error, and the control, with the message linked to it.",
-    height: 280,
+    height: 1500,
   },
   "context-menu": {
     title: "Context menu",

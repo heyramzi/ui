@@ -67,6 +67,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/components/table-view/types.ts",
   ],
   "hold-to-confirm": ["packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte"],
+  field: [
+    "packages/ui/src/ui/field/field.svelte",
+    "packages/ui/src/ui/field/field-label.svelte",
+    "packages/ui/src/ui/field/field-error.svelte",
+  ],
   "simple-field": ["packages/ui/src/ui/field/simple-field.svelte"],
   dialog: [
     "packages/ui/src/ui/dialog/dialog-content.svelte",
