@@ -1,8 +1,7 @@
 @layer theme, base, components, utilities;
 
-/* One document type for the editor and the renderer, so a page reads the same while you write
-   it and after. Everything is an em of `--content-size`, so a comment at 14px keeps the same
-   steps as a page at 16px. doc-page.css adds what only a full page has. */
+/* One type for the editor and the renderer, so a page reads the same during and after writing.
+   Sizes are an em of `--content-size`. doc-page.css adds a page's extras. */
 
 @layer components {
   .tiptap-content {
@@ -258,15 +257,15 @@
     }
   }
 
-  /* Under a finger each box takes 44px, and the rows part so that no two areas overlap. */
+  /* Under a finger each box takes 44px, and the rows part so no two areas overlap. The
+     reader's rows match, or the text would jump when it opens. */
   @media (any-pointer: coarse) {
-    .tiptap-content .tiptap ul[data-type="taskList"] > li,
-    .tiptap-content.tiptap ul[data-type="taskList"] > li {
+    .tiptap-content ul[data-type="taskList"] > li {
       margin-bottom: 0;
       padding-block: 0.625rem;
     }
 
-    .tiptap-content .tiptap ul[data-type="taskList"] > li:has(> div > ul:last-child) {
+    .tiptap-content ul[data-type="taskList"] > li:has(> div > ul:last-child) {
       padding-bottom: 0;
     }
 
@@ -386,8 +385,8 @@
   }
 
   /* ---- Table ---- */
-  /* The frame scrolls sideways on a phone. The renderer wraps the table in it; the editor has
-     no wrapper, so there the table is the frame and its body lays out the columns. */
+  /* The frame scrolls sideways on a phone. The renderer has a wrapper for it. In the editor the
+     table is the frame and its body lays out the columns. */
   .tiptap-content .tiptap-table-wrap,
   .tiptap-content .tiptap table,
   .tiptap-content.tiptap table {
@@ -612,8 +611,8 @@
     content: none;
   }
 
-  /* The box's padding and type in editor.svelte are fixed: too wide on a phone, looser than the
-     page. This outweighs them until they go. */
+  /* The box's fixed padding and type in editor.svelte are too wide on a phone and looser than
+     the page. This outweighs them until they go. */
   .editor-wrapper:not(.page) .editor-surface.tiptap-content > .tiptap.tiptap {
     padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem);
     font-size: inherit;

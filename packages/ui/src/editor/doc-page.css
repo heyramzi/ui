@@ -1,8 +1,7 @@
 @layer theme, base, components, utilities;
 
-/* What only a document page has: its size, its line numbers and its heading links. The type
-   itself is content.css, shared with the box and the renderer. 15px matches DocumentView, so a
-   block opened for editing keeps its size. */
+/* What only a document page has: its size, line numbers and heading links. 15px is DocumentView's
+   size, so a block opened for editing keeps its place. */
 
 @layer components {
   .doc-surface {

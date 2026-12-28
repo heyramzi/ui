@@ -15,12 +15,14 @@ test.use({ actionTimeout: 3000 });
 
 async function openEditor(page: Page) {
   await page.goto("/components/rich-editor", { waitUntil: "networkidle" });
-  const text = page.getByRole("textbox", { name: "Text editor" }).first();
+  const text = page.getByRole("textbox", { name: "Call notes" });
+  // The page shows several editors, so the toolbar is read inside this one's frame.
+  const box = page.locator(".editor-wrapper", { has: text });
   await expect(text).toBeVisible();
   // Caret to the line end (Cmd+ArrowRight on macOS, where End only scrolls), then a fresh line.
 
   // Tiptap's own selection, which can lag the page's caret just after a click.
-  const line = text.getByText("Type a slash for headings");
+  const line = text.getByText("She likes the new home page");
   const caret = () =>
     text.evaluate((el) => {
       type Selection = {
@@ -36,11 +38,11 @@ async function openEditor(page: Page) {
     await line.click();
     await page.keyboard.press(process.platform === "darwin" ? "Meta+ArrowRight" : "End");
     const now = await caret();
-    expect(now.empty && now.atEnd && now.text.startsWith("Type a slash for headings")).toBe(true);
+    expect(now.empty && now.atEnd && now.text.startsWith("She likes the new home page")).toBe(true);
   }).toPass({ timeout: 5000 });
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await caret()).text).toBe("");
-  return { text };
+  return { text, box };
 }
 
 test("slash opens the command menu, arrows move the highlight, Enter runs it", async ({ page }) => {
@@ -88,9 +90,9 @@ test("Esc closes the command menu and keeps focus in the text", async ({ page })
 });
 
 test("mark keys press their toolbar button", async ({ page }) => {
-  const { text } = await openEditor(page);
-  const bold = page.getByRole("button", { name: "Bold" });
-  const italic = page.getByRole("button", { name: "Italic" });
+  const { text, box } = await openEditor(page);
+  const bold = box.getByRole("button", { name: "Bold" });
+  const italic = box.getByRole("button", { name: "Italic" });
   await expect(bold).toHaveAttribute("aria-pressed", "false");
 
   await page.keyboard.press("ControlOrMeta+b");
@@ -113,8 +115,8 @@ test("mark keys press their toolbar button", async ({ page }) => {
 });
 
 test("the toolbar is one Tab stop and the arrows move along it", async ({ page }) => {
-  const { text } = await openEditor(page);
-  const toolbar = page.getByRole("toolbar", { name: "Formatting" });
+  const { text, box } = await openEditor(page);
+  const toolbar = box.getByRole("toolbar", { name: "Formatting" });
   const h1 = toolbar.getByRole("radio", { name: "Heading 1" });
   const h2 = toolbar.getByRole("radio", { name: "Heading 2" });
   const bold = toolbar.getByRole("button", { name: "Bold" });
