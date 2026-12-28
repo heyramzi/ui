@@ -30,7 +30,7 @@ const chosen: Pick[] = [
   },
   {
     slug: "magnetic",
-    load: () => import("#lib/demos/magnetic.svelte"),
+    load: () => import("#lib/home/MagneticTile.svelte"),
     height: 240,
     span: "lg:col-span-2",
   },

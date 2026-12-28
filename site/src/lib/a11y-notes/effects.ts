@@ -51,7 +51,7 @@ export const effectNotes: Record<string, A11yNote> = {
   },
   magnetic: {
     notes: [
-      "The pull follows the pointer only. Keyboard focus doesn't move the element.",
+      "The pull follows a mouse or a pen. Keyboard focus and a finger don't move the element.",
       "With reduced motion on, there's no pull at all.",
     ],
   },

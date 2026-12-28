@@ -690,7 +690,7 @@ export const meta: Record<string, Meta> = {
     title: "Magnetic",
     icon: "click",
     description: "A button that leans toward the pointer.",
-    height: 200,
+    height: 900,
   },
   "progressive-blur": {
     title: "Progressive blur",
