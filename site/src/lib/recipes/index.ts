@@ -42,7 +42,7 @@ async function loadVariant(recipe: Recipe, variant: RecipeVariant): Promise<Vari
     name: variant.file,
     title: variant.title,
     tag: variant.title,
-    what: many ? `${variant.title} for ${recipe.title}` : `${recipe.title}, ${variant.title}`,
+    what: `${variant.title} for ${recipe.title}`,
     entry: {
       ...cardOf(variant.part),
       title: many ? `${recipe.title}: ${variant.title}` : recipe.title,
