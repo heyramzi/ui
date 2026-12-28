@@ -90,6 +90,8 @@
 	// =========================
 	const rows = $derived(waterfallRows(data));
 	const domain = $derived(waterfallDomain(rows));
+	// Keeps a bar under zero off the names below it.
+	const below = $derived(domain[0] < 0 ? (domain[1] - domain[0]) * 0.05 : 0);
 	const fill = $derived(height === "fill");
 	const active = $derived(context?.tooltip.data ?? null);
 	const shown = $derived(active ?? rows.at(-1));
@@ -164,7 +166,7 @@
 				x="i"
 				y="end"
 				xScale={scaleBand().padding(0.3)}
-				yDomain={domain}
+				yDomain={[domain[0] - below, domain[1]]}
 				padding={{ left: LEFT, bottom, top: 8, right: RIGHT }}
 				tooltipContext={{ mode: "band" }}
 				bind:context

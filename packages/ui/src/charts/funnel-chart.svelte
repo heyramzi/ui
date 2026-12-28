@@ -78,9 +78,10 @@
 	const fill = $derived(height === "fill");
 	const vertical = $derived(orientation === "vertical");
 	const active = $derived(context?.tooltip.data ?? null);
-	// The label grid follows the band scale: a bar, a gap, a bar.
+	// The label grid follows the band scale: a bar, a gap, a bar. In tens, since tracks that add up
+	// to under 1fr leave the rest of the row empty.
 	const tracks = $derived(
-		`repeat(${rows.length - 1}, minmax(0, ${1 - GAP}fr) minmax(0, ${GAP}fr)) minmax(0, ${1 - GAP}fr)`,
+		rows.map(() => `minmax(0, ${10 * (1 - GAP)}fr)`).join(` minmax(0, ${10 * GAP}fr) `),
 	);
 	const table = $derived(
 		chartTable(
