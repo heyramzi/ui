@@ -1,0 +1,30 @@
+@layer theme, base, components, utilities;
+
+/* Styles for the hovered x label. Plain stylesheet (see area-chart.css for why). */
+
+@layer components {
+  .hr-axis-pill rect {
+    fill: var(--foreground, oklch(0.2 0.01 286));
+  }
+
+  .hr-axis-pill text {
+    fill: var(--background, white);
+    font-size: 11px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lc-axis-tick-label {
+    transition: opacity var(--chart-motion-fast, 150ms) ease;
+  }
+
+  .lc-axis-tick-label[data-under-pill] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lc-axis-tick-label {
+      transition: none;
+    }
+  }
+}

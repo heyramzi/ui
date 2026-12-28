@@ -27,6 +27,7 @@
 		weekOf,
 		type Smoothing,
 	} from "#src/charts/smoothing.js";
+	import { pointerMode } from "#src/charts/plot-x.js";
 
 	// =========================
 	// TYPES
@@ -169,7 +170,14 @@
 			{table}
 			onStep={bare ? undefined : step}
 		>
-			<Chart {data} x={xKey} y={yKey} {padding} tooltipContext={{ mode: "bisect-x" }} bind:context>
+			<Chart
+				{data}
+				x={xKey}
+				y={yKey}
+				{padding}
+				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
+				bind:context
+			>
 				<Svg aria-hidden="true">
 					<LinearGradient id={uid} vertical>
 						{#snippet stopsContent()}

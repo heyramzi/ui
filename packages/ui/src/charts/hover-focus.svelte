@@ -7,6 +7,7 @@
 	import { prefersReducedMotion, Spring } from "svelte/motion";
 	import { fade } from "svelte/transition";
 	import { HOVER_BAND_REACH, hoverBand } from "#src/charts/hover-band.js";
+	import { plotX } from "#src/charts/plot-x.js";
 
 	// =========================
 	// TYPES
@@ -40,9 +41,9 @@
 	// =========================
 	const band = $derived.by(() => {
 		const d = ctx.tooltip.data;
-		const xs = (ctx.data as unknown[]).map((r) => Number(ctx.xGet(r)));
+		const xs = (ctx.data as unknown[]).map((r) => plotX(ctx, r));
 		// WHY by x and not indexOf: ctx.data hands back proxies, so identity never matches.
-		const at = d ? Number(ctx.xGet(d)) : NaN;
+		const at = d ? plotX(ctx, d) : NaN;
 		return hoverBand(xs, xs.indexOf(at), ctx.width, reach);
 	});
 	const duration = $derived(prefersReducedMotion.current ? 0 : 400);
