@@ -101,7 +101,6 @@
 	{#if next}
 		<path
 			class="hr-funnel-join"
-			style:--hr-funnel-i={d.i}
 			style:fill={d.color ?? color}
 			d={funnelJoin({
 				from: (d.i + 1 - GAP) * pitch,
@@ -121,7 +120,6 @@
 	{const length = $derived(pitch * (1 - GAP))}
 	<rect
 		class="hr-funnel-bar"
-		style:--hr-funnel-i={d.i}
 		style:fill={d.color ?? color}
 		style:rx="min(var(--radius-sm), {size / 2}px)"
 		x={vertical ? (across - size) / 2 : d.i * pitch}
@@ -195,7 +193,7 @@
 								</g>
 								<!-- WHY: a full-strength copy over the dimmed marks, the way BarChart shows its active bar. -->
 								{#if active}
-									<g class="hr-funnel-active">
+									<g>
 										{@render join(active, pitch, across, 0)}
 										{@render bar(active, pitch, across)}
 									</g>
@@ -216,7 +214,10 @@
 										/>
 										<Tooltip.Item label="Share of first" value={shareText(d.share)} />
 										{#if d.kept !== null}
-											<Tooltip.Item label="Kept from {rows[d.i - 1].label}" value={shareText(d.kept)} />
+											<Tooltip.Item
+												label="Kept from {rows[d.i - 1].label}"
+												value={shareText(d.kept)}
+											/>
 										{/if}
 									</Tooltip.List>
 								{/snippet}

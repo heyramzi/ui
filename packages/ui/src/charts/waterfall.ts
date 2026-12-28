@@ -17,7 +17,7 @@ export type WaterfallRow = {
   change: number | null;
 };
 
-/** Drops float drift, so 0.3 - 0.1 - 0.2 lands on 0 and not on "-0". */
+/** Drops float drift, so 0.3 less 0.1 less 0.2 lands on 0 and never reads "-0". */
 const tidy = (v: number) => Math.round(v * 1e6) / 1e6 + 0;
 
 /** Floats each change on the running total. A total stands on zero. */
