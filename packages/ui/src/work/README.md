@@ -131,7 +131,7 @@ Beyond the board's props it takes `head` (a sticky row of column labels on the p
 a group header, shown on hover), `groupFooter` (an add-task row on the grey under the card, or under a nested group's rows),
 `collapsible` (default true), `collapsed` (group ids that start folded) and
 `onCollapsedChange`. Pass `flat` to drop the wells and cards, so the groups sit on a page that is already a panel with a
-line between them. The gantt takes `flat` too, to drop its own card. Pass `draggable={false}` for a list that only groups: rows
+line between them. The gantt takes `flat` too, to drop its well and card. Pass `draggable={false}` for a list that only groups: rows
 lose the drag handlers and the keyboard move, so links and buttons inside them
 keep every key.
 

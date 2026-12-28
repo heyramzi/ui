@@ -190,7 +190,7 @@ rule 12.
 - **Wells.** A surface that groups work items puts each group in a grey well: the head sits on
   the grey, the items on white inside it, and the corners are concentric (rule 14). The kanban
   puts a card per item in its well; the task list puts one card of rows in each (rule 19). A
-  gantt groups work items too, so it takes the well when it's next restyled. A plain table, a
+  gantt is one well: its dates sit on the grey, its rows on one white card. A plain table, a
   settings card and a stat card never do: they hold facts, and their own surface is the frame.
   Neither does anything already on the grey canvas, such as `list-page`, where a grey well
   vanishes; `flat` is the task list's way out on a page that is already a panel. A well rests
