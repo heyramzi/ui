@@ -33,7 +33,12 @@
 * `InView`, `AnimatedGroup` and `TextEffect` show with no script, and move for 500ms.
 * `Marquee` holds still under a mouse by default, and a tap pauses it. Bind `paused` to a pause button for keyboards.
 * `ImageReveal` is a real image that opens once from under grey tiles. It takes `src`, `alt` and `class`.
+* `BorderBeam` follows the page's `.dark` class. Pass `theme="dark"` to keep the old look on a light page.
+* `MagicCard` lights the piece of edge nearest the pointer. `AnimatedBeam` moves at a steady pace and stops off screen.
+* `ShaderGradient` is smooth, with no grain. `ProgressiveBlur`'s `intensity` is now the blur at the edge, in px.
+* A `Marquee` can be scrolled with the keyboard under reduced motion.
 * Gone, since no app used them: the reveals' `blur`, `scale` and `zoom` presets, `per="line"`, `once`, `margin`, `amount`, `duration`, `onMount` and `onLeave`, `stagger` on `TextEffect`, and `observeInView`.
+* Gone from the light effects, since no app used them: `BorderBeam`'s `saturation`, `hueRange`, `pauseWhenOffscreen`, `onActivate`, `onDeactivate` and preset exports, `MagicCard`'s `glow` and `radius`, `AnimatedBeam`'s `curvature`, `reverse` and offsets, `ProgressiveBlur`'s `layers`, and `ShaderGradient`'s grain, `pixelDensity`, `bgColor`, `brightness` and most camera props.
 * `Select` and `TagsInput` open their list with the same motion as a menu, and the `TagsInput` list lines up with its field.
 * `NoticeBar` folds in and out by itself, so remove your own `t-enter`. It has a wrapper now.
 * Rows in `TriageQueue`, `Thread` and the inbox fade, then fold. Clearing or snoozing a thread moves focus to the next one.

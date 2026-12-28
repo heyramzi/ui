@@ -126,7 +126,7 @@
 
 	$effect(() => {
 		const firstTrack = rootEl?.firstElementChild;
-		if (!rootEl || !firstTrack || !(speed || overflowOnly)) return;
+		if (!rootEl || !firstTrack || !(speed || overflowOnly || prefersReducedMotion.current)) return;
 		const root = rootEl;
 		const measure = () => {
 			const computed = getComputedStyle(root);

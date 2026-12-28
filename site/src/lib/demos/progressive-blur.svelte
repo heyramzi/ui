@@ -17,9 +17,18 @@
 	const tone = { Done: "success", "In progress": "info", "To do": "neutral" } as const;
 </script>
 
-<!-- The blur sits over the list and lets the pointer through, so the list still scrolls. -->
-<div class="relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-card">
-	<ul class="h-72 overflow-y-auto py-10 [scrollbar-width:none]" tabindex="-1">
+<!-- The blur sits over the list and lets the pointer through, so the list still scrolls. The ring is
+     on the box, because the box would clip one drawn on the list. -->
+<div
+	class="has-[ul:focus-visible]:shadow-(--ring-focus) relative w-full max-w-sm overflow-hidden rounded-xl border border-border bg-card"
+>
+	<!-- A keyboard can only scroll a list it can focus. -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<ul
+		class="h-72 overflow-y-auto py-10 [scrollbar-width:none] focus-visible:outline-none"
+		aria-label="Tasks"
+		tabindex="0"
+	>
 		{#each tasks as [name, status] (name)}
 			<li class="flex h-11 items-center justify-between gap-4 px-4 text-sm">
 				<span class="truncate">{name}</span>

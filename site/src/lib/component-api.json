@@ -1053,7 +1053,8 @@
         {
           "name": "containerRef",
           "type": "HTMLElement | null",
-          "required": true
+          "required": true,
+          "description": "The box that holds both nodes. The line is drawn in its pixels."
         },
         {
           "name": "fromRef",
@@ -1066,14 +1067,17 @@
           "required": true
         },
         {
-          "name": "curvature",
-          "type": "number",
-          "default": "0"
+          "name": "fromAnchor",
+          "type": "AnchorPosition",
+          "values": ["\"center\"", "\"left\"", "\"right\""],
+          "default": "\"center\"",
+          "description": "The side of each node the line meets."
         },
         {
-          "name": "reverse",
-          "type": "boolean",
-          "default": "false"
+          "name": "toAnchor",
+          "type": "AnchorPosition",
+          "values": ["\"center\"", "\"left\"", "\"right\""],
+          "default": "\"center\""
         },
         {
           "name": "pathColor",
@@ -1093,7 +1097,8 @@
         {
           "name": "gradientStartColor",
           "type": "string",
-          "default": "\"#ffaa40\""
+          "default": "\"#ffaa40\"",
+          "description": "The colour at the head of the light, then the one its tail fades through."
         },
         {
           "name": "gradientStopColor",
@@ -1103,44 +1108,14 @@
         {
           "name": "delay",
           "type": "number",
-          "default": "0"
+          "default": "0",
+          "description": "Seconds before the first pulse."
         },
         {
           "name": "duration",
           "type": "number",
-          "default": "4"
-        },
-        {
-          "name": "startXOffset",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "startYOffset",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "endXOffset",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "endYOffset",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "fromAnchor",
-          "type": "AnchorPosition",
-          "values": ["\"center\"", "\"left\"", "\"right\""],
-          "default": "\"center\""
-        },
-        {
-          "name": "toAnchor",
-          "type": "AnchorPosition",
-          "values": ["\"center\"", "\"left\"", "\"right\""],
-          "default": "\"center\""
+          "default": "4",
+          "description": "Seconds from one pulse to the next. The light travels for 60% of it, then rests."
         }
       ],
       "bases": []
@@ -1940,7 +1915,8 @@
           "name": "theme",
           "type": "BorderBeamTheme",
           "values": ["\"dark\"", "\"light\"", "\"auto\""],
-          "default": "\"dark\""
+          "default": "\"auto\"",
+          "description": "Default `auto`: it is dark under a `.dark` class and light everywhere else."
         },
         {
           "name": "staticColors",
@@ -1967,15 +1943,6 @@
           "default": "1.3"
         },
         {
-          "name": "saturation",
-          "type": "number"
-        },
-        {
-          "name": "hueRange",
-          "type": "number",
-          "default": "30"
-        },
-        {
           "name": "strength",
           "type": "number",
           "default": "1"
@@ -1990,21 +1957,8 @@
           "default": "true"
         },
         {
-          "name": "pauseWhenOffscreen",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
           "name": "class",
           "type": "string"
-        },
-        {
-          "name": "onActivate",
-          "type": "() => void"
-        },
-        {
-          "name": "onDeactivate",
-          "type": "() => void"
         },
         {
           "name": "onanimationend"
@@ -9780,18 +9734,6 @@
           "required": true
         },
         {
-          "name": "glow",
-          "type": "boolean",
-          "default": "true",
-          "description": "Draw the pointer-following glow. Off leaves the frosted card and the hover edge."
-        },
-        {
-          "name": "radius",
-          "type": "number",
-          "default": "500",
-          "description": "Glow radius in px."
-        },
-        {
           "name": "class",
           "type": "string"
         },
@@ -11284,16 +11226,10 @@
           "description": "Edge the blur builds towards. Default `bottom`."
         },
         {
-          "name": "layers",
-          "type": "number",
-          "default": "8",
-          "description": "Stacked masked layers. More layers, smoother ramp, more compositing."
-        },
-        {
           "name": "intensity",
           "type": "number",
-          "default": "0.25",
-          "description": "Blur added per layer, in px."
+          "default": "8",
+          "description": "The blur at the edge itself, in px."
         },
         {
           "name": "class",
@@ -12429,83 +12365,22 @@
           "description": "Cool stop. Mixed in by the noise displacement, so it rides the crests and troughs."
         },
         {
-          "name": "bgColor",
-          "type": "string",
-          "default": "\"#000000\"",
-          "description": "Painted behind the mesh. The mesh covers the frame at the default camera, so it only shows at extreme angles."
-        },
-        {
           "name": "animate",
           "type": "boolean",
           "default": "true",
           "description": "false freezes the field at `uTime`. Forced false when the visitor asks for reduced motion."
         },
         {
-          "name": "brightness",
-          "type": "number",
-          "default": "1.2",
-          "description": "Ambient light. 1 is flat, above 1 lifts the whole field."
-        },
-        {
-          "name": "cAzimuthAngle",
-          "type": "number",
-          "default": "180",
-          "description": "Camera azimuth in degrees."
-        },
-        {
-          "name": "cPolarAngle",
-          "type": "number",
-          "default": "90",
-          "description": "Camera polar angle in degrees."
-        },
-        {
           "name": "cDistance",
           "type": "number",
           "default": "3.6",
-          "description": "Camera distance from the origin."
-        },
-        {
-          "name": "fov",
-          "type": "number",
-          "default": "45",
-          "description": "Vertical field of view in degrees."
-        },
-        {
-          "name": "positionX",
-          "type": "number",
-          "default": "-1.4"
-        },
-        {
-          "name": "positionY",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "positionZ",
-          "type": "number",
-          "default": "0"
-        },
-        {
-          "name": "rotationX",
-          "type": "number",
-          "default": "0",
-          "description": "Mesh rotation in degrees, applied in XYZ order."
-        },
-        {
-          "name": "rotationY",
-          "type": "number",
-          "default": "10"
+          "description": "How much of the sheet you see. Higher shows more folds, and each one is smaller."
         },
         {
           "name": "rotationZ",
           "type": "number",
-          "default": "50"
-        },
-        {
-          "name": "uDensity",
-          "type": "number",
-          "default": "1.3",
-          "description": "Noise density. Higher packs more folds into the same plane."
+          "default": "50",
+          "description": "Direction of the folds, in degrees."
         },
         {
           "name": "uSpeed",
@@ -12524,24 +12399,6 @@
           "type": "number",
           "default": "0",
           "description": "Starting time offset in seconds. Two instances with different offsets never sit on the same frame."
-        },
-        {
-          "name": "grain",
-          "type": "boolean",
-          "default": "true",
-          "description": "Halftone dot screen over the render. This is the upstream `grain` switch."
-        },
-        {
-          "name": "grainRadius",
-          "type": "number",
-          "default": "2",
-          "description": "Halftone dot radius in device pixels."
-        },
-        {
-          "name": "pixelDensity",
-          "type": "number",
-          "default": "1",
-          "description": "Render scale. 1 matches upstream and is enough for a gradient this smooth."
         }
       ],
       "bases": []
@@ -14163,7 +14020,8 @@
         {
           "name": "fill",
           "type": "string",
-          "default": "\"white\""
+          "default": "\"white\"",
+          "description": "The light's colour. White needs a dark surface under it."
         }
       ],
       "bases": []
