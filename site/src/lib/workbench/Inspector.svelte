@@ -85,7 +85,7 @@
 			<SectionHeader {title} count={list.length} countLabel="components" />
 			<ul class="grid grid-cols-2 gap-1">
 				{#each list as one (one.slug)}
-					<li class="min-w-0"><ItemLink item={one} state={verdicts.stateOf(one)} tile /></li>
+					<li class="min-w-0"><ItemLink item={one} state={verdicts.stateOf(one)} /></li>
 				{/each}
 			</ul>
 		</section>

@@ -102,7 +102,6 @@
 				<ItemLink
 					{item}
 					state={verdicts.stateOf(item)}
-					tile
 					relation={lit.get(item.slug)}
 					dim={lit.size > 0 && !lit.has(item.slug)}
 				/>
