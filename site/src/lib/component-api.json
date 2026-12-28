@@ -4916,232 +4916,6 @@
       "bases": []
     }
   ],
-  "data-table": [
-    {
-      "name": "SortableHead",
-      "file": "packages/ui/src/components/data-table/sortable-head.svelte",
-      "props": [
-        {
-          "name": "key",
-          "type": "keyof T & string",
-          "required": true
-        },
-        {
-          "name": "sort",
-          "type": "SortState<T>",
-          "required": true
-        },
-        {
-          "name": "onSort",
-          "type": "(key: keyof T & string) => void",
-          "required": true,
-          "description": "Called on click and on Enter/Space. Choosing the next direction is the caller's."
-        },
-        {
-          "name": "numeric",
-          "type": "boolean",
-          "default": "false",
-          "description": "Numbers right-align to their digits, so their caret leads the label."
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "description": "The long form of an abbreviated head, as the browser tooltip."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "style",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "TableSkeleton",
-      "file": "packages/ui/src/components/data-table/table-skeleton.svelte",
-      "props": [
-        {
-          "name": "rows",
-          "type": "number",
-          "default": "5",
-          "description": "Number of skeleton rows to render"
-        },
-        {
-          "name": "columns",
-          "type": "ColumnDef[]",
-          "description": "Column definitions control skeleton widths and alignment"
-        },
-        {
-          "name": "columnCount",
-          "type": "number",
-          "default": "6",
-          "description": "Simple mode: just specify column count"
-        },
-        {
-          "name": "rowClass",
-          "type": "string",
-          "description": "Merged onto each row, for a table whose own rows draw a different line."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "RowArrow",
-      "file": "packages/ui/src/components/data-table/row-arrow.svelte",
-      "props": [
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "Pagination",
-      "file": "packages/ui/src/components/data-table/pagination.svelte",
-      "props": [
-        {
-          "name": "page",
-          "type": "number",
-          "required": true
-        },
-        {
-          "name": "pageSize",
-          "type": "number",
-          "required": true
-        },
-        {
-          "name": "total",
-          "type": "number",
-          "required": true
-        },
-        {
-          "name": "onPageChange",
-          "type": "(page: number) => void"
-        },
-        {
-          "name": "buildHref",
-          "type": "(page: number) => string",
-          "description": "If provided, renders <a> tags instead of buttons (for server-side pagination)"
-        },
-        {
-          "name": "previousLabel",
-          "type": "string",
-          "default": "\"Previous page\"",
-          "description": "The accessible name of the icon-only previous and next buttons."
-        },
-        {
-          "name": "nextLabel",
-          "type": "string",
-          "default": "\"Next page\""
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "InfiniteScroll",
-      "file": "packages/ui/src/components/data-table/infinite-scroll.svelte",
-      "props": [
-        {
-          "name": "items",
-          "type": "T[]",
-          "required": true
-        },
-        {
-          "name": "isDone",
-          "type": "boolean",
-          "required": true
-        },
-        {
-          "name": "isLoading",
-          "type": "boolean",
-          "required": true
-        },
-        {
-          "name": "children",
-          "type": "Snippet<[{ items: T[] }]>",
-          "required": true
-        },
-        {
-          "name": "skeleton",
-          "type": "Snippet",
-          "description": "Skeleton snippet rendered while loading more"
-        },
-        {
-          "name": "onLoadMore",
-          "type": "() => void",
-          "required": true
-        },
-        {
-          "name": "threshold",
-          "type": "number",
-          "default": "200"
-        },
-        {
-          "name": "loadingClass",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "RowContextMenu",
-      "file": "packages/ui/src/components/data-table/row-context-menu.svelte",
-      "props": [
-        {
-          "name": "onDelete",
-          "type": "() => void",
-          "required": true
-        },
-        {
-          "name": "href",
-          "type": "string"
-        },
-        {
-          "name": "id",
-          "type": "string"
-        },
-        {
-          "name": "deleteLabel",
-          "type": "string",
-          "default": "\"Delete\""
-        },
-        {
-          "name": "copyLinkLabel",
-          "type": "string",
-          "default": "\"Copy link\""
-        },
-        {
-          "name": "copyIdLabel",
-          "type": "string",
-          "default": "\"Copy ID\""
-        },
-        {
-          "name": "onCopied",
-          "type": "() => void",
-          "description": "Called after a successful clipboard copy so consumers can show their own toast"
-        },
-        {
-          "name": "children",
-          "type": "Snippet<[Record<string, unknown>]>",
-          "required": true
-        }
-      ],
-      "bases": []
-    }
-  ],
   "date-picker": [
     {
       "name": "Popover",
@@ -14610,35 +14384,8 @@
       ]
     },
     {
-      "name": "Table.Caption",
-      "file": "packages/ui/src/shadcn/table/table-caption.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
       "name": "Table.Header",
-      "file": "packages/ui/src/ui/table/table-header.svelte",
+      "file": "packages/ui/src/shadcn/table/table-header.svelte",
       "props": [
         {
           "name": "ref",
@@ -14773,6 +14520,33 @@
         {
           "kind": "package",
           "label": "HTMLTdAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Table.Caption",
+      "file": "packages/ui/src/shadcn/table/table-caption.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLElement>",
           "from": "svelte/elements"
         }
       ]
@@ -14973,6 +14747,230 @@
           "name": "skeletonRows",
           "type": "number",
           "default": "5"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "RowArrow",
+      "file": "packages/ui/src/components/data-table/row-arrow.svelte",
+      "props": [
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "Pagination",
+      "file": "packages/ui/src/components/data-table/pagination.svelte",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void"
+        },
+        {
+          "name": "buildHref",
+          "type": "(page: number) => string",
+          "description": "If provided, renders <a> tags instead of buttons (for server-side pagination)"
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "default": "\"Previous page\"",
+          "description": "The accessible name of the icon-only previous and next buttons."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "\"Next page\""
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "SortableHead",
+      "file": "packages/ui/src/components/data-table/sortable-head.svelte",
+      "props": [
+        {
+          "name": "key",
+          "type": "keyof T & string",
+          "required": true
+        },
+        {
+          "name": "sort",
+          "type": "SortState<T>",
+          "required": true
+        },
+        {
+          "name": "onSort",
+          "type": "(key: keyof T & string) => void",
+          "required": true,
+          "description": "Called on click and on Enter/Space. Choosing the next direction is the caller's."
+        },
+        {
+          "name": "numeric",
+          "type": "boolean",
+          "default": "false",
+          "description": "Numbers right-align to their digits, so their caret leads the label."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The long form of an abbreviated head, as the browser tooltip."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "style",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "TableSkeleton",
+      "file": "packages/ui/src/components/data-table/table-skeleton.svelte",
+      "props": [
+        {
+          "name": "rows",
+          "type": "number",
+          "default": "5",
+          "description": "Number of skeleton rows to render"
+        },
+        {
+          "name": "columns",
+          "type": "ColumnDef[]",
+          "description": "Column definitions control skeleton widths and alignment"
+        },
+        {
+          "name": "columnCount",
+          "type": "number",
+          "default": "6",
+          "description": "Simple mode: just specify column count"
+        },
+        {
+          "name": "rowClass",
+          "type": "string",
+          "description": "Merged onto each row, for a table whose own rows draw a different line."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "InfiniteScroll",
+      "file": "packages/ui/src/components/data-table/infinite-scroll.svelte",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": true
+        },
+        {
+          "name": "isDone",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "Snippet<[{ items: T[] }]>",
+          "required": true
+        },
+        {
+          "name": "skeleton",
+          "type": "Snippet",
+          "description": "Skeleton snippet rendered while loading more"
+        },
+        {
+          "name": "onLoadMore",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": "200"
+        },
+        {
+          "name": "loadingClass",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "RowContextMenu",
+      "file": "packages/ui/src/components/data-table/row-context-menu.svelte",
+      "props": [
+        {
+          "name": "onDelete",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "href",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "deleteLabel",
+          "type": "string",
+          "default": "\"Delete\""
+        },
+        {
+          "name": "copyLinkLabel",
+          "type": "string",
+          "default": "\"Copy link\""
+        },
+        {
+          "name": "copyIdLabel",
+          "type": "string",
+          "default": "\"Copy ID\""
+        },
+        {
+          "name": "onCopied",
+          "type": "() => void",
+          "description": "Called after a successful clipboard copy so consumers can show their own toast"
+        },
+        {
+          "name": "children",
+          "type": "Snippet<[Record<string, unknown>]>",
+          "required": true
         }
       ],
       "bases": []

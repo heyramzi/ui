@@ -65,7 +65,8 @@ test("Enter picks the highlighted option, closes and returns focus", async ({ pa
   await expect(highlighted(page)).toContainText("High");
   await page.keyboard.press("Enter");
   await expect(list).toBeHidden();
-  const trigger = page.getByRole("button", { name: "Priority: High", exact: true });
+  // The page's Focused example is on High too, further down.
+  const trigger = page.getByRole("button", { name: "Priority: High", exact: true }).first();
   await expect(trigger).toBeFocused();
 });
 
