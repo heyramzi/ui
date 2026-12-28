@@ -289,6 +289,12 @@ importers:
       '@tiptap/starter-kit':
         specifier: ^3.35.3
         version: 3.35.3
+      '@types/d3-scale':
+        specifier: ^4.0.9
+        version: 4.0.9
+      '@types/d3-shape':
+        specifier: ^3.2.0
+        version: 3.2.0
       '@zag-js/svelte':
         specifier: ^1.49.5
         version: 1.49.5(svelte@5.63.0)
@@ -347,12 +353,6 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.4.0
         version: 7.4.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2))(esbuild@0.28.2)(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)
-      '@types/d3-scale':
-        specifier: ^4.0.9
-        version: 4.0.9
-      '@types/d3-shape':
-        specifier: ^3.2.0
-        version: 3.2.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
