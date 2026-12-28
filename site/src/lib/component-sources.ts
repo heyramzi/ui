@@ -107,7 +107,10 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/ui/calendar/calendar.svelte",
   ],
   "button-group": ["packages/ui/src/ui/button-group/button-group.svelte"],
-  "input-group": ["packages/ui/src/ui/input-group/input-group.svelte"],
+  "input-group": [
+    "packages/ui/src/ui/input-group/input-group.svelte",
+    "packages/ui/src/ui/input-group/input-group-addon.svelte",
+  ],
   item: ["packages/ui/src/ui/item/item.svelte"],
   pagination: ["packages/ui/src/ui/pagination/pagination-content.svelte"],
   accordion: [

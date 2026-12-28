@@ -1,15 +1,19 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+	import { CopyButton } from "@heyramzi/ui/components/copy";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import * as InputGroup from "@heyramzi/ui/shadcn/input-group";
 	import { Kbd } from "@heyramzi/ui/shadcn/kbd";
+	import { Spinner } from "@heyramzi/ui/shadcn/spinner";
 	import { ArrowUp, EnvelopeSimple, MagnifyingGlass, Paperclip, X } from "phosphor-svelte";
 
 	const uid = $props.id();
 
 	let query = $state("Harbour");
 	let queryField = $state<HTMLInputElement | null>(null);
+	let refund = $state("120.00");
+	let refundField = $state<HTMLInputElement | null>(null);
 	let site = $state("ateliermorel");
 	let reply = $state("The first moodboard is ready.");
 </script>
@@ -41,8 +45,15 @@
 {#snippet prefix()}
 	<SimpleField label="Client website" for="{uid}-prefix">
 		<InputGroup.Root>
-			<InputGroup.Addon><InputGroup.Text>https://</InputGroup.Text></InputGroup.Addon>
-			<InputGroup.Input id="{uid}-prefix" autocomplete="url" value="ateliermorel.example" />
+			<InputGroup.Addon>
+				<InputGroup.Text id="{uid}-prefix-start">https://</InputGroup.Text>
+			</InputGroup.Addon>
+			<InputGroup.Input
+				id="{uid}-prefix"
+				autocomplete="url"
+				aria-describedby="{uid}-prefix-start"
+				value="ateliermorel.example"
+			/>
 		</InputGroup.Root>
 	</SimpleField>
 {/snippet}
@@ -54,11 +65,12 @@
 				id="{uid}-suffix"
 				inputmode="decimal"
 				autocomplete="off"
+				aria-describedby="{uid}-suffix-unit"
 				class="text-right tabular-nums"
 				value="95.00"
 			/>
 			<InputGroup.Addon align="inline-end">
-				<InputGroup.Text>€ per hour</InputGroup.Text>
+				<InputGroup.Text id="{uid}-suffix-unit">€ per hour</InputGroup.Text>
 			</InputGroup.Addon>
 		</InputGroup.Root>
 	</SimpleField>
@@ -113,10 +125,35 @@
 				value="https://studio.example/portal/morel"
 			/>
 			<InputGroup.Addon align="inline-end">
+				<CopyButton
+					size="sm"
+					value="https://studio.example/portal/morel"
+					label="Copy the portal link"
+				/>
+			</InputGroup.Addon>
+		</InputGroup.Root>
+	</SimpleField>
+{/snippet}
+
+{#snippet textButton()}
+	<SimpleField label="Refund in euros" for="{uid}-refund">
+		<InputGroup.Root>
+			<InputGroup.Input
+				id="{uid}-refund"
+				inputmode="decimal"
+				autocomplete="off"
+				class="tabular-nums"
+				bind:ref={refundField}
+				bind:value={refund}
+			/>
+			<InputGroup.Addon align="inline-end">
 				<InputGroup.Button
-					onclick={() => navigator.clipboard.writeText("https://studio.example/portal/morel")}
+					onclick={() => {
+						refund = "480.00";
+						refundField?.focus();
+					}}
 				>
-					Copy
+					Refund it all
 				</InputGroup.Button>
 			</InputGroup.Addon>
 		</InputGroup.Root>
@@ -146,7 +183,9 @@
 <!-- The part's own focus classes, held on so the ring can be seen at rest. -->
 {#snippet focused()}
 	<SimpleField label="Client website" for="{uid}-focused">
-		<InputGroup.Root class="border-ring shadow-(--ring-focus)!">
+		<InputGroup.Root
+			class="border-ring shadow-(--ring-focus)! outline-2 -outline-offset-1 outline-ring outline-solid"
+		>
 			<InputGroup.Addon><InputGroup.Text>https://</InputGroup.Text></InputGroup.Addon>
 			<InputGroup.Input id="{uid}-focused" autocomplete="off" value="ateliermorel.example" />
 		</InputGroup.Root>
@@ -172,9 +211,22 @@
 		for="{uid}-error-focused"
 		error="Add the end of the address, like .com."
 	>
-		<InputGroup.Root class="shadow-(--ring-focus-error)!">
+		<InputGroup.Root
+			class="shadow-(--ring-focus-error)! outline-2 -outline-offset-1 outline-destructive outline-solid"
+		>
 			<InputGroup.Addon><InputGroup.Text>https://</InputGroup.Text></InputGroup.Addon>
 			<InputGroup.Input id="{uid}-error-focused" autocomplete="off" value="ateliermorel" />
+		</InputGroup.Root>
+	</SimpleField>
+{/snippet}
+
+{#snippet working()}
+	<SimpleField label="Portal address" for="{uid}-working">
+		<InputGroup.Root>
+			<InputGroup.Input id="{uid}-working" autocomplete="off" value="harbour-dental" />
+			<InputGroup.Addon align="inline-end">
+				<Spinner aria-label="Checking that the address is free" />
+			</InputGroup.Addon>
 		</InputGroup.Root>
 	</SimpleField>
 {/snippet}
@@ -215,14 +267,15 @@
 
 <div class="@container flex w-full max-w-3xl flex-col gap-12">
 	<section class="flex flex-col gap-5">
-		<SectionHeader title="What goes in it" />
+		<SectionHeader title="Kinds" />
 		<ul class="flex flex-col gap-8">
 			{@render row(icon, "Icon", "It says what kind of answer goes here. Keep the label.")}
 			{@render row(prefix, "Prefix", "The start is always the same, so nobody types it.")}
 			{@render row(suffix, "Suffix", "The unit sits after the number, so nobody has to guess it.")}
 			{@render row(shortcut, "Shortcut", "The keys that jump to this field.")}
 			{@render row(clear, "Clear button", "It shows once there's something to clear.")}
-			{@render row(copy, "Text button", "The action works on this field and nothing else.")}
+			{@render row(copy, "Copy button", "It shows a tick once the link is copied.")}
+			{@render row(textButton, "Text button", "It fills this field and does nothing else.")}
 			{@render row(
 				message,
 				"Under a textarea",
@@ -237,6 +290,7 @@
 			{@render row(focused, "Focused", "The ring goes round the whole group.")}
 			{@render row(error, "Error", "The message says how to fix it. Fix it here and it goes away.")}
 			{@render row(errorFocused, "Error, focused", "The same ring, in red.")}
+			{@render row(working, "Working", "The wait shows at the end. You can keep typing.")}
 			{@render row(readOnly, "Read-only", "You can select and copy it. A form still sends it.")}
 			{@render row(disabled, "Disabled", "The icon and the unit fade with the field.")}
 		</ul>
