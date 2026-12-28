@@ -76,7 +76,7 @@ export const meta: Record<string, Meta> = {
     title: "Interactive hover button",
     icon: "click",
     description: "A call-to-action button with a spinning edge and a fill that swells on hover.",
-    height: 200,
+    height: 1200,
   },
   suggestion: {
     title: "Suggestion",

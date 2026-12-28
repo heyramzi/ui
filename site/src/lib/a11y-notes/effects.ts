@@ -64,7 +64,8 @@ export const effectNotes: Record<string, A11yNote> = {
     ],
     notes: [
       "The duplicate label and arrow that slide in on hover are hidden from screen readers.",
-      "With reduced motion on, the spinning edge stops.",
+      "Keyboard focus fills it as hover does. A tap on a phone doesn't leave it filled.",
+      "With reduced motion on, the spinning edge goes, and the fill and label swap in place.",
     ],
   },
   "image-comparison": {
