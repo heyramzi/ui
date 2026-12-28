@@ -72,7 +72,7 @@
 		<Textarea
 			id="{uid}-focused"
 			autocomplete="off"
-			class="border-ring shadow-(--ring-focus)!"
+			class="border-ring shadow-(--ring-focus)! outline-2 -outline-offset-1 outline-ring outline-solid"
 			value="The first moodboard is ready."
 		/>
 	</SimpleField>
@@ -97,7 +97,7 @@
 		<Textarea
 			id="{uid}-error-focused"
 			autocomplete="off"
-			class="shadow-(--ring-focus-error)!"
+			class="shadow-(--ring-focus-error)! outline-2 -outline-offset-1 outline-destructive outline-solid"
 			value="Late"
 		/>
 	</SimpleField>

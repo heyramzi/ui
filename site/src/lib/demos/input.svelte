@@ -143,7 +143,7 @@
 		<Input
 			id="{uid}-focused"
 			autocomplete="off"
-			class="border-ring shadow-(--ring-focus)!"
+			class="border-ring shadow-(--ring-focus)! outline-2 -outline-offset-1 outline-ring outline-solid"
 			value="Harbour rebrand"
 		/>
 	</SimpleField>
@@ -159,7 +159,7 @@
 			id="{uid}-error-focused"
 			type="email"
 			autocomplete="email"
-			class="shadow-(--ring-focus-error)!"
+			class="shadow-(--ring-focus-error)! outline-2 -outline-offset-1 outline-destructive outline-solid"
 			value="accounts@northwind"
 		/>
 	</SimpleField>

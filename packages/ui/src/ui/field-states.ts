@@ -16,7 +16,7 @@ import { FOCUS_RING } from "#src/ui/focus-ring.js";
 
 /** Only colour moves. Focus arrives at once and leaves softly. */
 const MOTION =
-  "drop:transition-[color,box-shadow] drop:transition-all transition-[color,background-color,border-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] motion-reduce:transition-none";
+  "transition-[color,background-color,border-color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]";
 
 /** The edge, the fill and the small inset shadow a field rests on. */
 const SURFACE =
@@ -33,6 +33,8 @@ const ERROR =
  * right-aligned figures 15px in. The up and down keys still count. */
 const VALUE = [
   "text-foreground",
+  // 16px wherever a finger types: under that, iOS zooms the page in, on an iPad too.
+  "any-pointer-coarse:text-base",
   "autofill:bg-clip-text autofill:[-webkit-text-fill-color:var(--color-foreground)]",
   "[&[type=number]]:[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
 ].join(" ");
@@ -56,7 +58,7 @@ export const FIELD = [
 
 /** 28px, Select's small size. A finger still gets 40px, as on a small Button. */
 export const FIELD_SM =
-  "h-7 px-2 file:h-5 md:text-(length:--text-control) any-pointer-coarse:h-10 any-pointer-coarse:px-2.5";
+  "h-7 px-2 file:h-4.5 any-pointer-coarse:file:h-7.5 md:text-(length:--text-control) any-pointer-coarse:h-10 any-pointer-coarse:px-2.5";
 
 /** On the box around a bare field and its icons, units and buttons. */
 export const FIELD_BOX = [
@@ -83,7 +85,7 @@ export const FIELD_BARE = VALUE;
  * select, so each class wins by coming later. An app's `[&_select]:` still beats a resting one. */
 export const FIELD_WITHIN = [
   "[&>:where(select)]:rounded-lg [&>:where(select)]:text-foreground [&>:where(select)]:shadow-field",
-  "[&>:where(select)]:transition-[color,background-color,border-color] [&>:where(select)]:duration-[var(--duration-quick)] [&>:where(select)]:ease-[var(--ease-smooth-out)] motion-reduce:[&>:where(select)]:transition-none",
+  "[&>:where(select)]:transition-[color,background-color,border-color] [&>:where(select)]:duration-[var(--duration-quick)] [&>:where(select)]:ease-[var(--ease-smooth-out)]",
   "dark:hover:[&>:where(select)]:bg-input/30 hover:[&>:where(select):not(:focus-visible,:disabled,[aria-invalid=true])]:border-foreground/60",
   "[&>:where(select):focus-visible]:ring-0 [&>:where(select):focus-visible]:shadow-(--ring-focus) [&>:where(select):focus-visible]:duration-0",
   "[&>:where(select):focus-visible]:outline-2 [&>:where(select):focus-visible]:-outline-offset-1 [&>:where(select):focus-visible]:outline-ring [&>:where(select):focus-visible]:outline-solid",
@@ -97,7 +99,6 @@ export const FIELD_WITHIN = [
 export const FIELD_CELL = [
   MOTION,
   SURFACE,
-  ERROR,
   "text-foreground",
   "drop:data-[active=true]:ring-3 drop:data-[active=true]:ring-ring/50 drop:data-[active=true]:aria-invalid:ring-destructive/20 drop:dark:data-[active=true]:aria-invalid:ring-destructive/40",
   "data-[active=true]:shadow-(--ring-focus) data-[active=true]:duration-0",

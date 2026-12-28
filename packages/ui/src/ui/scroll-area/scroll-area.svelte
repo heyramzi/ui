@@ -2,7 +2,7 @@
 	import type { ComponentProps } from "svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { ScrollArea as RawScrollArea } from "#src/shadcn/scroll-area/index.js";
-	import { THUMB } from "#src/ui/scroll-area/scroll-area-scrollbar.svelte";
+	import { BAR } from "#src/ui/scroll-area/scroll-area-scrollbar.svelte";
 
 	let {
 		ref = $bindable(null),
@@ -35,8 +35,9 @@
 		}
 	});
 
+	// The ring is a shadow, which high contrast mode drops, so there it's an outline.
 	const VIEWPORT =
-		"[&>[data-slot=scroll-area-viewport]]:transition-[color] [&>[data-slot=scroll-area-viewport]:focus-visible]:ring-0 [&>[data-slot=scroll-area-viewport]:focus-visible]:shadow-(--ring-focus)";
+		"[&>[data-slot=scroll-area-viewport]]:transition-none [&>[data-slot=scroll-area-viewport]:focus-visible]:ring-0 [&>[data-slot=scroll-area-viewport]:focus-visible]:shadow-(--ring-focus) forced-colors:[&>[data-slot=scroll-area-viewport]:focus-visible]:outline-2 forced-colors:[&>[data-slot=scroll-area-viewport]:focus-visible]:outline-solid";
 </script>
 
 <RawScrollArea
@@ -45,7 +46,7 @@
 	{type}
 	role={named ? undefined : role}
 	class={[VIEWPORT, className]}
-	scrollbarXClasses={cn(THUMB, scrollbarXClasses)}
-	scrollbarYClasses={cn(THUMB, scrollbarYClasses)}
+	scrollbarXClasses={cn(BAR, scrollbarXClasses)}
+	scrollbarYClasses={cn(BAR, scrollbarYClasses)}
 	{...restProps}
 />
