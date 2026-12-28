@@ -303,6 +303,12 @@ export const meta: Record<string, Meta> = {
     description: "A message that stays on the page, for a note, a warning or an error.",
     height: 1300,
   },
+  empty: {
+    title: "Empty",
+    icon: "square",
+    description: "What a list or a page shows when there is nothing in it yet.",
+    height: 1900,
+  },
   tabs: {
     title: "Tabs",
     icon: "tabs",

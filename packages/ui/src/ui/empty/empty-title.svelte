@@ -9,4 +9,4 @@
 	}: ComponentProps<typeof Raw> = $props();
 </script>
 
-<Raw bind:ref class={["text-sm", className]} {...restProps} />
+<Raw bind:ref class={["text-sm [overflow-wrap:anywhere]", className]} {...restProps} />
