@@ -15,7 +15,7 @@
 		count?: number;
 		/** What the count counts, for a screen reader: "lines". */
 		countLabel?: string;
-		/** One line under the title. */
+		/** One line under the title, at the title's size and never over it. */
 		description?: string;
 		/** A control at the far end of the row. */
 		actions?: Snippet;
@@ -41,7 +41,7 @@
 			{/if}
 		</svelte:element>
 		{#if description}
-			<p class="text-sm text-pretty text-muted-foreground [overflow-wrap:anywhere]">
+			<p class="text-xs text-pretty text-muted-foreground [overflow-wrap:anywhere]">
 				{description}
 			</p>
 		{/if}

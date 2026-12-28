@@ -5,6 +5,7 @@
 	import { Input } from "#src/ui/input/index.js";
 	import { MagnifyingGlass } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { getToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 
 	// =========================
 	// TYPES
@@ -26,6 +27,14 @@
 		label = "Search",
 		class: extraClass,
 	}: Props = $props();
+
+	// =========================
+	// EFFECTS
+	// =========================
+	const density = getToolbarDensity();
+	$effect(() => {
+		if (density) density.query = value;
+	});
 </script>
 
 <!-- =========================== -->

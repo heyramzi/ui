@@ -49,6 +49,14 @@ describe("nextPoint", () => {
     expect(nextPoint("ArrowUp", 0, 4)).toBe(0);
   });
 
+  it("moves a whole column left and right on a grid, and one point up and down", () => {
+    expect(nextPoint("ArrowRight", 3, 20, 7)).toBe(10);
+    expect(nextPoint("ArrowLeft", 10, 20, 7)).toBe(3);
+    expect(nextPoint("ArrowRight", 15, 20, 7)).toBe(15);
+    expect(nextPoint("ArrowLeft", 3, 20, 7)).toBe(3);
+    expect(nextPoint("ArrowDown", 6, 20, 7)).toBe(7);
+  });
+
   it("jumps with Home and End, clears with Escape, and leaves other keys alone", () => {
     expect(nextPoint("Home", 2, 4)).toBe(0);
     expect(nextPoint("End", 0, 4)).toBe(3);

@@ -1,5 +1,5 @@
 import { mount, tick, unmount } from "svelte";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { List, SquaresFour } from "phosphor-svelte";
 import Toolbar from "#src/components/toolbar/toolbar.svelte";
 
@@ -25,6 +25,7 @@ function render(props: Record<string, unknown>) {
 afterEach(() => {
   if (app) void unmount(app);
   target?.remove();
+  vi.restoreAllMocks();
   app = undefined;
 });
 
@@ -67,5 +68,27 @@ describe("Toolbar", () => {
     expect(root.querySelector("input")).toBeNull();
     expect(root.querySelector('[aria-label="View"]')).toBeNull();
     expect(root.querySelector('[aria-label="Show"]')).not.toBeNull();
+  });
+
+  it("folded, names what is searched on its button, and gives focus back to it", async () => {
+    // Every probe reads wider than jsdom's 0px row, so it folds all the way.
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 900, 28),
+    );
+    const root = render({ search: "harbour", searchLabel: "Find", tabs, tab: "all" });
+    const button = await vi.waitFor(() => {
+      const found = root.querySelector<HTMLElement>('button[aria-label="Find: harbour"]');
+      if (!found) throw new Error("not folded yet");
+      return found;
+    });
+    button.click();
+    await tick();
+    await tick();
+    const field = root.querySelector<HTMLElement>("input");
+    expect(document.activeElement).toBe(field);
+    field?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await tick();
+    await tick();
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Find: harbour");
   });
 });

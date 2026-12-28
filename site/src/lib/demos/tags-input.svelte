@@ -5,7 +5,7 @@
 
 	const tools = ["Airtable", "Docusign", "Make", "QuickBooks", "SharePoint", "Supabase", "Zapier"];
 
-	let used = $state(["Make", "Zapier"]);
+	let used = $state(["Docusign", "SharePoint"]);
 	let sectors = $state(["Dental care"]);
 	let domains = $state(["harbour-dental.example", "northwind.example"]);
 	let none = $state<string[]>([]);

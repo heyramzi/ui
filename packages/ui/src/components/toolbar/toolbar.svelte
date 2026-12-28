@@ -83,7 +83,7 @@
 <!-- The row's own gap, so the two strips don't touch: 8px, 6px once labels drop. -->
 {#snippet strips()}
 	<div
-		class="flex min-w-0 items-center gap-2 group-data-[fold=2]/toolbar:gap-1.5 group-data-[fold=3]/toolbar:gap-1.5"
+		class="flex min-w-0 items-center gap-2 group-data-[fold=3]/toolbar:shrink-0 group-data-[fold=2]/toolbar:gap-1.5 group-data-[fold=3]/toolbar:gap-1.5"
 	>
 		{#if tabs && tab !== undefined}
 			<SegmentedFilter options={tabs} bind:value={tab} ariaLabel={tabsLabel} block={false} />

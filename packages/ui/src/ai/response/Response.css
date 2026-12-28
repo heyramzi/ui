@@ -15,6 +15,13 @@
     animation: ai-response-caret 1s steps(1, end) infinite;
   }
 
+  /* High contrast mode paints every fill the page's colour, and the caret is a fill. */
+  @media (forced-colors: active) {
+    .ai-response.is-streaming > :last-child::after {
+      background: CanvasText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ai-response.is-streaming > :last-child::after {
       animation: none;

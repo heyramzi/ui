@@ -87,6 +87,9 @@
 		class: className,
 	}: Props = $props();
 
+	/** Room round the plot, so the clip never shaves a stroke at the top or the ends. */
+	const BLEED = 6;
+
 	// =========================
 	// STATE
 	// =========================
@@ -137,13 +140,16 @@
 	const display = $derived(active ?? fallback);
 
 	const tick = $derived(valueTick(formatValue));
-	// WHY: a dashed tail is two splines sharing the boundary point so the solid
-	// and dashed segments meet without a gap.
+	// WHY one curve, cut in two where the dashes start: a tail with its own points bends its own
+	// way, and the line left the fill under it.
 	const hasTail = $derived(
 		dashFromIndex != null && dashFromIndex >= 0 && dashFromIndex < data.length - 1,
 	);
-	const solidData = $derived(hasTail ? data.slice(0, (dashFromIndex as number) + 1) : data);
-	const tailData = $derived(hasTail ? data.slice(dashFromIndex as number) : []);
+	const cut = $derived.by(() => {
+		if (!hasTail || !context) return 0;
+		const step = context.xScale.bandwidth?.() ?? 0;
+		return Number(context.xGet(data[dashFromIndex as number])) + step / 2;
+	});
 	const figureRows = $derived(
 		display
 			? series.map((s) => ({ value: Number(display[s.key]), label: s.label, color: s.color }))
@@ -174,22 +180,24 @@
 
 	{#snippet strokes(s: (typeof series)[number])}
 		{#if hasTail}
-			<Spline
-				data={solidData}
-				y={s.key}
-				{curve}
-				style="stroke: {s.color}; fill: none"
-				stroke-width="2"
-				stroke-linecap="round"
-			/>
-			<Spline
-				data={tailData}
-				y={s.key}
-				{curve}
-				style="stroke: {s.color}; fill: none"
-				stroke-width="2"
-				stroke-dasharray={dashArray}
-			/>
+			<g clip-path="url(#{uid}-solid)">
+				<Spline
+					y={s.key}
+					{curve}
+					style="stroke: {s.color}; fill: none"
+					stroke-width="2"
+					stroke-linecap="round"
+				/>
+			</g>
+			<g clip-path="url(#{uid}-tail)">
+				<Spline
+					y={s.key}
+					{curve}
+					style="stroke: {s.color}; fill: none"
+					stroke-width="2"
+					stroke-dasharray={dashArray}
+				/>
+			</g>
 		{:else}
 			<Spline
 				y={s.key}
@@ -226,6 +234,26 @@
 						<EdgeFade id="{uid}-fade" amount={fade} />
 					{/if}
 					<Crosshair id="{uid}-cross" />
+					{#if hasTail && context}
+						<defs>
+							<clipPath id="{uid}-solid">
+								<rect
+									x={-BLEED}
+									y={-BLEED}
+									width={cut + BLEED}
+									height={context.height + BLEED * 2}
+								/>
+							</clipPath>
+							<clipPath id="{uid}-tail">
+								<rect
+									x={cut}
+									y={-BLEED}
+									width={Math.max(0, context.width - cut + BLEED)}
+									height={context.height + BLEED * 2}
+								/>
+							</clipPath>
+						</defs>
+					{/if}
 					<HoverFocus>
 						<Reveal>
 							{#each series as s, i (s.key)}

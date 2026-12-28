@@ -9,7 +9,8 @@ test.use({ actionTimeout: 3000 });
 
 const PAGE = "/components/tags-input";
 
-const field = (page: Page) => page.getByRole("button", { name: /^Tools/ });
+// The page's other examples are named Tools too, further down.
+const field = (page: Page) => page.getByRole("button", { name: /^Tools/ }).first();
 const box = (page: Page) => page.getByRole("combobox", { name: "Tools" });
 const chip = (page: Page, tag: string) => page.getByRole("button", { name: `Remove ${tag}` });
 // The list is multi-select, where aria-selected means chosen. The highlight is the option the box points at.

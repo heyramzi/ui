@@ -1,27 +1,27 @@
 import {
   Breadcrumb,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbSeparator,
-  BreadcrumbLink,
-  BreadcrumbList,
   BreadcrumbPage,
 } from "#src/shadcn/breadcrumb/index.js";
-import Ellipsis from "#src/ui/breadcrumb/breadcrumb-ellipsis.svelte";
+import Link from "#src/ui/breadcrumb/breadcrumb-link.svelte";
+import List from "#src/ui/breadcrumb/breadcrumb-list.svelte";
 
 export {
   Breadcrumb as Root,
-  Ellipsis,
+  BreadcrumbEllipsis as Ellipsis,
   BreadcrumbItem as Item,
   BreadcrumbSeparator as Separator,
-  BreadcrumbLink as Link,
-  BreadcrumbList as List,
+  Link,
+  List,
   BreadcrumbPage as Page,
   //
   Breadcrumb,
-  Ellipsis as BreadcrumbEllipsis,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbSeparator,
-  BreadcrumbLink,
-  BreadcrumbList,
+  Link as BreadcrumbLink,
+  List as BreadcrumbList,
   BreadcrumbPage,
 };

@@ -1,0 +1,105 @@
+@layer theme, base, components, utilities;
+
+/* Styles for WaterfallChart. Plain stylesheet (see area-chart.css for why). Selectors
+   are namespaced under `.hr-waterfall-chart`. */
+
+@layer components {
+  .hr-waterfall-chart {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hr-waterfall-chart .hr-chart-body {
+    width: 100%;
+  }
+
+  .hr-waterfall-chart.hr-waterfall-fill,
+  .hr-waterfall-chart.hr-waterfall-fill .hr-chart-body {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .hr-waterfall-chart .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 1px dashed var(--chart-grid, oklch(0.5 0.01 286 / 0.2));
+    border-radius: 0.5rem;
+  }
+
+  .hr-waterfall-chart .empty p {
+    font-size: 0.8125rem;
+    color: var(--chart-label, oklch(0.5 0.01 286));
+    margin: 0;
+  }
+
+  .hr-waterfall-zero,
+  .hr-waterfall-join {
+    stroke: var(--chart-crosshair);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+
+  .hr-waterfall-join {
+    animation: hr-waterfall-fade var(--chart-motion-reveal, 1100ms)
+      var(--chart-ease-reveal, cubic-bezier(0.85, 0, 0.15, 1)) both;
+  }
+
+  /* WHY clip-path: an SVG `rx` rounds all 4 corners, and a total is square where it stands on
+     zero. Each bar grows from the level it starts at, on BarChart's timing. */
+  .hr-waterfall-bar {
+    clip-path: inset(0 round var(--radius-sm));
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: hr-waterfall-grow var(--chart-motion-reveal, 1100ms)
+      var(--chart-ease-reveal, cubic-bezier(0.85, 0, 0.15, 1)) both;
+    animation-delay: calc(var(--chart-stagger, 30ms) * var(--hr-waterfall-i));
+  }
+
+  .hr-waterfall-bar.rising {
+    transform-origin: bottom;
+  }
+
+  .hr-waterfall-bar.total {
+    clip-path: inset(0 round 0 0 var(--radius-sm) var(--radius-sm));
+  }
+
+  .hr-waterfall-bar.total.rising {
+    clip-path: inset(0 round var(--radius-sm) var(--radius-sm) 0 0);
+  }
+
+  .hr-waterfall-marks {
+    transition: opacity var(--chart-motion-fast, 150ms)
+      var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1));
+  }
+
+  .hr-waterfall-marks.dimmed {
+    opacity: 0.3;
+  }
+
+  .hr-waterfall-active .hr-waterfall-bar {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hr-waterfall-bar,
+    .hr-waterfall-join {
+      animation: none;
+    }
+  }
+}
+
+@keyframes hr-waterfall-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes hr-waterfall-fade {
+  from {
+    opacity: 0;
+  }
+}
