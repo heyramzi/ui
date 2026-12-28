@@ -320,8 +320,8 @@ export const meta: Record<string, Meta> = {
     title: "Toolbar",
     icon: "list",
     description:
-      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon, and the row never wraps.",
-    height: 360,
+      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon. The row never wraps, and the action always stays in view.",
+    height: 1300,
   },
   "copy-button": {
     title: "Copy button",
