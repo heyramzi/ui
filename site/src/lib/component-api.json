@@ -1154,7 +1154,8 @@
         {
           "name": "children",
           "type": "Snippet",
-          "required": true
+          "required": true,
+          "description": "Each direct child arrives in turn."
         },
         {
           "name": "as",
@@ -1167,55 +1168,21 @@
           "type": "string"
         },
         {
-          "name": "onMount",
-          "type": "boolean",
-          "default": "false",
-          "description": "Play on mount instead of waiting for the group to scroll into view."
-        },
-        {
           "name": "preset",
           "type": "RevealPreset",
-          "values": [
-            "\"fade\"",
-            "\"slide\"",
-            "\"blur\"",
-            "\"blur-slide\"",
-            "\"scale\"",
-            "\"zoom\""
-          ],
+          "values": ["\"fade\"", "\"slide\"", "\"blur-slide\""],
           "default": "\"fade\"",
-          "description": "Preset geometry. Default `fade`."
+          "description": "How each child arrives. Default `fade`."
         },
         {
           "name": "delay",
           "type": "number",
-          "description": "Wait before the first item starts, in ms."
+          "description": "Wait before the first child starts, in ms."
         },
         {
           "name": "stagger",
           "type": "number",
-          "description": "Gap between consecutive items, in ms. Defaults to `--duration-stagger`."
-        },
-        {
-          "name": "duration",
-          "type": "number",
-          "description": "One item's run time, in ms. Defaults to `--duration-slow`."
-        },
-        {
-          "name": "once",
-          "type": "boolean",
-          "default": "true",
-          "description": "Play once and stay revealed, instead of replaying on every re-entry."
-        },
-        {
-          "name": "amount",
-          "type": "number",
-          "description": "Fraction of the element that must be visible before it plays."
-        },
-        {
-          "name": "margin",
-          "type": "string",
-          "description": "`rootMargin` for the observer, e.g. `\"0px 0px -15% 0px\"`."
+          "description": "Gap between two children, in ms. Defaults to `--duration-stagger`."
         }
       ],
       "bases": []
@@ -7749,72 +7716,19 @@
       "props": [
         {
           "name": "src",
-          "type": "string | string[]",
+          "type": "string",
+          "description": "The picture. While there's none, the tiles wait for it, then resolve into it."
+        },
+        {
+          "name": "alt",
+          "type": "string",
           "required": true,
-          "description": "Image(s) to reveal. An array picks one at random per cycle, never the previous one."
-        },
-        {
-          "name": "autoReveal",
-          "type": "boolean",
-          "default": "false",
-          "description": "Run the auto loop: shimmer -> reveal -> hold -> hide -> repeat."
-        },
-        {
-          "name": "revealDelayRange",
-          "type": "[number, number]",
-          "default": "[2, 4]",
-          "description": "Seconds of shimmer between reveals when auto-revealing."
-        },
-        {
-          "name": "revealHoldMs",
-          "type": "number",
-          "default": "2000",
-          "description": "Milliseconds the image stays fully visible before it hides."
-        },
-        {
-          "name": "revealDurationMs",
-          "type": "number",
-          "default": "1300",
-          "description": "Milliseconds of the dissolve-in reveal animation."
-        },
-        {
-          "name": "revealFadeOutMs",
-          "type": "number",
-          "default": "320",
-          "description": "Milliseconds of the cross-fade back to the shimmer."
-        },
-        {
-          "name": "cell",
-          "type": "number",
-          "default": "14",
-          "description": "Mosaic cell size in CSS pixels."
-        },
-        {
-          "name": "borderRadius",
-          "type": "number",
-          "description": "Corner radius in CSS pixels. Auto-detected from the wrapper when omitted."
-        },
-        {
-          "name": "paused",
-          "type": "boolean",
-          "default": "false",
-          "description": "Freeze the shimmer and the scheduler."
-        },
-        {
-          "name": "strength",
-          "type": "number",
-          "default": "1",
-          "description": "0..1 opacity multiplier for the whole effect."
+          "description": "What the picture shows, for a screen reader."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Forwarded class on the wrapper element."
-        },
-        {
-          "name": "style",
-          "type": "string",
-          "description": "Forwarded inline style on the wrapper element."
+          "description": "Gives the picture its shape, such as `aspect-video rounded-xl`."
         }
       ],
       "bases": []
@@ -7827,7 +7741,7 @@
       "props": [
         {
           "name": "children",
-          "type": "Snippet<[boolean]>",
+          "type": "Snippet",
           "required": true
         },
         {
@@ -7843,47 +7757,14 @@
         {
           "name": "preset",
           "type": "RevealPreset",
-          "values": [
-            "\"fade\"",
-            "\"slide\"",
-            "\"blur\"",
-            "\"blur-slide\"",
-            "\"scale\"",
-            "\"zoom\""
-          ],
+          "values": ["\"fade\"", "\"slide\"", "\"blur-slide\""],
           "default": "\"fade\"",
-          "description": "Preset geometry. Default `fade`."
+          "description": "How it arrives. Default `fade`."
         },
         {
           "name": "delay",
           "type": "number",
-          "description": "Wait before the first item starts, in ms."
-        },
-        {
-          "name": "stagger",
-          "type": "number",
-          "description": "Gap between consecutive items, in ms. Defaults to `--duration-stagger`."
-        },
-        {
-          "name": "duration",
-          "type": "number",
-          "description": "One item's run time, in ms. Defaults to `--duration-slow`."
-        },
-        {
-          "name": "once",
-          "type": "boolean",
-          "default": "true",
-          "description": "Play once and stay revealed, instead of replaying on every re-entry."
-        },
-        {
-          "name": "amount",
-          "type": "number",
-          "description": "Fraction of the element that must be visible before it plays."
-        },
-        {
-          "name": "margin",
-          "type": "string",
-          "description": "`rootMargin` for the observer, e.g. `\"0px 0px -15% 0px\"`."
+          "description": "Wait before it starts, in ms."
         }
       ],
       "bases": []
@@ -10065,7 +9946,15 @@
         {
           "name": "pauseOnHover",
           "type": "boolean",
-          "default": "false"
+          "default": "true",
+          "description": "Holds still under a mouse. Default `true`."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true,
+          "description": "Holds still while `true`. A tap flips it, so bind it to a pause button too: a keyboard needs one on any loop that runs past 5 seconds."
         },
         {
           "name": "vertical",
@@ -15746,14 +15635,14 @@
           "name": "text",
           "type": "string",
           "required": true,
-          "description": "The line to reveal. Plain text only; `\\n` splits lines when `per=\"line\"`."
+          "description": "The line to reveal. Plain text only."
         },
         {
           "name": "per",
           "type": "RevealPer",
-          "values": ["\"char\"", "\"word\"", "\"line\""],
+          "values": ["\"char\"", "\"word\""],
           "default": "\"word\"",
-          "description": "What one staggered step is. Default `word`."
+          "description": "What arrives one at a time. Default `word`."
         },
         {
           "name": "as",
@@ -15766,55 +15655,16 @@
           "type": "string"
         },
         {
-          "name": "onMount",
-          "type": "boolean",
-          "default": "false",
-          "description": "Play on mount instead of waiting for the text to scroll into view."
-        },
-        {
           "name": "preset",
           "type": "RevealPreset",
-          "values": [
-            "\"fade\"",
-            "\"slide\"",
-            "\"blur\"",
-            "\"blur-slide\"",
-            "\"scale\"",
-            "\"zoom\""
-          ],
+          "values": ["\"fade\"", "\"slide\"", "\"blur-slide\""],
           "default": "\"fade\"",
-          "description": "Preset geometry. Default `fade`."
+          "description": "How each word or letter arrives. Default `fade`."
         },
         {
           "name": "delay",
           "type": "number",
-          "description": "Wait before the first item starts, in ms."
-        },
-        {
-          "name": "stagger",
-          "type": "number",
-          "description": "Gap between consecutive items, in ms. Defaults to `--duration-stagger`."
-        },
-        {
-          "name": "duration",
-          "type": "number",
-          "description": "One item's run time, in ms. Defaults to `--duration-slow`."
-        },
-        {
-          "name": "once",
-          "type": "boolean",
-          "default": "true",
-          "description": "Play once and stay revealed, instead of replaying on every re-entry."
-        },
-        {
-          "name": "amount",
-          "type": "number",
-          "description": "Fraction of the element that must be visible before it plays."
-        },
-        {
-          "name": "margin",
-          "type": "string",
-          "description": "`rootMargin` for the observer, e.g. `\"0px 0px -15% 0px\"`."
+          "description": "Wait before the first one starts, in ms."
         }
       ],
       "bases": []

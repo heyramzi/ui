@@ -30,6 +30,10 @@
 * `Progress` shows in high contrast mode, where its fill used to vanish. The empty part of a `Progress` or a `Slider` is outlined there.
 * `InputOTP` shakes on a wrong code. Remove your own shake if you set `aria-invalid`.
 * `FieldError` fades in.
+* `InView`, `AnimatedGroup` and `TextEffect` show with no script, and move for 500ms.
+* `Marquee` holds still under a mouse by default, and a tap pauses it. Bind `paused` to a pause button for keyboards.
+* `ImageReveal` is a real image that opens once from under grey tiles. It takes `src`, `alt` and `class`.
+* Gone, since no app used them: the reveals' `blur`, `scale` and `zoom` presets, `per="line"`, `once`, `margin`, `amount`, `duration`, `onMount` and `onLeave`, `stagger` on `TextEffect`, and `observeInView`.
 * `Select` and `TagsInput` open their list with the same motion as a menu, and the `TagsInput` list lines up with its field.
 * `NoticeBar` folds in and out by itself, so remove your own `t-enter`. It has a wrapper now.
 * Rows in `TriageQueue`, `Thread` and the inbox fade, then fold. Clearing or snoozing a thread moves focus to the next one.

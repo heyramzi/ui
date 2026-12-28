@@ -94,6 +94,11 @@
 		function paint(now: number) {
 			if (!ctx) return;
 			const image = imageEl;
+			// It failed before the page was ready, so `onerror` never ran here.
+			if (image?.complete && !image.naturalWidth) {
+				covered = false;
+				return;
+			}
 			if (!openedAt && image?.complete && image.naturalWidth) openedAt = now;
 			const run = openedAt ? (now - openedAt) / REVEAL_MS : 0;
 			if (run >= 1) {

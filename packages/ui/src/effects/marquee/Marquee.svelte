@@ -2,6 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { prefersReducedMotion } from "svelte/motion";
 	import "#src/effects/marquee/Marquee.css";
 	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
@@ -78,6 +79,8 @@
 	// WHY: the 0.5px slack absorbs the rounding between a fractional text width and its box.
 	let overflowing = $derived(trackSize > boxSize + 0.5);
 	let still = $derived(overflowOnly && !overflowing);
+	// Under reduced motion the strip scrolls by hand, and a keyboard can only scroll what it can focus.
+	let byHand = $derived(prefersReducedMotion.current && overflowing);
 	// WHY: two copies loop seamlessly once one copy is wider than the box.
 	let copies = $derived(overflowOnly ? (overflowing ? 2 : 1) : repeat);
 	let loopSeconds = $derived(speed && trackSize > 0 ? (trackSize + gapSize) / speed : undefined);
@@ -159,7 +162,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <!-- The tap is a finger's version of hover. The keyboard's way to pause is the button `paused` binds to. -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions, a11y_no_noninteractive_tabindex -->
 <div
 	bind:this={rootEl}
 	class={cn("marquee", vertical && "marquee--vertical", className)}
@@ -170,6 +173,7 @@
 	data-still={still ? "" : undefined}
 	data-fade={fade && !still ? "" : undefined}
 	onpointerup={tap}
+	tabindex={byHand ? 0 : undefined}
 >
 	{#each Array(copies).fill(0) as _, i (i)}
 		<div
