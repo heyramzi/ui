@@ -309,6 +309,12 @@ export const meta: Record<string, Meta> = {
     description: "What a list or a page shows when there is nothing in it yet.",
     height: 1900,
   },
+  item: {
+    title: "Item",
+    icon: "list",
+    description: "A row with a picture, a title, a text and buttons, or one big link.",
+    height: 1500,
+  },
   tabs: {
     title: "Tabs",
     icon: "tabs",
