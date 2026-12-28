@@ -19,7 +19,10 @@
 	} from "layerchart";
 	import AxisPill from "#src/charts/axis-pill.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
+	import Backdrop from "#src/charts/backdrop.svelte";
+	import type { ChartBackdrop } from "#src/charts/fills.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { labelTicks } from "#src/charts/label-ticks.js";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
@@ -61,6 +64,8 @@
 		 * `true` fades 8% of the width per side, a number sets the fraction (0-0.45), `false` keeps the hard edges.
 		 */
 		edgeFade?: boolean | number;
+		/** Puts a faded pattern behind the plot, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
 		/** The chart's accessible name. Its date range and values are read after it. */
 		ariaLabel?: string;
 		/** Translates the words the chart writes itself. */
@@ -82,6 +87,7 @@
 		softMax = false,
 		yMin,
 		edgeFade = true,
+		backdrop,
 		ariaLabel = label,
 		labels,
 	}: Props = $props();
@@ -188,8 +194,12 @@
 		>
 			<Svg aria-hidden="true">
 				<Axis placement="left" format={(v) => formatValue(v)} ticks={axis.ticks} />
-				<Axis placement="bottom" format={tickDay} />
-				<Grid y yTicks={axis.ticks} class="hr-ts-grid" />
+				<Axis placement="bottom" format={tickDay} ticks={labelTicks(tickDay)} />
+				{#if backdrop}
+					<Backdrop pattern={backdrop} />
+				{:else}
+					<Grid y yTicks={axis.ticks} class="hr-ts-grid" />
+				{/if}
 				<ZeroLine />
 				<LinearGradient id={gradientId} vertical>
 					{#snippet stopsContent()}

@@ -37,7 +37,7 @@
 	import { smoothSeries, ticksForWidth, type Smoothing } from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks, stackSeries } from "#src/charts/stack.js";
-	import { valueAxis } from "#src/charts/value-axis.js";
+	import { labelAtEnd, valueAxis } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
@@ -242,6 +242,7 @@
 	/** The key an area stands on. */
 	const baseKey = (key: string) => `__hr_base_${key}`;
 	const zero = () => 0;
+	const ends = (d: TData) => leftSeries.map((s) => Number(d[plotKey(s)] ?? 0));
 	const plotData = $derived.by((): TData[] => {
 		if (!axes && !stack) return data;
 		const factor = axes ? axes.left.max / axes.right.max : 1;
@@ -365,7 +366,14 @@
 					{/if}
 					<Crosshair id="{uid}-cross" />
 					{#if reference}
-						<ReferenceLine {reference} />
+						<ReferenceLine
+							{reference}
+							atEnd={labelAtEnd(
+								reference.value,
+								ends(plotData[0]),
+								ends(plotData[plotData.length - 1]),
+							)}
+						/>
 					{/if}
 					<HoverFocus>
 						<Reveal effect={reveal}>

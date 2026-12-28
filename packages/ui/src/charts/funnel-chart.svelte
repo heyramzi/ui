@@ -8,6 +8,10 @@
 	import { Chart, Svg, Tooltip, type ChartState } from "layerchart";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { rampDensity } from "#src/charts/dither.js";
+	import DitherTile from "#src/charts/dither-tile.svelte";
+	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
+	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { funnelJoin, funnelStages, shareText, type FunnelStage } from "#src/charts/funnel.js";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
@@ -25,6 +29,8 @@
 		height?: number | "fill";
 		/** The way the stages run. Vertical leaves long labels more room on a phone. */
 		orientation?: "horizontal" | "vertical";
+		/** Fills with a dither or a pattern in the series colour, in place of the solid colour. */
+		fill?: ChartFill;
 		/** `"particles"` gathers particles into the shape as it enters. */
 		reveal?: "particles";
 		formatValue?: (v: number) => string;
@@ -47,6 +53,7 @@
 		color = "var(--chart-series-1)",
 		height = 240,
 		orientation = "horizontal",
+		fill,
 		reveal,
 		formatValue = (v) => v.toLocaleString(),
 		label,
@@ -59,6 +66,8 @@
 	// =========================
 	// STATE
 	// =========================
+	const propsId = $props.id();
+	const uid = `hr-funnel-${propsId}`;
 	type Row = (typeof rows)[number];
 	let context = $state<ChartState<Row, ScaleBand<string>, ScaleBand<string>>>();
 
@@ -91,7 +100,7 @@
 	const words = $derived(chartLabels(labels));
 	const rows = $derived(funnelStages(data));
 	const max = $derived(Math.max(...rows.map((d) => d.value)) || 1);
-	const fill = $derived(height === "fill");
+	const grows = $derived(height === "fill");
 	const vertical = $derived(orientation === "vertical");
 	const active = $derived(context?.tooltip.data ?? null);
 	// The label grid follows the band scale: a bar, a gap, a bar. In tens, since tracks that add up
@@ -118,6 +127,7 @@
 	{#if next}
 		<path
 			class="hr-funnel-join"
+			style:color={d.color ?? color}
 			style:fill={d.color ?? color}
 			d={funnelJoin({
 				from: (d.i + 1 - GAP) * pitch,
@@ -132,12 +142,37 @@
 	{/if}
 {/snippet}
 
+{#snippet tile(d: Row, pitch: number, across: number)}
+	{const size = $derived(thickness(d, across))}
+	{const length = $derived(pitch * (1 - GAP))}
+	{#if fill === "dither"}
+		<!-- Solid where the stage opens, thinner where people leave it. -->
+		<DitherTile
+			id="{uid}-{d.i}"
+			color={d.color ?? color}
+			x={vertical ? (across - size) / 2 : d.i * pitch}
+			y={vertical ? d.i * pitch : (across - size) / 2}
+			width={Math.max(1, vertical ? size : length)}
+			height={Math.max(1, vertical ? length : size)}
+			density={(x, y) => rampDensity((vertical ? y : x) / length, 1, 0.3)}
+		/>
+	{:else if fill}
+		<PatternTile
+			id="{uid}-{d.i}"
+			tile={FILL_TILES[fill]}
+			color={d.color ?? color}
+			tint={FILL_TINT}
+		/>
+	{/if}
+{/snippet}
+
 {#snippet bar(d: Row, pitch: number, across: number)}
 	{const size = $derived(thickness(d, across))}
 	{const length = $derived(pitch * (1 - GAP))}
 	<rect
 		class="hr-funnel-bar"
-		style:fill={d.color ?? color}
+		style:color={d.color ?? color}
+		style:fill={fill ? `url(#${uid}-${d.i})` : (d.color ?? color)}
 		style:rx="min(var(--radius-sm), {size / 2}px)"
 		x={vertical ? (across - size) / 2 : d.i * pitch}
 		y={vertical ? d.i * pitch : (across - size) / 2}
@@ -150,12 +185,12 @@
 <!-- FUNNEL CHART -->
 <!-- =========================== -->
 <div
-	class={["hr-funnel-chart", className, { "hr-funnel-fill": fill }]}
+	class={["hr-funnel-chart", className, { "hr-funnel-fill": grows }]}
 	{@attach reveal === "particles" && withParticles}
 >
 	<ChartPlot
 		class="hr-chart-body"
-		height={fill ? null : `${height}px`}
+		height={grows ? null : `${height}px`}
 		label={label ?? "Funnel chart"}
 		{table}
 		onStep={step}
@@ -203,9 +238,13 @@
 							{const across = $derived(vertical ? ctx.width : ctx.height)}
 							{const pitch = $derived(along / (rows.length - GAP))}
 							<Svg aria-hidden="true">
+								{#each rows as d (d.i)}
+									{@render tile(d, pitch, across)}
+								{/each}
 								<g class="hr-funnel-marks">
 									{#each rows as d (d.i)}
-										{@render join(d, pitch, across)}
+										<!-- A patterned bar is see-through, so the join stops at its edge. -->
+										{@render join(d, pitch, across, fill ? 0 : undefined)}
 									{/each}
 									{#each rows as d (d.i)}
 										{@render bar(d, pitch, across)}

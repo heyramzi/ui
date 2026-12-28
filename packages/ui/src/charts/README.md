@@ -75,8 +75,8 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 | Prop | On | Values |
 | --- | --- | --- |
-| `fill` | `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
-| `backdrop` | `AreaChart`, `LineChart`, `BarChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
+| `fill` | `AreaChart`, `BarChart`, `FunnelChart`, `WaterfallChart`, `RingChart`, `RadialBarChart`, `DonutChart` | `"dither"`, `"hatch"`, `"dots"` or `"lines"`, in the series colour. Leave it out for the gradient or the solid colour. A dither thins toward the baseline of an area and toward zero in a bar |
+| `backdrop` | `AreaChart`, `LineChart`, `BarChart`, `TimeSeriesChart`, `ScatterChart` | `"hatch"`, `"dots"` or `"grid"`: a pattern in `--chart-grid`, faded on all four sides, in place of the grid lines |
 
 ```svelte
 <AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
@@ -99,7 +99,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 ## Other languages
 
-The charts take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns. `RingChart` and `GaugeChart` write one word, their `defaultLabel`.
+The charts take `labels`, a partial `ChartLabels`. It holds every word they write themselves, on screen and for a screen reader. The English words are in `DEFAULT_CHART_LABELS`. `label`, `xLabel` and `yLabel` name the chart and its columns. `GaugeChart` writes one word, its `defaultLabel`.
 
 ```svelte
 <HeatmapChart

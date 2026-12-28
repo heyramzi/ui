@@ -11,4 +11,9 @@ export default [
     title: "Below zero",
     note: "Values under zero get a zero line and a tick below it. The fill of each series reaches to zero, from either side.",
   },
+  {
+    name: "target",
+    title: "A target line",
+    note: "Set reference to draw a dashed line at a goal, a budget or a limit. The axis always reaches it.",
+  },
 ] satisfies Example[];

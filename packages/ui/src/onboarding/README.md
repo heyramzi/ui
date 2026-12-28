@@ -5,10 +5,10 @@ remembered per person. Live at [ui.heyramzi.com/onboarding](https://ui.heyramzi.
 
 It builds on [`@zag-js/tour`](https://zagjs.com/components/svelte/tour) (MIT) for spotlight geometry, focus and
 keys, and draws the card itself with the rest of `@heyramzi/ui`, so it looks like the rest of your app.
-`phosphor-svelte` and `svelte` are peers.
+`svelte` is the peer.
 
 ```
-pnpm add @heyramzi/ui phosphor-svelte
+pnpm add @heyramzi/ui
 ```
 
 ## Define the tours

@@ -27,10 +27,12 @@ export type ChartLabels = {
   keptFrom: (stage: string) => string;
   /** The change WaterfallChart's hidden table gives a total. */
   noChange: string;
-  /** TreemapChart's share of everything, and SankeyChart's share of all that flows in. */
+  /** DonutChart's and TreemapChart's share of everything, and SankeyChart's share of all that flows in. */
   shareOfTotal: string;
   /** TreemapChart's share of the tile's group, and SankeyChart's share of the node a link leaves. */
   shareOf: (name: string) => string;
+  /** RingChart's share of the ring's `maxValue`. */
+  shareOfGoal: string;
   /** SankeyChart's name for a link. */
   flow: (source: string, target: string) => string;
   /** The name of a ScatterChart point that has none. */
@@ -59,6 +61,7 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   keptFrom: (stage) => `Kept from ${stage}`,
   noChange: "none",
   shareOfTotal: "Share of total",
+  shareOfGoal: "Share of goal",
   shareOf: (name) => `Share of ${name}`,
   flow: (source, target) => `${source} to ${target}`,
   point: (n) => `Point ${n}`,

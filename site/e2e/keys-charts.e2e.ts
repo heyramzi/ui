@@ -47,7 +47,7 @@ test("a hovered legend row drives the ring chart, and the legend takes no focus"
   page,
 }) => {
   await page.goto("/components/chart-variants", { waitUntil: "networkidle" });
-  const ring = page.getByRole("img", { name: /^Sessions: / });
+  const ring = page.getByRole("application", { name: /^Sessions: / });
   await expect(ring).toBeVisible();
   const centre = ring.getByText("Sessions", { exact: true });
   await expect(centre).toBeVisible();

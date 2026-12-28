@@ -8,9 +8,12 @@
 	import { scaleOrdinal } from "d3-scale";
 	import { expoInOut } from "svelte/easing";
 	import { prefersReducedMotion, Tween } from "svelte/motion";
+	import { chartTable } from "#src/charts/chart-a11y.js";
+	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { DITHER_CELL, rampDensity } from "#src/charts/dither.js";
 	import DitherTile from "#src/charts/dither-tile.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartFill } from "#src/charts/fills.js";
+	import { shareText } from "#src/charts/funnel.js";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { REVEAL_MS, tokenMs } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
@@ -35,6 +38,10 @@
 		centerLabel?: string;
 		/** Translates the words the chart writes itself. */
 		labels?: Partial<ChartLabels>;
+		/** The chart's accessible name. Defaults to the center label. */
+		label?: string;
+		/** Column header for the slices in the hidden table. Defaults to labelKey. */
+		xLabel?: string;
 		/** Format the center value */
 		formatValue?: (v: number) => string;
 		class?: string;
@@ -54,6 +61,8 @@
 		fill,
 		reveal,
 		centerLabel,
+		label,
+		xLabel,
 		labels,
 		formatValue = (v) => v.toLocaleString(),
 		class: className,
@@ -96,6 +105,10 @@
 		return expoInOut(Math.min(1, Math.max(0, t)));
 	}
 
+	function step(i: number | null) {
+		hovered = i === null ? null : idAccessor(filtered[i]);
+	}
+
 	function withParticles(host: HTMLElement) {
 		return playOver(host, async () => {
 			const { donutParticles } = await import("#src/charts/reveal/marks.js");
@@ -136,6 +149,23 @@
 	const idAccessor = $derived((d: TData) => String(d[labelKey] ?? ""));
 	const colorRange = $derived(colorKey ? filtered.map((d) => String(d[colorKey] ?? "")) : []);
 	const colorDomain = $derived(filtered.map(idAccessor));
+	const center = $derived(centerLabel ?? words.total);
+	const table = $derived(
+		chartTable(
+			filtered,
+			idAccessor,
+			[
+				{ label: center, value: (d) => d[valueKey] },
+				{
+					label: words.shareOfTotal,
+					value: (d) => Number(d[valueKey]) / total,
+					format: shareText,
+				},
+			],
+			formatValue,
+			{ xLabel: xLabel ?? labelKey, labels: words },
+		),
+	);
 	const hoveredItem = $derived(filtered.find((d) => idAccessor(d) === hovered) ?? null);
 </script>
 
@@ -145,89 +175,94 @@
 <div
 	bind:this={root}
 	class="hr-donut-chart {className ?? ''}"
-	style:height="{height}px"
-	role="img"
-	aria-roledescription={words.chart}
-	aria-label="{centerLabel ?? words.total}: {formatValue(total)}"
 	{@attach reveal === "particles" && withParticles}
 >
-	{#if filtered.length === 0}
-		<div class="empty">
-			<p>{words.noData}</p>
-		</div>
-	{:else}
-		<Chart
-			data={filtered}
-			x={valueKey}
-			c={colorKey ? idAccessor : undefined}
-			cScale={scaleOrdinal()}
-			cDomain={colorDomain}
-			cRange={colorRange}
-		>
-			<Svg>
-				<Group center>
-					{#if fill}
-						{#each filtered as d, i (i)}
-							{#if fill === "dither"}
-								<DitherTile
-									id="{uid}-{i}"
-									color={colorAt(d, i)}
-									x={-half}
-									y={-half}
-									width={half * 2}
-									height={half * 2}
-									density={rim}
-								/>
-							{:else}
-								<PatternTile
-									id="{uid}-{i}"
-									tile={FILL_TILES[fill]}
-									color={colorAt(d, i)}
-									tint={FILL_TINT}
-								/>
-							{/if}
-						{/each}
-					{/if}
-					<Pie {innerRadius} {outerRadius} cornerRadius={CORNER} padAngle={PAD_ANGLE} sort={null}>
-						{#snippet children({ arcs })}
-							{#each arcs as arc, i (i)}
-								{const id = $derived(idAccessor(arc.data as TData))}
-								{const isHovered = $derived(hovered === id)}
-								{const dimmed = $derived(hovered !== null && !isHovered)}
-								{const mid = $derived((arc.startAngle + arc.endAngle) / 2)}
-								{const dx = $derived(isHovered ? Math.sin(mid) * HOVER_OFFSET : 0)}
-								{const dy = $derived(isHovered ? -Math.cos(mid) * HOVER_OFFSET : 0)}
-								<Arc
-									startAngle={arc.startAngle}
-									endAngle={arc.startAngle + (arc.endAngle - arc.startAngle) * sweep(i)}
-									padAngle={arc.padAngle}
-									{innerRadius}
-									{outerRadius}
-									cornerRadius={CORNER}
-									fill={fill ? `url(#${uid}-${i})` : colorAt(arc.data as TData, i)}
-									class="hr-donut-arc"
-									data-hovered={isHovered ? "" : undefined}
-									style="opacity: {dimmed ? 0.4 : 1}; translate: {dx}px {dy}px"
-									onmouseenter={() => (hovered = id)}
-									onmouseleave={() => (hovered = null)}
-								/>
+	<!-- WHY: one slice has nothing to step through, so it isn't a tab stop. -->
+	<ChartPlot
+		class="hr-donut-plot"
+		height="{height}px"
+		label="{label ?? center}: {formatValue(total)}"
+		{table}
+		onStep={filtered.length > 1 ? step : undefined}
+	>
+		{#if filtered.length === 0}
+			<div class="empty">
+				<p>{words.noData}</p>
+			</div>
+		{:else}
+			<Chart
+				data={filtered}
+				x={valueKey}
+				c={colorKey ? idAccessor : undefined}
+				cScale={scaleOrdinal()}
+				cDomain={colorDomain}
+				cRange={colorRange}
+			>
+				<Svg aria-hidden="true">
+					<Group center>
+						{#if fill}
+							{#each filtered as d, i (i)}
+								{#if fill === "dither"}
+									<DitherTile
+										id="{uid}-{i}"
+										color={colorAt(d, i)}
+										x={-half}
+										y={-half}
+										width={half * 2}
+										height={half * 2}
+										density={rim}
+									/>
+								{:else}
+									<PatternTile
+										id="{uid}-{i}"
+										tile={FILL_TILES[fill]}
+										color={colorAt(d, i)}
+										tint={FILL_TINT}
+									/>
+								{/if}
 							{/each}
-						{/snippet}
-					</Pie>
-					<Text
-						value={hoveredItem ? formatValue(Number(hoveredItem[valueKey])) : formatValue(total)}
-						textAnchor="middle"
-						dy={-4}
-						class="hr-donut-center-value"
-					/>
-					<Text
-						value={hoveredItem ? String(hoveredItem[labelKey]) : (centerLabel ?? words.total)}
-						textAnchor="middle"
-						dy={14}
-						class="hr-donut-center-label"
-					/>
-				</Group>
-			</Svg>
-		</Chart>
-	{/if}
+						{/if}
+						<Pie {innerRadius} {outerRadius} cornerRadius={CORNER} padAngle={PAD_ANGLE} sort={null}>
+							{#snippet children({ arcs })}
+								{#each arcs as arc, i (i)}
+									{const id = $derived(idAccessor(arc.data as TData))}
+									{const isHovered = $derived(hovered === id)}
+									{const dimmed = $derived(hovered !== null && !isHovered)}
+									{const mid = $derived((arc.startAngle + arc.endAngle) / 2)}
+									{const dx = $derived(isHovered ? Math.sin(mid) * HOVER_OFFSET : 0)}
+									{const dy = $derived(isHovered ? -Math.cos(mid) * HOVER_OFFSET : 0)}
+									<Arc
+										startAngle={arc.startAngle}
+										endAngle={arc.startAngle + (arc.endAngle - arc.startAngle) * sweep(i)}
+										padAngle={arc.padAngle}
+										{innerRadius}
+										{outerRadius}
+										cornerRadius={CORNER}
+										fill={fill ? `url(#${uid}-${i})` : colorAt(arc.data as TData, i)}
+										class="hr-donut-arc"
+										data-hovered={isHovered ? "" : undefined}
+										style="opacity: {dimmed ? 0.4 : 1}; translate: {dx}px {dy}px"
+										onmouseenter={() => (hovered = id)}
+										onmouseleave={() => (hovered = null)}
+									/>
+								{/each}
+							{/snippet}
+						</Pie>
+						<Text
+							value={hoveredItem ? formatValue(Number(hoveredItem[valueKey])) : formatValue(total)}
+							textAnchor="middle"
+							dy={-4}
+							class="hr-donut-center-value"
+						/>
+						<Text
+							value={hoveredItem ? String(hoveredItem[labelKey]) : center}
+							textAnchor="middle"
+							dy={14}
+							class="hr-donut-center-label"
+						/>
+					</Group>
+				</Svg>
+			</Chart>
+		{/if}
+	</ChartPlot>
 </div>

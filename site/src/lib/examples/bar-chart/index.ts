@@ -26,4 +26,9 @@ export default [
     title: "Below zero",
     note: "Bars under zero hang from a zero line. In a stacked bar, the losses pile down on their own, so they never hide a gain.",
   },
+  {
+    name: "target",
+    title: "A target line",
+    note: "Set reference to draw a dashed line at a goal, a budget or a limit. It stands up when the bars run sideways. The axis always reaches it.",
+  },
 ] satisfies Example[];

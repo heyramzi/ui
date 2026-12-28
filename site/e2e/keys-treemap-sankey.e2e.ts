@@ -47,6 +47,28 @@ test("bars and their line read out as one row", async ({ page }) => {
   await expect(live).toHaveText("Jan: Revenue $48,200, Margin 31%");
 });
 
+for (const [slug, center] of [
+  ["donut-chart", ".hr-donut-center-label"],
+  ["ring-chart", ".hr-ring .label"],
+]) {
+  test(`the ${slug} names each part by keyboard`, async ({ page }) => {
+    await page.goto(`/components/${slug}`, { waitUntil: "networkidle" });
+    const plot = page.getByRole("application").first();
+    const live = plot.locator("xpath=following-sibling::p[@aria-live='polite'][1]");
+    const label = page.locator(center).first();
+    const resting = await label.textContent();
+    await plot.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(live).toHaveText(/Share of/);
+    const first = await label.textContent();
+    expect(first).not.toBe(resting);
+    await page.keyboard.press("ArrowRight");
+    await expect(label).not.toHaveText(first ?? "");
+    await page.keyboard.press("Escape");
+    await expect(label).toHaveText(resting ?? "");
+  });
+}
+
 test.describe("on touch", () => {
   test.use({ hasTouch: true });
 

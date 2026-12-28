@@ -10,12 +10,19 @@ type Scale = {
   ticks?: (count: number) => unknown[];
 };
 
+/** A time scale jumps from weeks to months, which can leave a narrow plot a single label. */
+function enough(ticks: (count: number) => unknown[], width: number): unknown[] {
+  const count = Math.round(width / SPACING);
+  const first = ticks(count);
+  return first.length > 1 ? first : ticks(count * 2 + 1);
+}
+
 /** Ticks for a bottom axis: every label where they fit, else every second, third and so on. */
 export function labelTicks(format: (v: unknown) => string) {
   return (scale: Scale): unknown[] => {
     const [start, end] = scale.range();
     const width = Math.abs(end - start);
-    const ticks = scale.ticks ? scale.ticks(Math.round(width / SPACING)) : scale.domain();
+    const ticks = scale.ticks ? enough(scale.ticks, width) : scale.domain();
     if (!width || ticks.length < 2) return ticks;
     const slot = width / ticks.length;
     const half = ticks.map((v) => (format(v).length * CHAR) / 2);

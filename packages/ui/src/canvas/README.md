@@ -21,7 +21,7 @@ MIT. It runs on any domain and costs nothing per install.
 npm install @heyramzi/ui @xyflow/svelte svelte
 ```
 
-Peers: `svelte` ^5.57.2 and `@xyflow/svelte` ^1.7.0. The canvas is the one subpath whose peer you add yourself.
+Peers: `svelte` ^5.57.2 and `@xyflow/svelte` ^2.0.1. The canvas is the one subpath whose peer you add yourself.
 
 The package ships Svelte source, so your app needs `@sveltejs/vite-plugin-svelte`. A SvelteKit app has it already.
 

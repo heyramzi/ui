@@ -1911,6 +1911,11 @@
           "default": "(v) => String(v)"
         },
         {
+          "name": "reference",
+          "type": "ChartReference",
+          "description": "A dashed line at a target, budget or limit. The value axis always reaches it."
+        },
+        {
           "name": "formatTick",
           "type": "(v: unknown) => string",
           "description": "Axis tick label. Return \"\" to skip a tick. Defaults to formatX."
@@ -5694,6 +5699,16 @@
           "description": "Translates the words the chart writes itself."
         },
         {
+          "name": "label",
+          "type": "string",
+          "description": "The chart's accessible name. Defaults to the center label."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "description": "Column header for the slices in the hidden table. Defaults to labelKey."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()",
@@ -7084,6 +7099,12 @@
           "type": "\"horizontal\" | \"vertical\"",
           "default": "\"horizontal\"",
           "description": "The way the stages run. Vertical leaves long labels more room on a phone."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
         },
         {
           "name": "reveal",
@@ -8993,6 +9014,11 @@
           "name": "formatX",
           "type": "(v: unknown) => string",
           "default": "(v) => String(v)"
+        },
+        {
+          "name": "reference",
+          "type": "ChartReference",
+          "description": "A dashed line at a target, budget or limit. The value axis always reaches it."
         },
         {
           "name": "label",
@@ -11739,8 +11765,7 @@
         {
           "name": "defaultLabel",
           "type": "string",
-          "default": "\"Total\"",
-          "description": "Center label when nothing is hovered."
+          "description": "Center label when nothing is hovered. Defaults to `labels.total`."
         },
         {
           "name": "formatValue",
@@ -11783,6 +11808,17 @@
         {
           "name": "ariaLabel",
           "type": "string"
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Column header for the rings in the hidden table."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself."
         },
         {
           "name": "children",
@@ -11899,6 +11935,12 @@
           "name": "color",
           "type": "string",
           "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "Puts a faded pattern behind the plot, in place of the grid lines."
         },
         {
           "name": "height",
@@ -16594,6 +16636,12 @@
           "description": "Softens the left and right ends of the filled area instead of cutting them off at the plot edge."
         },
         {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "Puts a faded pattern behind the plot, in place of the grid lines."
+        },
+        {
           "name": "ariaLabel",
           "type": "string",
           "default": "label",
@@ -17452,6 +17500,12 @@
           "type": "string",
           "default": "\"var(--chart-series-1)\"",
           "description": "The totals' fill. Ups take `--success` and downs `--destructive`."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in each bar's colour, in place of the solid colour."
         },
         {
           "name": "height",

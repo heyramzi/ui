@@ -9,6 +9,7 @@
 	import BarDither from "#src/charts/bar-dither.svelte";
 	import BarLines from "#src/charts/bar-lines.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
+	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand, type ScaleBand } from "d3-scale";
@@ -61,6 +62,8 @@
 		leftPadding?: number;
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
+		/** A dashed line at a target, budget or limit. The value axis always reaches it. */
+		reference?: ChartReference;
 		/** Axis tick label. Return "" to skip a tick. Defaults to formatX. */
 		formatTick?: (v: unknown) => string;
 		/** The chart's accessible name and the hidden data table's caption. */
@@ -97,6 +100,7 @@
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		formatTick,
+		reference,
 		label,
 		xLabel,
 		yLabel,
@@ -183,6 +187,7 @@
 	const seriesKeys = $derived((series ?? []).map((s) => s.key));
 	const stack = $derived(series ? stackSeries(data, seriesKeys) : null);
 	const levels = $derived([
+		reference?.value ?? 0,
 		...(stack ? [stack.low, stack.high] : data.map(valueOf)),
 		...reach(lines.filter((l) => l.axis !== "right")),
 	]);
@@ -332,7 +337,12 @@
 				yDomain={horizontal ? undefined : axis.domain}
 				xNice={horizontal && axis.nice}
 				yNice={!horizontal && axis.nice}
-				padding={{ left: horizontal ? leftPadding : 48, bottom: 28, top: 8, right: axes ? 48 : 12 }}
+				padding={{
+					left: horizontal ? leftPadding : 48,
+					bottom: 28,
+					top: horizontal && reference ? 24 : 8,
+					right: axes ? 48 : 12,
+				}}
 				tooltipContext={{ mode: "band" }}
 				bind:context
 			>
@@ -421,6 +431,9 @@
 							motion="none"
 							bar={{ rounded: "edge", radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
+					{/if}
+					{#if reference}
+						<ReferenceLine {reference} upright={horizontal} />
 					{/if}
 					{#if lines.length > 0}
 						<BarLines {lines} />

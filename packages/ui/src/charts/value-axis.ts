@@ -17,3 +17,10 @@ export function valueAxis(low: number, high: number, count = 4): ValueAxis {
   const ticks = ticksBelowZero([from, to], count);
   return { domain: [Math.min(from, ticks[0]), to], nice: false, ticks };
 }
+
+/** Whether a target's label, which sits over its line, has more room at the end of the plot. */
+export function labelAtEnd(target: number, first: number[], last: number[]): boolean {
+  const room = (values: number[]) =>
+    Math.min(...values.filter((v) => v >= target).map((v) => v - target), Infinity);
+  return room(last) > room(first);
+}

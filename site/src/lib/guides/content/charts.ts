@@ -169,7 +169,7 @@ export default {
             "`series` is one entry per line, with a name people can read. You can add a `color` to each. A bar chart needs both `label` and `color`.",
             "`yKey` is the short way to draw one column. A line or area chart then shows the column's own name, so use `series` when you want a better one.",
             "`area={false}` takes the tint off a line chart. Do that when lines cross, because 2 tints on top of each other go muddy.",
-            "`label` is the name a screen reader says first. Give every chart one. A donut has no `label`, so [put a legend beside it](/docs/accessibility#charts).",
+            "`label` is the name a screen reader says first. Give every chart one. A ring calls it `ariaLabel`.",
           ],
         },
         "This is what the other charts take.",
@@ -236,7 +236,7 @@ export default {
       id: "fills",
       title: "Fills and backdrops",
       body: [
-        "With `fill`, the chart draws a pattern in place of the plain colour. It works on area, bar, ring, radial bar and donut charts.",
+        "With `fill`, the chart draws a pattern in place of the plain colour. It works on area, bar, funnel, waterfall, ring, radial bar and donut charts.",
         {
           demo: {
             title: "The 4 fills",
@@ -245,7 +245,7 @@ export default {
             source: fillsSource.trim(),
           },
         },
-        "`backdrop` puts a faded pattern behind an area, line or bar chart. It takes `hatch`, `dots` or `grid`. It replaces the grid lines, so use it where nobody has to read a value off the axis.",
+        "`backdrop` puts a faded pattern behind an area, line, bar, time series or scatter chart. It takes `hatch`, `dots` or `grid`. It replaces the grid lines, so use it where nobody has to read a value off the axis.",
         "Use one effect per chart and 2 on a screen. A pattern should also mean something. `hatch` works for a plan or a forecast beside a chart of real numbers.",
         "For the colours themselves, see [chart colours](/docs/theming#chart-colours).",
       ],
@@ -286,10 +286,10 @@ export default {
       id: "target",
       title: "A target line",
       body: [
-        "`reference` draws a dashed line across an area chart, for a budget, a quota or a limit. The chart makes room for it, even when every value is far below.",
+        "`reference` draws a dashed line across an area, line or bar chart, for a budget, a quota or a limit. The chart makes room for it, even when every value is far below.",
         { code: target, lang: "svelte" },
         "Write the whole label yourself, with the number in it. Leave `color` out unless crossing the line is good or bad news.",
-        "Only the area chart has `reference`. The [revenue against target recipe](/recipes#revenue-against-target) shows how to do it with lines and with bars.",
+        "A target that moves during the year is a second line in `series`. The [revenue against target recipe](/recipes#revenue-against-target) shows both.",
       ],
     },
     {

@@ -7,6 +7,7 @@ import FunnelChart from "#src/charts/funnel-chart.svelte";
 import HeatmapChart from "#src/charts/heatmap-chart.svelte";
 import { chartLabels, DEFAULT_CHART_LABELS, type ChartLabels } from "#src/charts/labels.js";
 import LineChart from "#src/charts/line-chart.svelte";
+import RingChart from "#src/charts/ring-chart.svelte";
 import SankeyChart from "#src/charts/sankey-chart.svelte";
 import Sparkline from "#src/charts/sparkline.svelte";
 import TimeSeriesChart from "#src/charts/time-series-chart.svelte";
@@ -30,6 +31,7 @@ const FRENCH: ChartLabels = {
   keptFrom: (stage) => `Gardés depuis ${stage}`,
   noChange: "aucun",
   shareOfTotal: "Part du tout",
+  shareOfGoal: "Part du but",
   shareOf: (name) => `Part de ${name}`,
   flow: (source, target) => `${source} vers ${target}`,
   point: (n) => `Projet ${n}`,
@@ -189,6 +191,18 @@ describe("chart labels", () => {
       valueKey: "v" as const,
     });
     expect(text).toContain("Somme: 42");
+    expect(text).toContain("Part du tout");
+    expect(text).not.toMatch(ENGLISH);
+  });
+
+  it("leaves no English in a ring", () => {
+    const data = [
+      { label: "Morel", value: 12, maxValue: 24 },
+      { label: "Pine", value: 30, maxValue: 40 },
+    ];
+    const text = render(RingChart, { labels: FRENCH, xLabel: "Client", data });
+    expect(text).toContain("Somme: 42");
+    expect(text).toContain("Part du but");
     expect(text).not.toMatch(ENGLISH);
   });
 

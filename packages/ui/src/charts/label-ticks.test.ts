@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { scaleBand } from "d3-scale";
+import { scaleBand, scaleUtc } from "d3-scale";
 import { labelTicks } from "#src/charts/label-ticks.js";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -18,6 +18,14 @@ describe("labelTicks", () => {
   it("keeps short names beside a long one that still fits", () => {
     const ages = ["Not due", "1-30", "31-60", "60+"];
     expect(ticks(scaleBand().domain(ages).range([0, 170]))).toEqual(ages);
+  });
+
+  it("gives a narrow plot of dates more than one", () => {
+    const dates = scaleUtc()
+      .domain([Date.UTC(2026, 9, 15), Date.UTC(2026, 10, 28)])
+      .range([0, 262]);
+    const named = labelTicks((d) => (d as Date).toISOString().slice(5, 10));
+    expect(named(dates).length).toBeGreaterThan(1);
   });
 
   it("leaves an unmeasured plot and a single label alone", () => {

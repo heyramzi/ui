@@ -1,6 +1,6 @@
 # @heyramzi/ui
 
-Svelte 5 UI primitives you copy into your project and own. Components, visual
+Svelte 5 UI primitives you install, or copy into your project and own. Components, visual
 effects, CSS animations and a small set of chat and AI surfaces. No build step, no runtime wrapper,
 no framework lock-in.
 
@@ -34,7 +34,11 @@ Import the style layer once, after Tailwind:
 @import "tailwindcss";
 @import "@heyramzi/ui/tokens.css";
 @import "@heyramzi/ui/animations";
+@source "../../node_modules/@heyramzi/ui/src";
 ```
+
+`@source` tells Tailwind to read the kit's files, since it skips `node_modules`. The path starts at
+the stylesheet itself.
 
 `tokens.css` carries a neutral palette, the semantic tokens and the craft layer
 (radius, elevation, focus, motion). `animations` carries the keyframes the

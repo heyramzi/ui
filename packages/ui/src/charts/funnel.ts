@@ -32,7 +32,7 @@ export function funnelJoin(join: {
   start: number;
   end: number;
   vertical: boolean;
-  /** How far the join runs under the next bar, so its rounded corners sit on the tint. */
+  /** How far the join runs under both bars, so their rounded corners sit on the tint. */
   tuck?: number;
 }): string {
   const { from, to, mid, vertical, tuck = 8 } = join;
@@ -41,10 +41,10 @@ export function funnelJoin(join: {
   const at = (along: number, across: number) =>
     vertical ? `${across},${along}` : `${along},${across}`;
   return [
-    `M${at(from - 8, mid - s)}L${at(from, mid - s)}`,
+    `M${at(from - tuck, mid - s)}L${at(from, mid - s)}`,
     `C${at(bend, mid - s)} ${at(bend, mid - e)} ${at(to, mid - e)}`,
     `L${at(to + tuck, mid - e)}L${at(to + tuck, mid + e)}L${at(to, mid + e)}`,
     `C${at(bend, mid + e)} ${at(bend, mid + s)} ${at(from, mid + s)}`,
-    `L${at(from - 8, mid + s)}Z`,
+    `L${at(from - tuck, mid + s)}Z`,
   ].join("");
 }

@@ -6,6 +6,9 @@
 @layer components {
   .hr-donut-chart {
     width: 100%;
+  }
+
+  .hr-donut-chart .hr-donut-plot {
     display: flex;
     justify-content: center;
   }

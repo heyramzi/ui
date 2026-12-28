@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { valueAxis } from "#src/charts/value-axis.js";
+import { labelAtEnd, valueAxis } from "#src/charts/value-axis.js";
 
 describe("valueAxis", () => {
   it("leaves positive data on zero, for the scale to round", () => {
@@ -22,5 +22,13 @@ describe("valueAxis", () => {
     expect(marks[0]).toBeLessThan(0);
     expect(marks).toContain(0);
     expect(marks[0]).toBeGreaterThanOrEqual(domain[0]);
+  });
+});
+
+describe("labelAtEnd", () => {
+  it("moves a label off data that starts right above the line", () => {
+    expect(labelAtEnd(30, [34], [21])).toBe(true);
+    expect(labelAtEnd(42, [31], [52])).toBe(false);
+    expect(labelAtEnd(30, [10], [20])).toBe(false);
   });
 });

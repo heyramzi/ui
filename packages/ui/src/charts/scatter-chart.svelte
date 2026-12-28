@@ -6,6 +6,8 @@
 	import "#src/charts/scatter-chart.css";
 	import { Axis, Chart, Svg, Tooltip, type ChartState } from "layerchart";
 	import { chartTable } from "#src/charts/chart-a11y.js";
+	import Backdrop from "#src/charts/backdrop.svelte";
+	import type { ChartBackdrop } from "#src/charts/fills.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import Legend from "#src/charts/legend.svelte";
@@ -46,6 +48,8 @@
 		/** The groups' order, names and colours. Defaults to every group, as the data names them. */
 		series?: Series[];
 		color?: string;
+		/** Puts a faded pattern behind the plot, in place of the grid lines. */
+		backdrop?: ChartBackdrop;
 		/** Body height in px, or "fill" to grow to the parent's height (parent must
 		 * be a flex column that gives the chart a determinate height). Default 300. */
 		height?: number | "fill";
@@ -81,6 +85,7 @@
 		groupKey,
 		series: seriesInput,
 		color = "var(--chart-series-1)",
+		backdrop,
 		height = 300,
 		formatX = (v) => v.toLocaleString(),
 		formatY = (v) => v.toLocaleString(),
@@ -218,8 +223,12 @@
 					<Svg aria-hidden="true">
 						<Axis placement="left" format={(v) => yTick(Number(v))} ticks={yAxis.ticks} />
 						<Axis placement="bottom" format={(v) => xTick(Number(v))} ticks={xAxis.ticks} />
-						<Axis placement="left" grid rule={false} ticks={yAxis.ticks} format={() => ""} />
-						<Axis placement="bottom" grid rule={false} ticks={xAxis.ticks} format={() => ""} />
+						{#if backdrop}
+							<Backdrop pattern={backdrop} />
+						{:else}
+							<Axis placement="left" grid rule={false} ticks={yAxis.ticks} format={() => ""} />
+							<Axis placement="bottom" grid rule={false} ticks={xAxis.ticks} format={() => ""} />
+						{/if}
 						{#if rows.some((d) => d.y < 0)}<ZeroLine />{/if}
 						{#if rows.some((d) => d.x < 0)}<ZeroLine horizontal />{/if}
 						<text class="hr-scatter-title" x={8 - PADDING.left} y={-12}>{names.y}</text>

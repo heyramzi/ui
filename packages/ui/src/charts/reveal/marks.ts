@@ -106,11 +106,12 @@ export function funnelParticles(chart: HTMLElement, vertical: boolean): Playing 
   const { x, y, width, height } = group.getBBox();
   const marks = [...group.querySelectorAll<SVGPathElement | SVGRectElement>("path, rect")].map(
     (el): ParticleMark => {
-      const { fill, fillOpacity } = getComputedStyle(el);
+      // The fill may be a pattern, so the colour travels as `color`.
+      const { color, fillOpacity } = getComputedStyle(el);
       const box = el.getBBox();
       return {
         ...entrance.timing,
-        color: fill,
+        color,
         opacity: Number(fillOpacity),
         sweep: { kind: "open", axis: vertical ? "x" : "y" },
         paint(ctx) {

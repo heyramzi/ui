@@ -146,9 +146,11 @@
 * `area={false}` on `LineChart` drops the gradient under the lines.
 * `format` on a `Figure` series row writes that row in its own unit.
 * `labels` on every chart translates the words it writes itself, screen reader text included. They all take the same `ChartLabels`. `AreaChart`, `LineChart` and `Sparkline` take `xLabel`, and `Sparkline` takes `yLabel`.
+* `reference` on `LineChart` and `BarChart` draws a dashed line at a target, like on `AreaChart`.
+* `DonutChart` and `RingChart` take the arrow keys and carry a hidden table of their values. A chart with one slice or one ring stays a plain image. Name a donut with `label`.
 * An empty `TimeSeriesChart` says "No data", like the other charts.
-* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart` and `DonutChart`.
-* `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
+* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `FunnelChart`, `WaterfallChart`, `RingChart`, `RadialBarChart` and `DonutChart`.
+* `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart`, `BarChart`, `TimeSeriesChart` and `ScatterChart` puts a faded pattern in place of the grid lines.
 * `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.
 * `reveal="particles"` on `RingChart`, `DonutChart` and `FunnelChart` gathers particles into the shape as it enters.
 * `SuccessCheck` from `components/success-check` draws the disc and the tick, and plays when it mounts. It replaces the `.t-success-check` classes, so delete your own disc and SVG. `bare` shows only the tick.

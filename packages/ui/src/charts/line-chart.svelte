@@ -18,6 +18,7 @@
 	import AxisPill from "#src/charts/axis-pill.svelte";
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
+	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { curveMonotoneX } from "d3-shape";
@@ -35,7 +36,7 @@
 	import TailClip from "#src/charts/tail-clip.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks } from "#src/charts/stack.js";
-	import { valueAxis } from "#src/charts/value-axis.js";
+	import { labelAtEnd, valueAxis } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
@@ -77,6 +78,8 @@
 		dashArray?: string;
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
+		/** A dashed line at a target, budget or limit. The value axis always reaches it. */
+		reference?: ChartReference;
 		/** The chart's accessible name. Its data range and values are read after it. */
 		label?: string;
 		/** Column header for the x values in the hidden table. Defaults to xKey. */
@@ -106,6 +109,7 @@
 		dashArray = "5 4",
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
+		reference,
 		label = "Line chart",
 		xLabel,
 		labels,
@@ -154,9 +158,13 @@
 				? [{ key: yKey, label: yKey, color }]
 				: [],
 	);
-	const levels = $derived(data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))));
+	const levels = $derived([
+		reference?.value ?? 0,
+		...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))),
+	]);
 	const axis = $derived(valueAxis(Math.min(0, ...levels), Math.max(0, ...levels)));
 	const zero = () => 0;
+	const ends = (d: TData) => series.map((s) => Number(d[s.key] ?? 0));
 	const curve = $derived(smooth ? curveMonotoneX : undefined);
 	const fade = $derived(resolveEdgeFade(edgeFade));
 	const fadeMask = $derived(fade > 0 ? `url(#${uid}-fade)` : undefined);
@@ -299,6 +307,12 @@
 							{/each}
 						{/snippet}
 					</HoverFocus>
+					{#if reference}
+						<ReferenceLine
+							{reference}
+							atEnd={labelAtEnd(reference.value, ends(data[0]), ends(data[data.length - 1]))}
+						/>
+					{/if}
 					<HoverDots cross="{uid}-cross" {series} />
 					<AxisPill format={formatX} />
 				</Svg>

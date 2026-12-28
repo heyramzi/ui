@@ -31,6 +31,7 @@ const donut = `<script lang="ts">
   labelKey="source"
   colorKey="color"
   centerLabel="Visits"
+  label="Visits by source"
 />
 <Legend
   items={data.map((d) => ({ label: d.source, value: d.visits, color: d.color }))}
@@ -149,7 +150,7 @@ export default {
             "A hidden table lists every value for a screen reader to browse.",
           ],
         },
-        "Donut, ring and gauge charts work differently. A donut is a single image with a name and one figure, so a screen reader doesn't hear its slices. Put a legend beside a donut to list them.",
+        "A gauge is a single image with a name and one figure, since it shows one number. A donut's slices have no names on screen, so put a legend beside it.",
         { code: donut, lang: "svelte" },
       ],
     },
@@ -182,7 +183,7 @@ export default {
         "Then pass them to the chart, with its name and its column names.",
         { code: translated, lang: "svelte" },
         'To change one word only, pass that word: `labels={{ noData: "Nothing yet" }}`.',
-        "The ring and the gauge write one word, so they take `defaultLabel`. Every other chart takes `labels`.",
+        "The gauge writes one word, so it takes `defaultLabel`. Every other chart takes `labels`.",
       ],
     },
   ],
