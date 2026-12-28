@@ -11,13 +11,15 @@
 	// =========================
 	// TYPES
 	// =========================
-	type Point = { x: number; y: number } | null;
+	type Point = { x: number; y: number; floor: number } | null;
 
 	interface Props {
 		/** Clip id, unique to this series. */
 		id: string;
-		/** The series' key in the chart's rows. */
+		/** The series' line, as a key in the chart's rows. */
 		y: string;
+		/** The key of the line it's stacked on. Zero when unset. */
+		base?: string;
 		color: string;
 		/** The curve the series' line is drawn with, so both share one edge. */
 		curve?: CurveFactory;
@@ -27,7 +29,7 @@
 	// =========================
 	// PROPS
 	// =========================
-	let { id, y, color, curve = curveLinear, mask }: Props = $props();
+	let { id, y, base, color, curve = curveLinear, mask }: Props = $props();
 
 	const ctx = getChartContext<Record<string, unknown>>();
 
@@ -37,19 +39,26 @@
 	const drawn = (p: Point) => p !== null;
 	const px = (p: Point) => p?.x ?? 0;
 	const py = (p: Point) => p?.y ?? 0;
+	const pf = (p: Point) => p?.floor ?? 0;
 
 	// =========================
 	// DERIVED
 	// =========================
-	const baseline = $derived(Number(ctx.yScale(0)));
 	const points = $derived(
 		ctx.flatData.map((row): Point =>
-			row[y] == null ? null : { x: plotX(ctx, row), y: Number(ctx.yScale(row[y])) },
+			row[y] == null
+				? null
+				: {
+						x: plotX(ctx, row),
+						y: Number(ctx.yScale(row[y])),
+						floor: Number(ctx.yScale(base ? row[base] : 0)),
+					},
 		),
 	);
 	const edge = $derived(line<Point>(px, py).defined(drawn).curve(curve)(points) ?? "");
-	const shape = $derived(area<Point>(px, baseline, py).defined(drawn).curve(curve)(points) ?? "");
-	const cells = $derived(areaDitherPath(flattenLine(edge), baseline));
+	const shape = $derived(area<Point>(px, pf, py).defined(drawn).curve(curve)(points) ?? "");
+	const floor = $derived(line<Point>(px, pf).defined(drawn).curve(curve)(points) ?? "");
+	const cells = $derived(areaDitherPath(flattenLine(edge), flattenLine(floor)));
 </script>
 
 <!-- =========================== -->

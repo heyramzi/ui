@@ -14,8 +14,8 @@ describe("niceStep", () => {
 describe("dualAxis", () => {
   it("gives clicks and impressions the same number of grid lines", () => {
     const { left, right } = dualAxis(160, 6000);
-    expect(left).toEqual({ max: 200, ticks: [0, 50, 100, 150, 200] });
-    expect(right).toEqual({ max: 8000, ticks: [0, 2000, 4000, 6000, 8000] });
+    expect(left).toEqual({ min: 0, max: 200, ticks: [0, 50, 100, 150, 200] });
+    expect(right).toEqual({ min: 0, max: 8000, ticks: [0, 2000, 4000, 6000, 8000] });
   });
 
   it("keeps every point inside both domains", () => {
@@ -30,6 +30,21 @@ describe("dualAxis", () => {
       expect(right.max).toBeGreaterThanOrEqual(r);
       expect(left.ticks.length).toBe(right.ticks.length);
     }
+  });
+
+  it.each([
+    [160, 6000, -40, 0],
+    [160, 6000, 0, -900],
+    [0, 50, -300, -400],
+    [12, 3, -5, -8],
+  ])("reaches under zero on both sides, on one zero line (%s, %s, %s, %s)", (l, r, ll, rl) => {
+    const { left, right } = dualAxis(l, r, { leftMin: ll, rightMin: rl });
+    expect(left.min).toBeLessThanOrEqual(ll);
+    expect(right.min).toBeLessThanOrEqual(rl);
+    expect(left.max).toBeGreaterThanOrEqual(l);
+    expect(right.max).toBeGreaterThanOrEqual(r);
+    expect(left.ticks.indexOf(0)).toBe(right.ticks.indexOf(0));
+    expect(left.ticks.length).toBe(right.ticks.length);
   });
 
   it("draws one interval for an empty series instead of dividing by zero", () => {

@@ -88,6 +88,19 @@ describe("areaDitherPath", () => {
     expect(Math.max(...xs)).toBe(237);
   });
 
+  it("stays between the line and the line it's stacked on", () => {
+    const floor = [flat(0, 240).map((p) => ({ ...p, y: 120 }))];
+    const rows = [...cellsPerRow(areaDitherPath([flat(0, 240)], floor)).keys()];
+    expect(Math.min(...rows)).toBe(0);
+    expect(Math.max(...rows)).toBeLessThan(40);
+  });
+
+  it("is dense along a line under zero and thins up to it", () => {
+    const inked = quarters(areaDitherPath([flat(0, 240).map((p) => ({ ...p, y: 240 }))], 0));
+    expect(inked).toEqual(inked.toSorted((a, b) => a - b));
+    expect(inked[3]).toBeGreaterThan(inked[0] * 4);
+  });
+
   it("draws nothing without a line", () => {
     expect(areaDitherPath([], 240)).toBe("");
   });

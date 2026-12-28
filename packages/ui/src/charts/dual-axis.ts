@@ -6,7 +6,7 @@
  * step for its data, and the right picks the smallest nice step that fits its data in that many.
  */
 
-export type AxisScale = { max: number; ticks: number[] };
+export type AxisScale = { min: number; max: number; ticks: number[] };
 
 const NICE = [1, 2, 2.5, 5, 10];
 
@@ -19,25 +19,31 @@ export function niceStep(raw: number): number {
   return multiple * power;
 }
 
-function ticksOf(step: number, count: number): number[] {
+function scaleOf(step: number, down: number, up: number): AxisScale {
   // Rounded so 0.1 x 3 reads 0.3 on the axis, not 0.30000000000000004.
-  return Array.from({ length: count + 1 }, (_, i) => Number((i * step).toPrecision(12)));
+  const ticks = Array.from({ length: down + up + 1 }, (_, i) =>
+    Number(((i - down) * step).toPrecision(12)),
+  );
+  return { min: ticks[0], max: step * up, ticks };
 }
 
+/** How many steps of `step` it takes to reach `size`. */
+const steps = (size: number, step: number) => Math.ceil(Math.max(0, size) / step - 1e-9);
+
 /**
- * Left and right domains from 0, with the same tick count so both axes sit on one grid.
+ * Left and right domains with the same tick count, so both axes sit on one grid and share one zero.
  * `target` is the number of intervals wanted; the left data may round it to one more or less.
+ * A minimum under zero adds the same number of intervals below it on both sides.
  */
 export function dualAxis(
   leftMax: number,
   rightMax: number,
-  target = 4,
+  { leftMin = 0, rightMin = 0, target = 4 } = {},
 ): { left: AxisScale; right: AxisScale } {
-  const leftStep = niceStep(Math.max(0, leftMax) / target);
-  const count = Math.max(1, Math.ceil(Math.max(0, leftMax) / leftStep - 1e-9));
-  const rightStep = niceStep(Math.max(0, rightMax) / count);
-  return {
-    left: { max: leftStep * count, ticks: ticksOf(leftStep, count) },
-    right: { max: rightStep * count, ticks: ticksOf(rightStep, count) },
-  };
+  const leftStep = niceStep((Math.max(0, leftMax) - Math.min(0, leftMin)) / target);
+  const up = Math.max(1, steps(leftMax, leftStep));
+  const upStep = niceStep(Math.max(0, rightMax) / up);
+  const down = steps(-leftMin, leftStep) || steps(-rightMin, upStep);
+  const rightStep = down ? Math.max(upStep, niceStep(-Math.min(0, rightMin) / down)) : upStep;
+  return { left: scaleOf(leftStep, down, up), right: scaleOf(rightStep, down, up) };
 }
