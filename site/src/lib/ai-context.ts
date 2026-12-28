@@ -105,7 +105,6 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/editor/editor.svelte",
     "../../../packages/ui/src/effects/reveal/InView.svelte",
     "../../../packages/ui/src/ai/confirmation/Confirmation.svelte",
-    "../../../packages/ui/src/ai/loading-state/PixelLoader.svelte",
     "../../../packages/ui/src/ai/voice-waveform/VoiceWaveform.svelte",
     "../../../packages/ui/src/animations/text-swap.ts",
   ],

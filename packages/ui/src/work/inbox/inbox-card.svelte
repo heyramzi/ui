@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack, type Snippet } from "svelte";
 	import { AgentAvatar } from "#src/agents/index.js";
-	import { PixelLoader } from "#src/ai/loading-state/index.js";
+	import { Spinner } from "#src/ui/spinner/index.js";
 	import { Button } from "#src/ui/button/index.js";
 	import { Textarea } from "#src/ui/textarea/index.js";
 	import { cn } from "#src/lib/utils.js";
@@ -400,7 +400,10 @@
 
 	{#if item.state === "working"}
 		<div class="flex flex-col gap-1.5 pl-6">
-			<PixelLoader label="Agent is re-running with your note" />
+			<p role="status" class="flex items-center gap-2 text-sm text-muted-foreground">
+				<Spinner class="size-3.5" role="presentation" aria-label={undefined} />
+				Agent is re-running with your note
+			</p>
 			{#if item.steer}
 				<p class="text-muted-foreground border-border border-l-2 pl-3 text-sm">
 					&ldquo;{item.steer}&rdquo;

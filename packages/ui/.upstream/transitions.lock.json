@@ -166,7 +166,8 @@
 		"matrix-dot-loader": {
 			"name": "Matrix dot loader",
 			"sha256": "1d3d243472ca91ce",
-			"local": "ai/loading-state/PixelLoader.svelte"
+			"local": null,
+			"declined": "Spinner and TypingDots cover waiting."
 		},
 		"banner-stacking": {
 			"name": "Banner stacking",

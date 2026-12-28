@@ -202,7 +202,6 @@ export const componentSources: Record<string, string[]> = {
   "rich-editor": ["packages/ui/src/editor/editor.svelte"],
   "in-view": ["packages/ui/src/effects/reveal/InView.svelte"],
   confirmation: ["packages/ui/src/ai/confirmation/Confirmation.svelte"],
-  "loading-state": ["packages/ui/src/ai/loading-state/PixelLoader.svelte"],
   "voice-waveform": ["packages/ui/src/ai/voice-waveform/VoiceWaveform.svelte"],
   motion: ["packages/ui/src/animations/text-swap.ts"],
 };

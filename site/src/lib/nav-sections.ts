@@ -152,7 +152,6 @@ export const sections: Section[] = [
           "ai-button",
           "confirmation",
           "chat-typing",
-          "loading-state",
           "generation-progress",
           "voice-waveform",
         ],

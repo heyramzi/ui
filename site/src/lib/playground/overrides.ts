@@ -355,7 +355,6 @@ const atoms: Record<string, Override> = {
     range: { progress: [0, 1, 0.05], size: [8, 64, 1] },
     when: { progress: (now) => now.variant === "progress" },
   },
-  "loading-state": { range: { startSeconds: [0, 600, 5] } },
   "voice-waveform": { start: { active: true } },
   "star-rating-input": {
     add: [{ name: "value", type: "number", default: "0" }],

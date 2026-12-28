@@ -82,7 +82,6 @@ const PORTED = {
   "checkbox-check": "ui/checkbox/checkbox.svelte",
   "toast-open-close": "ui/sonner/sonner.svelte",
   "banner-stacking": "ui/sonner/sonner.svelte",
-  "matrix-dot-loader": "ai/loading-state/PixelLoader.svelte",
   "number-subtle-change": "animations/number-subtle-change.css",
   "list-row-enter-and-exit": "animations/list-row.css",
   "chip-add-and-remove": "components/chip/tag-chip.svelte",
@@ -104,6 +103,7 @@ const PORTED = {
 
 /** Free upstream, and not ours on purpose. The reason lands in the lockfile. */
 const DECLINED = {
+  "matrix-dot-loader": "Spinner and TypingDots cover waiting.",
   "texts-reveal": "No product staggers a line of text.",
   "streaming-text": "No product streams text word by word.",
   carousel: "The kit has no carousel component.",

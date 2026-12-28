@@ -123,7 +123,6 @@ Imported from `@heyramzi/ui/ai/<name>`, e.g. `import { AiButton } from "@heyramz
 - `chat-window` — ChatGptWindow: a still or playing picture of a ChatGPT conversation for a marketing page, with a connector call row. `messages` takes user text, assistant text or a snippet, and tool steps; every printed string is a prop
 - `confirmation` — Confirmation, ConfirmationTitle, ConfirmationState (`when` names the kind it shows), ConfirmationActions, ConfirmationAction, type ConfirmationKind
 - `generation-progress` — GenerationProgress
-- `loading-state` — PixelLoader
 - `prompt-input` — PromptInput, PromptInputBody, PromptInputToolbar, PromptInputTextarea, PromptInputSubmit
 - `response` — Response
 - `suggestion` — Suggestion, Suggestions

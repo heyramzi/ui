@@ -52,7 +52,6 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `checkbox-check` | `ui/checkbox/checkbox.svelte` — the fill and border, on our checkbox. |
 | `toast-open-close` | `ui/sonner` — svelte-sonner owns toast motion. |
 | `banner-stacking` | `ui/sonner` — stacking and hover spread are what it does. |
-| `matrix-dot-loader` | `ai/loading-state` — `PixelLoader` is the dot-grid loader. |
 | `tabs-sliding` | `ui/tabs/tabs-list.svelte` with `lib/sliding-pill.ts` — the pill slides under the active tab. |
 | `tooltip-open-close` | `ui/tooltip/tooltip-content.svelte` — wired through `.t-dropdown`. |
 | `accordion` | `ui/collapsible/fold.css`, loaded by `ui/collapsible` and `ui/accordion` — `.t-fold`, a grid row that turns around mid-way. |
@@ -77,7 +76,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 | `rating-stars` | `components/star-rating-input`. |
 | `copy-to-clipboard` | `components/copy`. |
 
-Four have no home on purpose. `carousel`: the kit has no carousel. `texts-reveal` and `streaming-text`: no product moves text word by word. `floating-label`: our fields keep their label above the box, where it stays readable.
+Five have no home on purpose. `matrix-dot-loader`: `Spinner` and `TypingDots` cover waiting. `carousel`: the kit has no carousel. `texts-reveal` and `streaming-text`: no product moves text word by word. `floating-label`: our fields keep their label above the box, where it stays readable.
 
 Three files move a number, and each has its own job. `number-subtle-change` is the quiet default, `digit-pop-in` answers a change the user made, and `spinning-counter` rolls a number as an event. Upstream rebuilt the last two on a bouncing 3D drum in December 2026. Ours keep the flat version, since the kit has no bounce.
 

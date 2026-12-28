@@ -8881,43 +8881,6 @@
       "bases": []
     }
   ],
-  "loading-state": [
-    {
-      "name": "PixelLoader",
-      "file": "packages/ui/src/ai/loading-state/PixelLoader.svelte",
-      "props": [
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Working\"",
-          "description": "What the agent is doing. Read out by screen readers."
-        },
-        {
-          "name": "elapsed",
-          "type": "boolean",
-          "default": "true",
-          "description": "Show the running clock beside the label."
-        },
-        {
-          "name": "startSeconds",
-          "type": "number",
-          "default": "0",
-          "description": "Seconds already spent when the loader mounts, e.g. resuming a run."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLDivElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    }
-  ],
   "magic-card": [
     {
       "name": "MagicCard",

@@ -743,12 +743,6 @@ export const meta: Record<string, Meta> = {
     description: "An agent asks before a risky step, then shows what was decided.",
     height: 1200,
   },
-  "loading-state": {
-    title: "Pixel loader",
-    icon: "thinking",
-    description: "A pixel spinner with a label and a running clock.",
-    height: 220,
-  },
   "voice-waveform": {
     title: "Voice waveform",
     icon: "activity",

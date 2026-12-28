@@ -120,13 +120,6 @@ export const chatNotes: Record<string, A11yNote> = {
       "With reduced motion on, the dots stop bouncing.",
     ],
   },
-  "loading-state": {
-    notes: [
-      "The loader is a status named by its label, so a screen reader hears what the agent is doing.",
-      "The elapsed clock sits inside the status, so some screen readers read every tick. Set elapsed={false} if that's noisy.",
-      "With reduced motion on, the grid and the shimmer stop.",
-    ],
-  },
   "generation-progress": {
     notes: [
       'The bar is a progressbar named by the label, with a value like "2 of 5" once it knows the step count.',
