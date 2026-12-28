@@ -17,8 +17,8 @@
 	const projects = [
 		{ name: "Spring menu", client: "Harbour Bakery", owner: "Ana", status: "open" },
 		{ name: "Shop sign", client: "Harbour Bakery", owner: "Tom", status: "done" },
-		{ name: "Annual report", client: "Northwind Trading", owner: "Ana", status: "open" },
-		{ name: "Photo day", client: "Northwind Trading", owner: "Ines", status: "open" },
+		{ name: "Annual report", client: "Alder Trading", owner: "Ana", status: "open" },
+		{ name: "Photo day", client: "Alder Trading", owner: "Ines", status: "open" },
 		{ name: "New website", client: "Oak and Sons Joinery", owner: "Tom", status: "done" },
 	];
 	const views = [

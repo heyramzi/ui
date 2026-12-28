@@ -7,7 +7,7 @@
 	import { salesStatuses } from "#lib/fixtures/sales.js";
 
 	const shapes = [
-		{ variant: "open", name: "Open", use: "Nobody has started." },
+		{ variant: "open", name: "Open", use: "The work is still to do." },
 		{ variant: "dashed", name: "Dashed", use: "It stands for a group, such as All." },
 		{ variant: "progress", name: "In progress", use: "The slice says how far it is." },
 		{ variant: "filled", name: "Filled", use: "It's live right now." },

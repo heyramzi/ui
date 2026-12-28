@@ -14,7 +14,7 @@
 	const currencies = ["Euro", "Pound sterling", "US dollar"];
 	const invoices = [
 		{ number: "2027-014", client: "Harbour Bakery", total: "€1,840" },
-		{ number: "2027-013", client: "Northwind Trading", total: "€6,200" },
+		{ number: "2027-013", client: "Alder Trading", total: "€6,200" },
 		{ number: "2027-012", client: "Oak and Sons Joinery", total: "€960" },
 	];
 
@@ -34,7 +34,7 @@
 		said = "";
 		setTimeout(() => {
 			saving = false;
-			said = "The name is saved.";
+			said = "We saved the name.";
 		}, 900);
 	}
 </script>
@@ -152,7 +152,7 @@
 
 {#snippet long()}
 	<div class="max-w-90">
-		<SectionCard title="Invoices sent to northwindtradinginternationalholdingsandpartners.example">
+		<SectionCard title="Invoices sent to aldertradinginternationalholdingsandpartners.example">
 			{#snippet actions()}
 				<span class="text-xs whitespace-nowrap text-muted-foreground">128 lines</span>
 				<Button size="sm" variant="outline">
