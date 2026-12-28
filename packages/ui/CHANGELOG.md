@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.21.1](https://github.com/heyramzi/ui/compare/ui-v3.21.0...ui-v3.21.1) (2026-12-28)
+
+### Bug Fixes
+
+* fix(ui): components work again on iPhones before iOS 16 and Chrome before 110 (TSK-5159)
+
+
 ## [3.21.0](https://github.com/heyramzi/ui/compare/ui-v3.20.0...ui-v3.21.0) (2026-12-28)
 
 ### What looks different

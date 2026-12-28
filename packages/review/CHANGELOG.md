@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.5](https://github.com/heyramzi/ui/compare/review-v1.2.4...review-v1.2.5) (2026-12-28)
+
+### Bug Fixes
+
+* fix(ui): components work again on iPhones before iOS 16 and Chrome before 110 (TSK-5159)
+
+
 ## [1.2.4](https://github.com/heyramzi/ui/compare/review-v1.2.3...review-v1.2.4) (2026-12-28)
 
 ### Bug Fixes
