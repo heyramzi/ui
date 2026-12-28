@@ -578,8 +578,9 @@ export const meta: Record<string, Meta> = {
   "status-icon": {
     title: "Status icon",
     icon: "statusicon",
-    description: "Registry icons with a dot fallback for the rest.",
-    height: 220,
+    description:
+      "A status's icon from your list, or the Status dot's shape when the list has none.",
+    height: 800,
   },
   thread: {
     title: "Thread",
