@@ -28,6 +28,16 @@ export type EditorLabels = {
   linkInvalid: string;
   applyLink: string;
   removeLink: string;
+  // Block menu
+  blockMenu: string;
+  dragHint: string;
+  addBelow: string;
+  duplicate: string;
+  moveUp: string;
+  moveDown: string;
+  linkCopied: string;
+  copyFailed: string;
+  delete: string;
 };
 
 export const EDITOR_LABELS: EditorLabels = {
@@ -57,4 +67,13 @@ export const EDITOR_LABELS: EditorLabels = {
   linkInvalid: "That is not a link.",
   applyLink: "Apply",
   removeLink: "Remove link",
+  blockMenu: "Block options",
+  dragHint: "Drag to move, click for options",
+  addBelow: "Add a block below",
+  duplicate: "Duplicate",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  linkCopied: "Link copied",
+  copyFailed: "The link was not copied",
+  delete: "Delete",
 };

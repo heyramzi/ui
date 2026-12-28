@@ -1,5 +1,6 @@
 import { Extension } from "@tiptap/core";
 import { Fragment } from "@tiptap/pm/model";
+import { blockIndex, duplicateBlock } from "#src/editor/block-actions.js";
 import {
   NodeSelection,
   Selection,
@@ -14,7 +15,8 @@ import {
  */
 export function moveBlock(state: EditorState, dir: -1 | 1): Transaction | null {
   const { selection, doc } = state;
-  const index = selection.$from.index(0);
+  // Select all rests at the document's own level, where `index` can sit past the last block.
+  const index = blockIndex(state);
   const other = index + dir;
   if (other < 0 || other >= doc.childCount) return null;
 
@@ -37,7 +39,7 @@ export function moveBlock(state: EditorState, dir: -1 | 1): Transaction | null {
   return tr.setSelection(next).scrollIntoView();
 }
 
-/** Alt+Shift+Up and Down: the keyboard way to do what the drag handle does. */
+/** Alt+Shift+Up and Down move a block and Mod+D copies it: the block menu's work, from the keyboard. */
 export const BlockMove = Extension.create({
   name: "blockMove",
   addKeyboardShortcuts() {
@@ -47,6 +49,15 @@ export const BlockMove = Extension.create({
       this.editor.view.dispatch(tr);
       return true;
     };
-    return { "Alt-Shift-ArrowUp": run(-1), "Alt-Shift-ArrowDown": run(1) };
+    const duplicate = () => {
+      const { state, view } = this.editor;
+      view.dispatch(duplicateBlock(state, blockIndex(state)));
+      return true;
+    };
+    return {
+      "Alt-Shift-ArrowUp": run(-1),
+      "Alt-Shift-ArrowDown": run(1),
+      "Mod-d": duplicate,
+    };
   },
 });

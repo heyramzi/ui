@@ -13,6 +13,7 @@
 	import { parseYoutubeUrl } from "#src/editor/youtube-url.js";
 	import { safeImageUrl } from "#src/editor/safe-url.js";
 	import { EDITOR_LABELS, type EditorLabels } from "#src/editor/editor-labels.js";
+	import BlockGutter from "#src/editor/block-gutter.svelte";
 	import SelectionToolbar from "#src/editor/selection-toolbar.svelte";
 	import EditorToolbar from "#src/editor/editor-toolbar.svelte";
 	import SlashMenu from "#src/editor/slash-menu.svelte";
@@ -86,6 +87,7 @@
 	const barId = `${uid}-bar`;
 	let bar: SelectionToolbar | undefined = $state();
 	let showBar = $state(false);
+	let gutter: BlockGutter | undefined = $state();
 
 	// Insert dialogs
 	let showImageDialog = $state(false);
@@ -304,6 +306,13 @@
 						else toolbar?.focusFirst();
 						return true;
 					}
+					if (mod && !event.altKey && !event.shiftKey && event.key === "/") {
+						event.preventDefault();
+						closeSlashMenu();
+						if (showBar) bar?.dismiss();
+						gutter?.openMenu();
+						return true;
+					}
 					if (showBar && event.key === "Escape") {
 						event.preventDefault();
 						bar?.dismiss();
@@ -438,6 +447,15 @@
 			labels={words}
 			{frame}
 		/>
+		<BlockGutter
+			bind:this={gutter}
+			editor={editorInstance}
+			{tick}
+			labels={words}
+			{frame}
+			anchors={isPage ? { label: copyLinkLabel, onCopy: onCopyLink } : null}
+			onAdd={() => editor?.view.dispatch(editor.state.tr.insertText("/"))}
+		/>
 	{/if}
 
 	<!-- Slash command menu -->
@@ -529,6 +547,13 @@
 			caret-color: var(--color-brand);
 		}
 
+		/* The left margin holds the two buttons of the block under the pointer. */
+		@media (hover: hover) {
+			.editor-wrapper:not(.page) .editor-surface :global(.tiptap) {
+				padding-left: 3.5rem;
+			}
+		}
+
 		/* Placeholder */
 		.editor-surface :global(.tiptap p.is-editor-empty:first-child::before) {
 			content: attr(data-placeholder);
@@ -556,58 +581,6 @@
 		@media (hover: hover) and (pointer: fine) {
 			.editor-surface :global(.tiptap img:hover) {
 				box-shadow: 0 0 0 2px oklch(from var(--color-brand) l c h / 0.2);
-			}
-		}
-
-		/* ---- DRAG HANDLE ---- */
-		.editor-surface :global(.drag-handle) {
-			position: absolute;
-			top: 0.25rem;
-			left: -1.5rem;
-			width: 1.25rem;
-			height: 1.25rem;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: var(--color-muted-foreground);
-			cursor: grab;
-			opacity: 0;
-			transition: opacity var(--duration-fast) var(--ease-smooth-out);
-			border-radius: var(--radius-xs);
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.drag-handle:hover) {
-				background: var(--color-accent);
-				color: var(--color-foreground);
-			}
-		}
-
-		.editor-surface :global(.drag-handle:active) {
-			cursor: grabbing;
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap > *:hover .drag-handle) {
-				opacity: 0.5;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap [data-node-view-wrapper]:hover .drag-handle) {
-				opacity: 0.5;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap > *:hover .drag-handle:hover) {
-				opacity: 1;
-			}
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.editor-surface :global(.tiptap [data-node-view-wrapper]:hover .drag-handle:hover) {
-				opacity: 1;
 			}
 		}
 

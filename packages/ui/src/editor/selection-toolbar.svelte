@@ -391,7 +391,7 @@
 											<DropdownMenu.Label>{labels.turnInto}</DropdownMenu.Label>
 											<DropdownMenu.RadioGroup value={kind}>
 												{#each turnIntoKinds(editor) as option (option)}
-													{@const Icon = KIND_ICONS[option]}
+													{const Icon = $derived(KIND_ICONS[option])}
 													<DropdownMenu.RadioItem
 														value={option}
 														onSelect={() => turnInto(editor, option)}

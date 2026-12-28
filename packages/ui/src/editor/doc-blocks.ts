@@ -17,6 +17,18 @@ export type HeadingAnchorsOptions = {
   onCopy?: (url: string, id: string) => void;
 };
 
+/** Copies the page's address with `#id` on it. False when the browser refused the write. */
+export async function copyAnchor(
+  id: string,
+  onCopy?: HeadingAnchorsOptions["onCopy"],
+): Promise<boolean> {
+  const { origin, pathname, search } = window.location;
+  const url = `${origin}${pathname}${search}#${id}`;
+  const copied = await copyText(url);
+  if (copied) onCopy?.(url, id);
+  return copied;
+}
+
 const anchorsKey = new PluginKey("headingAnchors");
 
 /** Gives every heading an `id` and a hover "Copy link" that copies a URL to that section. */
@@ -57,13 +69,10 @@ export const HeadingAnchors = Extension.create<HeadingAnchorsOptions>({
                     button.contentEditable = "false";
                     button.innerHTML = `${LINK_ICON}<span>${options.label}</span>`;
                     button.addEventListener("mousedown", (event) => event.preventDefault());
-                    button.addEventListener("click", () => {
-                      const { origin, pathname, search } = window.location;
-                      const url = `${origin}${pathname}${search}#${id}`;
-                      void copyText(url);
+                    button.addEventListener("click", async () => {
+                      if (!(await copyAnchor(id, options.onCopy))) return;
                       button.dataset.copied = "true";
                       setTimeout(() => delete button.dataset.copied, 1400);
-                      options.onCopy?.(url, id);
                     });
                     return button;
                   },
