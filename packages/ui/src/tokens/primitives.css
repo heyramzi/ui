@@ -199,12 +199,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .t-press,
     .t-lift {
       transition: none;
     }
 
-    .t-press:active {
+    /* The colours still fade. Only the 1px drop goes. */
+    .t-press {
+      transition-property: background-color, border-color, color;
+    }
+
+    .t-press:active:not(:disabled, [aria-disabled="true"]) {
       transform: none;
     }
 
