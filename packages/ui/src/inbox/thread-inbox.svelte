@@ -562,7 +562,9 @@
 				{#each current.pending as entry (entry.id)}
 					<WorkWell
 						scrolls={false}
-						class={entry === pinned ? "p-1.5" : "overflow-visible bg-transparent dark:bg-transparent"}
+						class={entry === pinned
+							? "p-1.5"
+							: "overflow-visible bg-transparent dark:bg-transparent"}
 					>
 						<InboxCard
 							bind:this={cards[entry.id]}
