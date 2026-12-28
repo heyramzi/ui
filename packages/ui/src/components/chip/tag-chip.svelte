@@ -6,6 +6,7 @@
 	import { cn } from "#src/lib/utils.js";
 	import { focusNeighbour } from "#src/lib/focus.js";
 	import { tokenMs } from "#src/lib/motion.js";
+	import { Button } from "#src/ui/button/index.js";
 
 	interface Props extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
 		/** A leading mark: a tag icon, a colour dot, an avatar. */
@@ -68,9 +69,9 @@
 	in:enter
 	out:leave
 	class={cn(
-		"tag-chip inline-flex h-5 max-w-full shrink-0 items-center gap-1 overflow-hidden rounded-sm border border-border bg-muted/60 px-1.5 text-xs text-foreground",
+		"tag-chip inline-flex h-5 max-w-full shrink-0 items-center gap-1 rounded-sm border border-border bg-muted/60 px-1.5 text-xs text-foreground",
 		"[&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
-		onRemove && "pr-0.5",
+		onRemove && "pr-0.5 any-pointer-coarse:h-8 any-pointer-coarse:pr-1 any-pointer-coarse:pl-2",
 		className,
 	)}
 	{...restProps}
@@ -78,10 +79,12 @@
 	{@render icon?.()}
 	<span class="min-w-0 truncate">{@render children?.()}</span>
 	{#if onRemove}
-		<!-- The glyph is 12px; the after: box takes the hit area to 24px without growing the chip. -->
-		<button
-			type="button"
-			class="relative grid size-4 shrink-0 place-items-center rounded-sm text-muted-foreground transition-colors duration-quick ease-smooth-out after:absolute after:-inset-1 hover:bg-foreground/8 hover:text-foreground focus-visible:shadow-[var(--ring-focus)] focus-visible:outline-none motion-reduce:transition-none"
+		<!-- Button's own hit area reaches past the chip, 32px and 44px under a thumb. -->
+		<Button
+			variant="ghost"
+			size="sm"
+			icon
+			class="size-4 rounded-sm text-muted-foreground any-pointer-coarse:size-6"
 			aria-label={removeLabel}
 			tabindex={removeFocusable ? undefined : -1}
 			onmousedown={(e) => {
@@ -90,7 +93,7 @@
 			onclick={onRemove}
 		>
 			<X aria-hidden="true" class="size-3" weight="bold" />
-		</button>
+		</Button>
 	{/if}
 </span>
 
@@ -111,6 +114,12 @@
 
 		.tag-chip:global([data-chip="pinned"]) {
 			width: var(--chip-width);
+		}
+
+		/* Only while it folds: a clipped chip cuts the remove button's hit area and focus ring. */
+		.tag-chip:global([data-chip="pinned"]),
+		.tag-chip:global([data-chip="leaving"]) {
+			overflow: hidden;
 		}
 
 		.tag-chip:global([data-chip="leaving"]) {

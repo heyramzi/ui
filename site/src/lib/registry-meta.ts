@@ -662,9 +662,8 @@ export const meta: Record<string, Meta> = {
   "tag-chip": {
     title: "Tag chip",
     icon: "tag",
-    description:
-      "A label the user wrote: a grey rectangle at the chip radius, an optional mark, and a remove button with a 24px hit area.",
-    height: 160,
+    description: "A small grey label for a tag, a category or a linked thing.",
+    height: 700,
   },
   "work-parts": {
     title: "Work parts",
