@@ -22,6 +22,7 @@ export { default as NumberChart, type NumberDirection } from "#src/charts/number
 export { default as Figure } from "#src/charts/figure.svelte";
 export { default as TrendPill } from "#src/charts/trend-pill.svelte";
 export { default as AnimatedValue } from "#src/charts/animated-value.svelte";
+export type { ChartBackdrop, ChartFill } from "#src/charts/fills.js";
 export { default as EdgeFade } from "#src/charts/edge-fade.svelte";
 export { resolveEdgeFade, EDGE_FADE_DEFAULT } from "#src/charts/edge-fade.js";
 

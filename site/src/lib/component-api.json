@@ -1224,6 +1224,18 @@
           "description": "Softens the left and right ends of the filled area instead of cutting them off at the plot edge."
         },
         {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the gradient."
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -1837,6 +1849,18 @@
           "name": "colorOf",
           "type": "(d: TData) => string",
           "description": "A fill per bar, for bands whose meaning changes along the axis."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
+        },
+        {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
         },
         {
           "name": "height",
@@ -5623,6 +5647,12 @@
           "default": "100"
         },
         {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
+        },
+        {
           "name": "centerLabel",
           "type": "string",
           "description": "Center label shown when nothing is hovered"
@@ -8866,6 +8896,12 @@
           "description": "Softens the left and right ends of the gradient fill instead of cutting them off at the plot edge."
         },
         {
+          "name": "backdrop",
+          "type": "ChartBackdrop",
+          "values": ["\"hatch\"", "\"dots\"", "\"grid\""],
+          "description": "A faded pattern behind the series, in place of the grid lines."
+        },
+        {
           "name": "showMarkers",
           "type": "boolean",
           "default": "false",
@@ -11442,6 +11478,12 @@
           "type": "number",
           "default": "48",
           "description": "Inner radius of the innermost ring in viewBox units."
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the series colour, in place of the solid colour."
         },
         {
           "name": "lineCap",
