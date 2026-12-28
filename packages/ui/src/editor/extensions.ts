@@ -162,7 +162,11 @@ export function buildExtensions({
           Youtube,
           AlignedImage.configure({ inline: false }),
           TaskList,
-          TaskItem.configure({ nested: true }),
+          TaskItem.configure({
+            nested: true,
+            // Its own line only. The stock name runs every nested task into one word.
+            a11y: { checkboxLabel: (node) => node.firstChild?.textContent || "Task" },
+          }),
           Table.configure({ resizable: false }),
           TableRow,
           TableHeader,

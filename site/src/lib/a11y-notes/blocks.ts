@@ -26,7 +26,7 @@ export const blockNotes: Record<string, A11yNote> = {
       'The field is a multi-line text box named by label, "Text editor" by default.',
       "With inline set, the list keys are off and only the marks work.",
       "The page's shortcuts don't hear what you type in the field, except Cmd+S.",
-      'Typing [ ] and a space starts a checklist, and every box is a real checkbox named by its line, like "Task item checkbox for Buy milk".',
+      'Typing [ ] and a space starts a checklist, and every box is a real checkbox named by its line, like "Buy milk".',
     ],
   },
   "rich-editor": {

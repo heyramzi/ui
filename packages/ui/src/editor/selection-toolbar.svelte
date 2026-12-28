@@ -19,6 +19,7 @@
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
 	import { keyLabel } from "#src/editor/editor-keys.js";
 	import { typedLink } from "#src/editor/safe-url.js";
+	import { topLayer } from "#src/editor/top-layer.js";
 	import {
 		KIND_ICONS,
 		kindAt,
@@ -304,6 +305,7 @@
 	}
 >
 	<Popover.Content
+		{@attach topLayer}
 		{id}
 		bind:ref={content}
 		customAnchor={anchor}
@@ -373,13 +375,18 @@
 														<Button {...props} variant="ghost" size="sm" class="gap-1 font-normal">
 															<span class="sr-only">{labels.turnInto}:</span>
 															{labels[kind]}
-															<CaretDown aria-hidden="true" class="size-3 text-muted-foreground" />
+															<CaretDown
+																aria-hidden="true"
+																weight="bold"
+																class="size-3 text-muted-foreground"
+															/>
 														</Button>
 													{/snippet}
 												</Toolbar.Button>
 											{/snippet}
 										</DropdownMenu.Trigger>
 										<DropdownMenu.Content
+											{@attach topLayer}
 											portalProps={{ to: frame }}
 											sideOffset={8}
 											class="min-w-44"

@@ -4,6 +4,7 @@
 	// =========================
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
 	import { groupSlashItems, type SlashItem } from "#src/editor/slash-items.js";
+	import { topLayer } from "#src/editor/top-layer.js";
 	import { revealInScroller } from "#src/lib/reveal-in-scroller.js";
 	import { menuItemClass, menuLabelClass } from "#src/ui/menu-classes.js";
 	import * as Popover from "#src/ui/popover/index.js";
@@ -88,6 +89,7 @@
 	}
 >
 	<Popover.Content
+		{@attach topLayer}
 		{id}
 		bind:ref={content}
 		customAnchor={anchor}

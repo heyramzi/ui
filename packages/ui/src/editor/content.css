@@ -194,15 +194,24 @@
     margin-bottom: 0;
   }
 
+  /* The box you press is 24px. The one you see is 16px, drawn in its middle. */
   .tiptap-content ul[data-type="taskList"] input[type="checkbox"] {
+    --task-target: 1.5rem;
     appearance: none;
-    position: relative;
     display: grid;
-    place-content: center;
+    place-items: center;
     flex-shrink: 0;
+    width: var(--task-target);
+    height: var(--task-target);
+    margin: calc((1rem - var(--task-target)) / 2);
+    outline: none;
+  }
+
+  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]::before {
+    content: "";
+    grid-area: 1 / 1;
     width: 1rem;
     height: 1rem;
-    margin: 0;
     border: 1px solid var(--color-input);
     border-radius: var(--radius-sm);
     box-shadow: var(--elev-field);
@@ -211,15 +220,16 @@
       border-color var(--duration-quick) var(--ease-smooth-out);
   }
 
-  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked {
+  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked::before {
     border-color: var(--color-primary);
     background-color: var(--color-primary);
     box-shadow: none;
   }
 
   /* Phosphor's check, as a mask so it takes the token's ink in both themes. */
-  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked::before {
+  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked::after {
     content: "";
+    grid-area: 1 / 1;
     width: 0.875rem;
     height: 0.875rem;
     background: var(--color-primary-foreground);
@@ -228,7 +238,7 @@
   }
 
   @media (forced-colors: active) {
-    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked::before {
+    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:checked::after {
       background: CanvasText;
       forced-color-adjust: none;
     }
@@ -238,7 +248,7 @@
     cursor: pointer;
   }
 
-  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:focus-visible {
+  .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:focus-visible::before {
     outline: 2px solid var(--color-ring);
     outline-offset: -1px;
     box-shadow: var(--ring-focus);
@@ -247,11 +257,11 @@
   @media (hover: hover) and (pointer: fine) {
     .tiptap-content
       ul[data-type="taskList"]
-      input[type="checkbox"]:enabled:not(:checked, :focus-visible):hover {
+      input[type="checkbox"]:enabled:not(:checked, :focus-visible):hover::before {
       border-color: color-mix(in oklab, var(--color-foreground) 60%, transparent);
     }
 
-    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:enabled:checked:hover {
+    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:enabled:checked:hover::before {
       border-color: transparent;
       background-color: color-mix(in oklab, var(--color-primary) 90%, transparent);
     }
@@ -269,10 +279,8 @@
       padding-bottom: 0;
     }
 
-    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:enabled::after {
-      content: "";
-      position: absolute;
-      inset: -15px;
+    .tiptap-content ul[data-type="taskList"] input[type="checkbox"]:enabled {
+      --task-target: 2.75rem;
     }
   }
 

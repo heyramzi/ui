@@ -144,9 +144,8 @@
 				const paint = () => {
 					li.dataset.checked = String(current.attrs.checked);
 					input.checked = current.attrs.checked === true;
-					// The rich editor's library TaskItem names its box with the same words.
-					const text = current.textContent || "empty task item";
-					input.setAttribute("aria-label", `Task item checkbox for ${text}`);
+					// The rich editor names its boxes the same way.
+					input.setAttribute("aria-label", current.firstChild?.textContent || "Task");
 				};
 				paint();
 				input.addEventListener("change", () => {

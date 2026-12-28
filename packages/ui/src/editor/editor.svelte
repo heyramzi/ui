@@ -100,6 +100,7 @@
 
 	// Image toolbar
 	let showImageToolbar = $state(false);
+	let imageBar = $state<ReturnType<typeof ImageToolbar>>();
 	let activeImageElement: HTMLImageElement | null = $state(null);
 
 	// =========================
@@ -323,6 +324,14 @@
 						else toolbar?.toggleLink();
 						return true;
 					}
+					// Tab alone would stop at any checkbox further down the page first.
+					const toImage =
+						event.key === "Tab" ? !event.shiftKey : event.altKey && event.key === "F10";
+					if (showImageToolbar && toImage && !mod) {
+						event.preventDefault();
+						imageBar?.focusFirst();
+						return true;
+					}
 					if (event.altKey && event.key === "F10" && (showBar || toolbar)) {
 						event.preventDefault();
 						if (showBar) bar?.focusFirst();
@@ -484,6 +493,7 @@
 	<!-- Image toolbar (full preset only) -->
 	{#if preset === "full"}
 		<ImageToolbar
+			bind:this={imageBar}
 			anchor={activeImageElement}
 			bind:open={showImageToolbar}
 			onAlign={setImageAlignment}
@@ -534,6 +544,18 @@
 		.editor-wrapper.page .editor-surface :global(.tiptap) {
 			outline: none;
 			min-height: var(--editor-min-height, 28rem);
+		}
+
+		/* The browser gives a popover a frame of its own. The menu inside already has one. */
+		.editor-wrapper :global(.editor-top-layer) {
+			right: auto;
+			bottom: auto;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			overflow: visible;
+			background: none;
+			color: inherit;
 		}
 
 		/* ---- EDITOR SURFACE ---- */

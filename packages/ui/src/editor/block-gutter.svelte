@@ -9,7 +9,7 @@
 		ArrowUp,
 		ArrowsClockwise,
 		Check,
-		CopySimple,
+		Copy,
 		DotsSixVertical,
 		LinkSimple,
 		Plus,
@@ -29,6 +29,7 @@
 	import { copyAnchor } from "#src/editor/doc-blocks.js";
 	import { keyLabel } from "#src/editor/editor-keys.js";
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
+	import { topLayer } from "#src/editor/top-layer.js";
 	import { KIND_ICONS, turnInto, turnIntoKinds, type BlockKind } from "#src/editor/turn-into.js";
 	import { Button } from "#src/ui/button/index.js";
 	import * as DropdownMenu from "#src/ui/dropdown-menu/index.js";
@@ -403,6 +404,7 @@
 	}}
 >
 	<DropdownMenu.Content
+		{@attach topLayer}
 		id="{uid}-menu"
 		customAnchor={handle}
 		portalProps={{ to: frame }}
@@ -423,7 +425,7 @@
 					<ArrowsClockwise aria-hidden="true" />
 					{labels.turnInto}
 				</DropdownMenu.SubTrigger>
-				<DropdownMenu.SubContent portalProps={{ to: frame }} class="min-w-44">
+				<DropdownMenu.SubContent {@attach topLayer} portalProps={{ to: frame }} class="min-w-44">
 					<DropdownMenu.RadioGroup value={kind}>
 						{#each turnIntoKinds(editor) as option (option)}
 							{const Icon = $derived(KIND_ICONS[option])}
@@ -441,7 +443,7 @@
 			{labels.addBelow}
 		</DropdownMenu.Item>
 		<DropdownMenu.Item onSelect={() => run(duplicateBlock(editor.state, current), current + 1)}>
-			<CopySimple aria-hidden="true" />
+			<Copy aria-hidden="true" />
 			{labels.duplicate}
 			<DropdownMenu.Shortcut>{keyLabel("mod+D")}</DropdownMenu.Shortcut>
 		</DropdownMenu.Item>

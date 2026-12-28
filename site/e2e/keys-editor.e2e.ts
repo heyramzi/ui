@@ -287,7 +287,7 @@ test("Cmd+K opens the link field, Enter applies and Esc returns to the text", as
   }).toPass({ timeout: 5000 });
 
   await page.keyboard.press("ControlOrMeta+k");
-  const field = page.getByRole("textbox", { name: "Paste link..." });
+  const field = page.getByRole("textbox", { name: "Link", exact: true });
   await expect(field).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(field).toBeHidden();
