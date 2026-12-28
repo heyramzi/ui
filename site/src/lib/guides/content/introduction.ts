@@ -2,10 +2,6 @@ import { mcpInstall } from "#lib/guides/agent-commands.js";
 import { guideHref, guides } from "#lib/guides/index.js";
 import type { Guide } from "#lib/guides/types.js";
 
-const agentFiles = `curl https://ui.heyramzi.com/llms.txt
-curl https://ui.heyramzi.com/components/tabs.md
-curl https://ui.heyramzi.com/registry.json`;
-
 export default {
   sections: [
     {
@@ -71,8 +67,7 @@ export default {
       body: [
         "A coding agent can read these docs too. In Claude Code, add the MCP server. It can then search the parts and read their props.",
         { code: mcpInstall, lang: "bash" },
-        "Any other agent can read the same pages as text. Add `.md` to the address of a guide or a component and you get its Markdown.",
-        { code: agentFiles, lang: "bash" },
+        "The [coding agents guide](/docs/agents) has the rest. It covers the prompt you can copy from a page and the files that list the whole kit.",
       ],
     },
   ],

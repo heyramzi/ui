@@ -3,13 +3,22 @@
 	import CodeSnippet from "#lib/CodeSnippet.svelte";
 	import InstallCommand from "#lib/InstallCommand.svelte";
 	import KeyTable from "#lib/KeyTable.svelte";
+	import GuideDemo from "#lib/guides/GuideDemo.svelte";
 	import GuideText from "#lib/guides/GuideText.svelte";
 	import type { Block } from "#lib/guides/types.js";
 
 	let { blocks }: { blocks: Block[] } = $props();
 
 	// Code with no file still gets a bar, so its first line never runs under the copy button.
-	const languages = { bash: undefined, css: "CSS", svelte: "Svelte", typescript: "TypeScript" };
+	const languages = {
+		bash: undefined,
+		css: "CSS",
+		markdown: "Markdown",
+		svelte: "Svelte",
+		typescript: "TypeScript",
+	};
+	// Prose and a one-line command wrap. Anything indented scrolls.
+	const wraps = new Set(["bash", "markdown"]);
 </script>
 
 <!-- One gap between pieces, and a wider one round anything that isn't text. -->
@@ -29,11 +38,13 @@
 					code={block.code}
 					lang={block.lang}
 					title={block.title ?? languages[block.lang]}
-					wrap={block.lang === "bash"}
+					wrap={wraps.has(block.lang)}
 					label="Copy code"
 					full
 				/>
 			</div>
+		{:else if "demo" in block}
+			<div data-box class="min-w-0"><GuideDemo demo={block.demo} /></div>
 		{:else if "install" in block}
 			<div data-box class="min-w-0"><InstallCommand packages={block.install} /></div>
 		{:else if "keys" in block}
@@ -54,7 +65,7 @@
 								{#each cells as cell, j (j)}
 									<Table.Cell
 										wrap
-										class="px-3 py-3 align-top sm:px-4 text-sm leading-6 text-muted-foreground first:[&_code]:whitespace-nowrap"
+										class="px-3 py-3 align-top sm:px-4 text-sm leading-6 text-muted-foreground first:[overflow-wrap:break-word] first:[&_code]:whitespace-nowrap"
 									>
 										<GuideText text={cell} />
 									</Table.Cell>

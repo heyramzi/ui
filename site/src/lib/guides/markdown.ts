@@ -38,6 +38,7 @@ function blockMarkdown(block: Block): string {
     const code = fence(block.lang, block.code);
     return block.title ? `\`${block.title}\`:\n\n${code}` : code;
   }
+  if ("demo" in block) return `${block.demo.title}:\n\n${fence("svelte", block.demo.source)}`;
   if ("install" in block) return fence("bash", `pnpm add ${block.install}`);
   if ("keys" in block)
     return table(

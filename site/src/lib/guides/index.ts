@@ -32,6 +32,27 @@ export const guides: GuideCard[] = [
       "The parts work with a keyboard and a screen reader. This guide says how, lists what your app still has to do, and shows how to translate a chart.",
     keywords: ["a11y", "keyboard", "focus", "contrast", "motion", "screen reader", "labels"],
   },
+  {
+    slug: "charts",
+    title: "Charts",
+    description:
+      "Start from the question your reader asks, pick the chart that answers it, then give it your rows.",
+    keywords: ["graph", "data", "fill", "reveal", "reference", "axis", "formatValue", "backdrop"],
+  },
+  {
+    slug: "tours",
+    title: "Tours",
+    description:
+      "Point at the parts of a page with one short card at a time. A tour shows once, until you change it.",
+    keywords: ["onboarding", "walkthrough", "intro", "steps", "spotlight", "guide"],
+  },
+  {
+    slug: "agents",
+    title: "Coding agents",
+    description:
+      "You can copy a prompt from a component, a guide or a recipe, or point your agent at the plain text behind the page.",
+    keywords: ["ai", "claude", "cursor", "llms.txt", "mcp", "prompt", "markdown", "registry"],
+  },
 ];
 
 export const guideHref = (slug: string) => (slug ? `/docs/${slug}` : "/docs");
