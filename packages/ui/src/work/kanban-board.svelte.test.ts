@@ -87,3 +87,87 @@ describe("KanbanBoard keyboard move", () => {
     done();
   });
 });
+
+describe("KanbanBoard drag", () => {
+  let held = "";
+
+  /** jsdom has no DragEvent and lays nothing out: every card is 0px tall at the top of the page. */
+  function drag(type: string, target: Element | null | undefined, clientY = 0) {
+    const event = new Event(type, { bubbles: true, cancelable: true });
+    const dataTransfer = {
+      getData: () => held,
+      setData: (_: string, value: string) => (held = value),
+      setDragImage: () => {},
+    };
+    target?.dispatchEvent(Object.assign(event, { clientX: 0, clientY, dataTransfer }));
+    flushSync();
+    return event;
+  }
+
+  /** Card `k1` picked up from To do, over a board with `count` cards in progress. */
+  async function hold(count: number, droppable = true) {
+    const moves: [string, KanbanMove][] = [];
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const cards = Array.from({ length: count }, (_, i) => ({
+      id: `d${i}`,
+      columnId: "doing",
+      title: `Card ${i}`,
+      boardOrder: `a${i}`,
+    }));
+    const app = mount(KanbanBoard<Task>, {
+      target,
+      props: {
+        columns: columns.map((c) => (c.id === "doing" ? { ...c, droppable } : c)),
+        items: [{ id: "k1", columnId: "todo", title: "Held", boardOrder: "a0" }, ...cards],
+        getId: (t: Task) => t.id,
+        getColumn: (t: Task) => t.columnId,
+        boardOrder: (t: Task) => t.boardOrder,
+        renderCard,
+        onMove: (id: string, move: KanbanMove) => void moves.push([id, move]),
+      },
+    });
+    flushSync();
+    drag("dragstart", target.querySelector('[data-kanban-card="k1"]'));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    flushSync();
+    return {
+      moves,
+      root: target.querySelector(".kanban-board"),
+      well: target.querySelector('[aria-label="In progress"]'),
+      slots: () => target.querySelectorAll(".kanban-drop-slot").length,
+      done: () => {
+        void unmount(app);
+        target.remove();
+      },
+    };
+  }
+
+  it("drops at the end of a folded column, right after the last card in view", async () => {
+    const { moves, well, slots, done } = await hold(7);
+    drag("dragover", well, 900);
+    expect(slots()).toBe(1);
+    drag("drop", well, 900);
+    expect(moves).toMatchObject([["k1", { columnId: "doing", beforeId: "d4", afterId: "d5" }]]);
+    done();
+  });
+
+  it("keeps the slot between two columns, and a drop there lands in it once", async () => {
+    const { moves, root, well, slots, done } = await hold(2);
+    drag("dragover", well, 900);
+    expect(drag("dragover", root, 900).defaultPrevented).toBe(true);
+    expect(slots()).toBe(1);
+    drag("drop", root, 900);
+    expect(moves).toMatchObject([["k1", { columnId: "doing", beforeId: "d1", afterId: null }]]);
+    done();
+  });
+
+  it("opens no slot in a column that takes no drop", async () => {
+    const { moves, well, slots, done } = await hold(2, false);
+    expect(drag("dragover", well, 900).defaultPrevented).toBe(false);
+    drag("drop", well, 900);
+    expect(slots()).toBe(0);
+    expect(moves).toEqual([]);
+    done();
+  });
+});

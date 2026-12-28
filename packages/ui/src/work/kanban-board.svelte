@@ -1,6 +1,6 @@
 <script lang="ts" generics="T, C extends KanbanColumnDef = KanbanColumnDef">
 	import type { Snippet } from "svelte";
-	import { slide } from "svelte/transition";
+	import type { TransitionConfig } from "svelte/transition";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import KanbanColumn from "#src/work/kanban-column.svelte";
@@ -90,7 +90,7 @@
 		showAllLabel?: string;
 		/** Content of one entry in the hidden rail. Defaults to the label and a count. */
 		hiddenItem?: Snippet<[C, { count: number; active: boolean }]>;
-		/** A capped column is one whose tail is hidden, so its empty space drops on top. Overrides `limit`. */
+		/** Columns where a drop past the last card lands on top instead, for a list you cut short yourself. */
 		dropAtTop?: (columnId: string) => boolean;
 		/**
 		 * Override per-column drop targets. Defaults to each column's `droppable`
@@ -170,6 +170,26 @@
 	let boardEl: HTMLDivElement | undefined = $state();
 	let live: LiveRegion | undefined = $state();
 
+	/** The tallest the board has been since the card was picked up. */
+	let floor = $state(0);
+
+	/** A slot half shut beside one half open is shorter than either, and a board that shrinks slides
+	 * out from under the pointer. So it only grows while a card is held. */
+	function holdHeight() {
+		floor = Math.max(floor, boardEl?.getBoundingClientRect().height ?? 0);
+	}
+
+	/** The slot opens from nothing: its own margin takes back the well's gap, which `slide` leaves. */
+	function openSlot(node: HTMLElement, motion: TransitionConfig): TransitionConfig {
+		const height = board.slotHeight;
+		const gap = Number.parseFloat(getComputedStyle(node.parentElement ?? node).rowGap) || 0;
+		return {
+			...motion,
+			css: (t, u) =>
+				`overflow: clip; min-height: 0; height: ${t * height}px; margin-bottom: ${-u * gap}px; opacity: ${t}`,
+		};
+	}
+
 	async function onCardKeyDown(e: KeyboardEvent, id: string) {
 		const moved = board.onCardKeyDown(e, id);
 		if (!moved) return;
@@ -179,21 +199,16 @@
 	}
 </script>
 
-<!-- The slot keeps the drag state where it is, or hovering it would bubble to the column and jump it to the end. -->
 {#snippet dropSlot()}
 	<div
 		class={cn("kanban-drop-slot min-h-10 shrink-0", workLooks.hole)}
 		aria-hidden="true"
 		style:height="{board.slotHeight}px"
-		transition:slide={board.slotMotion}
-		ondragover={(e) => {
-			e.preventDefault();
-			e.stopPropagation();
-		}}
+		transition:openSlot={board.slotMotion}
 	></div>
 {/snippet}
 
-{#snippet card(column: C, item: T, index: number, list: T[])}
+{#snippet card(column: C, item: T, index: number, list: T[], outOfSight = false)}
 	{const id = $derived(getId(item))}
 	{const cardId = $derived(`${uid}-card-${encodeURIComponent(id)}`)}
 	{const nextId = $derived(board.idAt(list, index + 1))}
@@ -202,7 +217,7 @@
 	{const atOrigin = $derived(
 		!dnd.dragOver || (dnd.dragOver.columnId === column.id && dnd.dragOver.overId === nextId),
 	)}
-	{#if dnd.showIndicatorBefore(column.id, id) && !isSource && board.idAt(list, index - 1) !== dnd.draggedId}
+	{#if dnd.showIndicatorBefore(column.id, id) && !outOfSight && !isSource && board.idAt(list, index - 1) !== dnd.draggedId}
 		{@render dropSlot()}
 	{/if}
 	<!-- WHY: a card is a list item that takes focus for the Alt+arrow move; making it a button would hide the list from screen readers. -->
@@ -218,15 +233,15 @@
 		aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"
 		draggable="true"
 		ondragstart={(e) => {
-			board.slotHeight = e.currentTarget.getBoundingClientRect().height;
 			liftDragImage(e);
-			dnd.onDragStart(e, id);
+			floor = 0;
+			holdHeight();
+			board.pickUp(e, id);
 		}}
 		ondragend={() => {
 			dnd.resetDrag();
 			rail.dragOverHidden = null;
 		}}
-		ondragover={(e) => dnd.onItemDragOver(e, column.id, id, nextId)}
 		onkeydown={(e) => void onCardKeyDown(e, id)}
 		class={cn(
 			"kanban-card cursor-grab outline-none focus-visible:shadow-(--ring-focus) active:cursor-grabbing",
@@ -245,6 +260,11 @@
 	{const showTail = $derived(tail.length > 0)}
 	{const list = $derived([...head, ...tail])}
 	{const shown = $derived(capped ? head : list)}
+	<!-- Right before the fold's first card is the end of what a folded column shows. -->
+	{const atEnd = $derived(
+		dnd.showIndicatorEnd(column.id) ||
+			(capped && active && tail.some((item) => getId(item) === dnd.dragOver?.overId)),
+	)}
 	<KanbanColumn
 		{...extra}
 		hue={column.hue}
@@ -252,9 +272,8 @@
 		collapsing={rail.collapsing.has(column.id)}
 		expanding={rail.expanding.has(column.id)}
 		ariaLabel={column.ariaLabel ?? column.label}
-		ondragover={(e) => dnd.onColumnDragOver(e, column.id)}
-		ondragleave={dnd.onDragLeave}
-		ondrop={(e) => dnd.onDrop(e, column.id)}
+		ondragover={(e) => dnd.onWellDragOver(e, column.id)}
+		ondrop={(e) => board.drop(e, column.id)}
 	>
 		{#snippet header()}
 			<KanbanColumnHead
@@ -292,7 +311,7 @@
 							<div {...props} class="kanban-fold" data-open={open} inert={!open}>
 								<div class="kanban-fold-inner" role="list">
 									{#each tail as item, index (getId(item))}
-										{@render card(column, item, head.length + index, list)}
+										{@render card(column, item, head.length + index, list, !open)}
 									{/each}
 								</div>
 							</div>
@@ -300,7 +319,7 @@
 					</Collapsible.Content>
 				{/if}
 
-				{#if dnd.showIndicatorEnd(column.id) && board.idAt(shown, shown.length - 1) !== dnd.draggedId}
+				{#if atEnd && board.idAt(shown, shown.length - 1) !== dnd.draggedId}
 					{@render dropSlot()}
 				{/if}
 
@@ -334,8 +353,17 @@
 	</KanbanColumn>
 {/snippet}
 
+<!-- The board takes the drag between two columns, so the slot holds there and a card can drop. -->
 <div
 	bind:this={boardEl}
+	role="presentation"
+	style:min-height={dnd.draggedId === null ? undefined : `${floor}px`}
+	ondragover={(e) => {
+		dnd.onBoardDragOver(e);
+		if (dnd.draggedId !== null) holdHeight();
+	}}
+	ondragleave={dnd.onDragLeave}
+	ondrop={(e) => board.drop(e)}
 	class={cn(
 		"kanban-board @container/kanban-board flex min-h-0 flex-1 items-stretch gap-4 overflow-x-auto pb-2",
 		"max-sm:-mx-4 max-sm:snap-x max-sm:snap-proximity max-sm:scroll-px-4 max-sm:px-4",
@@ -395,9 +423,13 @@
 			margin-top: -0.375rem;
 		}
 
+		/* WHY !important: the card's padding and border are utilities, and they'd hold 20px open. */
 		.kanban-lifted-out > :global(*) {
 			overflow: hidden;
 			visibility: hidden;
+			padding-block: 0 !important;
+			border-block-width: 0 !important;
+			transition: padding var(--duration-quick) var(--ease-smooth-out) !important;
 		}
 
 		/* The fold: height rides grid-template-rows 0fr to 1fr and the shorter fade leads.
@@ -440,6 +472,10 @@
 			.kanban-card,
 			.kanban-fold {
 				transition: none;
+			}
+
+			.kanban-lifted-out > :global(*) {
+				transition: none !important;
 			}
 		}
 	}

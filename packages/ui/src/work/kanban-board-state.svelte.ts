@@ -56,8 +56,10 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
 ) {
   // The drop slot takes the held card's height, so the column doesn't jump when it lands.
   let slotHeight = $state(0);
+  // A card that lands in another column takes the slot's place at once, or the two would stack.
+  let landed = $state(false);
   let slotMotion = $derived({
-    duration: prefersReducedMotion.current ? 0 : durationMs("quick"),
+    duration: landed || prefersReducedMotion.current ? 0 : durationMs("quick"),
     easing: cubicOut,
   });
 
@@ -158,10 +160,25 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
     getSortKey: () => input().sortKey,
     boardOrder: (item) => input().boardOrder?.(item),
     onMove: moveAndPin,
-    dropAtTop: (columnId) =>
-      input().dropAtTop?.(columnId) ?? isCapped(columnId, sortedByColumn(columnId).length),
+    dropAtTop: (columnId) => input().dropAtTop?.(columnId) ?? false,
     isDroppable: canDrop,
   });
+
+  function pickUp(e: DragEvent, id: string): void {
+    slotHeight = (e.currentTarget as HTMLElement).getBoundingClientRect().height;
+    landed = false;
+    dnd.onDragStart(e, id);
+  }
+
+  /** `columnId` is left out for a drop between two columns, which lands in the open slot. */
+  function drop(e: DragEvent, columnId?: string): void {
+    const target = columnId ?? dnd.dragOver?.columnId;
+    const { items, getId, getColumn } = input();
+    const item = items.find((entry) => getId(entry) === dnd.draggedId);
+    if (item !== undefined && target !== undefined) landed = getColumn(item) !== target;
+    if (columnId === undefined) dnd.onBoardDrop(e);
+    else dnd.onDrop(e, columnId);
+  }
 
   const rail = createKanbanRailState({
     hidden: () => input().hidden,
@@ -217,9 +234,6 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
     get slotHeight() {
       return slotHeight;
     },
-    set slotHeight(value: number) {
-      slotHeight = value;
-    },
     get slotMotion() {
       return slotMotion;
     },
@@ -233,6 +247,8 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
       return hiddenColumns;
     },
     dnd,
+    pickUp,
+    drop,
     rail,
     sortedByColumn,
     idAt,

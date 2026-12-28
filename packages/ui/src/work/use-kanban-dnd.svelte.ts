@@ -1,4 +1,5 @@
 import { boardOrderAt } from "#src/work/board-order.js";
+import { magnetSlot } from "#src/work/kanban-magnet.js";
 import type { KanbanMove } from "#src/work/kanban-types.js";
 
 export type KanbanDragOver = { columnId: string; overId: string | null };
@@ -28,6 +29,8 @@ export type KanbanDndConfig<T> = {
 export function createKanbanDnd<T>(config: KanbanDndConfig<T>) {
   let draggedId = $state<string | null>(null);
   let dragOver = $state<KanbanDragOver | null>(null);
+  /** The held card's height, and how far down it the pointer grabbed it. */
+  let held = { grab: 0, height: 0 };
 
   function readDraggedId(e: DragEvent): string | null {
     const raw = e.dataTransfer?.getData("text/plain");
@@ -45,6 +48,8 @@ export function createKanbanDnd<T>(config: KanbanDndConfig<T>) {
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", JSON.stringify({ id }));
     }
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    held = { grab: e.clientY - rect.top, height: rect.height };
     // Defer: marking the source during the dragstart event makes some browsers
     // snapshot the faded state instead of the card.
     requestAnimationFrame(() => {
@@ -81,10 +86,80 @@ export function createKanbanDnd<T>(config: KanbanDndConfig<T>) {
     }
   }
 
-  function onDragLeave(e: DragEvent): void {
-    if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node)) {
-      dragOver = null;
+  /**
+   * The drag-over of a whole well of cards, where the slot pushes the cards apart. Gaps, padding and
+   * the head all count, so the slot never jumps to the end between two cards. The well's first
+   * child is its head, and each card carries `data-kanban-card`.
+   */
+  function onWellDragOver(e: DragEvent, columnId: string): void {
+    if (config.isDroppable && !config.isDroppable(columnId)) {
+      clearDragOver();
+      return;
     }
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+
+    const well = e.currentTarget as HTMLElement;
+    const idOf = (card: HTMLElement) => card.dataset.kanbanCard ?? null;
+    const shown = [...well.querySelectorAll<HTMLElement>("[data-kanban-card]")].filter(
+      (card) => !card.closest("[inert]"),
+    );
+    const cards = shown.filter((card) => idOf(card) !== draggedId);
+    const ids = cards.map(idOf);
+    const order = config
+      .getColumnItems(columnId)
+      .map((item) => config.getId(item))
+      .filter((id) => id !== draggedId);
+    // The end of a folded column is right after its last card in view, before the ones in the fold.
+    const last = ids.at(-1);
+    const endId = last ? (order[order.indexOf(last) + 1] ?? null) : null;
+
+    let current: number | null = null;
+    if (dragOver?.columnId === columnId) {
+      const at = ids.indexOf(dragOver.overId);
+      current = at === -1 ? cards.length : at;
+    } else if (!dragOver) {
+      const origin = shown.findIndex((card) => idOf(card) === draggedId);
+      current = origin === -1 ? null : origin;
+    }
+
+    const gap = Number.parseFloat(getComputedStyle(well).rowGap) || 0;
+    const start = (well.firstElementChild?.getBoundingClientRect().bottom ?? 0) + gap;
+    // A card from another board has no slot here, so the pointer alone picks the place.
+    const { grab, height } = draggedId === null ? { grab: 0, height: 0 } : held;
+    const slot = magnetSlot(
+      cards.map((card) => card.getBoundingClientRect().height),
+      gap,
+      { top: e.clientY - grab - start, height },
+      current,
+    );
+    const overId = ids[slot] ?? endId;
+    if (dragOver?.columnId === columnId && dragOver.overId === overId) return;
+    dragOver = { columnId, overId };
+  }
+
+  /** Between two columns the last slot stays open, and a drop there lands in it. */
+  function onBoardDragOver(e: DragEvent): void {
+    if (dragOver && draggedId !== null) e.preventDefault();
+  }
+
+  function onBoardDrop(e: DragEvent): void {
+    // A column's own drop comes up here too, already handled.
+    if (!e.defaultPrevented && dragOver && draggedId !== null) onDrop(e, dragOver.columnId);
+  }
+
+  function onDragLeave(e: DragEvent): void {
+    const zone = e.currentTarget as HTMLElement;
+    const to = e.relatedTarget as Node | null;
+    if (to?.isConnected) {
+      if (zone.contains(to)) return;
+    } else {
+      // Safari can leave out where the pointer went, and a slot that just closed is gone from the
+      // page. The pointer's place then says whether it's still inside.
+      const { left, right, top, bottom } = zone.getBoundingClientRect();
+      if (e.clientX > left && e.clientX < right && e.clientY > top && e.clientY < bottom) return;
+    }
+    dragOver = null;
   }
 
   function clearDragOver(): void {
@@ -155,6 +230,9 @@ export function createKanbanDnd<T>(config: KanbanDndConfig<T>) {
     onDragStart,
     onItemDragOver,
     onColumnDragOver,
+    onWellDragOver,
+    onBoardDragOver,
+    onBoardDrop,
     onDragLeave,
     onDrop,
     clearDragOver,
