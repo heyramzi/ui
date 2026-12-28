@@ -120,6 +120,8 @@
 * `NumberChart` draws no dash when you leave `delta` out. Pass `delta={null}` for the dash.
 * A horizontal `Legend` keeps each value beside its label, where the value used to wrap onto a second row.
 * The label of a `reference` line sits clear of the line.
+* `TimeSeriesChart` and the bars of a `StatCard` show values below zero, with a zero line. A `yMin` you set still wins.
+* A shortened axis label keeps its currency, so 20k reads $20k beside $0. A minus sign alone no longer shortens a label.
 
 ### Removed, because no app used it
 
@@ -139,6 +141,7 @@
 * `TreemapChart` sizes tiles by value, in a list or in groups. A name shows where it fits, and the tooltip has the value and its share. It takes `labels`.
 * `SankeyChart` draws what flows from where to where. Hovering a node or a link lights its whole path. It takes `labels`.
 * `lines` on `BarChart` draws lines over the bars, on their scale or on a second axis with its own `format`.
+* `area={false}` on `LineChart` drops the gradient under the lines.
 * `format` on a `Figure` series row writes that row in its own unit.
 * `labels` on `FunnelChart`, `WaterfallChart`, `HeatmapChart`, `TreemapChart`, `SankeyChart`, `RadarChart`, `RadialBarChart` and `ScatterChart` translates every word they write themselves, screen reader text included. All eight take the same `ChartLabels`.
 * `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart` and `DonutChart`.

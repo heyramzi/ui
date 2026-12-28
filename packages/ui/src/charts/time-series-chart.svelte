@@ -26,6 +26,9 @@
 	import HoverDots from "#src/charts/hover-dots.svelte";
 	import { DOMAIN_MOTION } from "#src/charts/motion.js";
 	import Reveal from "#src/charts/reveal.svelte";
+	import { sinks } from "#src/charts/stack.js";
+	import { valueAxis } from "#src/charts/value-axis.js";
+	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
@@ -47,7 +50,7 @@
 		height?: number;
 		/** Clamp Y-axis to 95th percentile so outlier spikes don't flatten normal data */
 		softMax?: boolean;
-		/** Y-axis floor. Raise above 0 to frame variation around a baseline. */
+		/** Y-axis floor. Raise above 0 to frame variation around a baseline. Defaults to 0, or lower to fit values below it. */
 		yMin?: number;
 		/**
 		 * Softens the left and right ends of the filled area instead of cutting them off at the plot edge.
@@ -74,7 +77,7 @@
 		formatValue2,
 		height = 280,
 		softMax = false,
-		yMin = 0,
+		yMin,
 		edgeFade = true,
 		ariaLabel = label,
 	}: Props = $props();
@@ -131,11 +134,12 @@
 		),
 	);
 
+	const allValues = $derived([
+		...data.map((d) => d.value),
+		...data.flatMap((d) => (d.value2 == null ? [] : [d.value2])),
+	]);
+
 	let yMax = $derived.by(() => {
-		const allValues = [
-			...data.map((d) => d.value),
-			...data.flatMap((d) => (d.value2 == null ? [] : [d.value2])),
-		];
 		const absMax = Math.max(...allValues);
 
 		if (!softMax || allValues.length < 10) return absMax;
@@ -148,6 +152,14 @@
 		if (absMax > p95 * 2) return p95 * 1.3;
 		return absMax;
 	});
+	const axis = $derived.by(() => {
+		const low = yMin ?? Math.min(0, ...allValues);
+		return low < 0
+			? valueAxis(low, yMax, 6)
+			: { domain: [low, yMax] as [number, number], nice: true, ticks: 6 };
+	});
+	const under = $derived(sinks(data, "value"));
+	const zero = () => 0;
 </script>
 
 <!-- =========================== -->
@@ -162,21 +174,22 @@
 			x="dateObj"
 			xScale={scaleTime()}
 			y="value"
-			yDomain={[yMin, yMax]}
-			yNice
+			yDomain={axis.domain}
+			yNice={axis.nice}
 			padding={{ left: 56, bottom: 36, top: 12, right: 16 }}
 			tooltipContext={{ mode: "bisect-x" }}
 			motion={DOMAIN_MOTION}
 			bind:context
 		>
 			<Svg aria-hidden="true">
-				<Axis placement="left" format={(v) => formatValue(v)} ticks={6} />
+				<Axis placement="left" format={(v) => formatValue(v)} ticks={axis.ticks} />
 				<Axis placement="bottom" format={tickDay} />
-				<Grid y class="hr-ts-grid" />
+				<Grid y yTicks={axis.ticks} class="hr-ts-grid" />
+				<ZeroLine />
 				<LinearGradient id={gradientId} vertical>
 					{#snippet stopsContent()}
-						<stop offset="0%" stop-color={color} stop-opacity="0.35" />
-						<stop offset="100%" stop-color={color} stop-opacity="0.02" />
+						<stop offset="0%" stop-color={color} stop-opacity={under ? 0.02 : 0.35} />
+						<stop offset="100%" stop-color={color} stop-opacity={under ? 0.35 : 0.02} />
 					{/snippet}
 				</LinearGradient>
 				{#if fade > 0}
@@ -184,7 +197,12 @@
 				{/if}
 				<Crosshair id="{gradientId}-cross" />
 				<Reveal>
-					<Area curve={curveMonotoneX} fill="url(#{gradientId})" mask={fadeMask} />
+					<Area
+						y0={axis.domain[0] < 0 ? zero : undefined}
+						curve={curveMonotoneX}
+						fill="url(#{gradientId})"
+						mask={fadeMask}
+					/>
 					<Spline curve={curveMonotoneX} style="stroke: {color}; fill: none" stroke-width="1.5" />
 					{#if label2}
 						<Spline

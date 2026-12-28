@@ -12,6 +12,17 @@ describe("valueTick", () => {
   it("shortens a longer label to compact notation", () => {
     expect(tick(1_000_000)).toBe("1M");
     expect(tick(1_234_567)).toBe("1.2M");
-    expect(tick(-12345)).toBe("-12.3K");
+    expect(tick(-123_456)).toBe("-123.5K");
+  });
+
+  it("writes a value the same way on both sides of zero", () => {
+    expect(tick(-12345)).toBe("-12,345");
+  });
+
+  it("keeps the currency sign on a shortened label", () => {
+    const money = valueTick((v) => `${v < 0 ? "-" : ""}$${Math.abs(v).toLocaleString("en-US")}`);
+    expect(money(-2000)).toBe("-$2,000");
+    expect(money(20_000)).toBe("$20K");
+    expect(money(-20_000)).toBe("-$20K");
   });
 });
