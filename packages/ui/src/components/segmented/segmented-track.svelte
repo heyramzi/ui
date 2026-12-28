@@ -70,40 +70,23 @@
 		/* The label's colour lands with the pill, on the same fast step. */
 		.track :global(.ui-segment) {
 			transition:
-				background-color var(--duration-quick) var(--ease-smooth-out),
 				color var(--duration-fast) var(--ease-smooth-out),
 				transform var(--duration-micro) var(--ease-smooth-out);
 		}
 
-		/* A faint wash in the well says which segment the pointer would pick. */
-		@media (hover: hover) {
-			.track
-				:global(
-					.ui-segment:hover:not(
-							[data-state="active"],
-							[aria-current="page"],
-							[aria-pressed="true"],
-							[data-state="on"],
-							[data-state="open"]
-						)
-				) {
-				background-color: color-mix(in oklch, var(--color-foreground) 5%, transparent);
-			}
-		}
-
 		.pill {
 			position: absolute;
-			top: 2px;
-			bottom: 2px;
+			top: 3px;
+			bottom: 3px;
 			left: 0;
 			z-index: 0;
 			width: 0;
 			opacity: 0;
-			/* The white thumb on the grey track. Concentric: the track's control radius less its
-			   2px inset. The resting button shadow lifts it; no border, so no seam to fight. */
-			border-radius: calc(var(--radius-lg) - 2px);
+			/* The white thumb on the grey track, the same one Tabs slides. Concentric: the track's
+			   control radius less its 3px inset. */
+			border-radius: calc(var(--radius-lg) - 3px);
 			background-color: var(--color-card);
-			box-shadow: var(--elev-btn), var(--elev-hairline);
+			box-shadow: var(--elev-btn);
 			transform: translateX(0);
 			/* transitions-dev `16-tabs-sliding`: the fast step, 250ms. */
 			transition:
@@ -121,7 +104,7 @@
 				:is([data-state="active"], [aria-current="page"], [aria-pressed="true"], [data-state="on"])
 			) {
 			background-color: var(--color-card);
-			box-shadow: var(--elev-btn), var(--elev-hairline);
+			box-shadow: var(--elev-btn);
 		}
 
 		/* On dark the card is the darker surface, so the thumb lifts toward the text instead. */
@@ -134,23 +117,8 @@
 			background-color: color-mix(in oklch, var(--color-foreground) 14%, var(--color-card));
 		}
 
-		/* The underline: no wash, and the pill becomes a 2px rule on the
-		   hairline. `--segmented-rule` lets a brand colour it from a class. */
-		@media (hover: hover) {
-			.track[data-variant="underline"]
-				:global(
-					.ui-segment:hover:not(
-							[data-state="active"],
-							[aria-current="page"],
-							[aria-pressed="true"],
-							[data-state="on"],
-							[data-state="open"]
-						)
-				) {
-				background-color: transparent;
-			}
-		}
-
+		/* The underline: the pill becomes a 2px rule on the hairline. `--segmented-rule` lets a
+		   brand colour it from a class. */
 		.track[data-variant="underline"] .pill {
 			top: auto;
 			bottom: -1px;
@@ -165,25 +133,80 @@
 				:is([data-state="active"], [aria-current="page"], [aria-pressed="true"], [data-state="on"])
 			) {
 			background-color: transparent;
-			box-shadow: inset 0 -2px 0 var(--segmented-rule, var(--color-foreground));
+			box-shadow: none;
 		}
 
-		/* On a coarse pointer the well grows to 44px and its segments are the hit area, since a
-		   clipped well can't hold one hanging outside it. */
-		@media (any-pointer: coarse) {
-			.track[data-variant="pill"]::after {
-				content: "";
-				position: absolute;
-				inset: 0;
-				z-index: 2;
-				border: 1px solid var(--color-border);
-				border-radius: inherit;
-				pointer-events: none;
+		/* The same rule before the pill has measured. */
+		.track[data-variant="underline"]:not([data-pill="on"])
+			:global(
+				:is(
+					[data-state="active"],
+					[aria-current="page"],
+					[aria-pressed="true"],
+					[data-state="on"]
+				)::before
+			) {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			bottom: -1px;
+			height: 2px;
+			border-radius: 1px;
+			background-color: var(--segmented-rule, var(--color-foreground));
+		}
+
+		/* High contrast mode drops every fill and shadow, so no segment looked picked. The pill and
+		   the rule take the system's own highlight, and so does the word on the pill. */
+		@media (forced-colors: active) {
+			.pill,
+			.track[data-variant="underline"] .pill,
+			.track[data-variant="underline"]:not([data-pill="on"]) :global(.ui-segment::before) {
+				forced-color-adjust: none;
+				background-color: Highlight;
 			}
 
-			.track[data-variant="pill"] .pill {
-				top: 3px;
-				bottom: 3px;
+			/* The hairline goes full black here, so 2px of colour on it was hard to find. */
+			.track[data-variant="underline"] .pill {
+				height: 4px;
+			}
+
+			.track[data-variant="pill"]
+				:global(
+					:is(
+						[data-state="active"],
+						[aria-current="page"],
+						[aria-pressed="true"],
+						[data-state="on"]
+					)
+				) {
+				forced-color-adjust: none;
+				color: HighlightText !important;
+				outline-color: HighlightText !important;
+			}
+
+			.track[data-variant="pill"]
+				:global(
+					:is(
+							[data-state="active"],
+							[aria-current="page"],
+							[aria-pressed="true"],
+							[data-state="on"]
+						)
+						*
+				) {
+				color: HighlightText !important;
+			}
+
+			.track[data-variant="pill"]:not([data-pill="on"])
+				:global(
+					:is(
+						[data-state="active"],
+						[aria-current="page"],
+						[aria-pressed="true"],
+						[data-state="on"]
+					)
+				) {
+				background-color: Highlight;
 			}
 		}
 
@@ -193,7 +216,7 @@
 			}
 
 			.track :global(.ui-segment) {
-				transition: none;
+				transition: color var(--duration-fast) var(--ease-smooth-out);
 			}
 		}
 	}

@@ -62,6 +62,19 @@ describe("StarRatingInput keyboard", () => {
     done();
   });
 
+  it("pops only the stars a press adds, and none for a key", () => {
+    const { stars, key, done } = render({ value: 2 });
+    const added = () =>
+      [...stars.querySelectorAll<HTMLElement>("[data-new='true']")].map((el) => el.dataset.value);
+    stars.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    stars.querySelector<HTMLElement>("[data-value='4']")?.click();
+    flushSync();
+    expect(added()).toEqual(["3", "4"]);
+    key("End");
+    expect(added()).toEqual([]);
+    done();
+  });
+
   it("reads the value and its label as the value text", () => {
     const labels = ["Poor", "Fair", "Good", "Very good", "Excellent"];
     const { stars, key, done } = render({ value: 3, labels, ariaLabel: "Rate the delivery" });

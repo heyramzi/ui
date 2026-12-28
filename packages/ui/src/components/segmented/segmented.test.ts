@@ -11,7 +11,7 @@ describe("segmentedTrackClass", () => {
     }
   });
 
-  it("draws the pill as a bordered well and the underline as a hairline", () => {
+  it("draws the pill as a filled well and the underline as a hairline", () => {
     expect(segmentedTrackClass({ variant: "pill" })).toContain("rounded-lg");
     const underline = segmentedTrackClass({ variant: "underline" });
     expect(underline).toContain("border-b");

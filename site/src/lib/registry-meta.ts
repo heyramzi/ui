@@ -56,15 +56,14 @@ export const meta: Record<string, Meta> = {
   "file-drop-zone": {
     title: "File drop zone",
     icon: "form",
-    description:
-      "Drop, click or paste files into a real file input, so a plain form post sends them. Limits on type, size and count, a list with thumbnails, and French words out of the box.",
-    height: 420,
+    description: "A box to drop, paste or choose files. It says which ones it can't take, and why.",
+    height: 2100,
   },
   "star-rating-input": {
     title: "Star rating input",
     icon: "form",
-    description: "A star rating you set, read back or lock, in two sizes.",
-    height: 260,
+    description: "Five stars to give a rating, or to read one back.",
+    height: 820,
   },
   "shader-gradient": {
     title: "Shader gradient",
@@ -324,15 +323,14 @@ export const meta: Record<string, Meta> = {
   segmented: {
     title: "Segmented control",
     icon: "tabs",
-    description:
-      "Tabs, filter or nav links on one bordered track, with a sliding pill, a badge note on a segment, an underline variant and an overflow menu.",
-    height: 380,
+    description: "Tabs, a filter or links in one row, with a pill that slides to the one you pick.",
+    height: 1100,
   },
   picker: {
     title: "Picker",
     icon: "select",
-    description: "A command palette at popover scale: search, groups, hints and a footer.",
-    height: 340,
+    description: "A small button that shows a value and opens a list to change it.",
+    height: 900,
   },
   toolbar: {
     title: "Toolbar",

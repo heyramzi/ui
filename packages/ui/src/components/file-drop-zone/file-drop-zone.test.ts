@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-import { flushSync, mount, unmount } from "svelte";
+import { flushSync, mount, tick, unmount } from "svelte";
 import FileDropZone from "#src/components/file-drop-zone/file-drop-zone.svelte";
 
 // jsdom has no DataTransfer and its input.files takes only a FileList, so the stub returns an
@@ -46,6 +46,7 @@ function render(props: Record<string, unknown> = {}) {
     });
     target.querySelector("[data-slot=file-drop-zone-target]")?.dispatchEvent(event);
     flushSync();
+    return event;
   };
   const drop = (files: File[]) => {
     fire("dragenter", files);
@@ -139,10 +140,37 @@ describe("FileDropZone", () => {
     done();
   });
 
-  it("ignores drops while disabled", () => {
-    const { drop, names, done } = render({ disabled: true });
+  // Left alone, the browser opens the file over the page.
+  it("ignores drops while disabled, and stops the browser opening the file", () => {
+    const { drop, fire, names, done } = render({ disabled: true });
     drop([pdf("bail.pdf")]);
     expect(names()).toEqual([]);
+    expect(fire("dragover", [pdf("bail.pdf")]).defaultPrevented).toBe(true);
+    expect(fire("drop", [pdf("bail.pdf")]).defaultPrevented).toBe(true);
+    done();
+  });
+
+  it("tells a screen reader which files came in, and repeats a refusal tried twice", () => {
+    const { target, drop, done } = render({ accept: ".pdf", multiple: true });
+    const alert = () => target.querySelector("[role=alert]");
+    drop([pdf("bail.pdf")]);
+    expect(target.querySelector("[role=status]")?.textContent).toBe("bail.pdf");
+    const photo = new File(["x"], "photo.png", { type: "image/png" });
+    drop([photo]);
+    const first = alert();
+    drop([photo]);
+    expect(alert()?.textContent).toContain("photo.png");
+    expect(alert()).not.toBe(first);
+    done();
+  });
+
+  it("moves the focus to the one file when the zone that held it goes", async () => {
+    const { input, drop, done } = render();
+    input.focus();
+    drop([pdf("bail.pdf")]);
+    await tick();
+    await tick();
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Retirer bail.pdf");
     done();
   });
 });

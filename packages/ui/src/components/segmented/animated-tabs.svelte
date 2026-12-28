@@ -150,7 +150,7 @@
 								<span
 									role="presentation"
 									aria-hidden="true"
-									class="mx-1 my-2 w-px shrink-0 self-stretch bg-border"
+									class="mx-1 my-1.5 w-px shrink-0 self-stretch bg-foreground/20 forced-colors:bg-[CanvasText]"
 								></span>
 							{/if}
 							{#if tab.group?.label}

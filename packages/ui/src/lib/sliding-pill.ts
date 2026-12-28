@@ -23,14 +23,18 @@ export const slidingPill: Attachment<HTMLElement> = (pill) => {
   let at = "";
 
   // A strip wider than its place scrolls, and 32px more shows there is another tab that way.
+  // Tabs scrolls its own list. Segmented scrolls the box around its track, so the look goes up.
   const reveal = (active: HTMLElement, animate: boolean) => {
-    if (list.scrollWidth <= list.clientWidth) return;
-    const start = active.offsetLeft - 32;
-    const end = active.offsetLeft + active.offsetWidth + 32 - list.clientWidth;
-    const left = start < list.scrollLeft ? start : Math.max(end, list.scrollLeft);
-    if (left === list.scrollLeft) return;
+    let box: HTMLElement | null | undefined = list;
+    while (box && box.scrollWidth <= box.clientWidth)
+      box = box.parentElement?.closest<HTMLElement>(".no-scrollbar");
+    if (!box) return;
+    const before = active.getBoundingClientRect().left - box.getBoundingClientRect().left - 32;
+    const after = before + active.offsetWidth + 64 - box.clientWidth;
+    const by = before < 0 ? before : Math.max(after, 0);
+    if (by === 0) return;
     const still = !animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.scrollTo({ left, behavior: still ? "instant" : "smooth" });
+    box.scrollBy({ left: by, behavior: still ? "instant" : "smooth" });
   };
 
   const move = (chosen: boolean) => {
