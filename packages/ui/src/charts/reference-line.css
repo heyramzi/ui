@@ -18,5 +18,7 @@
     stroke: var(--card);
     stroke-width: 3;
     paint-order: stroke;
+    /* Off the line: a dash ran through the letters. */
+    translate: 0 -0.25rem;
   }
 }

@@ -303,7 +303,8 @@ const effects: Record<string, Override> = {
 // ========================= ATOMS
 
 const atoms: Record<string, Override> = {
-  button: { order: ["variant", "size", "icon", "loading", "disabled"] },
+  // An icon-only button needs an icon for its child, and the play holds a word.
+  button: { order: ["variant", "size", "loading", "disabled"], hide: ["icon"] },
   badge: { order: ["variant", "tone", "size"] },
   switch: { add: [bool("checked"), DISABLED], start: { checked: true } },
   checkbox: { add: [bool("checked"), bool("indeterminate"), DISABLED], start: { checked: true } },

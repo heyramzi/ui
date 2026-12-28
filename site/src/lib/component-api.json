@@ -10505,8 +10505,7 @@
         {
           "name": "delta",
           "type": "number | null",
-          "default": "null",
-          "description": "Change against the period before this one, as a percentage. `null` is \"nothing to compare against\", which is not zero and is drawn as a dash."
+          "description": "Change against the period before this one, as a percentage. `null` means there's nothing to compare against and draws a dash. Left out, nothing is drawn."
         },
         {
           "name": "direction",

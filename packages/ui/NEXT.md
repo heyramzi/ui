@@ -112,6 +112,9 @@
 * `FunnelChart` writes its shares in the reader's own locale, like its values: "8,5 %" in French.
 * The arrow keys show the dot of a right-axis series in `AreaChart`, as hover does.
 * A number that counts up keeps the decimals of its final value, where it used to flicker through $8,099.926.
+* `NumberChart` draws no dash when you leave `delta` out. Pass `delta={null}` for the dash.
+* A horizontal `Legend` keeps each value beside its label, where the value used to wrap onto a second row.
+* The label of a `reference` line sits clear of the line.
 
 ### Removed, because no app used it
 
