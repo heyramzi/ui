@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { Attachment } from "svelte/attachments";
 	import Field from "#src/ui/field/field.svelte";
@@ -31,31 +30,41 @@
 
 	const uid = $props.id();
 	const messageId = `${uid}-message`;
-	let message = $derived(error ?? description);
+	const labelId = `${uid}-label`;
+	let message = $derived(error || description);
 
 	// WHY an attachment: the control is the caller's snippet, so the wrapper can't
 	// set its props. Wiring the DOM here means no call site can forget the link.
-	const CONTROL = "input, textarea, select, [role=combobox], [role=switch], [role=checkbox]";
+	const CONTROL =
+		"input, textarea, select, [role=combobox], [role=switch], [role=checkbox], [role=radiogroup]";
 	const link: Attachment<HTMLElement> = (node) => {
 		if (!message) return;
-		const control =
+		const found =
 			(htmlFor ? node.querySelector<HTMLElement>(`[id="${CSS.escape(htmlFor)}"]`) : null) ??
 			node.querySelector<HTMLElement>(CONTROL);
-		if (!control) return;
+		// Nothing to point at, like a segmented track: the group says it.
+		const control = found ?? node;
 		const before = control.getAttribute("aria-describedby");
 		control.setAttribute("aria-describedby", [before, messageId].filter(Boolean).join(" "));
-		if (error) control.setAttribute("aria-invalid", "true");
+		if (error && found) control.setAttribute("aria-invalid", "true");
 		return () => {
 			if (before === null) control.removeAttribute("aria-describedby");
 			else control.setAttribute("aria-describedby", before);
-			if (error) control.removeAttribute("aria-invalid");
+			if (error && found) control.removeAttribute("aria-invalid");
 		};
 	};
 </script>
 
-<Field class={cn("gap-2", className)} data-invalid={error ? "true" : undefined} {@attach link}>
+<!-- With no `for`, the label names the group, so a screen reader still says it. -->
+<Field
+	class={className}
+	aria-labelledby={label && !htmlFor ? labelId : undefined}
+	data-invalid={error ? "true" : undefined}
+	{@attach link}
+>
 	{#if label}
 		<FieldLabel
+			id={labelId}
 			for={htmlFor}
 			variant={labelVariant}
 			class={labelVariant === "muted" ? "leading-4" : undefined}

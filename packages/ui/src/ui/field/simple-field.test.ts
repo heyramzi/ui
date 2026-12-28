@@ -1,10 +1,11 @@
 import { createRawSnippet, flushSync, mount, unmount } from "svelte";
+import type { Snippet } from "svelte";
 import { describe, expect, it } from "vite-plus/test";
 import SimpleField from "#src/ui/field/simple-field.svelte";
 
 const input = createRawSnippet(() => ({ render: () => `<input id="email" />` }));
 
-function render(props: { error?: string; description?: string }) {
+function render(props: { error?: string; description?: string; for?: string; children?: Snippet }) {
   const target = document.createElement("div");
   document.body.appendChild(target);
   const app = mount(SimpleField, {
@@ -42,6 +43,24 @@ describe("SimpleField", () => {
     const control = find("input");
     expect(control.getAttribute("aria-describedby")).toBe(find("[data-slot=field-description]").id);
     expect(control.hasAttribute("aria-invalid")).toBe(false);
+    done();
+  });
+
+  it("treats an empty error as none, so the hint stays linked", () => {
+    const { find, done } = render({ error: "", description: "We never share it" });
+    expect(find("input").getAttribute("aria-describedby")).toBe(
+      find("[data-slot=field-description]").id,
+    );
+    done();
+  });
+
+  it("names and describes the group when no single control owns the label", () => {
+    const children = createRawSnippet(() => ({ render: () => `<p>A segmented track</p>` }));
+    const { find, done } = render({ for: undefined, children, error: "Pick one" });
+    const group = find("[role=group]");
+    expect(group.getAttribute("aria-labelledby")).toBe(find("[data-slot=field-label]").id);
+    expect(group.getAttribute("aria-describedby")).toBe(find("[data-slot=field-error]").id);
+    expect(group.hasAttribute("aria-invalid")).toBe(false);
     done();
   });
 

@@ -5,13 +5,14 @@ export const inputNotes: Record<string, A11yNote> = {
   field: {
     notes: [
       "Field is a group. A FieldSet with a FieldLegend names a whole set of controls.",
+      "A label or a title fades once every control in its field is disabled. The hint stays readable.",
       'FieldError has role="alert", so it\'s read out when it appears.',
       "Field doesn't link the description or error to the control. Set aria-describedby yourself, or use SimpleField, which does.",
     ],
   },
   "simple-field": {
     notes: [
-      "label is tied to the control through for, which has to match the control's id.",
+      "label is tied to the control through for, which has to match the control's id. Without for, it names the group around the controls.",
       "The description or error is linked to the control with aria-describedby, so it's read after the label.",
       "An error also marks the control invalid and is read out as soon as it appears.",
     ],
