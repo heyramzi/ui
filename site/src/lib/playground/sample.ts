@@ -21,6 +21,20 @@ const CHANGES: [label: string, share: number][] = [
   ["Software", -0.1],
   ["Refund", -0.15],
 ];
+const AXES = [
+  "Communication",
+  "Punctual delivery",
+  "Budget",
+  "Reply speed",
+  "Scope control",
+  "Quality",
+  "Reporting",
+  "Strategy",
+  "Handover",
+  "Support",
+];
+const CLIENTS = ["Northwind", "Harbour Hotel", "Bright Dental", "Atelier Morel"];
+const SERVICES = ["Retainer", "Website", "Ads", "Branding", "Email", "Support"];
 const RINGS = ["Move", "Exercise", "Stand", "Sleep", "Water", "Focus"];
 
 /** mulberry32: the same seed gives the same numbers in every browser. */
@@ -115,6 +129,44 @@ export function sampleOf(slug: string, controls: Control[], values: Values): Sam
         { label: "Closing", total: true },
       ];
       return { data, props: {} };
+    }
+    // Scores out of 10, one client per shape.
+    case "axes": {
+      const series = CLIENTS.slice(0, count("series")).map((label, i) => ({
+        key: `client${i + 1}`,
+        label,
+        color: color(i),
+      }));
+      const data = AXES.slice(0, points).map((area) => ({
+        area,
+        ...Object.fromEntries(series.map(({ key }) => [key, Math.round(35 + next() * 60) / 10])),
+      }));
+      const shapes = series.length > 1 ? { series } : { yKey: series[0].key };
+      return { data, props: shapes };
+    }
+    case "months": {
+      const data = MONTHS.slice(0, points).map((label) => ({
+        label,
+        value: Math.round(12 + next() * 62),
+      }));
+      return { data, props: {} };
+    }
+    // The longer the hours, the thinner the margin, and each service has hours of its own.
+    case "points": {
+      const groups = SERVICES.slice(0, count("series"));
+      const data = Array.from({ length: points }, (_, i) => {
+        const group = i % groups.length;
+        const hours = Math.round(12 + (group / groups.length) * 60 + next() * 70);
+        return {
+          client: `Client ${i + 1}`,
+          hours,
+          margin: Math.round(58 - hours * 0.3 + (next() - 0.5) * 22),
+          revenue: Math.round((hours * (70 + next() * 110)) / 100) * 100,
+          service: groups[group],
+        };
+      });
+      const series = groups.map((key, i) => ({ key, color: color(i) }));
+      return { data, props: groups.length > 1 ? { groupKey: "service", series } : {} };
     }
     case "steps":
       return { data: walk(next, points, 400).map((v, i) => ({ i, v })), props: {} };

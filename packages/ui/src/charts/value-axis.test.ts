@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vite-plus/test";
+import { valueAxis } from "#src/charts/value-axis.js";
+
+describe("valueAxis", () => {
+  it("leaves positive data on zero, for the scale to round", () => {
+    expect(valueAxis(0, 4200)).toEqual({ domain: [0, 4200], nice: true, ticks: 4 });
+    expect(valueAxis(120, 4200).domain[0]).toBe(0);
+    expect(valueAxis(0, 0).domain).toEqual([0, 1]);
+  });
+
+  it.each([
+    [-500, 48_000],
+    [-3200, 6100],
+    [-0.4, 0.1],
+    [-90, 0],
+    [-90, -20],
+  ])("holds %d to %d, with zero and a tick under it", (low, high) => {
+    const { domain, ticks } = valueAxis(low, high);
+    expect(domain[0]).toBeLessThanOrEqual(low);
+    expect(domain[1]).toBeGreaterThanOrEqual(Math.max(0, high));
+    const marks = ticks as number[];
+    expect(marks[0]).toBeLessThan(0);
+    expect(marks).toContain(0);
+    expect(marks[0]).toBeGreaterThanOrEqual(domain[0]);
+  });
+});

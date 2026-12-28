@@ -11275,6 +11275,171 @@
       "bases": []
     }
   ],
+  "radar-chart": [
+    {
+      "name": "RadarChart",
+      "file": "packages/ui/src/charts/radar-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "TData[]",
+          "required": true,
+          "description": "One row per axis, clockwise from the top. 3 to 10 read well."
+        },
+        {
+          "name": "xKey",
+          "type": "keyof TData & string",
+          "required": true,
+          "description": "The key that names each axis."
+        },
+        {
+          "name": "yKey",
+          "type": "keyof TData & string",
+          "description": "The value on each axis. Required unless `series` is set."
+        },
+        {
+          "name": "series",
+          "type": "Series[]",
+          "description": "One shape per key, up to about 4. Every axis shares one scale from zero."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "The value at the outer ring. Defaults to a round number over the data."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "320",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 320."
+        },
+        {
+          "name": "showRingValues",
+          "type": "boolean",
+          "default": "true",
+          "description": "Write each ring's value along the first axis."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "true",
+          "description": "Name the series under the chart. One series alone has no legend."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Radar chart\"",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Axis\"",
+          "description": "Column header for the axes in the hidden table."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "radial-bar-chart": [
+    {
+      "name": "RadialBarChart",
+      "file": "packages/ui/src/charts/radial-bar-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "RadialBar[]",
+          "required": true,
+          "description": "The bars, clockwise from the top. A bar's `color` overrides the chart's."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "fill",
+          "type": "ChartFill",
+          "values": ["\"dither\"", "\"hatch\"", "\"dots\"", "\"lines\""],
+          "description": "Fills with a dither or a pattern in the bar's colour, in place of the solid colour."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "The value at the end of every track, like a target or 100%. Defaults to a round number over the data."
+        },
+        {
+          "name": "innerRadius",
+          "type": "number",
+          "default": "0.38",
+          "description": "The empty centre, as a share of the radius from 0 to 0.8."
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "340",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 340."
+        },
+        {
+          "name": "resting",
+          "type": "{ value: number; label: string }",
+          "description": "The centre while no bar is hovered, when a sum of the bars means nothing. Defaults to their total."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Radial bar chart\"",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "default": "\"Category\"",
+          "description": "Column header for the bars in the hidden table."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "default": "\"Value\"",
+          "description": "Column header for the values in the hidden table, and the tooltip's label."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "radio-group": [
     {
       "name": "RadioGroup.Root",
@@ -11582,6 +11747,119 @@
           "name": "children",
           "type": "Snippet",
           "description": "Replaces the center readout, for a number that isn't the ring's own value."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "scatter-chart": [
+    {
+      "name": "ScatterChart",
+      "file": "packages/ui/src/charts/scatter-chart.svelte",
+      "props": [
+        {
+          "name": "data",
+          "type": "TData[]",
+          "required": true,
+          "description": "One row per point. A row with no x or no y is left out."
+        },
+        {
+          "name": "xKey",
+          "type": "keyof TData & string",
+          "required": true
+        },
+        {
+          "name": "yKey",
+          "type": "keyof TData & string",
+          "required": true
+        },
+        {
+          "name": "sizeKey",
+          "type": "keyof TData & string",
+          "description": "Turns the points into bubbles whose area follows this value."
+        },
+        {
+          "name": "nameKey",
+          "type": "keyof TData & string",
+          "description": "What each point is called, in the tooltip and to a screen reader."
+        },
+        {
+          "name": "groupKey",
+          "type": "keyof TData & string",
+          "description": "Colours the points by the text in this column."
+        },
+        {
+          "name": "series",
+          "type": "Series[]",
+          "description": "The groups' order, names and colours. Defaults to every group, as the data names them."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "\"var(--chart-series-1)\""
+        },
+        {
+          "name": "height",
+          "type": "number | \"fill\"",
+          "default": "300",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height (parent must be a flex column that gives the chart a determinate height). Default 300."
+        },
+        {
+          "name": "formatX",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "formatY",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "formatSize",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "xLabel",
+          "type": "string",
+          "description": "The name of the x measure: its axis title, tooltip row and table column. Defaults to xKey."
+        },
+        {
+          "name": "yLabel",
+          "type": "string",
+          "description": "The same, for y."
+        },
+        {
+          "name": "sizeLabel",
+          "type": "string",
+          "description": "The same, for the size."
+        },
+        {
+          "name": "nameLabel",
+          "type": "string",
+          "default": "\"Name\"",
+          "description": "Column header for the points in the hidden table."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "true",
+          "description": "Name the groups under the chart."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Scatter chart\"",
+          "description": "The chart's accessible name and the hidden data table's caption."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChartLabels>",
+          "description": "Translates the words the chart writes itself, screen reader text included."
         },
         {
           "name": "class",

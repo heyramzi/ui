@@ -36,7 +36,6 @@
     margin: 0;
   }
 
-  .hr-waterfall-zero,
   .hr-waterfall-join {
     stroke: var(--chart-crosshair);
     stroke-width: 1;

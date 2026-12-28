@@ -32,6 +32,9 @@
 	const ends = $derived(span.map((v) => Number(scale(v))));
 	const start = $derived(Math.min(...ends));
 	const length = $derived(Math.abs(ends[1] - ends[0]));
+	/** Solid at the value, thin toward zero, whichever way the bar runs. */
+	const density = (at: number) =>
+		rampDensity(at / length, ends[0] > ends[1] ? 1 : 0, ends[0] > ends[1] ? 0 : 1);
 </script>
 
 <!-- =========================== -->
@@ -39,14 +42,7 @@
 <!-- =========================== -->
 {#if length > 0}
 	{#if horizontal}
-		<DitherTile
-			{id}
-			{color}
-			x={start}
-			width={length}
-			height={DITHER_TILE}
-			density={(x) => rampDensity(x / length, 0, 1)}
-		/>
+		<DitherTile {id} {color} x={start} width={length} height={DITHER_TILE} {density} />
 	{:else}
 		<DitherTile
 			{id}
@@ -54,7 +50,7 @@
 			y={start}
 			width={DITHER_TILE}
 			height={length}
-			density={(_, y) => rampDensity(y / length, 1, 0)}
+			density={(_, y) => density(y)}
 		/>
 	{/if}
 {/if}

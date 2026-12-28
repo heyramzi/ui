@@ -109,6 +109,8 @@
 * `AreaChart`, `LineChart` and `TimeSeriesChart` name the hovered x value in a pill on the x axis. Every series gets a dot in its own colour, where only the last one had a dot.
 * `AreaChart` with `stacked` stacks its areas, where it only made room for the sum before. Each line sits on the one below, and the tooltip keeps each series' own value.
 * `AreaChart` shows values below zero, where they ran off the plot. A `reference` below zero shows too.
+* `LineChart` and `BarChart` show values below zero, where they ran off the plot. In a stacked bar, the negatives pile down from zero on their own.
+* `AreaChart`, `LineChart` and `BarChart` draw a line at zero, and a tick under it, when a value goes there.
 * `WaterfallChart` has a tick below zero when a bar goes there, so its plot reaches a little lower.
 * `HeatmapChart`'s lighter shades are stronger, so the lightest no longer passes for zero.
 * `hatch` and `lines` stay upright in `RingChart`, as in `DonutChart`.
@@ -131,8 +133,11 @@
 
 ### New to use
 
-* `labels` on `FunnelChart`, `WaterfallChart` and `HeatmapChart` translates every word they write themselves, screen reader text included. All three take the same `ChartLabels`.
-* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart` and `DonutChart`.
+* `RadarChart` compares a few shapes over 3 to 10 axes. The names round it wrap, so they never touch.
+* `RadialBarChart` puts one bar per category round a centre, on one scale, and takes `fill`. Keep `RingChart` for a few measures that each have a goal of their own.
+* `ScatterChart` draws points on 2 number axes. `sizeKey` turns them into bubbles and `groupKey` colours them.
+* `labels` on `FunnelChart`, `WaterfallChart`, `HeatmapChart`, `RadarChart`, `RadialBarChart` and `ScatterChart` translates every word they write themselves, screen reader text included. All six take the same `ChartLabels`.
+* `fill="dither"`, `"hatch"`, `"dots"` or `"lines"` on `AreaChart`, `BarChart`, `RingChart`, `RadialBarChart` and `DonutChart`.
 * `backdrop="hatch"`, `"dots"` or `"grid"` on `AreaChart`, `LineChart` and `BarChart` puts a faded pattern in place of the grid lines.
 * `reveal="light"` on `AreaChart` and `LineChart` runs a glow in the series colours along the edge of the entrance.
 * `reveal="particles"` on `RingChart`, `DonutChart` and `FunnelChart` gathers particles into the shape as it enters.

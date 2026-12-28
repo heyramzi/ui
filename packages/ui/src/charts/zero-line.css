@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+/* Plain stylesheet (see area-chart.css for why). */
+
+@layer components {
+  .hr-chart-zero {
+    stroke: var(--chart-crosshair);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+}

@@ -101,6 +101,16 @@
     animation-name: hr-bar-grow-x;
   }
 
+  /* WHY: above and below zero the bars grow apart, so they share the zero line as their origin. */
+  .hr-bar-signed .hr-bar-bars {
+    transform-box: view-box;
+    transform-origin: 0 var(--hr-bar-zero);
+  }
+
+  .hr-bar-signed.hr-bar-horizontal .hr-bar-bars {
+    transform-origin: var(--hr-bar-zero) 0;
+  }
+
   .hr-bar-chart.hr-bar-has-active .hr-bar-bars {
     opacity: 0.3;
   }

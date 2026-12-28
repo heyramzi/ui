@@ -2,8 +2,8 @@
 export type SeriesTrend = { name: string; first: string; last: string; low: string; high: string };
 
 /**
- * The words FunnelChart, WaterfallChart and HeatmapChart write themselves, on screen and for a
- * screen reader. Pass a partial `labels` prop to translate. A chart reads only the ones it shows.
+ * The words FunnelChart, WaterfallChart, HeatmapChart, RadarChart, RadialBarChart and ScatterChart
+ * write themselves, on screen and for a screen reader. Pass a partial `labels` prop to translate. A chart reads only the ones it shows.
  */
 export type ChartLabels = {
   /** What a screen reader calls the plot, after its name. */
@@ -14,7 +14,7 @@ export type ChartLabels = {
   trend: (series: SeriesTrend) => string;
   /** The summary of a series with no value at all. */
   emptySeries: (name: string) => string;
-  /** HeatmapChart's figure while no cell is hovered. */
+  /** The figure of HeatmapChart and RadialBarChart while nothing is hovered. */
   total: string;
   /** The two ends of HeatmapChart's legend. */
   less: string;
@@ -25,6 +25,8 @@ export type ChartLabels = {
   keptFrom: (stage: string) => string;
   /** The change WaterfallChart's hidden table gives a total. */
   noChange: string;
+  /** The name of a ScatterChart point that has none. */
+  point: (n: number) => string;
 };
 
 export const DEFAULT_CHART_LABELS: ChartLabels = {
@@ -40,6 +42,7 @@ export const DEFAULT_CHART_LABELS: ChartLabels = {
   shareOfFirst: "Share of first",
   keptFrom: (stage) => `Kept from ${stage}`,
   noChange: "none",
+  point: (n) => `Point ${n}`,
 };
 
 export const chartLabels = (labels?: Partial<ChartLabels>): ChartLabels => ({
