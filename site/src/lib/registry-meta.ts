@@ -81,8 +81,8 @@ export const meta: Record<string, Meta> = {
   suggestion: {
     title: "Suggestion",
     icon: "prompt",
-    description: "Prompt chips that fill the input when you click one.",
-    height: 200,
+    description: "Ready-made questions that fill the box when you click one.",
+    height: 900,
   },
   "ai-button": {
     title: "AI button",

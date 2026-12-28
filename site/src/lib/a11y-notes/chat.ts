@@ -65,9 +65,7 @@ export const chatNotes: Record<string, A11yNote> = {
       { keys: ["Tab"], does: "Moves focus to the next suggestion." },
       { keys: ["Space", "Enter"], does: "Picks the focused suggestion." },
     ],
-    notes: [
-      'The row is a group named "Suggestions". Pass label to say more, like "Suggested prompts".',
-    ],
+    notes: ['The group is named "Suggestions". Pass label to say more, like "Suggested prompts".'],
   },
   "ai-prompt": {
     keys: [
