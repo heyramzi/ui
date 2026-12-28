@@ -350,8 +350,8 @@ export const meta: Record<string, Meta> = {
   "hold-to-confirm": {
     title: "Hold to confirm",
     icon: "click",
-    description: "Press and hold to confirm a destructive action.",
-    height: 200,
+    description: "A button you keep pressed for a moment, so nothing is deleted by a slip.",
+    height: 780,
   },
   "simple-field": {
     title: "Simple field",

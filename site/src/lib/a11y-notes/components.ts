@@ -38,7 +38,7 @@ export const componentNotes: Record<string, A11yNote> = {
       "Letting go early, or focus leaving the button, cancels and empties the fill.",
       'Nothing announces the fill, so write the label as the instruction, like "Hold to delete".',
       "A screen reader's activate can't hold. Its first press arms the button and reads out \"Press again to confirm\". A second press within 5 seconds confirms.",
-      "With reduced motion on, the fill tracks the hold with no easing or sheen.",
+      "With reduced motion on, the fill still tracks the hold. Letting go empties it at once.",
     ],
   },
   toggle: {
