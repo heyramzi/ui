@@ -68,6 +68,12 @@ Every word in the selection toolbar, the block menu and the slash menu comes fro
 | `Mod+D` | A copy of the block |
 | `Alt+Shift+ArrowUp`, `Alt+Shift+ArrowDown` | Move the block |
 
+## Type and size
+
+`content.css` sizes everything in `em` of `--content-size` (1rem), so set that one variable on a parent and the headings, lists and tables follow. `--content-leading` (1.6) and `--content-gap` (0.75em) set the line height and the space between paragraphs. `variant="page"` reads at 15px. The editor and `RichRenderer` share the file, checklists included.
+
+`placeholder` shows on the empty line that holds the caret, so write it for any line: "Type / for commands". An empty heading says "Heading 1" to "Heading 4".
+
 ## Comparison tables
 
 A table whose first row has a `Winner` (or `Gagnant`, `Vainqueur`) header gets a `comparison-table` class, and each cell in that column becomes a pill with `data-winner` set to the first word of the cell, lowercased. `tie` and `other` are styled for you. Colour one product from your own CSS:

@@ -132,7 +132,10 @@ export type EditorPreset = "full" | "notes";
 
 export type ExtensionOptions = {
   preset: EditorPreset;
+  /** On the empty line that holds the caret. */
   placeholder: string;
+  /** In an empty heading, by its level. */
+  headingPlaceholder?: (level: number) => string;
   blockIds: boolean;
   /** A document page: heading anchors with a hover "Copy link", and the label for it. */
   anchors?: { label: string; onCopy?: (url: string, id: string) => void } | false;
@@ -142,6 +145,7 @@ export type ExtensionOptions = {
 export function buildExtensions({
   preset,
   placeholder,
+  headingPlaceholder = (level) => `Heading ${level}`,
   blockIds,
   anchors = false,
 }: ExtensionOptions): Extensions {
@@ -167,7 +171,14 @@ export function buildExtensions({
         ]
       : []),
     ...(anchors ? [HeadingAnchors.configure(anchors)] : []),
-    Placeholder.configure({ placeholder }),
+    // An empty heading always says what it is. A paragraph only speaks under the caret.
+    Placeholder.configure({
+      showOnlyCurrent: false,
+      placeholder: ({ node, hasAnchor }) => {
+        if (node.type.name === "heading") return headingPlaceholder(Number(node.attrs.level));
+        return node.type.name === "paragraph" && hasAnchor ? placeholder : "";
+      },
+    }),
     BlockMove,
     ...(blockIds ? [BlockIdExtension] : []),
   ]);

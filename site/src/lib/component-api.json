@@ -11213,7 +11213,8 @@
         {
           "name": "placeholder",
           "type": "string",
-          "default": "\"Start writing...\""
+          "default": "\"Type / for commands\"",
+          "description": "Shows on the empty line that holds the caret."
         },
         {
           "name": "minHeight",
@@ -11260,6 +11261,11 @@
           "type": "string",
           "default": "\"Text editor\"",
           "description": "The editable region's accessible name."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<EditorLabels>",
+          "description": "The words in the selection toolbar, the block menu and the slash menu, for an app that translates."
         }
       ],
       "bases": []

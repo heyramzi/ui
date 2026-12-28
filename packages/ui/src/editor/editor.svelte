@@ -26,6 +26,7 @@
 	interface Props {
 		content?: Record<string, unknown> | null;
 		onContentChange?: (json: Record<string, unknown>) => void;
+		/** Shows on the empty line that holds the caret. */
 		placeholder?: string;
 		minHeight?: string;
 		preset?: EditorPreset;
@@ -53,7 +54,7 @@
 	let {
 		content = null,
 		onContentChange,
-		placeholder = "Start writing...",
+		placeholder = "Type / for commands",
 		minHeight = "28rem",
 		preset = "full",
 		blockIds = false,
@@ -294,6 +295,8 @@
 		const extensions = buildExtensions({
 			preset,
 			placeholder,
+			headingPlaceholder: (level) =>
+				[words.heading1, words.heading2, words.heading3, words.heading4][level - 1],
 			blockIds,
 			anchors: variant === "page" ? { label: copyLinkLabel, onCopy: onCopyLink } : false,
 		});
@@ -504,13 +507,6 @@
 			onClosed={() => editor?.commands.focus()}
 		/>
 	{/if}
-
-	<!-- Status bar -->
-	{#if editor && !isPage}
-		<div class="status-bar">
-			<span class="status-hint">Type <kbd>/</kbd> for commands</span>
-		</div>
-	{/if}
 </div>
 
 <!-- =========================== -->
@@ -546,11 +542,9 @@
 		}
 
 		.editor-wrapper:not(.page) .editor-surface :global(.tiptap) {
-			padding: 2rem 2.5rem;
+			padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 5vw, 2.5rem);
 			outline: none;
 			min-height: var(--editor-min-height, 28rem);
-			font-size: 1rem;
-			line-height: 1.75;
 			color: var(--color-foreground);
 			caret-color: var(--color-brand);
 		}
@@ -560,16 +554,6 @@
 			.editor-wrapper:not(.page) .editor-surface :global(.tiptap) {
 				padding-left: 3.5rem;
 			}
-		}
-
-		/* Placeholder */
-		.editor-surface :global(.tiptap p.is-editor-empty:first-child::before) {
-			content: attr(data-placeholder);
-			color: var(--color-muted-foreground);
-			opacity: 0.4;
-			pointer-events: none;
-			float: left;
-			height: 0;
 		}
 
 		/* Node typography (h1-h4, p, ul/ol/li, blockquote, code, pre, a, img, hr, strong)
@@ -589,44 +573,6 @@
 		@media (hover: hover) and (pointer: fine) {
 			.editor-surface :global(.tiptap img:hover) {
 				box-shadow: 0 0 0 2px oklch(from var(--color-brand) l c h / 0.2);
-			}
-		}
-
-		/* ---- STATUS BAR ---- */
-		.status-bar {
-			display: flex;
-			align-items: center;
-			justify-content: flex-end;
-			padding: 0.5rem 1.25rem;
-			border-top: 1px solid oklch(from var(--color-border) l c h / 0.5);
-		}
-
-		.status-hint {
-			font-size: 0.6875rem;
-			color: var(--color-muted-foreground);
-		}
-
-		.status-hint kbd {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			min-width: 1.125rem;
-			height: 1.125rem;
-			padding: 0 0.25rem;
-			margin: 0 0.125rem;
-			border: 1px solid oklch(from var(--color-border) l c h / 0.6);
-			border-radius: var(--radius-xs);
-			background: var(--color-muted);
-			font-family: var(--font-mono);
-			font-size: 0.625rem;
-			font-weight: 500;
-			line-height: 1;
-		}
-
-		/* ---- REDUCED MOTION ---- */
-		@media (prefers-reduced-motion: reduce) {
-			.editor-wrapper {
-				transition: none;
 			}
 		}
 	}
