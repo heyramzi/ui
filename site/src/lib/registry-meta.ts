@@ -644,6 +644,13 @@ export const meta: Record<string, Meta> = {
       "One turn in a chat: who said it, the bubble with the words, and a line under it for what happened next.",
     height: 1700,
   },
+  trace: {
+    title: "Trace",
+    icon: "conversation",
+    description:
+      "The steps an agent took, one line each. A line can open to show what's behind it.",
+    height: 1500,
+  },
   "message-scroller": {
     title: "Message scroller",
     icon: "conversation",
