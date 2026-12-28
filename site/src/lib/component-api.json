@@ -16193,7 +16193,7 @@
           "name": "flat",
           "type": "boolean",
           "default": "false",
-          "description": "Drops the card chrome (border, radius, fill) so the list sits flat on the page. Group dividers stay."
+          "description": "Drops the wells and cards, so the groups sit flat on the page with a line between them."
         },
         {
           "name": "class",
@@ -17575,6 +17575,12 @@
           "type": "boolean",
           "default": "false",
           "description": "Something is held over the well."
+        },
+        {
+          "name": "scrolls",
+          "type": "boolean",
+          "default": "true",
+          "description": "The well scrolls its own cards. Off, it grows with them and only clips its corners, so a sticky head inside sticks to the scroller outside. Its fill is then opaque for the head to inherit, and the content sets its own padding."
         },
         {
           "name": "children",

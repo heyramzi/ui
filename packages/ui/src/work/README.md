@@ -100,8 +100,11 @@ new slot, so a move writes one row instead of renumbering a column.
 ## List
 
 `TaskList` takes the board's columns as `groups` and the board's `onMove`, so a
-page can switch between the two without a second code path. Rows sit under a
-header per group that folds open and shut. Drag a row to another group or
+page can switch between the two without a second code path. Each top-level group
+is a grey well like a board column: its header sits on the grey and its rows sit
+in one white card. The header folds the group, and a folded well holds only its
+header. An empty group shows a dashed hole in place of the card, and a group
+tints with its hue while a row is held over it. Drag a row to another group or
 another slot, or focus it and press Alt plus Up or Down to send it to the next
 group. Rows slide into their new place when the order changes.
 
@@ -123,18 +126,20 @@ group. Rows slide into their new place when the order changes.
 </TaskList>
 ```
 
-Beyond the board's props it takes `head` (a sticky header row), `groupHeader`
+Beyond the board's props it takes `head` (a sticky row of column labels on the page, above the wells), `groupHeader`
 (`Snippet<[group, { count, active, open, depth, hasChildren }]>`), `actions` (controls at the end of
-a group header, shown on hover), `groupFooter` (an add-task row under the rows),
+a group header, shown on hover), `groupFooter` (an add-task row on the grey under the card, or under a nested group's rows),
 `collapsible` (default true), `collapsed` (group ids that start folded) and
-`onCollapsedChange`. Pass `flat` to drop the card border, radius and fill so the list sits on the page (the gantt takes it too); group dividers stay. Pass `draggable={false}` for a list that only groups: rows
+`onCollapsedChange`. Pass `flat` to drop the wells and cards, so the groups sit on a page that is already a panel with a
+line between them. The gantt takes `flat` too, to drop its own card. Pass `draggable={false}` for a list that only groups: rows
 lose the drag handlers and the keyboard move, so links and buttons inside them
 keep every key.
 
 Pass `getParent` to nest one group under another, such as a project under its
 client. It takes a group and returns the id of its parent, or nothing for a
-top-level group. A child draws inside its parent's section, indented, with its
-own sticky header under the parent's, and folds when the parent folds. A parent
+top-level group. A child draws inside its parent's white card, under a line of
+its own, with a sticky header that stops under the parent's. A deeper child steps in, and
+every child folds when its parent folds. A parent
 takes no drops and its `count` adds up its children. A child whose parent id
 matches no group is drawn at the top level.
 

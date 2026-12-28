@@ -20,6 +20,10 @@ export const workLooks = {
   inset: "rounded-sm bg-muted/50",
   /** A surface that holds a whole list: the card step, whose shadow draws its own hairline. */
   panel: "rounded-xl bg-card text-card-foreground shadow-card",
+  /** A list of wells that scrolls: it takes a well's corners, so what it cuts at the top stays round. */
+  wellScroller: "rounded-2xl",
+  /** The top edge of a `panel`, redrawn under a sticky head that the panel scrolls beneath. */
+  cardEdge: "rounded-t-xl shadow-card",
 } as const;
 
 /**

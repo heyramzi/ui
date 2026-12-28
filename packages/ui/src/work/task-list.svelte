@@ -13,6 +13,7 @@
 	import { Button } from "#src/ui/button/index.js";
 	import * as Collapsible from "#src/ui/collapsible/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
+	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import type {
 		KanbanColumn as KanbanColumnDef,
@@ -71,7 +72,7 @@
 		/** The plus button's accessible name, followed by the group label. */
 		addLabel?: string;
 		isDroppable?: (groupId: string) => boolean;
-		/** Drops the card chrome (border, radius, fill) so the list sits flat on the page. Group dividers stay. */
+		/** Drops the wells and cards, so the groups sit flat on the page with a line between them. */
 		flat?: boolean;
 		class?: string;
 	}
@@ -109,6 +110,24 @@
 
 	// Rows past this index enter together, so a long list never waits on its stagger.
 	const STAGGER_CAP = 8;
+
+	// Heads stack under each other as they stick, in rem: the column row, a well's head, a nested head.
+	const HEAD_ROW = 2.25;
+	const WELL_HEAD = 2.75;
+	const SUB_HEAD = 2.5;
+
+	/** Where a group's head sticks. A well's own head is set in CSS, so its edge can sit a pixel above. */
+	function stickyTop(depth: number): string | undefined {
+		if (depth === 0) return;
+		const above = flat ? depth * SUB_HEAD : WELL_HEAD + (depth - 1) * SUB_HEAD;
+		return `${(head ? HEAD_ROW : 0) + above}rem`;
+	}
+
+	/** A nested head steps in per level. In a well the card has already made the first step. */
+	function headIndent(depth: number): string | undefined {
+		if (depth === 0) return;
+		return `${0.75 + (flat ? depth : depth - 1) * 1.25}rem`;
+	}
 
 	// svelte-ignore state_referenced_locally
 	let folded = $state(new Set(collapsed));
@@ -237,6 +256,190 @@
 	}
 </script>
 
+{#snippet rowList(group: C, rows: T[], context: TaskListGroupContext)}
+	<div
+		role="list"
+		aria-label={group.label}
+		class={["flex flex-col pb-1.5", { "pt-1.5": !flat && context.depth === 0 }]}
+	>
+		{#each rows as item, index (getId(item))}
+			{const id = $derived(getId(item))}
+			{const rowId = $derived(`${uid}-row-${encodeURIComponent(id)}`)}
+			{const dropBefore = $derived(
+				dnd.showIndicatorBefore(group.id, id) &&
+					!dnd.isDragSource(id) &&
+					idAt(rows, index - 1) !== dnd.draggedId,
+			)}
+			<!-- WHY: a row is a list item that takes focus for the Alt+arrow move; making it a button would hide the list from screen readers. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+			<div
+				role="listitem"
+				tabindex={draggable ? 0 : undefined}
+				id={rowId}
+				data-task-row={id}
+				aria-label={getLabel?.(item)}
+				aria-labelledby={draggable && !getLabel ? rowId : undefined}
+				aria-describedby={draggable ? hintId : undefined}
+				aria-keyshortcuts={draggable ? "Alt+ArrowUp Alt+ArrowDown" : undefined}
+				draggable={draggable ? "true" : undefined}
+				animate:flip={{ duration: () => durationMs("fast"), easing: cubicOut }}
+				ondragstart={draggable
+					? (e) => {
+							liftDragImage(e);
+							dnd.onDragStart(e, id);
+						}
+					: undefined}
+				ondragend={draggable ? () => dnd.resetDrag() : undefined}
+				ondragover={draggable
+					? (e) => dnd.onItemDragOver(e, group.id, id, idAt(rows, index + 1))
+					: undefined}
+				onkeydown={draggable ? (e) => void onRowKeyDown(e, id) : undefined}
+				style:--tl-i={Math.min(index, STAGGER_CAP)}
+				class={cn(
+					"tl-row relative mx-1.5 outline-none focus-visible:shadow-(--ring-focus)",
+					workLooks.row,
+					workLooks.rowHeight,
+					!flat && "tl-row-ruled",
+					draggable && "cursor-grab active:cursor-grabbing",
+					dropBefore && "tl-drop-before",
+					dnd.isDragSource(id) && "opacity-40",
+				)}
+			>
+				{@render renderRow(item, { groupId: group.id, index })}
+			</div>
+		{/each}
+
+		{#if (flat || rows.length > 0) && dnd.showIndicatorEnd(group.id) && idAt(rows, rows.length - 1) !== dnd.draggedId}
+			<div class="tl-drop-end relative mx-1.5 h-2" aria-hidden="true"></div>
+		{/if}
+
+		{#if groupFooter && (flat || context.depth > 0)}
+			{@render groupFooter(group, context)}
+		{/if}
+
+		{#if rows.length === 0 && !context.hasChildren && !(flat && context.active)}
+			<p class={cn(workLooks.rowHole, "mx-1.5 px-3 py-3 text-xs text-muted-foreground")}>
+				<span class={{ invisible: context.active }}>{emptyLabel}</span>
+			</p>
+		{/if}
+	</div>
+{/snippet}
+
+<!-- What a well holds under its head: one white card of rows, or a hole when there are none. -->
+{#snippet wellBody(group: C, rows: T[], children: C[], context: TaskListGroupContext)}
+	<div class="flex flex-col gap-1.5 px-1.5 pb-1.5">
+		{#if rows.length > 0 || children.length > 0}
+			<!-- clip, not hidden: a hidden box would be the scroller the nested heads stick to. -->
+			<div class={cn("overflow-clip", workLooks.panel)}>
+				{#if rows.length > 0}
+					{@render rowList(group, rows, context)}
+				{/if}
+				{#each children as sub (sub.id)}
+					{@render section(sub, context.depth + 1)}
+				{/each}
+			</div>
+		{:else}
+			<!-- The hole keeps its height while a row is held over it, so the well doesn't jump. -->
+			<p class={cn(workLooks.hole, "px-3.5 py-3 text-xs text-muted-foreground")}>
+				<span class={{ invisible: context.active }}>{emptyLabel}</span>
+			</p>
+		{/if}
+		{#if groupFooter}
+			{@render groupFooter(group, context)}
+		{/if}
+	</div>
+{/snippet}
+
+{#snippet groupParts(group: C, rows: T[], children: C[], context: TaskListGroupContext)}
+	{const { open, depth, count } = $derived(context)}
+	{const inWell = $derived(!flat && depth === 0)}
+	<!-- Opaque, no backdrop blur: rows pass under it, and a blurred bar paints square over round corners. -->
+	<div
+		class={cn(
+			"hover-row sticky flex items-center gap-2 px-3",
+			inWell ? "tl-well-head z-10 h-11 rounded-t-[inherit]" : "h-10",
+			flat && "z-10 bg-card",
+			flat && depth === 0 && (head ? "top-9" : "top-0"),
+			!flat && depth > 0 && "tl-sub-head z-5",
+		)}
+		style:--tl-head-top={inWell && head ? `${HEAD_ROW}rem` : undefined}
+		style:top={stickyTop(depth)}
+		style:padding-inline-start={headIndent(depth)}
+	>
+		{#if collapsible}
+			<Collapsible.Trigger>
+				{#snippet child({ props })}
+					<Button
+						{...props}
+						variant="ghost"
+						size="sm"
+						icon
+						aria-label="{open ? 'Fold' : 'Unfold'} {group.label}"
+						class={cn(
+							"-ml-1.5 text-muted-foreground",
+							// The atom's open fill is the well's own grey, so on a well it reads as a smudge.
+							!flat &&
+								"-me-1 hover:bg-foreground/5 aria-expanded:bg-transparent aria-expanded:hover:bg-foreground/5 dark:hover:bg-foreground/5",
+						)}
+					>
+						<span
+							class={["tl-chevron size-3.5 [&>svg]:size-full", { "tl-chevron-open": open }]}
+							aria-hidden="true"
+						>
+							<CaretRight aria-hidden="true" />
+						</span>
+					</Button>
+				{/snippet}
+			</Collapsible.Trigger>
+		{/if}
+		{#if groupHeader}
+			{@render groupHeader(group, context)}
+		{:else}
+			<GroupHead
+				label={group.label}
+				hue={group.hue ?? "var(--color-primary)"}
+				{count}
+				onAdd={onAdd ? () => onAdd(group.id) : undefined}
+				{addLabel}
+			/>
+		{/if}
+		{#if actions}
+			<div class="tl-actions row-action ms-auto flex shrink-0 items-center gap-1">
+				{@render actions(group, context)}
+			</div>
+		{/if}
+		{#if inWell && (rows.length > 0 || children.length > 0)}
+			<!-- The card's top edge, redrawn under the head so the card stays round as it scrolls beneath. -->
+			<span
+				class={["tl-card-edge", workLooks.cardEdge, { "tl-card-edge-open": open }]}
+				aria-hidden="true"
+			></span>
+		{/if}
+	</div>
+
+	<!-- inert: a folded group's rows leave the Tab order and the accessibility tree. -->
+	<Collapsible.Content forceMount>
+		{#snippet child({ props })}
+			<div {...props} class={["tl-fold", { "tl-fold-open": open }]}>
+				<!-- On the inner box: beside the spread Svelte writes inert as an attribute, and
+				     clearing it leaves the rows inert in the unit tests' DOM. -->
+				<div class="tl-fold-inner" inert={!open}>
+					{#if inWell}
+						{@render wellBody(group, rows, children, context)}
+					{:else}
+						{#if flat || rows.length > 0 || children.length === 0}
+							{@render rowList(group, rows, context)}
+						{/if}
+						{#each children as sub (sub.id)}
+							{@render section(sub, depth + 1)}
+						{/each}
+					{/if}
+				</div>
+			</div>
+		{/snippet}
+	</Collapsible.Content>
+{/snippet}
+
 {#snippet section(group: C, depth: number)}
 	{const rows = $derived(sortedByGroup(group.id))}
 	{const children = $derived(childrenOf.get(group.id) ?? [])}
@@ -245,6 +448,7 @@
 	{const open = $derived(!folded.has(group.id))}
 	{const hue = $derived(group.hue ?? "var(--color-primary)")}
 	{const context = $derived({ count, active, open, depth, hasChildren: children.length > 0 })}
+	{const inWell = $derived(!flat && depth === 0)}
 	<Collapsible.Root bind:open={() => open, (next) => setOpen(group.id, next)}>
 		{#snippet child({ props })}
 			<section
@@ -252,165 +456,50 @@
 				aria-label={group.ariaLabel ?? group.label}
 				class={[
 					cn(
-						"tl-group group/tl",
+						"group/tl",
+						inWell && "shrink-0",
+						!inWell && "tl-group",
 						// of-type, since the live region and the hint sit after the last group.
-						depth === 0
-							? "border-b border-border last-of-type:border-b-0"
-							: "border-t border-border/60",
+						flat && depth === 0 && "border-b border-border last-of-type:border-b-0",
+						flat && depth > 0 && "border-t border-border/60",
+						!flat && depth > 0 && "tl-band border-t border-border first:border-t-0",
 					),
-					{ "tl-group-active": active },
+					{ "tl-group-active": active && !inWell },
 				]}
 				style:--tl-hue={hue}
 				ondragover={children.length ? undefined : (e) => dnd.onColumnDragOver(e, group.id)}
 				ondragleave={children.length ? undefined : dnd.onDragLeave}
 				ondrop={children.length ? undefined : (e) => dnd.onDrop(e, group.id)}
 			>
-				<!-- Opaque, no backdrop blur: a blurred bar paints square over the panel's rounded corners. -->
-				<div
-					class={cn(
-						"hover-row sticky z-10 flex h-10 items-center gap-2 bg-card px-3",
-						depth === 0 && (head ? "top-9" : "top-0"),
-					)}
-					style:top={depth > 0 ? `${(head ? 2.25 : 0) + depth * 2.5}rem` : undefined}
-					style:padding-inline-start={depth > 0 ? `${0.75 + depth * 1.25}rem` : undefined}
-				>
-					{#if collapsible}
-						<Collapsible.Trigger>
-							{#snippet child({ props })}
-								<Button
-									{...props}
-									variant="ghost"
-									size="sm"
-									icon
-									aria-label="{open ? 'Fold' : 'Unfold'} {group.label}"
-									class="-ml-1.5 text-muted-foreground"
-								>
-									<span
-										class={["tl-chevron size-3.5 [&>svg]:size-full", { "tl-chevron-open": open }]}
-										aria-hidden="true"
-									>
-										<CaretRight aria-hidden="true" />
-									</span>
-								</Button>
-							{/snippet}
-						</Collapsible.Trigger>
-					{/if}
-					{#if groupHeader}
-						{@render groupHeader(group, context)}
-					{:else}
-						<GroupHead
-							label={group.label}
-							{hue}
-							{count}
-							onAdd={onAdd ? () => onAdd(group.id) : undefined}
-							{addLabel}
-						/>
-					{/if}
-					{#if actions}
-						<div class="tl-actions row-action ms-auto flex shrink-0 items-center gap-1">
-							{@render actions(group, context)}
-						</div>
-					{/if}
-				</div>
-
-				<!-- inert: a folded group's rows leave the Tab order and the accessibility tree. -->
-				<Collapsible.Content forceMount>
-					{#snippet child({ props })}
-						<div {...props} class={["tl-fold", { "tl-fold-open": open }]}>
-							<!-- On the inner box: beside the spread Svelte writes inert as an attribute, and
-							     clearing it leaves the rows inert in the unit tests' DOM. -->
-							<div class="tl-fold-inner" inert={!open}>
-								<div role="list" aria-label={group.label} class="flex flex-col pb-1.5">
-									{#each rows as item, index (getId(item))}
-										{const id = $derived(getId(item))}
-										{const rowId = $derived(`${uid}-row-${encodeURIComponent(id)}`)}
-										{const dropBefore = $derived(
-											dnd.showIndicatorBefore(group.id, id) &&
-												!dnd.isDragSource(id) &&
-												idAt(rows, index - 1) !== dnd.draggedId,
-										)}
-										<!-- WHY: a row is a list item that takes focus for the Alt+arrow move; making it a button would hide the list from screen readers. -->
-										<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-										<div
-											role="listitem"
-											tabindex={draggable ? 0 : undefined}
-											id={rowId}
-											data-task-row={id}
-											aria-label={getLabel?.(item)}
-											aria-labelledby={draggable && !getLabel ? rowId : undefined}
-											aria-describedby={draggable ? hintId : undefined}
-											aria-keyshortcuts={draggable ? "Alt+ArrowUp Alt+ArrowDown" : undefined}
-											draggable={draggable ? "true" : undefined}
-											animate:flip={{ duration: () => durationMs("fast"), easing: cubicOut }}
-											ondragstart={draggable
-												? (e) => {
-														liftDragImage(e);
-														dnd.onDragStart(e, id);
-													}
-												: undefined}
-											ondragend={draggable ? () => dnd.resetDrag() : undefined}
-											ondragover={draggable
-												? (e) => dnd.onItemDragOver(e, group.id, id, idAt(rows, index + 1))
-												: undefined}
-											onkeydown={draggable ? (e) => void onRowKeyDown(e, id) : undefined}
-											style:--tl-i={Math.min(index, STAGGER_CAP)}
-											class={cn(
-												"tl-row relative mx-1.5 outline-none focus-visible:shadow-(--ring-focus)",
-												workLooks.row,
-												workLooks.rowHeight,
-												draggable && "cursor-grab active:cursor-grabbing",
-												dropBefore && "tl-drop-before",
-												dnd.isDragSource(id) && "opacity-40",
-											)}
-										>
-											{@render renderRow(item, { groupId: group.id, index })}
-										</div>
-									{/each}
-
-									{#if dnd.showIndicatorEnd(group.id) && idAt(rows, rows.length - 1) !== dnd.draggedId}
-										<div class="tl-drop-end relative mx-1.5 h-2" aria-hidden="true"></div>
-									{/if}
-
-									{#if groupFooter}
-										{@render groupFooter(group, context)}
-									{/if}
-
-									{#if rows.length === 0 && children.length === 0 && !active}
-										<p
-											class={cn(
-												workLooks.rowHole,
-												"mx-1.5 px-3 py-3 text-xs text-muted-foreground",
-											)}
-										>
-											{emptyLabel}
-										</p>
-									{/if}
-								</div>
-
-								{#each children as sub (sub.id)}
-									{@render section(sub, depth + 1)}
-								{/each}
-							</div>
-						</div>
-					{/snippet}
-				</Collapsible.Content>
+				{#if inWell}
+					<WorkWell scrolls={false} {hue} {active}>
+						{@render groupParts(group, rows, children, context)}
+					</WorkWell>
+				{:else}
+					{@render groupParts(group, rows, children, context)}
+				{/if}
 			</section>
 		{/snippet}
 	</Collapsible.Root>
 {/snippet}
 
-<!-- The panel ends where its rows end, and scrolls once its parent runs out of height. -->
+<!-- The list ends where its rows end, and scrolls once its parent runs out of height. The scroller
+     takes the wells' own corners, so a head stuck to its top is still round. -->
 <div
 	bind:this={listEl}
 	class={cn(
 		"task-list flex min-h-0 w-full flex-col overflow-y-auto",
-		flat ? "flex-1 bg-card" : cn("flex-initial", workLooks.panel),
+		flat ? "flex-1 bg-card" : cn("flex-initial gap-2", workLooks.wellScroller),
 		className,
 	)}
 >
 	{#if head}
 		<div
-			class="sticky top-0 z-20 flex h-9 shrink-0 items-center border-b border-border bg-card text-xs font-medium text-muted-foreground"
+			class={cn(
+				"sticky top-0 z-20 flex h-9 shrink-0 items-center bg-card text-xs font-medium text-muted-foreground",
+				// Its labels line up with the rows, which sit a well's padding further in.
+				flat ? "border-b border-border" : "tl-columns -mb-2 px-1.5",
+			)}
 		>
 			{@render head()}
 		</div>
@@ -438,6 +527,80 @@
 			background: color-mix(in oklab, var(--tl-hue) 6%, transparent);
 		}
 
+		/* A nested group is a band of the card, so its head takes the band's fill, tint included. */
+		.tl-sub-head {
+			background: inherit;
+		}
+
+		.tl-band {
+			background: var(--color-card);
+		}
+
+		.tl-band.tl-group-active {
+			background: color-mix(in oklab, var(--tl-hue) 6%, var(--color-card));
+		}
+
+		/* The head paints the well's own fill, so a held row tints both as one. Its clear 1px border
+		   leaves the well's edge visible around it, and it sticks that pixel higher to hide the gap. */
+		.tl-well-head {
+			top: calc(var(--tl-head-top, 0rem) - 1px);
+			border: 1px solid transparent;
+			border-bottom: 0;
+			background: inherit;
+			background-clip: padding-box;
+		}
+
+		/* The corners a sticky bar leaves: its own fill everywhere but inside the rounded top of the
+		   box beneath, so rows and heads scroll under a round edge and never a square one. */
+		.tl-well-head::before,
+		.tl-columns::after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			inset-inline: 0;
+			height: var(--tl-corner);
+			background: inherit;
+			pointer-events: none;
+			mask:
+				radial-gradient(
+						circle at 100% 100%,
+						transparent calc(var(--tl-corner) - 0.5px),
+						black calc(var(--tl-corner) + 0.5px)
+					)
+					left / calc(var(--tl-corner) + var(--tl-inset)) 100% no-repeat,
+				radial-gradient(
+						circle at 0 100%,
+						transparent calc(var(--tl-corner) - 0.5px),
+						black calc(var(--tl-corner) + 0.5px)
+					)
+					right / calc(var(--tl-corner) + var(--tl-inset)) 100% no-repeat;
+		}
+
+		.tl-well-head::before {
+			--tl-corner: var(--radius-xl);
+			--tl-inset: calc(0.375rem - 1px);
+		}
+
+		.tl-columns::after {
+			--tl-corner: var(--radius-2xl);
+			--tl-inset: 0px;
+		}
+
+		.tl-card-edge {
+			position: absolute;
+			top: 100%;
+			inset-inline: calc(0.375rem - 1px);
+			height: var(--radius-xl);
+			clip-path: inset(-1px -0.375rem 0);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity var(--duration-quick) var(--ease-smooth-out);
+		}
+
+		.tl-card-edge-open {
+			opacity: 1;
+		}
+
 		.tl-chevron {
 			transition: rotate var(--duration-fast) var(--ease-smooth-out);
 		}
@@ -461,9 +624,11 @@
 			opacity: 1;
 		}
 
+		/* clip, not hidden: a hidden box is a scroller, so a nested head stuck to it and sat on the
+		   group's first row. */
 		.tl-fold-inner {
 			min-height: 0;
-			overflow: hidden;
+			overflow: clip;
 		}
 
 		.tl-row {
@@ -472,9 +637,17 @@
 			transition: background-color var(--duration-quick) var(--ease-smooth-out);
 		}
 
+		/* A hairline between rows, drawn in the fill so it adds no height and stops at the row's corners. */
+		.tl-row-ruled + .tl-row-ruled {
+			--tl-rule: color-mix(in oklab, var(--color-border) 60%, transparent);
+			background-image: linear-gradient(var(--tl-rule), var(--tl-rule));
+			background-size: 100% 1px;
+			background-repeat: no-repeat;
+		}
+
 		@media (hover: hover) and (pointer: fine) {
 			.tl-row:hover {
-				background: color-mix(in oklab, var(--color-foreground) 4%, transparent);
+				background-color: color-mix(in oklab, var(--color-foreground) 4%, transparent);
 			}
 		}
 
@@ -534,6 +707,7 @@
 				animation: none;
 			}
 			.tl-fold,
+			.tl-card-edge,
 			.tl-chevron {
 				transition: none;
 			}

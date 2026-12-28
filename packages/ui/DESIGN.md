@@ -187,6 +187,15 @@ rule 12.
   touch. A two-line row holds a name over one muted meta line (`text-xs`), and the meta
   line never repeats a column. Carried by `TableView` and `GroupedList`; `RailRow` is the
   exception, for a master and detail rail.
+- **Wells.** A surface that groups work items puts each group in a grey well: the head sits on
+  the grey, the items on white inside it, and the corners are concentric (rule 14). The kanban
+  puts a card per item in its well; the task list puts one card of rows in each (rule 19). A
+  gantt groups work items too, so it takes the well when it's next restyled. A plain table, a
+  settings card and a stat card never do: they hold facts, and their own surface is the frame.
+  Neither does anything already on the grey canvas, such as `list-page`, where a grey well
+  vanishes; `flat` is the task list's way out on a page that is already a panel. A well rests
+  grey and takes its group's hue only while something is held over it. Carried by `WorkWell`,
+  with `scrolls={false}` when a sticky head inside must stick to the scroller outside.
 - **Logo and avatar tiles in a row.** One tile per row, 24px in a list and 40px in a header,
   `--radius-md` square for a company and round for a person. A logo gets a 1px neutral
   outline, never a themed border. No logo: the industry icon when the industry is known, else
