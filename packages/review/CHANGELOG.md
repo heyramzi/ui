@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/heyramzi/ui/compare/review-v1.2.3...review-v1.2.4) (2026-12-28)
+
+### Bug Fixes
+
+* fix(review): hover styles stay off touch screens (TSK-5109)
+
+
 ## [1.2.3](https://github.com/heyramzi/ui/compare/review-v1.2.2...review-v1.2.3) (2026-12-24)
 
 ### Bug Fixes
