@@ -15,6 +15,8 @@ export type Override = {
   /** Props the API table can't show: a bits-ui or HTML one, or a bindable one worth setting. */
   add?: ApiProp[];
   hide?: string[];
+  /** Plain names for props whose own name says little. */
+  labels?: Record<string, string>;
   order?: string[];
   /** Shows a control only while others have the values it needs. */
   when?: Record<string, (now: Record<string, ControlValue | undefined>) => boolean>;
@@ -193,6 +195,13 @@ const effects: Record<string, Override> = {
       uSpeed: [0, 2, 0.05],
       uStrength: [0, 10, 0.1],
       uTime: [0, 60, 1],
+    },
+    labels: {
+      cDistance: "Camera distance",
+      rotationZ: "Rotation",
+      uSpeed: "Speed",
+      uStrength: "Wave strength",
+      uTime: "Start time",
     },
   },
   "in-view": {

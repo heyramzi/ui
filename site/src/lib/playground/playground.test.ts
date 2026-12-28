@@ -102,8 +102,8 @@ describe("controls", () => {
       const { controls: made, inCode: rest } = controlsOf(slug, pages[slug] ?? []);
       const have = new Set(made.map((control) => control.name));
       const hidden = new Set(rest.map((prop) => prop.name));
-      const { start, range, options, order = [], when, hide = [] } = override;
-      for (const name of [start, range, options, when].flatMap((o) => Object.keys(o ?? {})))
+      const { start, range, options, order = [], when, labels, hide = [] } = override;
+      for (const name of [start, range, options, when, labels].flatMap((o) => Object.keys(o ?? {})))
         if (!have.has(name)) wrong.push(`${slug}.${name}`);
       for (const name of order) if (!have.has(name)) wrong.push(`${slug}.${name}`);
       for (const name of hide) if (!hidden.has(name)) wrong.push(`${slug}.${name}`);

@@ -102,7 +102,7 @@ function controlOf(prop: ApiProp, override: Override): Control | null {
   const start = override.start?.[prop.name];
   const base: Base = {
     name: prop.name,
-    label: words(prop.name),
+    label: override.labels?.[prop.name] ?? words(prop.name),
     section: "props",
     description: prop.description,
     default: own,
