@@ -1,12 +1,12 @@
 {
-  "name": "@heyramzi/review",
+  "name": "@heyramzi/video-review",
   "version": "1.2.5",
   "description": "The one review UI for Editor OS, Shorts OS and any client tool. A Svelte 5 page built to two static files, plus the Node handler that serves it.",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heyramzi/ui.git",
-    "directory": "packages/review"
+    "directory": "packages/video-review"
   },
   "files": [
     "dist",

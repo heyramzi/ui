@@ -7,8 +7,7 @@ Svelte 5 components for our product teams. SvelteKit first, no React ports.
 | Package | What it is |
 | --- | --- |
 | `@heyramzi/ui` | The kit on [ui.heyramzi.com](https://ui.heyramzi.com): tokens and theming, shadcn primitives, effects, charts on [LayerChart](https://layerchart.com), and blocks (chat, agents, work, editor, onboarding, slides, canvas) at subpaths such as `@heyramzi/ui/charts` and `@heyramzi/ui/work` |
-| `@heyramzi/marketing` | Brand tokens and testimonial surfaces |
-| `@heyramzi/review` | The review page, mounted anywhere |
+| `@heyramzi/video-review` | The page where a person reviews a video edit, mounted anywhere |
 
 Run the site: `pnpm install && pnpm --filter site dev`.
 
@@ -22,7 +21,7 @@ The shadcn primitives in `@heyramzi/ui` start from [shadcn-svelte](https://githu
 
 ## Releasing
 
-Releases run from the Mac, for `ui`, `marketing` and `review`. Charts, tasks (now `work`), slides and the agents moved into `@heyramzi/ui` as subpaths.
+Releases run from the Mac, for `ui` and `video-review`. Charts, tasks (now `work`), slides and the agents moved into `@heyramzi/ui` as subpaths.
 
 Release steps:
 

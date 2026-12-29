@@ -1,16 +1,14 @@
 <script lang="ts">
 	import ui from "@heyramzi/ui/package.json";
-	// These two don't export theirs, so it's read from the workspace.
-	import marketing from "../../../../packages/marketing/package.json";
-	import review from "../../../../packages/review/package.json";
+	// This one doesn't export its own, so it's read from the workspace.
+	import videoReview from "../../../../packages/video-review/package.json";
 	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
 	import { sourceUrl } from "#lib/workbench/kit.js";
 
-	// The three packages this repo ships and the version each stands at, over its changelog.
+	// The two packages this repo ships and the version each stands at, over its changelog.
 	const packages = [
 		{ folder: "ui", ...ui },
-		{ folder: "review", ...review },
-		{ folder: "marketing", ...marketing },
+		{ folder: "video-review", ...videoReview },
 	].map(({ folder, name, version }) => ({
 		name,
 		version,

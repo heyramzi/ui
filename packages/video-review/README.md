@@ -1,4 +1,6 @@
-# @heyramzi/review
+# @heyramzi/video-review
+
+This package was `@heyramzi/review` up to 1.2.5. Only the name changed.
 
 A page where a person reviews a video edit. They read the transcript, pick between options for each
 insert, choose the music, watch the cut and leave notes that an agent answers.
@@ -12,7 +14,7 @@ Editor OS uses it as its review page.
 ## Installation
 
 ```bash
-pnpm add @heyramzi/review
+pnpm add @heyramzi/video-review
 ```
 
 ## Usage
@@ -22,9 +24,9 @@ pnpm add @heyramzi/review
 The adapter turns your video's files into a `ReviewModel`, and applies what the person did.
 
 ```js
-import { ReviewError } from "@heyramzi/review/server";
+import { ReviewError } from "@heyramzi/video-review/server";
 
-/** @type {import("@heyramzi/review/types").ReviewAdapter} */
+/** @type {import("@heyramzi/video-review/types").ReviewAdapter} */
 export const adapter = {
   async load(id) {
     if (id !== "demo") throw new ReviewError("No such video.");
@@ -64,7 +66,7 @@ export const adapter = {
 
 ```js
 import { createServer } from "node:http";
-import { createReviewHandler } from "@heyramzi/review/server";
+import { createReviewHandler } from "@heyramzi/video-review/server";
 import { adapter } from "./adapter.js";
 
 const review = createReviewHandler(adapter, { base: "/review" });
@@ -93,8 +95,8 @@ your own in front of it before you serve it on a network.
 ### 3. Mount the page
 
 ```js
-import { mountReview } from "@heyramzi/review";
-import "@heyramzi/review/review.css";
+import { mountReview } from "@heyramzi/video-review";
+import "@heyramzi/video-review/review.css";
 
 const page = mountReview(document.querySelector("#review"), {
   base: "/review",
@@ -125,19 +127,19 @@ so setting a name on `:root` is enough:
 
 | Path | What's in it |
 | --- | --- |
-| `@heyramzi/review` | `mountReview`, and the parts that mount alone: `mountLayoutLibrary`, `mountSoundLibrary`, `mountStartChoice`, `mountLabs` |
-| `@heyramzi/review/review.css` | the page's stylesheet |
-| `@heyramzi/review/tokens.css` | the theme variables alone |
-| `@heyramzi/review/server` | `createReviewHandler`, `ReviewError`, and the note, range-request and brand helpers |
-| `@heyramzi/review/types` | the contract: `ReviewModel`, `ReviewAction`, `ReviewAdapter` |
-| `@heyramzi/review/figure`, `/placeholder` | the drawings behind the layout diagrams, for a renderer that has to match them |
+| `@heyramzi/video-review` | `mountReview`, and the parts that mount alone: `mountLayoutLibrary`, `mountSoundLibrary`, `mountStartChoice`, `mountLabs` |
+| `@heyramzi/video-review/review.css` | the page's stylesheet |
+| `@heyramzi/video-review/tokens.css` | the theme variables alone |
+| `@heyramzi/video-review/server` | `createReviewHandler`, `ReviewError`, and the note, range-request and brand helpers |
+| `@heyramzi/video-review/types` | the contract: `ReviewModel`, `ReviewAction`, `ReviewAdapter` |
+| `@heyramzi/video-review/figure`, `/placeholder` | the drawings behind the layout diagrams, for a renderer that has to match them |
 
 ## Development
 
 ```bash
-pnpm --filter @heyramzi/review dev      # the page on fixture videos, port 3321
-pnpm --filter @heyramzi/review test
-pnpm --filter @heyramzi/review check
+pnpm --filter @heyramzi/video-review dev      # the page on fixture videos, port 3321
+pnpm --filter @heyramzi/video-review test
+pnpm --filter @heyramzi/video-review check
 ```
 
 ## License
