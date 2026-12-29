@@ -198,6 +198,16 @@ export const blocks: Record<string, string> = {
   {onDatesChange}
 />`,
 
+  "workload-view": `
+<WorkloadView
+  {people}
+  {tasks}
+  days={["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]}
+  today={todayIso()}
+  {onPlan}
+  {onCapacityChange}
+/>`,
+
   "side-panel": `
 <SidePanel
   bind:open

@@ -15,6 +15,14 @@ export type {
 } from "#src/work/kanban-types.js";
 export { default as TaskList } from "#src/work/task-list.svelte";
 export { default as TaskGantt } from "#src/work/task-gantt.svelte";
+export { default as WorkloadView } from "#src/work/workload/workload-view.svelte";
+export { DEFAULT_WORKLOAD_LABELS } from "#src/work/workload/labels.js";
+export type {
+  WorkloadLabels,
+  WorkloadPerson,
+  WorkloadPlan,
+  WorkloadTask,
+} from "#src/work/workload/types.js";
 export { addDays, dayNumber, isoFromDay, todayIso } from "#src/work/dates.js";
 export type {
   GanttChange,

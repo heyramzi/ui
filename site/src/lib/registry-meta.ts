@@ -517,6 +517,13 @@ export const meta: Record<string, Meta> = {
     description: "Bars you drag and resize by the day, with arrows between tasks.",
     height: 440,
   },
+  "workload-view": {
+    title: "Workload",
+    icon: "cast",
+    description:
+      "A week per person, with who has room, who is over, and the tasks that still need a day.",
+    height: 820,
+  },
   "status-badge": {
     title: "Status badge",
     icon: "tag",

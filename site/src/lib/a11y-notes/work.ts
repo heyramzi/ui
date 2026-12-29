@@ -110,6 +110,26 @@ export const workNotes: Record<string, A11yNote> = {
       "With reduced motion on, bars, tips and folds don't animate.",
     ],
   },
+  "workload-view": {
+    keys: [
+      { keys: ["Tab"], does: "Moves through the hours, the tasks and their plan buttons." },
+      {
+        keys: ["Space", "Enter"],
+        does: "On a plan button, opens the card that picks a person and a day.",
+      },
+      { keys: ["ArrowLeft", "ArrowRight"], does: "In the card, moves between the days." },
+      { keys: ["Esc"], does: "Closes the card and returns focus to its plan button." },
+    ],
+    notes: [
+      "Every drag has a plan button that does the same: tasks in the tray and in a day, on touch too.",
+      "A task planned from the tray sends the focus to the next one waiting. A task moved in the week keeps it.",
+      'A live region reads each move, like "Homepage copy planned for Priya Shah, Tuesday, October 20". The planned and unplanned labels change the words.',
+      "A move that fails to save goes back, and an alert offers to try again.",
+      "A person is a region named with their total, and each of their days is a group named with its date and load.",
+      "Over capacity is always written out. The red only repeats it.",
+      "With reduced motion on, tasks, folds and the tray don't animate.",
+    ],
+  },
   "side-panel": {
     keys: [
       { keys: ["Tab"], does: "Moves focus to the next control inside the panel." },

@@ -237,6 +237,51 @@ its end. Leave out `onDatesChange` and the chart is read only.
 It opens scrolled to today, a third of the way in. Call `scrollToToday()` on a
 `bind:this` reference to go back there.
 
+## Workload
+
+`WorkloadView` puts a week of people beside the tasks that still need a day. A row is a person,
+with their planned time against their hours, and a column is a working day. Drag a task from the
+"To plan" tray onto a day, from one day to another, or back to the tray. Each task also has a plan
+button that picks a person and a day, for the keyboard and for touch.
+
+A move shows at once. When `onPlan` rejects, the task goes back and a notice offers to try again.
+Under 768px the people stack, with their days folded under them, and the tray gets its own tab.
+
+```svelte
+<WorkloadView
+  people={[{ id: "ana", name: "Ana Silva", capacityMinutes: 2100 }]}
+  tasks={[
+    {
+      id: "t1",
+      title: "Homepage wireframes",
+      context: "Harbour Coffee",
+      personId: "ana",
+      estimateMinutes: 360,
+      days: [{ date: "2026-10-19", minutes: 360 }],
+    },
+  ]}
+  days={["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]}
+  today="2026-10-20"
+  onPlan={(id, { personId, date }) => save(id, personId, date)}
+/>
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `people` | `WorkloadPerson[]` | `{ id, name, avatarUrl?, capacityMinutes }`. A null capacity means not set, which isn't 0. |
+| `tasks` | `WorkloadTask[]` | `{ id, title, context?, personId, estimateMinutes, days, overdue?, href? }`. `days` holds each day's share, and an empty one puts the task in the tray. |
+| `days` | `string[]` | The working days on show. A person's capacity is shared out over them. |
+| `today` | `string` | Marks the column, and is the day a plan opens on. |
+| `onPlan` | `(taskId, { personId, date }) => void \| Promise<void>` | `date` is the day the task starts, or null for the tray. A task sent back keeps its person. Resolve once `tasks` is up to date. Left out, the view is read only. |
+| `onCapacityChange` | `(personId, minutes) => void \| Promise<void>` | Left out, the hours are plain text. |
+| `onSelect` | `(taskId) => void` | A click on a title. With an `href` too, a click with a modifier follows the link. |
+| `toolbar` | `Snippet` | Above the grid, for the week navigation. |
+| `locale`, `labels`, `class` | | `labels` overrides any string in `DEFAULT_WORKLOAD_LABELS`. |
+
+A task with no estimate counts as a task and never as 0h: "4 tasks, no estimates", or "6h,
+2 without an estimate". Give it a height and the grid and the tray scroll inside it; without one,
+the grid is as tall as its people and the tray scrolls beside it.
+
 ## View switch
 
 There is no switch in this package. The demo flips between views with

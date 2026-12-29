@@ -132,6 +132,11 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/work/library/library-types.ts",
   ],
   "task-gantt": ["packages/ui/src/work/task-gantt.svelte"],
+  "workload-view": [
+    "packages/ui/src/work/workload/workload-view.svelte",
+    "packages/ui/src/work/workload/logic.ts",
+    "packages/ui/src/work/workload/types.ts",
+  ],
   "status-badge": ["packages/ui/src/status/status-badge.svelte"],
   "status-dot": ["packages/ui/src/status/status-dot.svelte"],
   "status-icon": ["packages/ui/src/status/status-icon.svelte"],
