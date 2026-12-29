@@ -1,6 +1,8 @@
 /** One character of a 12px axis label, and the least space between two labels, in px. */
 const CHAR = 6;
 const GAP = 8;
+/** How far a label may stick out of the plot before it runs into the value axis, in px. */
+const OVERHANG = 12;
 /** LayerChart's own spacing for a bottom axis. */
 const SPACING = 80;
 
@@ -33,6 +35,10 @@ export function labelTicks(format: (v: unknown) => string) {
       });
     let step = 1;
     while (step < ticks.length && !fits(step)) step += 1;
-    return step > 1 ? ticks.filter((_, i) => i % step === 0) : ticks;
+    if (step === 1) return ticks;
+    // Start on the first name that stays clear of the value axis. A time tick isn't mid-slot, so it keeps the first.
+    const clear = scale.ticks ? 0 : half.findIndex((h, i) => (i + 0.5) * slot - h >= -OVERHANG);
+    const from = clear > 0 && clear < step ? clear : 0;
+    return ticks.filter((_, i) => i % step === from);
   };
 }

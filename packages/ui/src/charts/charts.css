@@ -25,6 +25,17 @@
     }
   }
 
+  /* The panel's edge is a shadow and each dot a fill, and high contrast mode drops both. */
+  @media (forced-colors: active) {
+    .lc-tooltip-container[data-variant="default"] {
+      border: 1px solid;
+    }
+
+    .lc-tooltip-item-color {
+      forced-color-adjust: none;
+    }
+  }
+
   /* bklit-ui's panel: a small title with no rule under it, and a dot on every row. */
   .lc-tooltip-header {
     color: var(--popover-foreground, var(--foreground));

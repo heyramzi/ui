@@ -29,6 +29,7 @@
 	import type { ChartBackdrop } from "#src/charts/fills.js";
 	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
+	import LoneDots from "#src/charts/lone-dots.svelte";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import { labelTicks } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
@@ -140,6 +141,11 @@
 		return formatX(d[xKey]);
 	}
 
+	/** A missing point reads as no data, never the 0 Number(null) would claim. */
+	function shown(value: unknown): string {
+		return value == null ? words.noData : formatValue(Number(value));
+	}
+
 	function step(i: number | null) {
 		if (i === null) {
 			context?.tooltip.hide();
@@ -184,6 +190,8 @@
 	const display = $derived(active ?? fallback);
 
 	const tick = $derived(valueTick(formatValue, axis.domain));
+	// WHY: layerchart's domain tween skips a text axis with one name on it, and the point lands on NaN.
+	const several = $derived(data.length > 1);
 	const tailFrom = $derived(
 		dashFromIndex != null && dashFromIndex >= 0 && dashFromIndex < data.length - 1
 			? data[dashFromIndex]
@@ -191,7 +199,11 @@
 	);
 	const figureRows = $derived(
 		display
-			? series.map((s) => ({ value: Number(display[s.key]), label: s.label, color: s.color }))
+			? series.map((s) => ({
+					value: display[s.key] == null ? "—" : Number(display[s.key]),
+					label: s.label,
+					color: s.color,
+				}))
 			: null,
 	);
 	const table = $derived(
@@ -250,99 +262,103 @@
 		{#if data.length === 0}
 			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
-			<Chart
-				{data}
-				x={xKey}
-				y={series[0]?.key}
-				yDomain={axis.domain}
-				yNice={axis.nice}
-				padding={{ left: 48, bottom: 28, top: 8, right: 12 }}
-				tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
-				motion={DOMAIN_MOTION}
-				bind:context
-			>
-				<Svg aria-hidden="true">
-					<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
-					<Axis placement="bottom" format={(v) => formatX(v)} ticks={labelTicks(formatX)} />
-					{#if backdrop}
-						<Backdrop pattern={backdrop} />
-					{:else}
-						<g class="hr-line-grid">
-							<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
-						</g>
-					{/if}
-					<ZeroLine />
-					{#if tailFrom}
-						<TailClip id={uid} from={tailFrom} />
-					{/if}
-					{#if fade > 0}
-						<EdgeFade id="{uid}-fade" amount={fade} />
-					{/if}
-					<Crosshair id="{uid}-cross" />
-					<HoverFocus>
-						<Reveal effect={reveal}>
-							{#each series as s, i (s.key)}
-								{#if area}
-									{const under = $derived(sinks(data, s.key))}
-									<LinearGradient id="{uid}-{i}" vertical>
-										{#snippet stopsContent()}
-											<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
-											<stop offset="100%" stop-color={s.color} stop-opacity={under ? 0.22 : 0.01} />
-										{/snippet}
-									</LinearGradient>
-									<Area
-										y0={base}
-										y1={s.key}
-										{curve}
-										fill="url(#{uid}-{i})"
-										mask={fadeMask}
-										line={false}
-										class="hr-line-area"
-									/>
-								{/if}
-								{@render strokes(s)}
-								{#if showMarkers}
-									<Points
-										y={s.key}
-										r={3}
-										fill="var(--background, white)"
-										stroke={s.color}
-										stroke-width={2}
-										class="hr-line-marker"
-									/>
-								{/if}
-							{/each}
-						</Reveal>
-						{#snippet segment()}
-							{#each series as s (s.key)}
-								{@render strokes(s)}
-							{/each}
+			{#key several}
+				<Chart
+					{data}
+					x={xKey}
+					y={series[0]?.key}
+					yDomain={axis.domain}
+					yNice={axis.nice}
+					padding={{ left: 48, bottom: 28, top: 8, right: 12 }}
+					tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
+					motion={several ? DOMAIN_MOTION : undefined}
+					bind:context
+				>
+					<Svg aria-hidden="true">
+						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
+						<Axis placement="bottom" format={(v) => formatX(v)} ticks={labelTicks(formatX)} />
+						{#if backdrop}
+							<Backdrop pattern={backdrop} />
+						{:else}
+							<g class="hr-line-grid">
+								<Axis placement="left" grid rule={false} ticks={axis.ticks} format={() => ""} />
+							</g>
+						{/if}
+						<ZeroLine />
+						{#if tailFrom}
+							<TailClip id={uid} from={tailFrom} />
+						{/if}
+						{#if fade > 0}
+							<EdgeFade id="{uid}-fade" amount={fade} />
+						{/if}
+						<Crosshair id="{uid}-cross" />
+						<HoverFocus>
+							<Reveal effect={reveal}>
+								{#each series as s, i (s.key)}
+									{#if area}
+										{const under = $derived(sinks(data, s.key))}
+										<LinearGradient id="{uid}-{i}" vertical>
+											{#snippet stopsContent()}
+												<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
+												<stop
+													offset="100%"
+													stop-color={s.color}
+													stop-opacity={under ? 0.22 : 0.01}
+												/>
+											{/snippet}
+										</LinearGradient>
+										<Area
+											y0={base}
+											y1={s.key}
+											{curve}
+											fill="url(#{uid}-{i})"
+											mask={fadeMask}
+											line={false}
+											class="hr-line-area"
+										/>
+									{/if}
+									{@render strokes(s)}
+									{#if !showMarkers}
+										<LoneDots {data} y={s.key} color={s.color} />
+									{:else}
+										<Points
+											y={s.key}
+											r={3}
+											fill="var(--background, white)"
+											stroke={s.color}
+											stroke-width={2}
+											class="hr-line-marker"
+										/>
+									{/if}
+								{/each}
+							</Reveal>
+							{#snippet segment()}
+								{#each series as s (s.key)}
+									{@render strokes(s)}
+								{/each}
+							{/snippet}
+						</HoverFocus>
+						{#if reference}
+							<ReferenceLine
+								{reference}
+								atEnd={labelAtEnd(reference.value, ends(data[0]), ends(data[data.length - 1]))}
+							/>
+						{/if}
+						<HoverDots cross="{uid}-cross" {series} />
+						<AxisPill format={formatX} />
+					</Svg>
+					<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
+						{#snippet children({ data: d })}
+							<Tooltip.Header value={trackActive(d as TData)} />
+							<Tooltip.List>
+								{#each series as s (s.key)}
+									<Tooltip.Item label={s.label} value={shown(d[s.key])} color={s.color} />
+								{/each}
+							</Tooltip.List>
 						{/snippet}
-					</HoverFocus>
-					{#if reference}
-						<ReferenceLine
-							{reference}
-							atEnd={labelAtEnd(reference.value, ends(data[0]), ends(data[data.length - 1]))}
-						/>
-					{/if}
-					<HoverDots cross="{uid}-cross" {series} />
-					<AxisPill format={formatX} />
-				</Svg>
-				<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
-					{#snippet children({ data: d })}
-						<Tooltip.Header value={trackActive(d as TData)} />
-						<Tooltip.List>
-							{#each series as s (s.key)}
-								<Tooltip.Item
-									label={s.label}
-									value={formatValue(Number(d[s.key]))}
-									color={s.color}
-								/>
-							{/each}
-						</Tooltip.List>
-					{/snippet}
-				</Tooltip.Root>
-			</Chart>
+					</Tooltip.Root>
+				</Chart>
+			{/key}
 		{/if}
 	</ChartPlot>
 </div>

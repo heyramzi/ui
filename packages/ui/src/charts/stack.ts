@@ -16,6 +16,12 @@ export function numeric(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+/** The rows whose value has no measured neighbour on either side, so no line reaches them. */
+export function lonePoints<T extends Record<string, unknown>>(data: T[], key: string): T[] {
+  const has = (i: number) => data[i] !== undefined && numeric(data[i][key]) !== null;
+  return data.filter((_, i) => has(i) && !has(i - 1) && !has(i + 1));
+}
+
 /** Whether a series only runs under zero, so its line is the bottom of its area. */
 export function sinks(data: Record<string, unknown>[], key: string): boolean {
   const values = data.map((d) => numeric(d[key]) ?? 0);

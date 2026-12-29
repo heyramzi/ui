@@ -1,6 +1,6 @@
 import { stack, stackOffsetDiverging } from "d3-shape";
 import { describe, expect, it } from "vite-plus/test";
-import { stackSeries } from "#src/charts/stack.js";
+import { lonePoints, stackSeries } from "#src/charts/stack.js";
 
 const keys = ["a", "b", "c"];
 const edges = (data: Record<string, unknown>[]) =>
@@ -60,5 +60,19 @@ describe("stackSeries", () => {
         [0, 0],
       ],
     ]);
+  });
+});
+
+describe("lonePoints", () => {
+  const rows = (...values: (number | null)[]) => values.map((v) => ({ v }));
+
+  it("finds the values no line can reach", () => {
+    expect(lonePoints(rows(4), "v")).toEqual([{ v: 4 }]);
+    expect(lonePoints(rows(1, null, 0, null, 3, 4), "v")).toEqual([{ v: 1 }, { v: 0 }]);
+  });
+
+  it("leaves a joined line and an empty one alone", () => {
+    expect(lonePoints(rows(1, 2, 3), "v")).toEqual([]);
+    expect(lonePoints(rows(null, null), "v")).toEqual([]);
   });
 });

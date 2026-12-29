@@ -63,9 +63,12 @@
 
 	// A label half under the pill reads as another date, so the ones it lands on fade out.
 	$effect(() => {
-		// `center` moves the pill: reading it reruns this as the pill slides.
-		if (!group || Number.isNaN(center)) return;
-		const { left, right } = group.getBoundingClientRect();
+		// WHY from the numbers and not the pill's own box: with reduced motion the pill jumps, and its
+		// box still stood at the old place, so the wrong label stayed hidden.
+		const plot = (group?.parentNode as SVGGraphicsElement | null)?.getScreenCTM();
+		if (!group || !plot || Number.isNaN(center)) return;
+		const left = plot.e + (center - width / 2) * plot.a;
+		const right = left + width * plot.a;
 		const labels = group.ownerSVGElement?.querySelectorAll(".placement-bottom .lc-axis-tick-label");
 		const covered = [...(labels ?? [])].filter((el) => {
 			const box = el.getBoundingClientRect();

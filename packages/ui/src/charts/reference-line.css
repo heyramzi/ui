@@ -11,6 +11,13 @@
     opacity: 0.7;
   }
 
+  .hr-reference-line .hr-reference-edge {
+    stroke: var(--card);
+    stroke-width: 4;
+    stroke-dasharray: none;
+    opacity: 1;
+  }
+
   .hr-reference-line text {
     fill: var(--hr-reference-color);
     font-size: 0.75rem;

@@ -13,7 +13,7 @@
 
 	const sparkSeries = Array.from({ length: 24 }, (_, i) => ({
 		i,
-		v: 50 + Math.sin(i / 2) * 20 + ((i * 7) % 10),
+		v: Math.round(50 + Math.sin(i / 2) * 20 + ((i * 7) % 10)),
 	}));
 </script>
 
@@ -48,7 +48,7 @@
 
 	<DemoStage
 		title="Legend on its own"
-		note="Progress bars, percentages, hover dim and keyboard focus."
+		note="Progress bars and percentages. Point at a row and the others fade."
 	>
 		<div class="w-full max-w-sm">
 			<Legend title="Traffic by channel" items={channels} showProgress showPercentage />
@@ -66,13 +66,13 @@
 		</div>
 	</DemoStage>
 
-	<DemoStage title="Chart tokens" note="Theme charts globally with five CSS custom properties.">
-		<!-- The name sits beside the colour, not on it: five arbitrary palette entries can't all carry legible text. -->
+	<DemoStage title="Chart tokens" note="Six CSS custom properties set the colour of every chart.">
+		<!-- The name sits beside the colour, not on it: six arbitrary palette entries can't all carry legible text. -->
 		<div class="flex w-full max-w-xs flex-col gap-1.5">
-			{#each [1, 2, 3, 4, 5] as n (n)}
+			{#each [1, 2, 3, 4, 5, 6] as n (n)}
 				<div class="flex items-center gap-2.5 font-mono text-xs">
 					<span
-						class="h-5 w-10 flex-none rounded-md shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--border)_65%,transparent)]"
+						class="h-5 w-10 flex-none rounded-md forced-color-adjust-none shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--border)_65%,transparent)]"
 						style="background: var(--chart-{n})"
 					></span>
 					--chart-{n}

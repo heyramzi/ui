@@ -24,16 +24,28 @@
 		upright?: boolean;
 		/** Puts the label at the end of the line, for data that starts right above it. */
 		atEnd?: boolean;
+		/** Runs the card's colour under the dashes, so they show over a bar of their own shade. */
+		edge?: boolean;
 	}
 
-	let { reference, upright = false, atEnd = false }: Props = $props();
+	let { reference, upright = false, atEnd = false, edge = false }: Props = $props();
 
 	const ctx = getChartContext();
 	const late = $derived(upright && Number(ctx.xScale(reference.value)) > ctx.width / 2);
+	const at = $derived(Number((upright ? ctx.xScale : ctx.yScale)(reference.value)));
 	const stroke = $derived(reference.color ?? "var(--foreground)");
 </script>
 
 <g class="hr-reference-line" style:--hr-reference-color={stroke}>
+	{#if edge}
+		<line
+			class="hr-reference-edge"
+			x1={upright ? at : 0}
+			x2={upright ? at : ctx.width}
+			y1={upright ? 0 : at}
+			y2={upright ? ctx.height : at}
+		/>
+	{/if}
 	{#if upright}
 		<AnnotationLine
 			x={reference.value}

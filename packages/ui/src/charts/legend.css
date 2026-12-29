@@ -73,6 +73,8 @@
     height: 0.625rem;
     border-radius: 3px;
     flex-shrink: 0;
+    /* The colour is what the row says, so high contrast mode keeps it. */
+    forced-color-adjust: none;
   }
 
   .hr-legend-label {
@@ -104,6 +106,12 @@
     overflow: hidden;
   }
 
+  @media (forced-colors: active) {
+    .hr-legend-track {
+      outline: 1px solid;
+    }
+  }
+
   .hr-legend-bar {
     display: block;
     width: 100%;
@@ -111,6 +119,7 @@
     border-radius: 999px;
     /* WHY: scaleX from the left avoids the layout thrash of animating width;
   	   the bar's fill fraction is set inline as --hr-bar-scale. */
+    forced-color-adjust: none;
     transform-origin: left center;
     transform: scaleX(var(--hr-bar-scale, 0));
     animation: hr-legend-fill var(--chart-motion-reveal, 1100ms)

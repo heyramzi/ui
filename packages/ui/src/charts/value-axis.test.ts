@@ -5,7 +5,10 @@ describe("valueAxis", () => {
   it("leaves positive data on zero, for the scale to round", () => {
     expect(valueAxis(0, 4200)).toEqual({ domain: [0, 4200], nice: true, ticks: 4 });
     expect(valueAxis(120, 4200).domain[0]).toBe(0);
-    expect(valueAxis(0, 0).domain).toEqual([0, 1]);
+  });
+
+  it("labels only the zero when every value is zero", () => {
+    expect(valueAxis(0, 0)).toEqual({ domain: [0, 1], nice: false, ticks: [0] });
   });
 
   it.each([
