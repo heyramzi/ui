@@ -679,8 +679,9 @@ export const meta: Record<string, Meta> = {
   "in-view": {
     title: "In view",
     icon: "reveal",
-    description: "A block that rises into place the first time it scrolls into view.",
-    height: 380,
+    description:
+      "A block that rises into place the first time it scrolls into view, or a list whose rows follow each other in.",
+    height: 740,
   },
   motion: {
     title: "Motion",
