@@ -1,4 +1,4 @@
-import { createRawSnippet, flushSync, mount, unmount } from "svelte";
+import { createRawSnippet, flushSync, mount, tick, unmount } from "svelte";
 import { describe, expect, it } from "vite-plus/test";
 import TableView from "#src/components/table-view/table-view.svelte";
 
@@ -256,6 +256,35 @@ describe("TableView row actions", () => {
     target.querySelector<HTMLButtonElement>('button[aria-label="Previous page"]')?.click();
     flushSync();
     expect(names(target)).toEqual(["Audit"]);
+    done();
+  });
+
+  it("hands a click on a cell's hint to the row link", () => {
+    const { target, done } = render({
+      rowHref: (row: Row) => `#${row.id}`,
+      columns: [{ key: "name", label: "Name", title: (row: Row) => `All of ${row.name}` }],
+    });
+    const opened: string[] = [];
+    target.addEventListener("click", (event) => {
+      const link = (event.target as Element).closest("a");
+      if (link) opened.push(`${link.getAttribute("href")} ${event.metaKey}`);
+    });
+    target
+      .querySelector("tbody [data-slot=tooltip-trigger]")
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true, metaKey: true }));
+    expect(opened).toEqual(["#a true"]);
+    done();
+  });
+
+  it("keeps the focus in the pager when the last page turns the button off", async () => {
+    const { target, done } = render({ pageSize: 1 });
+    const next = target.querySelector<HTMLButtonElement>('button[aria-label="Next page"]');
+    next?.focus();
+    next?.click();
+    await tick();
+    await tick();
+    expect(next?.disabled).toBe(true);
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Previous page");
     done();
   });
 });

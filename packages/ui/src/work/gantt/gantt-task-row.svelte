@@ -1,9 +1,10 @@
 <script lang="ts" generics="T">
-	import { ganttLooks } from "#src/components/work-parts/looks.js";
+	import FoldArrow from "#src/components/work-parts/fold-arrow.svelte";
+	import { ganttLooks, workLooks } from "#src/components/work-parts/looks.js";
 	import { Button } from "#src/ui/button/index.js";
 	import { cn } from "#src/lib/utils.js";
 	import type { Snippet } from "svelte";
-	import { CaretRight, Flag } from "phosphor-svelte";
+	import { Flag } from "phosphor-svelte";
 	import type { GanttChange, GanttLabelContext } from "#src/work/task-types.js";
 	import GanttBar from "#src/work/gantt/gantt-bar.svelte";
 	import {
@@ -38,7 +39,7 @@
 		onToggle: (id: string) => void;
 		onDatesChange?: (id: string, change: GanttChange) => void | Promise<void>;
 		onSelect?: (id: string) => void;
-		onKeyMove?: (id: string, span: Span) => void;
+		onMoved?: (id: string, span: Span) => void;
 		renderLabel?: Snippet<[T, GanttLabelContext]>;
 		describe: (span: Span) => string;
 	}
@@ -64,7 +65,7 @@
 		onToggle,
 		onDatesChange,
 		onSelect,
-		onKeyMove,
+		onMoved,
 		renderLabel,
 		describe,
 	}: Props<T> = $props();
@@ -92,14 +93,9 @@
 					aria-expanded={row.open}
 					aria-label="{row.open ? 'Fold' : 'Unfold'} {title}"
 					onclick={() => onToggle(row.id)}
-					class="-ml-1.5 size-6 text-muted-foreground"
+					class={cn("-ml-1.5 size-6 text-muted-foreground", workLooks.foldButton)}
 				>
-					<span
-						class={["g-chevron size-3.5 [&>svg]:size-full", { "g-chevron-open": row.open }]}
-						aria-hidden="true"
-					>
-						<CaretRight aria-hidden="true" />
-					</span>
+					<FoldArrow open={row.open} />
 				</Button>
 			{:else}
 				<span class="-ml-1 size-5 shrink-0" aria-hidden="true"></span>
@@ -115,7 +111,7 @@
 		{#if !span}
 			<span
 				class="pointer-events-none absolute top-1/2 -translate-y-1/2 text-xs whitespace-nowrap text-muted-foreground"
-				style:left="{Math.max(dayX(layout, layout.todayDay) - 40, 0) + 8}px"
+				style:left="{Math.max(dayX(layout, layout.todayDay) + layout.dayWidth / 2, 0) + 8}px"
 			>
 				{noDatesLabel}
 			</span>
@@ -125,7 +121,7 @@
 				aria-label="{title}, {describe(span)}"
 				title="{title}, {describe(span)}"
 				class={cn(
-					"g-flag absolute top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center outline-none focus-visible:shadow-(--ring-focus)",
+					"g-flag g-hit absolute top-1/2 grid size-6 any-pointer-coarse:w-11 -translate-x-1/2 -translate-y-1/2 place-items-center focus-visible:shadow-(--ring-focus)",
 					ganttLooks.mark,
 				)}
 				style:--g-hue={hue}
@@ -145,7 +141,7 @@
 				aria-label="{title}, {describe(span)}"
 				title="{title}, {describe(span)}"
 				class={cn(
-					"g-derived g-enter absolute top-1/2 -translate-y-1/2 outline-none focus-visible:shadow-(--ring-focus)",
+					"g-derived g-enter g-hit absolute top-1/2 -translate-y-1/2 focus-visible:shadow-(--ring-focus)",
 					ganttLooks.mark,
 				)}
 				style:--g-hue={hue}
@@ -175,7 +171,7 @@
 				{onHover}
 				{onDatesChange}
 				{onSelect}
-				{onKeyMove}
+				{onMoved}
 				{describe}
 			/>
 		{/if}
@@ -194,14 +190,6 @@
 			background: color-mix(in oklab, var(--color-foreground, currentColor) 3%, transparent);
 		}
 
-		.g-chevron {
-			transition: rotate var(--duration-fast) var(--ease-smooth-out);
-		}
-
-		.g-chevron-open {
-			rotate: 90deg;
-		}
-
 		/* A summary of what is below: an outline, so it never reads as a task you can drag. */
 		.g-derived {
 			background: color-mix(in oklab, var(--g-hue) 10%, transparent);
@@ -212,9 +200,10 @@
 			color: var(--g-hue);
 		}
 
-		@media (prefers-reduced-motion: reduce) {
-			.g-chevron {
-				transition: none;
+		/* High contrast drops fills and shadows, so the span would vanish. */
+		@media (forced-colors: active) {
+			.g-derived {
+				border: 1px dashed;
 			}
 		}
 	}

@@ -1,4 +1,4 @@
-import { boardOrderAt } from "#src/work/board-order.js";
+import { moveToSlot, stepInColumn } from "#src/work/board-order.js";
 import type { KanbanBoardInput } from "#src/work/kanban-board-state.svelte.js";
 import type { KanbanColumn as KanbanColumnDef, KanbanMove } from "#src/work/kanban-types.js";
 
@@ -21,8 +21,9 @@ export function createCardKeyDown<T, C extends KanbanColumnDef>(
   const { input, canDrop, isHidden, sortedByColumn, isCapped, moveAndPin } = config;
 
   /**
-   * Alt + ArrowLeft/Right moves the focused card to the next droppable column, so
-   * keyboard and screen-reader users get drag's onMove contract. Returns the move, if one ran.
+   * Alt + ArrowLeft/Right moves the focused card to the next droppable column, and Alt +
+   * ArrowUp/Down moves it one slot in its own, so the keyboard gets all of drag's onMove
+   * contract. Returns the move, if one ran.
    */
   return function onCardKeyDown(e: KeyboardEvent, id: string): KanbanKeyboardMove<C> | undefined {
     const { onSelect, items, getId, getColumn, columns, sortKey, dropAtTop, boardOrder } = input();
@@ -31,12 +32,19 @@ export function createCardKeyDown<T, C extends KanbanColumnDef>(
       onSelect(id);
       return;
     }
-    if (!e.altKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    if (!e.altKey || !e.key.startsWith("Arrow")) return;
     const item = items.find((entry) => getId(entry) === id);
     if (!item) return;
     const current = getColumn(item);
     const at = columns.findIndex((c) => c.id === current);
     if (at === -1) return;
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      if (sortKey !== "manual" || !boardOrder || !canDrop(current)) return;
+      e.preventDefault();
+      const dir = e.key === "ArrowDown" ? 1 : -1;
+      const move = stepInColumn(sortedByColumn(current), id, dir, current, getId, boardOrder);
+      return move && { column: columns[at], done: moveAndPin(id, move) };
+    }
     const dir = e.key === "ArrowRight" ? 1 : -1;
     for (let i = at + dir; i >= 0 && i < columns.length; i += dir) {
       const target = columns[i];
@@ -46,17 +54,8 @@ export function createCardKeyDown<T, C extends KanbanColumnDef>(
         const column = sortedByColumn(target.id).filter((entry) => getId(entry) !== id);
         const atTop = dropAtTop?.(target.id) ?? isCapped(target.id, column.length + 1);
         const index = atTop ? 0 : column.length;
-        const before = column[index - 1];
-        const after = column[index];
-        const done = moveAndPin(id, {
-          columnId: target.id,
-          ...(boardOrder
-            ? { boardOrder: boardOrderAt(column, index, (entry) => boardOrder(entry)) }
-            : {}),
-          beforeId: before === undefined ? null : getId(before),
-          afterId: after === undefined ? null : getId(after),
-        });
-        return { column: target, done };
+        const move = moveToSlot(column, index, target.id, getId, boardOrder);
+        return { column: target, done: moveAndPin(id, move) };
       }
       return { column: target, done: moveAndPin(id, { columnId: target.id }) };
     }

@@ -83,6 +83,16 @@ describe("TaskGantt", () => {
     expect(root.querySelectorAll(".g-handle")).toHaveLength(0);
   });
 
+  it("selects on a click, read-only charts too, and is an image when nothing can be done", () => {
+    const picked: string[] = [];
+    const root = render({ onSelect: (id: string) => picked.push(id) });
+    root.querySelector<HTMLElement>("[data-bar]")?.click();
+    expect(picked).toEqual(["a"]);
+    if (app) void unmount(app);
+    root.remove();
+    expect(render().querySelector("[data-bar]")?.getAttribute("role")).toBe("img");
+  });
+
   it("hides a folded parent's children", () => {
     const nested = render({ getParent: (t: Task) => t.parent, collapsed: ["p"] });
     expect(nested.querySelectorAll('[role="listitem"]')).toHaveLength(2);

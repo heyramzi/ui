@@ -1,5 +1,5 @@
 <script lang="ts" generics="T, C extends KanbanColumnDef = KanbanColumnDef">
-	import type { Snippet } from "svelte";
+	import { tick, type Snippet } from "svelte";
 	import type { TransitionConfig } from "svelte/transition";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { focusAfterRender } from "#src/lib/focus.js";
@@ -21,6 +21,7 @@
 		KanbanColumn as KanbanColumnDef,
 		KanbanColumnContext,
 		KanbanMove,
+		KanbanPlace,
 		KanbanSortKey,
 	} from "#src/work/kanban-types.js";
 
@@ -56,7 +57,7 @@
 		onSelect?: (id: string) => void;
 		/** The screen-reader name of a card. Defaults to the card's own text. */
 		getLabel?: (item: T) => string;
-		/** Read after a card's name, as its description. */
+		/** Read after a card's name, as its description. Defaults to the keys that move it. */
 		moveHint?: string;
 		emptyLabel?: string;
 		/** Shows a plus in each default column head that adds a card to that column. */
@@ -98,8 +99,8 @@
 		 * preventDefault, so it is not a drop target.
 		 */
 		isDroppable?: (columnId: string) => boolean;
-		/** What a screen reader hears after a card moves with the keyboard. */
-		movedLabel?: (column: C) => string;
+		/** What a screen reader hears after a card moves, by keyboard, pointer or touch. */
+		movedLabel?: (column: C, place: KanbanPlace) => string;
 		class?: string;
 	}
 
@@ -118,7 +119,7 @@
 		columnFooter,
 		wrapColumn,
 		getLabel,
-		moveHint = "Press Alt plus Left or Right arrow to move between columns.",
+		moveHint,
 		onSelect,
 		emptyLabel = "Nothing here yet",
 		onAdd,
@@ -137,7 +138,8 @@
 		hiddenItem,
 		dropAtTop,
 		isDroppable,
-		movedLabel = (column) => `Moved to ${column.label}`,
+		movedLabel = (column, { position, total }) =>
+			`Moved to ${column.label}, ${position} of ${total}`,
 		class: className,
 	}: Props<T, C> = $props();
 
@@ -159,6 +161,14 @@
 		onHiddenChange,
 		dropAtTop,
 		isDroppable,
+		onDropped: (id, columnId, done) => void announceMove(id, columnId, done),
+		onHidden: (columnId) =>
+			keepFocus(`[data-kanban-column="${CSS.escape(columnId)}"]`, [
+				`[data-kanban-hidden="${CSS.escape(columnId)}"] button`,
+				".kanban-rail button",
+			]),
+		onShown: (columnId) =>
+			keepFocus(".kanban-rail", [`[data-kanban-column="${CSS.escape(columnId)}"] [role="region"]`]),
 	}));
 	const dnd = board.dnd;
 	const rail = board.rail;
@@ -169,6 +179,30 @@
 	const hintId = `${uid}-hint`;
 	let boardEl: HTMLDivElement | undefined = $state();
 	let live: LiveRegion | undefined = $state();
+
+	// Only a board with its own order can put a card one slot up or down.
+	let ordered = $derived(sortKey === "manual" && !!boardOrder);
+	let hint = $derived(
+		moveHint ??
+			`Press Alt plus Left or Right arrow to move between columns.${ordered ? " Alt plus Up or Down arrow moves it within its column." : ""}`,
+	);
+
+	/** Focus inside a part that is about to go moves to the first of `targets` that takes it. */
+	function keepFocus(leaving: string, targets: string[]) {
+		if (!boardEl?.querySelector(leaving)?.contains(document.activeElement)) return;
+		void focusAfterRender(boardEl, ...targets);
+	}
+
+	/** Reads out where a card landed once it's saved. A move the caller refused says nothing. */
+	async function announceMove(id: string, columnId: string, done: void | Promise<void>) {
+		await done;
+		await tick();
+		const column = columns.find((entry) => entry.id === columnId);
+		const list = board.sortedByColumn(columnId);
+		const position = list.findIndex((item) => getId(item) === id) + 1;
+		if (!column || position === 0) return;
+		void live?.announce(movedLabel(column, { position, total: list.length }));
+	}
 
 	/** The tallest the board has been since the card was picked up. */
 	let floor = $state(0);
@@ -193,8 +227,7 @@
 	async function onCardKeyDown(e: KeyboardEvent, id: string) {
 		const moved = board.onCardKeyDown(e, id);
 		if (!moved) return;
-		await moved.done;
-		void live?.announce(movedLabel(moved.column));
+		await announceMove(id, moved.column.id, moved.done);
 		await focusAfterRender(boardEl, `[data-kanban-card="${CSS.escape(id)}"]`);
 	}
 </script>
@@ -230,7 +263,7 @@
 		aria-label={getLabel?.(item)}
 		aria-labelledby={getLabel ? undefined : cardId}
 		aria-describedby={hintId}
-		aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"
+		aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight{ordered ? ' Alt+ArrowUp Alt+ArrowDown' : ''}"
 		draggable="true"
 		ondragstart={(e) => {
 			liftDragImage(e);
@@ -244,7 +277,7 @@
 		}}
 		onkeydown={(e) => void onCardKeyDown(e, id)}
 		class={cn(
-			"kanban-card cursor-grab outline-none focus-visible:shadow-(--ring-focus) active:cursor-grabbing",
+			"kanban-card cursor-grab focus-visible:shadow-(--ring-focus) active:cursor-grabbing",
 			workLooks.card,
 			isSource && (atOrigin ? cn("kanban-origin-slot", workLooks.hole) : "kanban-lifted-out"),
 		)}
@@ -267,6 +300,7 @@
 	)}
 	<KanbanColumn
 		{...extra}
+		data-kanban-column={column.id}
 		hue={column.hue}
 		{active}
 		collapsing={rail.collapsing.has(column.id)}
@@ -330,7 +364,10 @@
 								{...props}
 								variant="ghost"
 								size="sm"
-								class="shrink-0 justify-start gap-1.5 px-2 text-xs font-normal text-muted-foreground"
+								class={cn(
+									"shrink-0 justify-start gap-1.5 px-2 text-xs font-normal text-muted-foreground",
+									workLooks.foldButton,
+								)}
 							>
 								<KanbanFoldChevron {open} class="size-3.5" />
 								<span class="tabular-nums">{open ? lessLabel : moreLabel(tail.length)}</span>
@@ -396,7 +433,7 @@
 	{/if}
 
 	<LiveRegion bind:this={live} />
-	<p id={hintId} hidden>{moveHint}</p>
+	<p id={hintId} hidden>{hint}</p>
 </div>
 
 <style>

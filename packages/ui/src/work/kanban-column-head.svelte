@@ -1,6 +1,8 @@
 <script lang="ts" generics="C extends KanbanColumnDef">
 	import type { Snippet } from "svelte";
 	import { Button } from "#src/ui/button/index.js";
+	import { cn } from "#src/lib/utils.js";
+	import { workLooks } from "#src/components/work-parts/looks.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import KanbanFoldChevron from "#src/work/kanban-fold-chevron.svelte";
 	import type {
@@ -58,7 +60,10 @@
 		aria-expanded={columnOpen}
 		aria-label="{columnOpen ? collapseColumnLabel : expandColumnLabel} {column.label}"
 		onclick={onToggle}
-		class="-me-1 ms-auto size-6 shrink-0 text-muted-foreground/60 opacity-0 transition-opacity duration-(--duration-quick) hover:text-foreground focus-visible:opacity-100 [.kanban-column:hover_&]:opacity-100 [@media(hover:none)]:opacity-100"
+		class={cn(
+			workLooks.foldButton,
+			"-me-1 ms-auto size-6 shrink-0 text-muted-foreground/60 opacity-0 transition-opacity duration-(--duration-quick) hover:text-foreground focus-visible:opacity-100 [.kanban-column:hover_&]:opacity-100 [@media(hover:none)]:opacity-100",
+		)}
 	>
 		<KanbanFoldChevron open={columnOpen} class="size-3.5" />
 	</Button>

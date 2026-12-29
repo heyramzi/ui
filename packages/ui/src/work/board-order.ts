@@ -1,4 +1,4 @@
-import type { KanbanSortKey } from "#src/work/kanban-types.js";
+import type { KanbanMove, KanbanSortKey } from "#src/work/kanban-types.js";
 
 // Fractional indexing, so a move writes one row instead of renumbering a column; it's the
 // CC0 algorithm from https://observablehq.com/@dgreensp/implementing-fractional-indexing.
@@ -161,4 +161,39 @@ export function compareRows<T>(a: T, b: T, order: RowOrder<T>): number {
   if (ao == null) return 1;
   if (bo == null) return -1;
   return ao < bo ? -1 : ao > bo ? 1 : tie;
+}
+
+/**
+ * The move that puts a card at `index` of a column. `column` is in order and leaves the card out.
+ */
+export function moveToSlot<T>(
+  column: readonly T[],
+  index: number,
+  columnId: string,
+  getId: (item: T) => string,
+  boardOrder?: (item: T) => string | null | undefined,
+): KanbanMove {
+  const before = column[index - 1];
+  const after = column[index];
+  return {
+    columnId,
+    ...(boardOrder ? { boardOrder: boardOrderAt(column, index, boardOrder) } : {}),
+    beforeId: before === undefined ? null : getId(before),
+    afterId: after === undefined ? null : getId(after),
+  };
+}
+
+/** The move that takes a card one slot up or down its own column, if there's a slot that way. */
+export function stepInColumn<T>(
+  sorted: readonly T[],
+  id: string,
+  dir: 1 | -1,
+  columnId: string,
+  getId: (item: T) => string,
+  boardOrder: (item: T) => string | null | undefined,
+): KanbanMove | undefined {
+  const index = sorted.findIndex((item) => getId(item) === id) + dir;
+  if (index < 0 || index >= sorted.length) return;
+  const rest = sorted.filter((item) => getId(item) !== id);
+  return moveToSlot(rest, index, columnId, getId, boardOrder);
 }

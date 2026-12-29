@@ -1,23 +1,24 @@
 <script lang="ts" generics="T, C extends KanbanColumnDef = KanbanColumnDef">
-	import type { Snippet } from "svelte";
+	import { tick, type Snippet } from "svelte";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import { flip } from "svelte/animate";
 	import { cubicOut } from "svelte/easing";
 	import { durationMs } from "#src/lib/motion.js";
 	import { liftDragImage } from "#src/work/kanban-drag.js";
-	import { boardOrderAt, compareRows } from "#src/work/board-order.js";
+	import { compareRows, moveToSlot, stepInColumn } from "#src/work/board-order.js";
 	import { cn } from "#src/lib/utils.js";
 	import { createKanbanDnd } from "#src/work/use-kanban-dnd.svelte.js";
-	import { CaretRight } from "phosphor-svelte";
 	import { Button } from "#src/ui/button/index.js";
 	import * as Collapsible from "#src/ui/collapsible/index.js";
+	import FoldArrow from "#src/components/work-parts/fold-arrow.svelte";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import type {
 		KanbanColumn as KanbanColumnDef,
 		KanbanMove,
+		KanbanPlace,
 		KanbanSortKey,
 	} from "#src/work/kanban-types.js";
 	import type { TaskListGroupContext, TaskListRowContext } from "#src/work/task-types.js";
@@ -48,16 +49,16 @@
 		/** Breaks a tie in manual order: two rows with the same key, or both without one. */
 		manualTiebreak?: (a: T, b: T) => number;
 		/**
-		 * Rows drag and take Alt plus Up or Down. Turn it off for a list that only groups, where
+		 * Rows drag and take Alt plus Up or Down, with Shift for one row. Turn it off for a list that only groups, where
 		 * rows hold their own links and buttons.
 		 */
 		draggable?: boolean;
 		/** The screen-reader name of a row. Defaults to the row's own text. */
 		getLabel?: (item: T) => string;
-		/** Read after a draggable row's name, as its description. */
+		/** Read after a draggable row's name, as its description. Defaults to the keys that move it. */
 		moveHint?: string;
-		/** What a screen reader hears after a row moves with the keyboard. */
-		movedLabel?: (group: C) => string;
+		/** What a screen reader hears after a row moves, by keyboard, pointer or touch. */
+		movedLabel?: (group: C, place: KanbanPlace) => string;
 		/** Fires when a group is folded or unfolded, with every folded id. */
 		onCollapsedChange?: (ids: string[]) => void;
 		sortKeys?: KanbanSortKey<T>[];
@@ -93,8 +94,8 @@
 		manualTiebreak,
 		draggable = true,
 		getLabel,
-		moveHint = "Press Alt plus Up or Down arrow to move between groups.",
-		movedLabel = (group) => `Moved to ${group.label}`,
+		moveHint,
+		movedLabel = (group, { position, total }) => `Moved to ${group.label}, ${position} of ${total}`,
 		onCollapsedChange,
 		sortKeys = [],
 		sortKey = "manual",
@@ -185,8 +186,10 @@
 		getColumn: (item) => getGroup(item),
 		getColumnItems: sortedByGroup,
 		getSortKey: () => sortKey,
-		boardOrder: (item) => boardOrder?.(item),
-		onMove: (id, move) => onMove(id, move),
+		get boardOrder() {
+			return boardOrder;
+		},
+		onMove: (id, move) => void announceMove(id, move.columnId, onMove(id, move)),
 		isDroppable: canDrop,
 	});
 
@@ -215,13 +218,37 @@
 		onCollapsedChange?.([...next]);
 	}
 
-	/** Alt + ArrowUp/Down sends the focused row to the end of the group above or below. */
+	// Only a list with its own order can put a row one slot up or down.
+	let ordered = $derived(sortKey === "manual" && !!boardOrder);
+	let hint = $derived(
+		moveHint ??
+			`Press Alt plus Up or Down arrow to move between groups.${ordered ? " Add Shift to move one row." : ""}`,
+	);
+
+	/** Reads out where a row landed once it's saved. A move the caller refused says nothing. */
+	async function announceMove(
+		id: string,
+		groupId: string,
+		done: void | Promise<void>,
+	): Promise<void> {
+		await done;
+		await tick();
+		const group = groups.find((entry) => entry.id === groupId);
+		const rows = sortedByGroup(groupId);
+		const position = rows.findIndex((item) => getId(item) === id) + 1;
+		if (!group || position === 0) return;
+		void live?.announce(movedLabel(group, { position, total: rows.length }));
+	}
+
+	/**
+	 * Alt + ArrowUp/Down sends the focused row to the end of the group above or below. With Shift
+	 * it moves one slot in its own group.
+	 */
 	async function onRowKeyDown(e: KeyboardEvent, id: string): Promise<void> {
 		const target = moveRow(e, id);
 		if (!target) return;
-		await target.done;
+		await announceMove(id, target.group.id, target.done);
 		reveal(target.group.id);
-		void live?.announce(movedLabel(target.group));
 		await focusAfterRender(listEl, `[data-task-row="${CSS.escape(id)}"]`);
 	}
 
@@ -236,22 +263,20 @@
 		const at = groups.findIndex((g) => g.id === current);
 		if (at === -1) return;
 		const dir = e.key === "ArrowDown" ? 1 : -1;
+		if (e.shiftKey) {
+			if (!ordered || !boardOrder || !canDrop(current)) return;
+			e.preventDefault();
+			const move = stepInColumn(sortedByGroup(current), id, dir, current, getId, boardOrder);
+			return move && { group: groups[at], done: onMove(id, move) };
+		}
 		for (let i = at + dir; i >= 0 && i < groups.length; i += dir) {
 			const target = groups[i];
 			if (!canDrop(target.id)) continue;
 			e.preventDefault();
 			if (sortKey !== "manual") return { group: target, done: onMove(id, { columnId: target.id }) };
 			const rows = sortedByGroup(target.id).filter((entry) => getId(entry) !== id);
-			const last = rows.at(-1);
-			const done = onMove(id, {
-				columnId: target.id,
-				...(boardOrder
-					? { boardOrder: boardOrderAt(rows, rows.length, (entry) => boardOrder(entry)) }
-					: {}),
-				beforeId: last === undefined ? null : getId(last),
-				afterId: null,
-			});
-			return { group: target, done };
+			const move = moveToSlot(rows, rows.length, target.id, getId, boardOrder);
+			return { group: target, done: onMove(id, move) };
 		}
 	}
 </script>
@@ -280,7 +305,9 @@
 				aria-label={getLabel?.(item)}
 				aria-labelledby={draggable && !getLabel ? rowId : undefined}
 				aria-describedby={draggable ? hintId : undefined}
-				aria-keyshortcuts={draggable ? "Alt+ArrowUp Alt+ArrowDown" : undefined}
+				aria-keyshortcuts={draggable
+					? `Alt+ArrowUp Alt+ArrowDown${ordered ? " Alt+Shift+ArrowUp Alt+Shift+ArrowDown" : ""}`
+					: undefined}
 				draggable={draggable ? "true" : undefined}
 				animate:flip={{ duration: () => durationMs("fast"), easing: cubicOut }}
 				ondragstart={draggable
@@ -296,7 +323,7 @@
 				onkeydown={draggable ? (e) => void onRowKeyDown(e, id) : undefined}
 				style:--tl-i={Math.min(index, STAGGER_CAP)}
 				class={cn(
-					"tl-row relative mx-1.5 outline-none focus-visible:shadow-(--ring-focus)",
+					"tl-row relative mx-1.5 focus-visible:shadow-(--ring-focus)",
 					workLooks.row,
 					workLooks.rowHeight,
 					!flat && "tl-row-ruled",
@@ -358,7 +385,8 @@
 		class={cn(
 			"hover-row sticky flex items-center gap-2 px-3",
 			inWell ? "tl-well-head z-10 h-11 rounded-t-[inherit]" : "h-10",
-			flat && "z-10 bg-card",
+			// In high contrast a frame is a line, and the opaque head leaves it a pixel to show.
+			flat && "z-10 bg-card forced-colors:mx-px forced-colors:mt-px",
 			flat && depth === 0 && (head ? "top-9" : "top-0"),
 			!flat && depth > 0 && "tl-sub-head z-5",
 		)}
@@ -375,19 +403,9 @@
 						size="sm"
 						icon
 						aria-label="{open ? 'Fold' : 'Unfold'} {group.label}"
-						class={cn(
-							"-ml-1.5 text-muted-foreground",
-							// The atom's open fill is the well's own grey, so on a well it reads as a smudge.
-							!flat &&
-								"-me-1 hover:bg-foreground/5 aria-expanded:bg-transparent aria-expanded:hover:bg-foreground/5 dark:hover:bg-foreground/5",
-						)}
+						class={cn("-ml-1.5 text-muted-foreground", !flat && "-me-1", workLooks.foldButton)}
 					>
-						<span
-							class={["tl-chevron size-3.5 [&>svg]:size-full", { "tl-chevron-open": open }]}
-							aria-hidden="true"
-						>
-							<CaretRight aria-hidden="true" />
-						</span>
+						<FoldArrow {open} />
 					</Button>
 				{/snippet}
 			</Collapsible.Trigger>
@@ -511,7 +529,7 @@
 
 	<LiveRegion bind:this={live} />
 	{#if draggable}
-		<p id={hintId} hidden>{moveHint}</p>
+		<p id={hintId} hidden>{hint}</p>
 	{/if}
 </div>
 
@@ -599,14 +617,6 @@
 
 		.tl-card-edge-open {
 			opacity: 1;
-		}
-
-		.tl-chevron {
-			transition: rotate var(--duration-fast) var(--ease-smooth-out);
-		}
-
-		.tl-chevron-open {
-			rotate: 90deg;
 		}
 
 		/* A 0fr to 1fr track folds to any height. Padding lives inside, or 0fr never fully closes. */
@@ -698,6 +708,30 @@
 			top: -3px;
 		}
 
+		/* High contrast drops fills and shadows. The card draws its own line there, so the edge goes. */
+		@media (forced-colors: active) {
+			.tl-card-edge,
+			.tl-well-head::before {
+				display: none;
+			}
+
+			/* Folded, the well ends with its head, which would cover the line below. */
+			.tl-well-head {
+				margin-bottom: 1px;
+			}
+
+			/* A nested head covers what's under it, so it leaves the card's line a pixel to show. */
+			.tl-sub-head {
+				margin: 1px 1px 0;
+			}
+
+			.tl-drop-before::before,
+			.tl-drop-end::before {
+				forced-color-adjust: none;
+				background: Highlight;
+			}
+		}
+
 		@media (prefers-reduced-motion: reduce) {
 			.tl-row,
 			.tl-drop-before::before,
@@ -707,8 +741,7 @@
 				animation: none;
 			}
 			.tl-fold,
-			.tl-card-edge,
-			.tl-chevron {
+			.tl-card-edge {
 				transition: none;
 			}
 		}

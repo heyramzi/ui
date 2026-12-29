@@ -53,6 +53,13 @@
 				width var(--duration-quick) var(--ease-smooth-out);
 		}
 
+		@media (forced-colors: active) {
+			.g-summary {
+				forced-color-adjust: none;
+				background: CanvasText;
+			}
+		}
+
 		@media (prefers-reduced-motion: reduce) {
 			.g-summary {
 				transition: none;

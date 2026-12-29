@@ -1,9 +1,13 @@
 import { SvelteSet } from "svelte/reactivity";
+import { durationMs } from "#src/lib/motion.js";
 
 export type KanbanRailConfig = {
   /** The board's controlled `hidden`, or undefined to let the rail remember. */
   hidden: () => string[] | undefined;
   onHiddenChange: () => ((ids: string[]) => void) | undefined;
+  /** A column joined the rail, or left it. Focus may sit on what is about to go. */
+  onHidden: (columnId: string) => void;
+  onShown: (columnId: string) => void;
   canDrop: (columnId: string) => boolean;
   dnd: { clearDragOver: () => void; onDrop: (e: DragEvent, columnId: string) => void };
 };
@@ -33,7 +37,8 @@ export function createKanbanRailState(config: KanbanRailConfig) {
     setTimeout(() => {
       setHidden([...hiddenIds, columnId]);
       collapsing.delete(columnId);
-    }, 300);
+      config.onHidden(columnId);
+    }, durationMs("slow"));
   }
 
   // Unfold: the rail entry leaves, then the column grows back in.
@@ -43,8 +48,9 @@ export function createKanbanRailState(config: KanbanRailConfig) {
       leaving.delete(columnId);
       expanding.add(columnId);
       setHidden(hiddenIds.filter((id) => id !== columnId));
-      setTimeout(() => expanding.delete(columnId), 350);
-    }, 200);
+      config.onShown(columnId);
+      setTimeout(() => expanding.delete(columnId), durationMs("slow"));
+    }, durationMs("quick"));
   }
 
   function showAll(): void {
@@ -54,10 +60,11 @@ export function createKanbanRailState(config: KanbanRailConfig) {
       leaving.clear();
       for (const id of ids) expanding.add(id);
       setHidden([]);
+      if (ids[0] !== undefined) config.onShown(ids[0]);
       setTimeout(() => {
         for (const id of ids) expanding.delete(id);
-      }, 350);
-    }, 200);
+      }, durationMs("slow"));
+    }, durationMs("quick"));
   }
 
   function onHiddenDragOver(e: DragEvent, columnId: string): void {

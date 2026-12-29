@@ -158,7 +158,8 @@
 		/* High contrast mode drops every fill and shadow, so no segment looked picked. The pill and
 		   the rule take the system's own highlight, and so does the word on the pill. */
 		@media (forced-colors: active) {
-			.pill,
+			/* `.track` first, or a dark app's own pill colour wins and the word on it can't be read. */
+			.track .pill,
 			.track[data-variant="underline"] .pill,
 			.track[data-variant="underline"]:not([data-pill="on"]) :global(.ui-segment::before) {
 				forced-color-adjust: none;

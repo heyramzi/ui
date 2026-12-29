@@ -49,10 +49,11 @@
 >
 	<WorkWell
 		role="region"
+		tabindex={-1}
 		aria-label={ariaLabel}
 		{hue}
 		{active}
-		class={cn("flex-1", bodyClass)}
+		class={cn("flex-1 focus-visible:shadow-(--ring-focus) focus-visible:outline-2", bodyClass)}
 		{ondragover}
 		{ondragleave}
 		{ondrop}

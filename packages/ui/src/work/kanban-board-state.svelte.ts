@@ -33,6 +33,11 @@ export type KanbanBoardInput<T, C extends KanbanColumnDef> = {
   onHiddenChange?: (ids: string[]) => void;
   dropAtTop?: (columnId: string) => boolean;
   isDroppable?: (columnId: string) => boolean;
+  /** A card was dropped by pointer or touch, with the caller's `onMove` result. */
+  onDropped: (id: string, columnId: string, done: void | Promise<void>) => void;
+  /** A column went into the rail or came back, as the page is about to redraw. */
+  onHidden: (columnId: string) => void;
+  onShown: (columnId: string) => void;
 };
 
 /** One column as the board renders it: every card, the head over the fold and the tail in it. */
@@ -158,8 +163,11 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
     getColumn: (item) => input().getColumn(item),
     getColumnItems: sortedByColumn,
     getSortKey: () => input().sortKey,
-    boardOrder: (item) => input().boardOrder?.(item),
-    onMove: moveAndPin,
+    // A getter: a board with no order key hands out moves with none.
+    get boardOrder() {
+      return input().boardOrder;
+    },
+    onMove: (id, move) => input().onDropped(id, move.columnId, moveAndPin(id, move)),
     dropAtTop: (columnId) => input().dropAtTop?.(columnId) ?? false,
     isDroppable: canDrop,
   });
@@ -183,6 +191,8 @@ export function createKanbanBoardState<T, C extends KanbanColumnDef>(
   const rail = createKanbanRailState({
     hidden: () => input().hidden,
     onHiddenChange: () => input().onHiddenChange,
+    onHidden: (columnId) => input().onHidden(columnId),
+    onShown: (columnId) => input().onShown(columnId),
     canDrop,
     dnd,
   });

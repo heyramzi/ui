@@ -496,20 +496,20 @@ export const meta: Record<string, Meta> = {
     title: "Kanban board",
     icon: "kanban",
     description: "Drag cards between lanes, by mouse or by keyboard.",
-    height: 440,
+    height: 2300,
   },
   "task-list": {
     title: "Task list",
     icon: "list",
     description:
       "Tasks sit in status groups that fold, and you drag a row from one group to another.",
-    height: 440,
+    height: 2400,
   },
   "task-gantt": {
     title: "Gantt",
     icon: "gantt",
     description: "Bars you drag and resize by the day, with arrows between tasks.",
-    height: 440,
+    height: 2600,
   },
   "status-badge": {
     title: "Status badge",
@@ -627,7 +627,7 @@ export const meta: Record<string, Meta> = {
     icon: "kanban",
     description:
       "The pieces the kanban, task list and gantt share: a group head with its count, the grey well, a white card, a drop hole and a property row.",
-    height: 320,
+    height: 1500,
   },
   "tags-input": {
     title: "Tags input",
@@ -679,8 +679,9 @@ export const meta: Record<string, Meta> = {
   "in-view": {
     title: "In view",
     icon: "reveal",
-    description: "A block that rises into place the first time it scrolls into view.",
-    height: 380,
+    description:
+      "A block that rises into place the first time it scrolls into view, or a list whose rows follow each other in.",
+    height: 740,
   },
   motion: {
     title: "Motion",

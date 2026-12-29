@@ -9,15 +9,17 @@
 		/** Left out, the span is plain and takes no focus. */
 		text?: string;
 		class?: string;
+		/** Runs on a click, for a hint that covers something you can press. */
+		onclick?: (event: MouseEvent) => void;
 		children: Snippet;
 	}
 
-	let { text, class: className, children }: Props = $props();
+	let { text, class: className, onclick, children }: Props = $props();
 </script>
 
 {#if text}
 	<Tooltip.Root>
-		<Tooltip.Trigger>
+		<Tooltip.Trigger {onclick}>
 			{#snippet child({ props })}
 				<span
 					{...props}

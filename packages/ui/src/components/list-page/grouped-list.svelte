@@ -5,8 +5,9 @@
 	import { untrack, type Snippet } from "svelte";
 	import { SvelteSet } from "svelte/reactivity";
 	import { Accordion } from "bits-ui";
-	import { CaretDown, Plus } from "phosphor-svelte";
+	import { Plus } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import FoldArrow from "#src/components/work-parts/fold-arrow.svelte";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import WorkWell from "#src/components/work-parts/work-well.svelte";
@@ -108,15 +109,7 @@
 			)}
 			aria-controls={rowsId}
 		>
-			<!-- The accordion chevron: it turns on the fast step and holds still under
-			     reduced motion, where the open state is aria-expanded and the rows. -->
-			<CaretDown
-				aria-hidden="true"
-				class={cn(
-					"size-3.5 shrink-0 text-muted-foreground transition-transform duration-fast ease-smooth-out motion-reduce:transition-none",
-					isCollapsed && "-rotate-90",
-				)}
-			/>
+			<FoldArrow open={!isCollapsed} class="text-muted-foreground" />
 			<!-- h-auto: the band sets the height, so a tall header still grows it. -->
 			<GroupHead count={getCount?.(group)} class="h-auto">
 				{#snippet title()}

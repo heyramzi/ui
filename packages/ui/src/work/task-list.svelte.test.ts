@@ -79,7 +79,24 @@ describe("TaskList keyboard move", () => {
     const moved = row("t1");
     expect(moved?.closest('section[aria-label="In progress"]')).not.toBeNull();
     expect(document.activeElement).toBe(moved);
-    expect(target.querySelector('[role="status"]')?.textContent).toBe("Moved to In progress");
+    expect(target.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved to In progress, 2 of 2",
+    );
+    done();
+  });
+
+  it("moves a row one slot in its own group with Alt plus Shift plus Up or Down", async () => {
+    const { target, row, done } = render();
+    pressAltDown(row("t1"));
+    await settle();
+    row("t1")?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowUp", altKey: true, shiftKey: true, bubbles: true }),
+    );
+    await settle();
+    expect(target.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved to In progress, 1 of 2",
+    );
+    expect(document.activeElement).toBe(row("t1"));
     done();
   });
 
@@ -110,7 +127,7 @@ describe("TaskList folds and names", () => {
     expect(el?.hasAttribute("aria-label")).toBe(false);
     expect(el?.getAttribute("aria-labelledby")).toBe(el?.id);
     const hint = document.getElementById(el?.getAttribute("aria-describedby") ?? "");
-    expect(hint?.textContent).toBe("Press Alt plus Up or Down arrow to move between groups.");
+    expect(hint?.textContent).toContain("Add Shift to move one row.");
     done();
   });
 });
