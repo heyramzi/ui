@@ -107,6 +107,12 @@
 				line-height: 1.65;
 				overflow-wrap: anywhere;
 			}
+			/* The editor's size under a finger, so a block opened for editing keeps its place. */
+			@media (any-pointer: coarse) {
+				:where(.document-view) {
+					font-size: 1rem;
+				}
+			}
 			:where(.document-view) :where(h1, h2, h3, h4) {
 				font-family: var(--font-heading);
 				color: var(--color-foreground);

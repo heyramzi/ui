@@ -127,8 +127,8 @@
 					>
 						<span
 							class="block h-0.5 rounded-full transition-[width,background-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] {current
-								? 'w-3 bg-foreground'
-								: 'w-2 bg-foreground/25 group-hover/tick:bg-foreground/60'}"
+								? 'w-3 bg-foreground forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]'
+								: 'w-2 bg-foreground/25 group-hover/tick:bg-foreground/60 forced-colors:forced-color-adjust-none forced-colors:bg-[CanvasText]'}"
 						></span>
 					</button>
 				</li>
@@ -176,6 +176,7 @@
 					aria-hidden="true"
 					class={[
 						"otp-marker absolute -left-px top-0 w-0.5 rounded-full bg-brand dark:bg-brand-light",
+						"forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
 						{ "is-ready": marker.ready },
 					]}
 					style="transform: translateY({marker.y}px); height: {marker.h}px;"
@@ -189,7 +190,7 @@
 								data-current={current}
 								aria-current={current ? "location" : undefined}
 								onclick={() => pick(item.id)}
-								class="otp-row block w-full py-1.5 pl-3 pr-1 text-left text-(length:--text-control) leading-snug transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] any-pointer-coarse:py-2.5 {current
+								class="otp-row block w-full rounded-r-md py-1.5 pl-3 pr-1 text-left text-(length:--text-control) leading-snug transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] any-pointer-coarse:py-2.5 {current
 									? 'font-medium text-foreground'
 									: 'text-muted-foreground hover:text-foreground'}"
 							>
@@ -224,7 +225,7 @@
 			<!-- How far through the reader is. The only motion here, and it is the state. -->
 			<span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-border">
 				<span
-					class="otp-progress block h-full origin-left bg-brand dark:bg-brand-light"
+					class="otp-progress block h-full origin-left bg-brand dark:bg-brand-light forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]"
 					style="transform: scaleX({progress});"
 				></span>
 			</span>
@@ -246,7 +247,7 @@
 									type="button"
 									aria-current={current ? "location" : undefined}
 									onclick={() => pick(item.id)}
-									class="block w-full rounded-lg px-3 py-2.5 text-left text-sm leading-snug transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] {current
+									class="block w-full rounded-lg px-3 py-2.5 text-left text-sm any-pointer-coarse:py-3 leading-snug transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] {current
 										? 'bg-muted font-medium text-foreground'
 										: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}"
 								>
