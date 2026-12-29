@@ -51,6 +51,20 @@ export const overlays: Record<string, string> = {
   </ContextMenu.Content>
 </ContextMenu.Root>`,
 
+  "pointer-menu": `
+<PointerMenu.Root at={point} label="Card" onClose={() => (point = null)}>
+  <PointerMenu.Item onSelect={copy}>
+    Copy
+    <PointerMenu.Shortcut>⌘C</PointerMenu.Shortcut>
+  </PointerMenu.Item>
+  <PointerMenu.Section label="Order">
+    <PointerMenu.Item onSelect={toFront}>Bring to front</PointerMenu.Item>
+    <PointerMenu.Item onSelect={toBack}>Send to back</PointerMenu.Item>
+  </PointerMenu.Section>
+  <PointerMenu.Separator />
+  <PointerMenu.Item variant="destructive" onSelect={remove}>Delete</PointerMenu.Item>
+</PointerMenu.Root>`,
+
   dialog: `
 <Dialog.Root>
   <Dialog.Trigger>Add project</Dialog.Trigger>

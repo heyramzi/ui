@@ -2481,6 +2481,91 @@
       "bases": []
     },
     {
+      "name": "CanvasButton",
+      "file": "packages/ui/src/canvas/ui/CanvasButton.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The button's name, and its tooltip unless `tip` says otherwise."
+        },
+        {
+          "name": "tip",
+          "type": "string | false",
+          "default": "label",
+          "description": "The tooltip's words when they differ from the name. `false` for no tooltip."
+        },
+        {
+          "name": "shortcut",
+          "type": "Shortcut",
+          "description": "The key that does the same: \"V\", or `[\"mod\", \"Z\"]` for several pressed together."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+          "default": "\"top\"",
+          "description": "The side the tooltip opens on."
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Set on a button that stays on or off."
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "description": "Set on a button that opens something beside it."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "default": "false",
+          "description": "Working: it pulses, takes no press and keeps focus."
+        },
+        {
+          "name": "readout",
+          "type": "boolean",
+          "default": "false",
+          "description": "As wide as its words, for a value such as the zoom."
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true,
+          "description": "The icon, or a readout's words."
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "\"button\""
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLButtonAttributes",
+          "from": "svelte/elements",
+          "omit": ["aria-label", "children", "disabled"]
+        }
+      ]
+    },
+    {
       "name": "PenLayer",
       "file": "packages/ui/src/canvas/ui/PenLayer.svelte",
       "props": [
@@ -9889,6 +9974,103 @@
         {
           "name": "class",
           "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "pointer-menu": [
+    {
+      "name": "PointerMenu.Root",
+      "file": "packages/ui/src/components/pointer-menu/pointer-menu.svelte",
+      "props": [
+        {
+          "name": "at",
+          "type": "PointerMenuPoint | null",
+          "required": true,
+          "description": "Where it opens, in window pixels. `null` closes it."
+        },
+        {
+          "name": "beside",
+          "type": "PointerMenuBox | null",
+          "default": "null",
+          "description": "The box it opens beside, on the side with room. With no room it opens at `at`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The menu's name for a screen reader."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called on a pick, a press outside and Escape. Set `at` to `null` here. When the rows read something you clear at the same time, put the menu in an `{#if}` so they don't change while it fades."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "ref",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "component",
+          "label": "ContextMenuContent",
+          "omit": [
+            "align",
+            "aria-label",
+            "child",
+            "children",
+            "collisionPadding",
+            "customAnchor",
+            "side",
+            "sideOffset"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PointerMenu.Section",
+      "file": "packages/ui/src/components/pointer-menu/pointer-menu-section.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The row that folds the others, and the group's name."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "description": "Drawn ahead of the label."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true,
+          "description": "The rows under it."
         }
       ],
       "bases": []

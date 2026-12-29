@@ -44,6 +44,10 @@ export const componentSources: Record<string, string[]> = {
   "tag-chip": ["packages/ui/src/components/chip/tag-chip.svelte"],
   "filter-chip": ["packages/ui/src/components/chip/filter-chip.svelte"],
   "list-row": ["packages/ui/src/components/list-row/list-row.svelte"],
+  "pointer-menu": [
+    "packages/ui/src/components/pointer-menu/pointer-menu.svelte",
+    "packages/ui/src/components/pointer-menu/pointer-menu-section.svelte",
+  ],
   "filter-facets": [
     "packages/ui/src/components/list-page/filter-facets.svelte",
     "packages/ui/src/components/list-page/filter-popover.svelte",
@@ -157,6 +161,7 @@ export const componentSources: Record<string, string[]> = {
   "agent-avatar": ["packages/ui/src/agents/agent-avatar.svelte"],
   canvas: [
     "packages/ui/src/canvas/ui/CanvasToolbar.svelte",
+    "packages/ui/src/canvas/ui/CanvasButton.svelte",
     "packages/ui/src/canvas/ui/PenLayer.svelte",
     "packages/ui/src/canvas/pen/shapes.ts",
   ],

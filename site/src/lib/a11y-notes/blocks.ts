@@ -235,6 +235,7 @@ export const blockNotes: Record<string, A11yNote> = {
     notes: [
       "A live region announces every arrow move, what is selected, and how many nodes a delete took away.",
       "Tools, colours and sizes are named radios that report checked, and each tool's tooltip and aria-keyshortcuts give its letter. resolveToolKey turns a key press into the tool, so a host binds the letters in one line.",
+      "CanvasButton is named by its label. While busy it keeps focus, reports busy and takes no press.",
       'A node is named by its words: "Draw on me", "Rectangle: Idea", or "Pen stroke" for a drawing. The name follows edits.',
       "Drawing, placing a shape or text, connecting nodes and resizing a shape are still pointer only.",
       "Enter doesn't open a node's text yet. The host owns that key and calls requestStartEdit.",

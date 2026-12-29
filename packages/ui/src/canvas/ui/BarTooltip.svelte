@@ -3,6 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
+	import { shortcutAria, shortcutText, type Shortcut } from "#src/canvas/ui/shortcut-tip.js";
 	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
 
@@ -14,8 +15,8 @@
 		label: string;
 		/** The name a screen reader reads, when it needs more than the tooltip, like "Fill: Red". */
 		name?: string;
-		/** The single key that picks this tool, shown beside the label and set as aria-keyshortcuts. */
-		shortcut?: string;
+		/** The key that picks this tool, or several, shown beside the label and set as aria-keyshortcuts. */
+		shortcut?: Shortcut;
 		side?: "top" | "right" | "bottom" | "left";
 		/** The bar control. Spread `props` on it, so the tooltip opens from it and names it. */
 		child: Snippet<[{ props: Record<string, unknown> }]>;
@@ -35,12 +36,12 @@
 	<Tooltip.Trigger>
 		{#snippet child({ props })}
 			{@render control({
-				props: { ...props, "aria-label": name, "aria-keyshortcuts": shortcut || undefined },
+				props: { ...props, "aria-label": name, "aria-keyshortcuts": shortcutAria(shortcut) },
 			})}
 		{/snippet}
 	</Tooltip.Trigger>
 	<Tooltip.Content {side} sideOffset={10} class="flex items-center gap-2">
 		{label}
-		{#if shortcut}<Kbd>{shortcut}</Kbd>{/if}
+		{#if shortcut?.length}<Kbd>{shortcutText(shortcut)}</Kbd>{/if}
 	</Tooltip.Content>
 </Tooltip.Root>

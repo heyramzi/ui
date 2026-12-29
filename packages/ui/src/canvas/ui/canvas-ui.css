@@ -137,13 +137,13 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .cv-btn:hover:not(:disabled) {
+    .cv-btn:hover:not(:disabled, [aria-busy="true"]) {
       background: var(--cv-surface-hover);
       color: var(--cv-ink);
     }
   }
 
-  .cv-btn:active:not(:disabled) {
+  .cv-btn:active:not(:disabled, [aria-busy="true"]) {
     scale: 0.96;
   }
 
@@ -156,9 +156,16 @@
     color: var(--cv-ink);
   }
 
-  .cv-btn:disabled {
+  .cv-btn:disabled,
+  .cv-btn[aria-busy="true"] {
     opacity: 0.35;
     cursor: default;
+  }
+
+  /* Working: the icon pulses under the faded button. */
+  .cv-btn[aria-busy="true"] > * {
+    animation: cv-busy var(--duration-slow, 300ms) var(--ease-in-out, ease-in-out) infinite
+      alternate;
   }
 
   .cv-btn:focus-visible,
@@ -232,8 +239,12 @@
       transition: none;
     }
 
-    .cv-btn:active:not(:disabled) {
+    .cv-btn:active:not(:disabled, [aria-busy="true"]) {
       scale: 1;
+    }
+
+    .cv-btn[aria-busy="true"] > * {
+      animation: none;
     }
   }
 
@@ -268,6 +279,12 @@
     .cv-btn[data-state="on"] .cv-dot {
       background: HighlightText;
     }
+  }
+}
+
+@keyframes cv-busy {
+  to {
+    opacity: 0.35;
   }
 }
 

@@ -94,6 +94,7 @@ export const sections: Section[] = [
           "popover",
           "dropdown-menu",
           "context-menu",
+          "pointer-menu",
           "dialog",
           "alert-dialog",
           "sheet",

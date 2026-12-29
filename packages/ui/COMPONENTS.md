@@ -69,6 +69,7 @@ Generic pieces built on the primitives, imported from `@heyramzi/ui/components/<
 - `list-row` — ListRow, one full-width row you press: `label`, `description`, `leading`, `end`, `caret`. A link with `href`, a button with `onclick`, plain text with neither. `active` for the open one, `pressed` for a toggle, `expanded` for a fold, `density="roomy"` for 44px, `children` for its own content. In a master and detail rail use RailRow
 - `open-in` — OpenIn, a link out to a tool that takes the tool's name, label and mark as a prop
 - `picker` — Picker, MarkPicker, pickerTriggerClass, a command palette at popover scale
+- `pointer-menu` — PointerMenu, a ContextMenu your code opens with no trigger: `at` (`{ x, y }` in window pixels, `null` closes it), `beside` (a box to open next to), `label`, `onClose`. Its rows are ContextMenu's own: Item, CheckboxItem, RadioGroup, RadioItem, Label, Separator, Shortcut, Sub. `PointerMenu.Section` (`label`, `icon`, `open`) unfolds its rows in place
 - `docs` — DocPage, OnThisPage, ScrollSpy: one page anatomy for documentation, an icon, title and summary header, a reading column and a contents rail that becomes a bar on a narrow pane
 - `section-card` — SectionCard, a Panel (DetailPanel) with an h3 title: the 44px header, optional actions and a line under it
 - `section-header` — SectionHeader, a section label with a count chip, a line of description and actions; SectionLabel, the label alone
@@ -121,6 +122,14 @@ Imported from `@heyramzi/ui/ai/<name>`, e.g. `import { AiButton } from "@heyramz
 - `suggestion` — Suggestion, Suggestions
 - `typing-dots` — TypingDots. A `label` makes it a `role="status"` line
 - `voice-waveform` — VoiceWaveform
+
+## Canvas (`src/canvas`)
+
+Each component is imported by its file, e.g.
+`import CanvasButton from "@heyramzi/ui/canvas/ui/CanvasButton.svelte"`. The rest is in the
+[canvas README](./src/canvas/README.md).
+
+- `ui/CanvasButton.svelte` — CanvasButton, the button of a canvas bar (`.cv-bar`): the icon as `children`, `label` for its name and tooltip, `tip` for other words or `false` for no tooltip, `shortcut` (`"V"` or `["mod", "Z"]`), `side`, `pressed`, `expanded`, `disabled`, `busy`, and `readout` for a value such as the zoom. Spread a menu trigger's or a toolbar item's `props` on it
 
 ## Record (`src/record`)
 

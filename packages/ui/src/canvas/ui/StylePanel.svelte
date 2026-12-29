@@ -38,6 +38,7 @@
 	import { PEN_COLORS } from "#src/canvas/pen/types.js";
 	import "#src/canvas/pen/pen.css";
 	import BarTooltip from "#src/canvas/ui/BarTooltip.svelte";
+	import CanvasButton from "#src/canvas/ui/CanvasButton.svelte";
 	import { placeBeside, type Box } from "#src/canvas/ui/place-panel.js";
 	import "#src/canvas/ui/canvas-ui.css";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
@@ -224,17 +225,18 @@
 										bind:value={() => String(values.width), (value) => pick("width", value)}
 									>
 										{#each LEVELS as level (level)}
-											<BarTooltip
-												label={labels.widths[level]}
-												name="{labels.width}: {labels.widths[level]}"
-												side="left"
-											>
+											<Toolbar.GroupItem value={String(level)}>
 												{#snippet child({ props })}
-													<Toolbar.GroupItem {...props} value={String(level)} class="cv-btn">
+													<CanvasButton
+														{...props}
+														label="{labels.width}: {labels.widths[level]}"
+														tip={labels.widths[level]}
+														side="left"
+													>
 														<span class="cv-line" style:--line="{[1.5, 3, 5][level]}px"></span>
-													</Toolbar.GroupItem>
+													</CanvasButton>
 												{/snippet}
-											</BarTooltip>
+											</Toolbar.GroupItem>
 										{/each}
 									</Toolbar.Group>
 								</div>
@@ -256,12 +258,17 @@
 											bind:value={() => String(values.fontSize), (value) => pick("fontSize", value)}
 										>
 											{#each FONT_SIZES as size (size)}
-												<Toolbar.GroupItem
-													value={String(size)}
-													class="cv-btn cv-figure"
-													aria-label="{labels.font}: {size}"
-												>
-													{size}
+												<Toolbar.GroupItem value={String(size)}>
+													{#snippet child({ props })}
+														<CanvasButton
+															{...props}
+															label="{labels.font}: {size}"
+															tip={false}
+															class="cv-figure"
+														>
+															{size}
+														</CanvasButton>
+													{/snippet}
 												</Toolbar.GroupItem>
 											{/each}
 										</Toolbar.Group>
@@ -271,21 +278,19 @@
 											bind:value={() => values.fontWeight, (value) => pick("fontWeight", value)}
 										>
 											{#each WEIGHTS as weight (weight)}
-												<BarTooltip
-													label={weight === "bold" ? labels.bold : labels.regular}
-													side="left"
-												>
+												<Toolbar.GroupItem value={weight}>
 													{#snippet child({ props })}
-														<Toolbar.GroupItem
+														<CanvasButton
 															{...props}
-															value={weight}
-															class="cv-btn cv-figure"
+															label={weight === "bold" ? labels.bold : labels.regular}
+															side="left"
+															class="cv-figure"
 															style="font-weight: {weight === 'bold' ? 700 : 400}"
 														>
 															Aa
-														</Toolbar.GroupItem>
+														</CanvasButton>
 													{/snippet}
-												</BarTooltip>
+												</Toolbar.GroupItem>
 											{/each}
 										</Toolbar.Group>
 									</div>
