@@ -70,8 +70,8 @@
 	const shown = $derived(variants.find((variant) => variant.name === picked) ?? variants[0]);
 	const options = $derived(variants.map(({ name, title }) => ({ value: name, label: title })));
 	const Demo = $derived(shown.entry.component);
-	// `height` is the whole demo's. One example, or the part on its own, sits in a smaller stage.
-	const stage = $derived(shown === variants[0] && !shown.live ? height : Math.min(height, 320));
+	// Only a floor, for a small part: the demo is in the page's HTML, so a tall one sets its own height.
+	const stage = $derived(Math.min(height, 320));
 
 	function replay() {
 		tab = "preview";

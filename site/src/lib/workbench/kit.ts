@@ -68,21 +68,37 @@ export const levelsOf = (parts: AtlasItem[]) =>
     parts: parts.filter((item) => item.layer === layer),
   })).filter((level) => level.parts.length);
 
-/** The two ways the list groups the kit: by how big a part is, or by what it's for. */
+/** The package path a part is imported from. Our wrappers in `src/ui` ship as `ui/shadcn`. */
+export function packageOf(item: AtlasItem): string {
+  const folder = item.files[0]?.split("packages/ui/src/")[1]?.split("/")[0] ?? "";
+  return `ui/${folder === "ui" ? "shadcn" : folder}`;
+}
+/** Parts by package path, the fullest first. */
+const packagesOf = (parts: AtlasItem[]) =>
+  [...Map.groupBy(parts, packageOf)]
+    .map(([title, own]) => ({ title, parts: own }))
+    .toSorted((a, b) => b.parts.length - a.parts.length || a.title.localeCompare(b.title));
+
+/** The three ways the list groups the kit: how big a part is, what it's for, where it's imported from. */
 export const GROUPINGS = [
   { value: "level", label: "Level" },
   { value: "family", label: "Family" },
+  { value: "package", label: "Package" },
 ] as const;
 export type Grouping = (typeof GROUPINGS)[number]["value"];
 export type Group = { key: string; title: string; parts: AtlasItem[] };
 
 /** The key of the group a part sits in. */
-export const groupKeyOf = (item: AtlasItem, by: Grouping): string =>
-  by === "level" ? item.layer : familyOf(item.slug);
-export const groupsOf = (parts: AtlasItem[], by: Grouping): Group[] =>
-  by === "level"
-    ? levelsOf(parts).map(({ layer, ...level }) => ({ key: layer, ...level }))
-    : familiesOf(parts).map((family) => ({ key: family.title, ...family }));
+export function groupKeyOf(item: AtlasItem, by: Grouping): string {
+  if (by === "level") return item.layer;
+  return by === "family" ? familyOf(item.slug) : packageOf(item);
+}
+export function groupsOf(parts: AtlasItem[], by: Grouping): Group[] {
+  if (by === "level")
+    return levelsOf(parts).map(({ layer, ...level }) => ({ key: layer, ...level }));
+  const groups = by === "family" ? familiesOf(parts) : packagesOf(parts);
+  return groups.map((group) => ({ key: group.title, ...group }));
+}
 
 /** Every component in the order the rail lists it: by level, then A to Z. */
 export const items: AtlasItem[] = levelsOf(

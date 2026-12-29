@@ -16,7 +16,7 @@ import type { AtlasItem } from "#lib/workbench/types.js";
 /** Where this browser keeps how the list is grouped and what's folded in it. */
 const KEY = "ui-workbench-rail";
 
-/** Every group's key, of both groupings. No level shares a name with a family. */
+/** Every group's key, of every grouping. No two groupings share a name. */
 const KEYS = GROUPINGS.flatMap(({ value }) => groupsOf(items, value).map(({ key }) => key));
 
 /** What the browser kept, less anything the kit no longer has. A blocked or broken store holds nothing. */
@@ -24,7 +24,7 @@ function kept(): { by: Grouping; opened: string[]; closed: string[] } {
   try {
     const { by, opened, closed } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     return {
-      by: by === "family" ? "family" : "level",
+      by: GROUPINGS.find(({ value }) => value === by)?.value ?? "level",
       opened: Array.isArray(opened) ? opened.filter((slug) => itemBySlug(slug)) : [],
       closed: Array.isArray(closed) ? KEYS.filter((key) => closed.includes(key)) : [],
     };
@@ -65,7 +65,7 @@ export class Queue {
     }
   }
 
-  /** Whether the list groups by level or by family. */
+  /** What the list groups by. */
   get by() {
     return this.#by;
   }

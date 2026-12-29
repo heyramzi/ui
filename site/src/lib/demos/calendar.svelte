@@ -7,7 +7,9 @@
 	const now = today(getLocalTimeZone());
 	const month = now.set({ day: 1 });
 
-	const frame = "w-fit rounded-xl shadow-edge-card";
+	// This page's own frames take 8rem of a phone's width, more than a calendar in an app loses.
+	const frame =
+		"w-fit rounded-xl shadow-edge-card any-pointer-coarse:[--cell-size:min(2.75rem,calc((100vw-8rem)/7))]";
 
 	let due = $state<DateValue | undefined>(now.add({ days: 2 }));
 	let shoots = $state<DateValue[] | undefined>([
@@ -23,7 +25,7 @@
 </script>
 
 {#snippet row(part: Snippet, name: string, use: string)}
-	<li class="grid items-startgap-x-8 gap-y-3 @2xl:grid-cols-[20rem_minmax(0,1fr)]">
+	<li class="grid items-start gap-x-8 gap-y-3 @2xl:grid-cols-[20rem_minmax(0,1fr)]">
 		<div class="min-w-0">{@render part()}</div>
 		<div class="text-sm">
 			<p class="font-medium">{name}</p>
