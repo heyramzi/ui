@@ -16,8 +16,7 @@ NOTES_DIR=$(mktemp -d)
 
 # component -> package dir. work, charts, slides, the editor, onboarding and the canvas ship
 # inside ui as subpaths.
-COMPONENTS="ui packages/ui
-video-review packages/video-review"
+COMPONENTS="ui packages/ui"
 
 plan=""
 while read -r component dir; do

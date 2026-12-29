@@ -314,42 +314,6 @@ importers:
         specifier: 'catalog:'
         version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.3.0)(playwright@1.66.1)(svelte@5.63.0)(typescript@7.1.2)
 
-  packages/video-review:
-    devDependencies:
-      '@heyramzi/ui':
-        specifier: workspace:*
-        version: link:../ui
-      '@heyramzi/utils':
-        specifier: ^1.26.0
-        version: 1.26.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2))(ai@7.1.18(zod@4.6.7))(satori-html@0.3.2)(satori@0.67.1)(sharp@0.35.5(@types/node@26.6.12))(ultrahtml@1.7.0)(wawoff2@2.0.1)
-      '@playwright/test':
-        specifier: ^1.66.1
-        version: 1.66.1
-      '@sveltejs/ts-content-mapper':
-        specifier: ^0.2.2
-        version: 0.2.2(svelte@5.63.0)
-      '@sveltejs/vite-plugin-svelte':
-        specifier: ^7.4.0
-        version: 7.4.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2))(esbuild@0.28.2)(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)
-      '@types/node':
-        specifier: ^26.6.12
-        version: 26.6.12
-      jsdom:
-        specifier: ^31.3.0
-        version: 31.3.0
-      svelte:
-        specifier: ^5.63.0
-        version: 5.63.0
-      svelte-check:
-        specifier: ^4.8.2
-        version: 4.8.2(picomatch@4.0.7)(svelte@5.63.0)
-      typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
-      vite-plus:
-        specifier: 'catalog:'
-        version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.3.0)(playwright@1.66.1)(svelte@5.63.0)(typescript@7.1.2)
-
   site:
     dependencies:
       '@heyramzi/ui':

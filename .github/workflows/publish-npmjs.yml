@@ -1,6 +1,6 @@
 name: Publish to npmjs
 
-# ui and video-review are open source on npmjs, so a client app installs them with no token.
+# ui is open source on npmjs, so a client app installs them with no token.
 # scripts/release.sh packs each package on the Mac, publishes it to GitHub Packages and attaches
 # the tarball to the GitHub release. This publishes that same tarball to npmjs.
 #

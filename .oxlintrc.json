@@ -45,8 +45,7 @@
       "files": [
         "**/packages/ui/src/effects/spotlight/Spotlight.svelte",
         "**/packages/ui/src/slides/Controls.svelte",
-        "**/site/src/lib/demos/pages/slides-deck.svelte",
-        "**/packages/video-review/src/ui/LibrarySearch.svelte"
+        "**/site/src/lib/demos/pages/slides-deck.svelte"
       ],
       "rules": {
         "@heyramzi/lint/no-inline-svg": "off"
