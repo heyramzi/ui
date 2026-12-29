@@ -19,23 +19,15 @@ The first 32 also keep a pristine copy in `.upstream/transitions/`. New ones don
 
 | File | Selector | Used by |
 | --- | --- | --- |
-| `avatar-group-hover.css` | `.t-avatar-group`, `.t-avatar` | standalone |
-| `card-tilt.css` | `.t-tilt`, `.t-tilt-card`, `.t-tilt-glare` | standalone |
 | `digit-pop-in.css` | `.t-digit` | standalone |
 | `dropdown.css` | `.t-dropdown` | `shadcn/tooltip`, `dropdown-menu`, `popover`, `context-menu` and `select` content, `components/tags-input` |
-| `input-clear-dissolve.css` | `.t-clear`, `.t-clear-mirror`, `.t-clear-glow` | standalone |
 | `input-shake.css` | `.t-input-wrap`, `.t-input`, `.t-error-msg` | `ui/input-otp` (the shake), `ui/field` (`FieldError` fades in) |
 | `learn-more-hover.css` | `.t-learn`, `.t-learn-chevron` | standalone |
 | `leaving.css` | `[data-state="closed"]` on the surfaces above | dialogs, sheets, drawers, popups: a closing one lets clicks through to the page |
-| `like-button.css` | `.t-like`, `.t-like-particles` | standalone |
 | `list-row.css` + `list-row.ts` | `.t-row`, with `rowIn` and `rowOut` | `components/file-drop-zone`, `NoticeBar`, `thread`, `inbox`: rows, and blocks an `{#if}` swaps |
 | `modal.css` | `.t-modal`, `.t-modal-backdrop` | `shadcn/dialog`, `shadcn/alert-dialog` |
-| `number-subtle-change.css` + `.ts` | `.t-number`, through `changeNumber` | standalone |
 | `page-side-by-side.css` + `.ts` | `.t-page`, or `slidePages` for pages a click replaces | `shadcn/calendar` |
-| `plus-menu-morph.css` | `.t-morph`, `.t-morph-plus`, `.t-morph-menu` | standalone |
-| `resize.css` | `.t-resize` | standalone |
 | `shimmer-text.css` | `.t-shimmer` | `thinking-states.css` |
-| `spinning-counter.css` | `.t-reel`, `.t-reel-col` | standalone |
 | `success-check.css` | `.t-success-check` | `components/success-check`, which draws the disc and the tick |
 | `text-swap.css` + `text-swap.ts` | `.t-text-swap` | standalone |
 | `thinking-states.css` | `.t-think`, `.t-think-text` | standalone |
@@ -78,7 +70,7 @@ One behaviour, one implementation. Where a component already did the job, the up
 
 Five have no home on purpose. `matrix-dot-loader`: `Spinner` and `TypingDots` cover waiting. `carousel`: the kit has no carousel. `texts-reveal` and `streaming-text`: no product moves text word by word. `floating-label`: our fields keep their label above the box, where it stays readable.
 
-Three files move a number, and each has its own job. `number-subtle-change` is the quiet default, `digit-pop-in` answers a change the user made, and `spinning-counter` rolls a number as an event. Upstream rebuilt the last two on a bouncing 3D drum in December 2026. Ours keep the flat version, since the kit has no bounce.
+`digit-pop-in` moves a number the user just changed. Upstream rebuilt it on a bouncing 3D drum in December 2026. Ours keeps the flat version, since the kit has no bounce.
 
 ## How to consume
 

@@ -169,13 +169,6 @@ export const overlays: Record<string, string> = {
   </Breadcrumb.List>
 </Breadcrumb.Root>`,
 
-  toolbar: `
-<Toolbar bind:search bind:tab bind:view {tabs} {views}>
-  {#snippet actions()}
-    <button type="button">New</button>
-  {/snippet}
-</Toolbar>`,
-
   sidebar: `
 <Sidebar.Provider>
   <Sidebar.Root collapsible="none">

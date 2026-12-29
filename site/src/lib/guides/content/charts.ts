@@ -144,7 +144,7 @@ export default {
             ],
           },
         },
-        "The [chart parts page](/components/chart-variants) has the legend and the smaller pieces. The [recipes](/recipes) page has full charts with their code.",
+        "The [legend](/components/legend) names the colours beside a chart. The [recipes](/recipes) page has full charts with their code.",
       ],
     },
     {

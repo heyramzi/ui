@@ -46,7 +46,7 @@ test("the line chart steps its points by keyboard", async ({ page }) => {
 test("a hovered legend row drives the ring chart, and the legend takes no focus", async ({
   page,
 }) => {
-  await page.goto("/components/chart-variants", { waitUntil: "networkidle" });
+  await page.goto("/components/legend", { waitUntil: "networkidle" });
   const ring = page.getByRole("application", { name: /^Sessions: / });
   await expect(ring).toBeVisible();
   const centre = ring.getByText("Sessions", { exact: true });

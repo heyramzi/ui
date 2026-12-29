@@ -175,17 +175,6 @@ export const overlayNotes: Record<string, A11yNote> = {
       'Breadcrumb.Ellipsis is hidden too. A trigger it sits in needs its own name, like the demo\'s "Toggle menu".',
     ],
   },
-  toolbar: {
-    keys: [
-      { keys: ["Tab"], does: "Moves to the next control. The controls are separate stops." },
-      { keys: ["Space", "Enter"], does: "Picks a tab or view, or opens a menu." },
-    ],
-    notes: [
-      "In a narrow pane, the tab and view strips fold into dropdown menus named by tabsLabel and viewLabel, and the search folds into a button named by searchLabel.",
-      'In a wide pane, the search box is named by searchLabel too, "Search" by default. ToolbarSearch on its own takes a label.',
-      "It has no toolbar role, so the arrow keys don't move between its controls.",
-    ],
-  },
   sidebar: {
     keys: [
       { keys: ["Cmd+B", "Ctrl+B"], does: "Opens or closes the sidebar, anywhere on the page." },

@@ -63,7 +63,7 @@ above, and no `transition: all`.
 
 An atom is one control and owns its states: rest, hover, focus, active, disabled, loading.
 What it's built from doesn't count: `ThemeToggle` stands on a switch and on Button, and it's still
-one control with one job. A molecule arranges several controls, like `Toolbar`.
+one control with one job. A molecule arranges several controls, like `ListPageShell`.
 
 **Must:** move with a recipe from `src/animations` when it opens, closes, changes view, succeeds or
 fails. It stays still only where a rule above says so (Ramzi, 27 Dec 2026).
@@ -209,7 +209,7 @@ rule 12.
   of the panel (the approved W1 tile, refs 03, 05 and 07). Under it, one toolbar row: search
   at the start, filters beside it, view chips and the view switch at the end, then the single
   primary action last. Carried by `ListPageShell` (`search`, `filters`, `tabs`,
-  `rightActions`) and `Toolbar`. A detail page's title comes from `DetailHeader`.
+  `rightActions`). A detail page's title comes from `DetailHeader`.
 - **Filter and view chips.** Mutually exclusive views are one `Segmented` track; a filter is a
   `FilterPopover` trigger, never a row of toggle buttons. A count sits inside the segment, in
   `tabular-nums`, muted, with no pill behind it. Carried by `Segment` (`count`).

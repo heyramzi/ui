@@ -88,7 +88,7 @@ export const chartNotes: Record<string, A11yNote> = {
       "With bare set, it's hidden from screen readers and takes no focus.",
     ],
   },
-  "chart-variants": {
+  legend: {
     notes: [
       "A Legend is a list of each row's label and value. Its rows take no focus, and hovering one highlights its series.",
     ],

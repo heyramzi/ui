@@ -156,7 +156,7 @@ const charts: Record<string, Override> = {
     range: { height: [16, 200, 2] },
     order: ["color", "showLast", "endCap", "smooth", "bare", "height"],
   },
-  "chart-variants": {
+  legend: {
     sample: { kind: "slices", points: [1, 6, 4] },
     start: { title: "Visits" },
     add: [{ name: "title", type: "string" }],

@@ -9,7 +9,8 @@
 		"card-resize": {
 			"name": "Card resize",
 			"sha256": "493b7680c36d51bf",
-			"local": "animations/resize.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"number-pop-in": {
 			"name": "Number pop-in",
@@ -59,7 +60,8 @@
 		"avatar-group-hover": {
 			"name": "Avatar group hover",
 			"sha256": "573ffbaa9ddde034",
-			"local": "animations/avatar-group-hover.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"error-state-shake": {
 			"name": "Error state shake",
@@ -69,7 +71,8 @@
 		"input-clear-with-dissolve": {
 			"name": "Input clear with dissolve",
 			"sha256": "2e5d621a842c3446",
-			"local": "animations/input-clear-dissolve.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"skeleton-loader-and-reveal": {
 			"name": "Skeleton loader and reveal",
@@ -100,12 +103,14 @@
 		"3d-tilt": {
 			"name": "3D tilt",
 			"sha256": "7f38b62e38c26a86",
-			"local": "animations/card-tilt.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"dropdown-menu-morph": {
 			"name": "Dropdown menu morph",
 			"sha256": "c0c1f9fc429fe889",
-			"local": "animations/plus-menu-morph.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"accordion": {
 			"name": "Accordion",
@@ -120,7 +125,8 @@
 		"like-button": {
 			"name": "Like button",
 			"sha256": "f9d14f26a3c972b1",
-			"local": "animations/like-button.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"learn-more-hover": {
 			"name": "Learn more hover",
@@ -135,12 +141,14 @@
 		"spinning-counter": {
 			"name": "Spinning counter",
 			"sha256": "5893f811af7b3827",
-			"local": "animations/spinning-counter.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"number-subtle-change": {
 			"name": "Number subtle change",
 			"sha256": "6198c077a3c30a60",
-			"local": "animations/number-subtle-change.css"
+			"local": null,
+			"declined": "No app uses it."
 		},
 		"toggle": {
 			"name": "Toggle",

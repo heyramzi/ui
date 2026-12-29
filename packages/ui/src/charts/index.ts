@@ -21,7 +21,6 @@ export { resolveEdgeFade, EDGE_FADE_DEFAULT } from "#src/charts/edge-fade.js";
 
 export {
   ChartContainer,
-  ChartTooltip,
   ChartStyle,
   type ChartConfig,
   type TooltipSeriesItem,
