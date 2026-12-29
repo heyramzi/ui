@@ -2760,6 +2760,9 @@
         {
           "name": "class",
           "type": "string"
+        },
+        {
+          "name": "aria-label"
         }
       ],
       "bases": [
@@ -5089,94 +5092,6 @@
           "kind": "package",
           "label": "Dialog.Description",
           "from": "bits-ui"
-        }
-      ]
-    },
-    {
-      "name": "AlertDialog",
-      "file": "packages/ui/src/ui/alert-dialog/alert-dialog-content.svelte",
-      "props": [
-        {
-          "name": "portalProps",
-          "type": "WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "size",
-          "type": "string",
-          "default": "\"default\""
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "AlertDialog.Content",
-          "from": "bits-ui",
-          "omit": ["child"]
-        }
-      ]
-    },
-    {
-      "name": "Sheet",
-      "file": "packages/ui/src/ui/sheet/sheet-content.svelte",
-      "props": [
-        {
-          "name": "portalProps",
-          "type": "WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>"
-        },
-        {
-          "name": "showCloseButton",
-          "type": "boolean",
-          "default": "true"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
-        },
-        {
-          "name": "side",
-          "type": "Side",
-          "values": ["\"left\"", "\"right\"", "\"bottom\""],
-          "default": "\"right\""
-        },
-        {
-          "name": "closeLabel",
-          "type": "string",
-          "default": "\"Close\"",
-          "description": "What a screen reader calls the built-in close button, in the app's language."
-        },
-        {
-          "name": "floating",
-          "type": "boolean",
-          "description": "From `sm` up a left or right sheet floats 8px off the edge, like SidePanel; `floating={false}` keeps it flush. A phone stays full bleed for the width."
-        },
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "Dialog.Content",
-          "from": "bits-ui",
-          "omit": ["child", "children"]
         }
       ]
     },
@@ -7688,8 +7603,7 @@
         {
           "name": "moveHint",
           "type": "string",
-          "default": "\"Press Alt plus Left or Right arrow to move between columns.\"",
-          "description": "Read after a card's name, as its description."
+          "description": "Read after a card's name, as its description. Defaults to the keys that move it."
         },
         {
           "name": "emptyLabel",
@@ -7783,9 +7697,9 @@
         },
         {
           "name": "movedLabel",
-          "type": "(column: C) => string",
-          "default": "(column) => `Moved to ${column.label}`",
-          "description": "What a screen reader hears after a card moves with the keyboard."
+          "type": "(column: C, place: KanbanPlace) => string",
+          "default": "(column, { position, total }) => `Moved to ${column.label}, ${position} of ${...",
+          "description": "What a screen reader hears after a card moves, by keyboard, pointer or touch."
         },
         {
           "name": "class",
@@ -8467,6 +8381,49 @@
       "bases": []
     },
     {
+      "name": "PrevNext",
+      "file": "packages/ui/src/components/list-page/prev-next.svelte",
+      "props": [
+        {
+          "name": "ids",
+          "type": "readonly string[]",
+          "required": true,
+          "description": "Ids in the order the list shows them."
+        },
+        {
+          "name": "current",
+          "type": "string | null | undefined",
+          "required": true
+        },
+        {
+          "name": "onSelect",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "default": "\"Previous\""
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "\"Next\""
+        },
+        {
+          "name": "keys",
+          "type": "boolean",
+          "default": "true",
+          "description": "Off when two steppers share a page, so one key press moves one list."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
       "name": "DetailPanel",
       "file": "packages/ui/src/lib/panel.svelte",
       "props": [
@@ -8533,141 +8490,6 @@
         },
         {
           "name": "bodyClass",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "EmptyState",
-      "file": "packages/ui/src/components/list-page/empty-state.svelte",
-      "props": [
-        {
-          "name": "icon",
-          "type": "PhosphorIcon"
-        },
-        {
-          "name": "iconWeight",
-          "type": "IconWeight",
-          "values": ["\"bold\"", "\"duotone\"", "\"fill\"", "\"light\"", "\"thin\"", "\"regular\""]
-        },
-        {
-          "name": "iconClass",
-          "type": "string",
-          "description": "Replaces the muted colour of a bare icon. Ignored by the tile, which stays foreground."
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "description",
-          "type": "string"
-        },
-        {
-          "name": "actionLabel",
-          "type": "string"
-        },
-        {
-          "name": "actionHref",
-          "type": "string"
-        },
-        {
-          "name": "onAction",
-          "type": "() => void"
-        },
-        {
-          "name": "actions",
-          "type": "Snippet",
-          "description": "Several ways out, drawn in one row after the single action."
-        },
-        {
-          "name": "surface",
-          "type": "\"plain\" | \"card\" | \"dashed\"",
-          "default": "\"plain\"",
-          "description": "`card` fills the white panel; `dashed` frames a whole dashboard section."
-        },
-        {
-          "name": "size",
-          "type": "\"default\" | \"sm\"",
-          "default": "\"default\"",
-          "description": "`sm` fits a 280px rail: a bare icon and one line of small type."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "PrevNext",
-      "file": "packages/ui/src/components/list-page/prev-next.svelte",
-      "props": [
-        {
-          "name": "ids",
-          "type": "readonly string[]",
-          "required": true,
-          "description": "Ids in the order the list shows them."
-        },
-        {
-          "name": "current",
-          "type": "string | null | undefined",
-          "required": true
-        },
-        {
-          "name": "onSelect",
-          "type": "(id: string) => void",
-          "required": true
-        },
-        {
-          "name": "previousLabel",
-          "type": "string",
-          "default": "\"Previous\""
-        },
-        {
-          "name": "nextLabel",
-          "type": "string",
-          "default": "\"Next\""
-        },
-        {
-          "name": "keys",
-          "type": "boolean",
-          "default": "true",
-          "description": "Off when two steppers share a page, so one key press moves one list."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "NoticeBar",
-      "file": "packages/ui/src/components/list-page/notice-bar.svelte",
-      "props": [
-        {
-          "name": "tone",
-          "type": "Tone",
-          "default": "\"destructive\""
-        },
-        {
-          "name": "icon",
-          "type": "PhosphorIcon"
-        },
-        {
-          "name": "actions",
-          "type": "Snippet"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "required": true
-        },
-        {
-          "name": "class",
           "type": "string"
         }
       ],
@@ -8749,6 +8571,98 @@
         {
           "name": "onGroupDrop",
           "type": "(e: DragEvent, group: TGroup) => void"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "EmptyState",
+      "file": "packages/ui/src/components/list-page/empty-state.svelte",
+      "props": [
+        {
+          "name": "icon",
+          "type": "PhosphorIcon"
+        },
+        {
+          "name": "iconWeight",
+          "type": "IconWeight",
+          "values": ["\"bold\"", "\"duotone\"", "\"fill\"", "\"light\"", "\"thin\"", "\"regular\""]
+        },
+        {
+          "name": "iconClass",
+          "type": "string",
+          "description": "Replaces the muted colour of a bare icon. Ignored by the tile, which stays foreground."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "actionLabel",
+          "type": "string"
+        },
+        {
+          "name": "actionHref",
+          "type": "string"
+        },
+        {
+          "name": "onAction",
+          "type": "() => void"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "description": "Several ways out, drawn in one row after the single action."
+        },
+        {
+          "name": "surface",
+          "type": "\"plain\" | \"card\" | \"dashed\"",
+          "default": "\"plain\"",
+          "description": "`card` fills the white panel; `dashed` frames a whole dashboard section."
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "\"default\"",
+          "description": "`sm` fits a 280px rail: a bare icon and one line of small type."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "NoticeBar",
+      "file": "packages/ui/src/components/list-page/notice-bar.svelte",
+      "props": [
+        {
+          "name": "tone",
+          "type": "Tone",
+          "default": "\"destructive\""
+        },
+        {
+          "name": "icon",
+          "type": "PhosphorIcon"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "class",
+          "type": "string"
         }
       ],
       "bases": []
@@ -11136,6 +11050,11 @@
           "default": "\"sm\""
         },
         {
+          "name": "closeLabel",
+          "type": "string",
+          "description": "What a screen reader calls the close button, in the app's language."
+        },
+        {
           "name": "bare",
           "type": "boolean",
           "default": "false",
@@ -11242,6 +11161,33 @@
       ]
     },
     {
+      "name": "Sidebar.Menu",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLUListElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLUListElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Sidebar.Header",
       "file": "packages/ui/src/shadcn/sidebar/sidebar-header.svelte",
       "props": [
@@ -11264,6 +11210,89 @@
         {
           "kind": "package",
           "label": "HTMLAttributes<HTMLElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar.MenuItem",
+      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-item.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLLIElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLLIElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar.MenuButton",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-button.svelte",
+      "props": [
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "variant",
+          "type": "SidebarMenuButtonVariant",
+          "values": ["\"default\"", "\"outline\""],
+          "default": "\"default\""
+        },
+        {
+          "name": "size",
+          "type": "SidebarMenuButtonSize",
+          "values": ["\"default\"", "\"sm\"", "\"lg\""],
+          "default": "\"default\""
+        },
+        {
+          "name": "tooltipContent",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "tooltipContentProps",
+          "type": "WithoutChildrenOrChild<ComponentProps<typeof Tooltip.Content>>"
+        },
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLButtonElement>",
           "from": "svelte/elements"
         }
       ]
@@ -11381,8 +11410,71 @@
       ]
     },
     {
-      "name": "Sidebar.Menu",
-      "file": "packages/ui/src/ui/sidebar/sidebar-menu.svelte",
+      "name": "Sidebar.MenuBadge",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-badge.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar.MenuAction",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-action.svelte",
+      "props": [
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "showOnHover",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLButtonAttributes",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
+      "name": "Sidebar.MenuSub",
+      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-sub.svelte",
       "props": [
         {
           "name": "ref",
@@ -11408,8 +11500,8 @@
       ]
     },
     {
-      "name": "Sidebar.MenuItem",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-item.svelte",
+      "name": "Sidebar.MenuSubItem",
+      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-sub-item.svelte",
       "props": [
         {
           "name": "ref",
@@ -11418,12 +11510,12 @@
           "bindable": true
         },
         {
-          "name": "class",
-          "type": "string"
-        },
-        {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "class",
+          "type": "string"
         }
       ],
       "bases": [
@@ -11435,84 +11527,42 @@
       ]
     },
     {
-      "name": "Sidebar.MenuButton",
-      "file": "packages/ui/src/ui/sidebar/sidebar-menu-button.svelte",
+      "name": "Sidebar.MenuSubButton",
+      "file": "packages/ui/src/ui/sidebar/sidebar-menu-sub-button.svelte",
       "props": [
+        {
+          "name": "child",
+          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "default": "\"md\""
+        },
         {
           "name": "isActive",
           "type": "boolean",
           "default": "false"
         },
         {
-          "name": "variant",
-          "type": "SidebarMenuButtonVariant",
-          "values": ["\"default\"", "\"outline\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "size",
-          "type": "SidebarMenuButtonSize",
-          "values": ["\"default\"", "\"sm\"", "\"lg\""],
-          "default": "\"default\""
-        },
-        {
-          "name": "tooltipContent",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "tooltipContentProps",
-          "type": "WithoutChildrenOrChild<ComponentProps<typeof Tooltip.Content>>"
-        },
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
           "name": "ref",
-          "type": "HTMLButtonElement | null",
+          "type": "HTMLAnchorElement | null",
           "default": "null",
           "bindable": true
         },
         {
-          "name": "class",
-          "type": "string"
-        },
-        {
           "name": "children",
           "type": "Snippet"
+        },
+        {
+          "name": "class",
+          "type": "string"
         }
       ],
       "bases": [
         {
           "kind": "package",
-          "label": "HTMLAttributes<HTMLButtonElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.MenuBadge",
-      "file": "packages/ui/src/ui/sidebar/sidebar-menu-badge.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLElement>",
+          "label": "HTMLAnchorAttributes",
           "from": "svelte/elements"
         }
       ]
@@ -11545,6 +11595,33 @@
       ]
     },
     {
+      "name": "Sidebar.Rail",
+      "file": "packages/ui/src/ui/sidebar/sidebar-rail.svelte",
+      "props": [
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement | null",
+          "default": "null",
+          "bindable": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLButtonElement>",
+          "from": "svelte/elements"
+        }
+      ]
+    },
+    {
       "name": "Sidebar.Inset",
       "file": "packages/ui/src/ui/sidebar/sidebar-inset.svelte",
       "props": [
@@ -11572,49 +11649,16 @@
       ]
     },
     {
-      "name": "Sidebar.GroupAction",
-      "file": "packages/ui/src/ui/sidebar/sidebar-group-action.svelte",
+      "name": "Sidebar.Trigger",
+      "file": "packages/ui/src/ui/sidebar/sidebar-trigger.svelte",
       "props": [
         {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
+          "name": "onclick",
+          "type": "(e: MouseEvent) => void"
         },
         {
           "name": "ref",
-          "type": "HTMLButtonElement | null",
           "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLButtonAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.Input",
-      "file": "packages/ui/src/ui/sidebar/sidebar-input.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "default": "\"\"",
           "bindable": true
         },
         {
@@ -11625,22 +11669,17 @@
       "bases": [
         {
           "kind": "component",
-          "label": "Input"
+          "label": "Button"
         }
       ]
     },
     {
-      "name": "Sidebar.MenuAction",
-      "file": "packages/ui/src/ui/sidebar/sidebar-menu-action.svelte",
+      "name": "Sidebar.GroupAction",
+      "file": "packages/ui/src/ui/sidebar/sidebar-group-action.svelte",
       "props": [
         {
           "name": "child",
           "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "showOnHover",
-          "type": "boolean",
-          "default": "false"
         },
         {
           "name": "ref",
@@ -11698,59 +11737,19 @@
       ]
     },
     {
-      "name": "Sidebar.MenuSub",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-sub.svelte",
+      "name": "Sidebar.Input",
+      "file": "packages/ui/src/ui/sidebar/sidebar-input.svelte",
       "props": [
         {
           "name": "ref",
-          "type": "HTMLUListElement | null",
           "default": "null",
           "bindable": true
         },
         {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLUListElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.MenuSubButton",
-      "file": "packages/ui/src/ui/sidebar/sidebar-menu-sub-button.svelte",
-      "props": [
-        {
-          "name": "child",
-          "type": "Snippet<[{ props: Record<string, unknown> }]>"
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"md\"",
-          "default": "\"md\""
-        },
-        {
-          "name": "isActive",
-          "type": "boolean",
-          "default": "false"
-        },
-        {
-          "name": "ref",
-          "type": "HTMLAnchorElement | null",
-          "default": "null",
+          "name": "value",
+          "type": "string",
+          "default": "\"\"",
           "bindable": true
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
         },
         {
           "name": "class",
@@ -11759,63 +11758,8 @@
       ],
       "bases": [
         {
-          "kind": "package",
-          "label": "HTMLAnchorAttributes",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.MenuSubItem",
-      "file": "packages/ui/src/shadcn/sidebar/sidebar-menu-sub-item.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLLIElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLLIElement>",
-          "from": "svelte/elements"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.Rail",
-      "file": "packages/ui/src/ui/sidebar/sidebar-rail.svelte",
-      "props": [
-        {
-          "name": "ref",
-          "type": "HTMLButtonElement | null",
-          "default": "null",
-          "bindable": true
-        },
-        {
-          "name": "class",
-          "type": "string"
-        },
-        {
-          "name": "children",
-          "type": "Snippet"
-        }
-      ],
-      "bases": [
-        {
-          "kind": "package",
-          "label": "HTMLAttributes<HTMLButtonElement>",
-          "from": "svelte/elements"
+          "kind": "component",
+          "label": "Input"
         }
       ]
     },
@@ -11837,27 +11781,6 @@
         {
           "kind": "component",
           "label": "Separator"
-        }
-      ]
-    },
-    {
-      "name": "Sidebar.Trigger",
-      "file": "packages/ui/src/ui/sidebar/sidebar-trigger.svelte",
-      "props": [
-        {
-          "name": "onclick",
-          "type": "(e: MouseEvent) => void"
-        },
-        {
-          "name": "ref",
-          "default": "null",
-          "bindable": true
-        }
-      ],
-      "bases": [
-        {
-          "kind": "component",
-          "label": "Button"
         }
       ]
     }
@@ -13120,7 +13043,7 @@
           "name": "fixed",
           "type": "boolean",
           "default": "false",
-          "description": "Holds each column at its width and gives the rest to the one without, so a long name truncates."
+          "description": "Holds each column at its width and gives the rest to the one without. Plain text that doesn't fit is cut on one line, so give that column a `title` to read it all."
         },
         {
           "name": "emptyLabel",
@@ -13348,7 +13271,7 @@
         {
           "name": "title",
           "type": "string",
-          "description": "The long form of an abbreviated head, as the browser tooltip."
+          "description": "The long form of an abbreviated head, on hover and on focus."
         },
         {
           "name": "class",
@@ -13770,6 +13693,12 @@
           "description": "Shown in place of a bar for an undated task."
         },
         {
+          "name": "emptyLabel",
+          "type": "string",
+          "default": "\"Nothing here yet\"",
+          "description": "Shown in the one empty row of a chart with no tasks."
+        },
+        {
           "name": "getHue",
           "type": "(item: T) => string | undefined",
           "description": "Any CSS color for the bar. Falls back to the group hue, then the primary color."
@@ -13807,7 +13736,7 @@
           "name": "movedLabel",
           "type": "(dates: string) => string",
           "default": "(dates) => `Now ${dates}`",
-          "description": "What a screen reader hears after an arrow key moves a bar, given its new dates."
+          "description": "What a screen reader hears after a bar moves, by arrow key, pointer or touch, given its new dates."
         },
         {
           "name": "renderLabel",
@@ -13837,7 +13766,7 @@
         {
           "name": "rowHeight",
           "type": "number",
-          "default": "40"
+          "description": "Default 32, and 44 on a touch screen, like a list row."
         },
         {
           "name": "labelWidth",
@@ -14016,7 +13945,7 @@
           "name": "draggable",
           "type": "boolean",
           "default": "true",
-          "description": "Rows drag and take Alt plus Up or Down. Turn it off for a list that only groups, where rows hold their own links and buttons."
+          "description": "Rows drag and take Alt plus Up or Down, with Shift for one row. Turn it off for a list that only groups, where rows hold their own links and buttons."
         },
         {
           "name": "getLabel",
@@ -14026,14 +13955,13 @@
         {
           "name": "moveHint",
           "type": "string",
-          "default": "\"Press Alt plus Up or Down arrow to move between groups.\"",
-          "description": "Read after a draggable row's name, as its description."
+          "description": "Read after a draggable row's name, as its description. Defaults to the keys that move it."
         },
         {
           "name": "movedLabel",
-          "type": "(group: C) => string",
-          "default": "(group) => `Moved to ${group.label}`",
-          "description": "What a screen reader hears after a row moves with the keyboard."
+          "type": "(group: C, place: KanbanPlace) => string",
+          "default": "(group, { position, total }) => `Moved to ${group.label}, ${position} of ${to...",
+          "description": "What a screen reader hears after a row moves, by keyboard, pointer or touch."
         },
         {
           "name": "onCollapsedChange",
@@ -14255,11 +14183,12 @@
         {
           "name": "onPost",
           "type": "(post: ThreadPost) => void | boolean | Promise<void | boolean>",
-          "description": "Returns false to keep the draft. Without it no composer shows."
+          "description": "Returns false, or throws, to keep the draft and say it failed. Without it no composer shows."
         },
         {
           "name": "onEdit",
-          "type": "(comment: ThreadComment, body: string) => void | Promise<void>"
+          "type": "(comment: ThreadComment, body: string) => void | boolean | Promise<void | boolean>",
+          "description": "The box stays open until it settles. Returns false, or throws, to keep the words and say it failed."
         },
         {
           "name": "onDelete",
@@ -15218,7 +15147,12 @@
           "name": "days",
           "type": "string[]",
           "required": true,
-          "description": "The working days on show, as ISO dates. A person's hours are shared out over them."
+          "description": "The days on show, as ISO dates. A person's hours are shared out over them, bar `daysOff`."
+        },
+        {
+          "name": "daysOff",
+          "type": "string[]",
+          "description": "Those of `days` nobody works, shown because they hold tasks. They take no share of the hours."
         },
         {
           "name": "today",

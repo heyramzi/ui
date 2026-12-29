@@ -9,6 +9,7 @@
 		filterSectionClass,
 		ToolbarSearch,
 	} from "@heyramzi/ui/components/list-page";
+	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { SectionLabel } from "@heyramzi/ui/components/section-header";
 	import { revealInScroller } from "@heyramzi/ui/lib/reveal-in-scroller.js";
 	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
@@ -16,7 +17,9 @@
 	import { ORIGIN_LABEL, ORIGINS } from "#lib/origin.js";
 	import Brand from "#lib/workbench/Brand.svelte";
 	import {
+		aboutOf,
 		componentUrl,
+		GROUPINGS,
 		isUnused,
 		itemBySlug,
 		items,
@@ -26,7 +29,7 @@
 		stateOf,
 		states,
 		titleOf,
-		type Level,
+		type Group,
 	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import type { AtlasItem } from "#lib/workbench/types.js";
@@ -78,27 +81,28 @@
 	/** The tree that shows the part on screen as its lit row. Folded away, the part's own row lights. */
 	const tree = $derived.by(() => {
 		const parent = from ? itemBySlug(from) : undefined;
-		if (!parent || !queue.isOpen(parent.slug) || !queue.isDrawn(parent.layer)) return;
-		return queue.levels.some((level) => level.parts.includes(parent)) ? parent.slug : undefined;
+		if (!parent || !queue.isOpen(parent.slug) || !queue.isShown(parent)) return;
+		return queue.groups.some((group) => group.parts.includes(parent)) ? parent.slug : undefined;
 	});
 
-	// A reload brings back the list as it was left, so it opens no level.
+	// A reload brings back the list as it was left, so it opens no group.
 	const [load] = performance.getEntriesByType("navigation");
 	const reloaded = load instanceof PerformanceNavigationTiming && load.type === "reload";
 	let last = untrack(() => (reloaded ? current : undefined));
 
 	/**
-	 * Shows the lit row when J, K, Back or a link leads to it, a search ends or the phone's list
-	 * opens. A row clicked here is in view already.
+	 * Shows the lit row when J, K, Back or a link leads to it, a search ends, the grouping changes or
+	 * the phone's list opens. A row clicked here is in view already.
 	 */
 	function follow(list: HTMLElement) {
 		const item = current ? itemBySlug(current) : undefined;
 		const { searching } = queue;
+		void queue.by;
 		const arrived = current !== last;
 		last = current;
 		if (!item || (arrived ? clicked : searching)) return;
 		untrack(async () => {
-			if (arrived && !tree && !searching) queue.openLevel(item.layer);
+			if (arrived && !tree && !searching) queue.show(item);
 			await tick();
 			const lit = list.querySelector<HTMLElement>('[aria-current="page"]');
 			if (lit) revealInScroller(lit, "center");
@@ -118,6 +122,9 @@
 
 {#snippet relations(item: AtlasItem)}
 	<Sidebar.MenuSub id="tree-{item.slug}" class="mr-0 gap-2 pr-0 pb-2">
+		<li class="-translate-x-px px-2 pt-1 text-xs text-pretty text-muted-foreground">
+			{aboutOf(item.slug)}
+		</li>
 		{#each relationsOf(item) as { title, levels } (title)}
 			<Sidebar.MenuSubItem>
 				<h3 class="flex h-7 -translate-x-px items-center px-2 text-xs font-medium">{title}</h3>
@@ -188,13 +195,13 @@
 	</Sidebar.MenuItem>
 {/snippet}
 
-{#snippet section({ layer, title, parts }: Level)}
-	{const open = $derived(queue.isDrawn(layer))}
+{#snippet section({ key, title, parts }: Group)}
+	{const open = $derived(queue.isDrawn(key))}
 	<Sidebar.Group class="not-first:mt-2 not-first:pt-0">
 		<Sidebar.GroupLabel>
 			{#snippet child({ props })}
 				<h2>
-					<!-- A search draws every level, so there's nothing to fold until it's cleared. -->
+					<!-- A search draws every group, so there's nothing to fold until it's cleared. -->
 					<button
 						type="button"
 						{...props}
@@ -204,7 +211,7 @@
 						]}
 						aria-expanded={open}
 						disabled={queue.searching}
-						onclick={() => queue.toggleLevel(layer)}
+						onclick={() => queue.toggleGroup(key)}
 					>
 						<SectionLabel>{title}</SectionLabel>
 						<span class="mr-auto font-normal">{parts.length}</span>
@@ -250,11 +257,12 @@
 				</FilterItem>
 			</FilterPopover>
 		</div>
+		<SegmentedFilter options={GROUPINGS} bind:value={queue.by} ariaLabel="Group by" block />
 	</Sidebar.Header>
 	<Sidebar.Content class="mask-y-from-[calc(100%-0.75rem)] py-2">
 		<nav aria-label="Components" data-sveltekit-reset="false" {@attach follow}>
-			{#each queue.levels as level (level.layer)}
-				{@render section(level)}
+			{#each queue.groups as group (group.key)}
+				{@render section(group)}
 			{:else}
 				<EmptyState size="sm" {...empty} onAction={reset} />
 			{/each}

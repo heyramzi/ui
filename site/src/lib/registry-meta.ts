@@ -149,7 +149,7 @@ export const meta: Record<string, Meta> = {
   button: {
     title: "Button",
     icon: "click",
-    description: "The button comes in 6 variants and 3 sizes. Each size has an icon-only form.",
+    description: "A control that does one thing when you click it, in 6 variants and 3 sizes.",
     height: 1240,
   },
   badge: {
@@ -294,7 +294,7 @@ export const meta: Record<string, Meta> = {
     title: "Toolbar",
     icon: "list",
     description:
-      "The list-page toolbar row for a pane. Wide, search, tabs and the view switch sit inline. Narrower, tabs and views fold into a picker, then search into an icon. The row never wraps, and the action always stays in view.",
+      "The row above a list, with search, tabs, views and an action, which folds instead of wrapping.",
     height: 1300,
   },
   "copy-button": {
@@ -396,7 +396,8 @@ export const meta: Record<string, Meta> = {
   sheet: {
     title: "Sheet",
     icon: "sidepanel",
-    description: "A panel that slides in from an edge, over the page.",
+    description:
+      "A panel that slides in from an edge, to read or edit one thing without leaving the page.",
     height: 680,
   },
   command: {

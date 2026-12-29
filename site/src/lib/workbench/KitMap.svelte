@@ -8,12 +8,12 @@
 	import ItemLink, { type Relation } from "#lib/workbench/ItemLink.svelte";
 	import {
 		atlas,
+		familiesOf,
 		fileName,
 		HALVES,
 		itemBySlug,
 		items,
 		LAYER_TITLE,
-		librariesOf,
 		plural,
 		ruleTitle,
 		SEVERITIES,
@@ -206,13 +206,13 @@
 								<div class="pb-1.5">
 									<SectionHeader {title} count={half.length} countLabel="components" level={3} />
 								</div>
-								{const libraries = key === "ours" ? librariesOf(half) : []}
-								{#if libraries.length > 1}
+								{const families = key === "ours" ? familiesOf(half) : []}
+								{#if families.length > 1}
 									<div class="space-y-2">
-										{#each libraries as { title: library, parts } (library)}
+										{#each families as { title: family, parts } (family)}
 											<div>
 												<h4 class="pb-1 text-xs font-medium tabular-nums">
-													{library}
+													{family}
 													<span class="font-normal text-muted-foreground">{parts.length}</span>
 												</h4>
 												{@render tiles(parts)}

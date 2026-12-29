@@ -18,24 +18,40 @@ export const HALVES = [
 ] as const;
 
 const placed = new Map(cards.map((card) => [card.slug, card]));
-/** The family a part of ours belongs to: its section on the site, or its category among the blocks. */
-function libraryOf(slug: string): string {
+/** The site's blocks by what they're for, where its own category is too narrow or too vague. */
+const FAMILY: Record<string, string> = {
+  Work: "Project management",
+  Chat: "AI and chat",
+  Agents: "AI and chat",
+  "App mockups": "AI and chat",
+  Editor: "Editors and slides",
+  Slides: "Editors and slides",
+  Canvas: "Editors and slides",
+  Layouts: "Page layouts",
+};
+/** Sections whose categories are families. The others are one family each. */
+const SPLIT = new Set(["components", "blocks"]);
+/** What a part is for: its category on the site, or its whole section for tokens, effects and charts. */
+export function familyOf(slug: string): string {
   const card = placed.get(slug);
   if (!card) return "Other";
-  return card.section === "blocks" ? card.category : (sectionById(card.section)?.title ?? "Other");
+  if (SPLIT.has(card.section)) return FAMILY[card.category] ?? card.category;
+  return sectionById(card.section)?.title ?? "Other";
 }
 
-/** Every library, in the site's order. */
-const LIBRARIES = [...new Set([...cards.map((card) => libraryOf(card.slug)), "Other"])];
+/** Every family, in the site's order. */
+const FAMILIES = [...new Set([...cards.map((card) => familyOf(card.slug)), "Other"])];
 
-/** Parts of ours by library. */
-export const librariesOf = (own: AtlasItem[]) =>
-  LIBRARIES.map((title) => ({
+/** Parts by family. */
+export const familiesOf = (parts: AtlasItem[]) =>
+  FAMILIES.map((title) => ({
     title,
-    parts: own.filter((item) => libraryOf(item.slug) === title),
-  })).filter((library) => library.parts.length);
+    parts: parts.filter((item) => familyOf(item.slug) === title),
+  })).filter((family) => family.parts.length);
 
 export const titleOf = (slug: string) => placed.get(slug)?.title ?? slug;
+/** What a part is, in a line: the same words its page on the site opens with. */
+export const aboutOf = (slug: string) => placed.get(slug)?.description;
 
 export const LAYER_TITLE = {
   token: "Tokens",
@@ -51,7 +67,22 @@ export const levelsOf = (parts: AtlasItem[]) =>
     title: LAYER_TITLE[layer],
     parts: parts.filter((item) => item.layer === layer),
   })).filter((level) => level.parts.length);
-export type Level = ReturnType<typeof levelsOf>[number];
+
+/** The two ways the list groups the kit: by how big a part is, or by what it's for. */
+export const GROUPINGS = [
+  { value: "level", label: "Level" },
+  { value: "family", label: "Family" },
+] as const;
+export type Grouping = (typeof GROUPINGS)[number]["value"];
+export type Group = { key: string; title: string; parts: AtlasItem[] };
+
+/** The key of the group a part sits in. */
+export const groupKeyOf = (item: AtlasItem, by: Grouping): string =>
+  by === "level" ? item.layer : familyOf(item.slug);
+export const groupsOf = (parts: AtlasItem[], by: Grouping): Group[] =>
+  by === "level"
+    ? levelsOf(parts).map(({ layer, ...level }) => ({ key: layer, ...level }))
+    : familiesOf(parts).map((family) => ({ key: family.title, ...family }));
 
 /** Every component in the order the rail lists it: by level, then A to Z. */
 export const items: AtlasItem[] = levelsOf(

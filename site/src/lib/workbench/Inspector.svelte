@@ -10,6 +10,7 @@
 	import { creditsOf } from "#lib/credits.js";
 	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
+		aboutOf,
 		appsOf,
 		fileName,
 		originFor,
@@ -68,6 +69,7 @@
 </script>
 
 <div class="space-y-7 p-4 pb-10">
+	<p class="text-(length:--text-control) text-pretty">{aboutOf(item.slug)}</p>
 	{#each relationsOf(item) as { title, levels } (title)}
 		<section class="space-y-3">
 			<SectionHeader
