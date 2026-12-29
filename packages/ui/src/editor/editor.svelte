@@ -299,7 +299,12 @@
 			headingPlaceholder: (level) =>
 				[words.heading1, words.heading2, words.heading3, words.heading4][level - 1],
 			blockIds,
-			anchors: variant === "page" ? { label: copyLinkLabel, onCopy: onCopyLink } : false,
+			anchors: variant === "page" && {
+				label: copyLinkLabel,
+				copied: words.linkCopied,
+				failed: words.copyFailed,
+				onCopy: onCopyLink,
+			},
 		});
 
 		editorInstance = new Editor({
@@ -320,7 +325,7 @@
 					) {
 						event.preventDefault();
 						// Beside the words when some are selected, in the top toolbar when none are.
-						if (showBar) void bar?.openLink();
+						if (showBar) bar?.openLink();
 						else toolbar?.toggleLink();
 						return true;
 					}
@@ -450,6 +455,7 @@
 			{editor}
 			{tick}
 			{preset}
+			labels={words}
 			onInsertYoutube={insertYoutubeVideo}
 		/>
 	{/if}

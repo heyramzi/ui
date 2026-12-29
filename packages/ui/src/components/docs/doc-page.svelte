@@ -109,41 +109,42 @@
 			? 'max-w-[84rem]'
 			: 'max-w-[68rem]'}"
 	>
-		<article class="min-w-0 flex-1 pb-20 pt-8 @2xl/page:pt-10">
+		<article class="min-w-0 flex-1 wrap-break-word pb-20 pt-8 @2xl/page:pt-10">
 			<header class="mb-8 border-b border-border pb-6">
 				<div class="flex items-start gap-4">
 					{#if Icon}
 						<span
-							class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand dark:bg-brand-800/30 dark:text-brand-light"
+							class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand dark:bg-brand/12 dark:text-brand-light"
 						>
 							<Icon aria-hidden="true" class="size-5" weight="bold" />
 						</span>
 					{/if}
 					<div class="min-w-0 flex-1">
 						<h1
-							class="font-heading text-2xl font-semibold leading-tight tracking-tight text-balance text-foreground @2xl/page:text-[1.75rem]"
+							class="font-heading text-2xl font-semibold leading-tight tracking-tight text-balance text-foreground @2xl/page:text-3xl"
 						>
 							{title}
 						</h1>
 						{#if summary}
 							<p
-								class="mt-1.5 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground text-pretty"
+								class="mt-1.5 max-w-[60ch] text-base leading-relaxed text-muted-foreground text-pretty"
 							>
 								{summary}
 							</p>
 						{/if}
 						{#if meta.length > 0}
-							<p
-								class="mt-3 flex flex-wrap items-center gap-x-2 text-xs tabular-nums text-muted-foreground"
-							>
-								{#each meta as item, i (item)}
-									{#if i > 0}<span
-											aria-hidden="true"
-											class="size-0.5 rounded-full bg-current opacity-50"
-										></span>{/if}
-									<span>{item}</span>
-								{/each}
-							</p>
+							<!-- Each fact brings the dot before it, and the clip hides the one that starts a line. -->
+							<div class="mt-3 overflow-x-clip text-xs tabular-nums text-muted-foreground">
+								<p class="-ml-3.5 flex flex-wrap">
+									{#each meta as item (item)}
+										<span
+											class="relative pl-3.5 before:absolute before:top-1/2 before:left-1.5 before:size-0.5 before:rounded-full before:bg-current before:opacity-50"
+										>
+											{item}
+										</span>
+									{/each}
+								</p>
+							</div>
 						{/if}
 					</div>
 					{#if actions}

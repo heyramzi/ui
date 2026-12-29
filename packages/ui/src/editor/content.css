@@ -601,6 +601,18 @@
     background: color-mix(in oklab, var(--color-brand) 14%, transparent);
   }
 
+  @media (forced-colors: active) {
+    .tiptap-content .tiptap .selectedCell::after {
+      border: 2px solid Highlight;
+    }
+  }
+
+  /* The arrows land on a block with no caret in it, and the next key replaces it. */
+  .tiptap-content .tiptap :is(img, hr, .tiptap-youtube, .cms-block-node).ProseMirror-selectednode {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
   /* The next words, in the block's own size. Heading text is large, so it can be fainter. */
   .tiptap-content :is(p, h1, h2, h3, h4).is-empty::before {
     content: attr(data-placeholder);
@@ -654,8 +666,18 @@
     }
   }
 
+  /* Always there under a finger, so it takes a row of its own over the code. */
   @media (hover: none) {
+    .tiptap-content .tiptap pre:has(.code-language) {
+      --code-top: 2.75rem;
+      padding-top: var(--code-top);
+    }
+
     .tiptap-content .code-language {
+      top: 0;
+      right: 0.25rem;
+      height: 2.75rem;
+      background: transparent;
       opacity: 1;
     }
   }

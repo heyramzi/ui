@@ -53,7 +53,7 @@
 	}
 
 	type Place = {
-		/** The middle of the block's first line, and the left edge of the text. */
+		/** The middle of the block's first line, and where the buttons end. */
 		top: number;
 		left: number;
 		/** No room for both buttons, so the menu alone shows. It adds a block too. */
@@ -69,8 +69,9 @@
 	// =========================
 	// CONSTANTS
 	// =========================
-	/** The two buttons and their gap to the text. */
+	/** The two buttons and their gap to the text, and the handle alone. */
 	const WIDTH = 48;
+	const HANDLE = 20;
 	const FIRST_LINE = "p, h1, h2, h3, h4, pre, td, th";
 	const BUTTON =
 		"h-6 rounded-md text-muted-foreground/70 hover:text-foreground aria-expanded:text-foreground any-pointer-coarse:h-6";
@@ -177,10 +178,13 @@
 			middle = line.getBoundingClientRect().top + parseFloat(style.paddingTop) + height / 2;
 		}
 		const left = textLeft();
+		const edge = clipLeft();
+		const narrow = touch || left - edge < WIDTH;
 		return {
 			top: middle - origin.top,
-			left: left - origin.left,
-			narrow: touch || left - clipLeft() < WIDTH,
+			// 4px from the text, or as far as a thin margin lets the handle go.
+			left: (narrow ? Math.max(left - 4, edge + HANDLE) : left - 4) - origin.left,
+			narrow,
 			block: {
 				top: box.top - origin.top,
 				left: left - origin.left,
@@ -379,7 +383,12 @@
 						variant="ghost"
 						size="sm"
 						icon
-						class={[BUTTON, "w-5 cursor-grab active:cursor-grabbing any-pointer-coarse:w-5"]}
+						class={[
+							BUTTON,
+							"w-5 cursor-grab active:cursor-grabbing any-pointer-coarse:w-5",
+							// 44px tall under a finger. The words start right after it, so it grows no wider.
+							"relative any-pointer-coarse:after:absolute any-pointer-coarse:after:-inset-y-2.5 any-pointer-coarse:after:-inset-x-1",
+						]}
 						draggable="true"
 						onmousedown={(e) => {
 							// A tap takes the focus off the text on a phone. A mouse needs the default to drag.
@@ -493,13 +502,12 @@
 	@layer theme, base, components, utilities;
 
 	@layer components {
-		/* `left` is where the text starts, so the buttons end 4px before it. They jump from block to
+		/* `left` is where the buttons end. They jump from block to
 		   block and only fade: a handle that slid down the page would trail the pointer. */
 		.block-gutter {
 			position: absolute;
 			z-index: 10;
 			display: flex;
-			padding-right: 4px;
 			opacity: 0;
 			translate: -100% -50%;
 			transition: opacity var(--duration-quick) var(--ease-smooth-out);

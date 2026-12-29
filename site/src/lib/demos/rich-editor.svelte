@@ -11,7 +11,7 @@
 			description="A document has no frame and no toolbar. The words start right away."
 		/>
 		<!-- The left margin is where a block's handle appears, beside the text. -->
-		<div class="sm:px-14">
+		<div class="sm:px-16">
 			<RichEditor
 				content={launchPlan}
 				variant="page"

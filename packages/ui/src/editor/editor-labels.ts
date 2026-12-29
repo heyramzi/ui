@@ -1,4 +1,4 @@
-/** Every word the selection toolbar, the block menu and the slash menu show, so an app can translate them. */
+/** Every word the toolbars, the block menu and the slash menu show, so an app can translate them. */
 export type EditorLabels = {
   // Blocks
   text: string;

@@ -5,9 +5,12 @@
 	import type { Editor } from "@tiptap/core";
 	// The preset type also loads the extensions, whose commands extend `editor.chain()`.
 	import type { EditorPreset } from "#src/editor/extensions.js";
+	import { keyLabel } from "#src/editor/editor-keys.js";
+	import type { EditorLabels } from "#src/editor/editor-labels.js";
+	import LinkField from "#src/editor/link-field.svelte";
+	import { TOOL } from "#src/editor/tool-class.js";
 	import { Toolbar } from "bits-ui";
 	import { Button } from "#src/ui/button/index.js";
-	import { Input } from "#src/ui/input/index.js";
 	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Popover from "#src/ui/popover/index.js";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
@@ -31,6 +34,7 @@
 		/** Bumped by the parent on every transaction, so active states re-read. */
 		tick: number;
 		preset: EditorPreset;
+		labels: EditorLabels;
 		onInsertYoutube: () => void;
 	}
 
@@ -46,18 +50,16 @@
 	// =========================
 	// PROPS
 	// =========================
-	let { editor: editorProp, tick, preset, onInsertYoutube }: Props = $props();
+	let { editor: editorProp, tick, preset, labels, onInsertYoutube }: Props = $props();
 
 	// =========================
 	// CONSTANTS
 	// =========================
-	const TOOL = "text-muted-foreground aria-pressed:bg-brand/10 aria-pressed:text-brand";
 	const LEVELS = [1, 2, 3] as const;
 
 	// =========================
 	// STATE
 	// =========================
-	let linkUrl = $state("");
 	let showLinkPopover = $state(false);
 	let linkButton = $state<HTMLElement | null>(null);
 	let linkContent = $state<HTMLElement | null>(null);
@@ -98,7 +100,6 @@
 			showLinkPopover = false;
 			return;
 		}
-		linkUrl = editor.getAttributes("link").href || "";
 		showLinkPopover = true;
 	}
 
@@ -107,15 +108,18 @@
 		bar?.querySelector<HTMLElement>("button")?.focus();
 	}
 
-	function applyLink() {
-		if (linkUrl.trim()) editor?.chain().setLink({ href: linkUrl.trim() }).run();
+	/** With nothing selected, the address itself is the text. What you type next is no part of it. */
+	function applyLink(href: string, typed: string) {
+		if (editor?.state.selection.empty) {
+			const marks = [{ type: "link", attrs: { href } }];
+			editor.chain().insertContent({ type: "text", text: typed, marks }).unsetMark("link").run();
+		} else editor?.chain().setLink({ href }).run();
 		showLinkPopover = false;
 	}
 
 	/** Closing the field puts focus back in the text, unless a click already sent it elsewhere. */
 	function returnToText(e: Event) {
 		e.preventDefault();
-		linkUrl = "";
 		const active = document.activeElement;
 		if (!active || active === document.body || linkContent?.contains(active)) {
 			editor?.commands.focus();
@@ -128,7 +132,7 @@
 <!-- =========================== -->
 {#snippet tip(label: string, keys?: string)}
 	{label}
-	{#if keys}<Kbd>{keys}</Kbd>{/if}
+	{#if keys}<Kbd>{keyLabel(keys)}</Kbd>{/if}
 {/snippet}
 
 {#snippet tool(t: Tool)}
@@ -156,12 +160,12 @@
 					<Toolbar.Group
 						type="single"
 						class="flex items-center gap-px"
-						aria-label="Heading"
+						aria-label={labels.turnInto}
 						bind:value={() => heading, setHeading}
 					>
 						{#each LEVELS as level (level)}
 							<Tooltip.Root>
-								<Tooltip.Trigger aria-label="Heading {level}">
+								<Tooltip.Trigger aria-label={labels[`heading${level}`]}>
 									{#snippet child({ props: trigger })}
 										<Toolbar.GroupItem {...trigger} value={level.toString()}>
 											{#snippet child({ props })}
@@ -170,7 +174,7 @@
 													variant="ghost"
 													size="sm"
 													icon
-													class="text-muted-foreground aria-checked:bg-brand/10 aria-checked:text-brand font-heading text-xs font-bold"
+													class={[TOOL, "font-heading text-xs font-bold"]}
 												>
 													H{level}
 												</Button>
@@ -179,7 +183,7 @@
 									{/snippet}
 								</Tooltip.Trigger>
 								<Tooltip.Content>
-									{@render tip(`Heading ${level}`, `Cmd+Alt+${level}`)}
+									{@render tip(labels[`heading${level}`], `mod+alt+${level}`)}
 								</Tooltip.Content>
 							</Tooltip.Root>
 						{/each}
@@ -188,23 +192,23 @@
 					<div class="toolbar-divider"></div>
 
 					{@render tool({
-						label: "Bold",
-						keys: "Cmd+B",
+						label: labels.bold,
+						keys: "mod+B",
 						icon: TextB,
 						bold: true,
 						pressed: isActive("bold"),
 						run: () => editor?.chain().focus().toggleBold().run(),
 					})}
 					{@render tool({
-						label: "Italic",
-						keys: "Cmd+I",
+						label: labels.italic,
+						keys: "mod+I",
 						icon: TextItalic,
 						pressed: isActive("italic"),
 						run: () => editor?.chain().focus().toggleItalic().run(),
 					})}
 					{@render tool({
-						label: "Strikethrough",
-						keys: "Cmd+Shift+S",
+						label: labels.strike,
+						keys: "mod+shift+S",
 						icon: TextStrikethrough,
 						pressed: isActive("strike"),
 						run: () => editor?.chain().focus().toggleStrike().run(),
@@ -215,7 +219,7 @@
 					<!-- One button that changes its job, so the toolbar's Tab stop never lands on a removed node. -->
 					<Tooltip.Root>
 						<Tooltip.Trigger
-							aria-label={linkActive ? "Remove link" : "Add link"}
+							aria-label={linkActive ? labels.removeLink : labels.link}
 							aria-pressed={linkActive || undefined}
 							aria-expanded={linkActive ? undefined : showLinkPopover}
 							onclick={toggleLink}
@@ -235,29 +239,29 @@
 							{/snippet}
 						</Tooltip.Trigger>
 						<Tooltip.Content>
-							{@render tip(linkActive ? "Remove link" : "Add link", "Cmd+K")}
+							{@render tip(linkActive ? labels.removeLink : labels.link, "mod+K")}
 						</Tooltip.Content>
 					</Tooltip.Root>
 
 					<div class="toolbar-divider"></div>
 
 					{@render tool({
-						label: "Bullet list",
-						keys: "Cmd+Shift+8",
+						label: labels.bulletList,
+						keys: "mod+shift+8",
 						icon: ListBullets,
 						pressed: isActive("bulletList"),
 						run: () => editor?.chain().focus().toggleBulletList().run(),
 					})}
 					{@render tool({
-						label: "Ordered list",
-						keys: "Cmd+Shift+7",
+						label: labels.orderedList,
+						keys: "mod+shift+7",
 						icon: ListNumbers,
 						pressed: isActive("orderedList"),
 						run: () => editor?.chain().focus().toggleOrderedList().run(),
 					})}
 					{@render tool({
-						label: "Quote",
-						keys: "Cmd+Shift+B",
+						label: labels.quote,
+						keys: "mod+shift+B",
 						icon: Quotes,
 						pressed: isActive("blockquote"),
 						run: () => editor?.chain().focus().toggleBlockquote().run(),
@@ -267,7 +271,7 @@
 						<div class="toolbar-divider"></div>
 
 						{@render tool({
-							label: "Insert YouTube video",
+							label: labels.youtube,
 							icon: VideoCamera,
 							pressed: isActive("youtube"),
 							run: onInsertYoutube,
@@ -284,35 +288,13 @@
 		bind:ref={linkContent}
 		customAnchor={linkButton}
 		align="start"
-		class="w-auto rounded-xl p-1.5"
+		class="w-auto rounded-xl p-1"
 		onCloseAutoFocus={returnToText}
 		onInteractOutside={(e) => {
 			if (linkButton?.contains(e.target as Node)) e.preventDefault();
 		}}
 	>
-		<form
-			class="link-popover"
-			novalidate
-			onsubmit={(e) => {
-				e.preventDefault();
-				applyLink();
-			}}
-		>
-			<Input type="url" bind:value={linkUrl} placeholder="Paste link..." size="sm" class="w-52" />
-			<Button type="submit" size="sm" icon aria-label="Apply link">
-				<LinkSimple aria-hidden="true" size={14} />
-			</Button>
-			<Button
-				variant="ghost"
-				size="sm"
-				icon
-				class="text-muted-foreground"
-				onclick={() => (showLinkPopover = false)}
-				aria-label="Cancel link"
-			>
-				<span aria-hidden="true">&times;</span>
-			</Button>
-		</form>
+		<LinkField url="" {labels} onApply={applyLink} />
 	</Popover.Content>
 </Popover.Root>
 
@@ -326,7 +308,8 @@
 		/* ---- PERSISTENT TOOLBAR ---- */
 		.editor-toolbar {
 			display: flex;
-			flex-wrap: wrap;
+			overflow-x: auto;
+			scrollbar-width: none;
 			align-items: center;
 			gap: 1px;
 			padding: 6px 8px;
@@ -338,19 +321,12 @@
 		}
 
 		.toolbar-divider {
+			flex-shrink: 0;
 			width: 1px;
 			height: 1rem;
 			background: var(--color-border);
 			margin: 0 4px;
 			opacity: 0.6;
-		}
-
-		/* ---- LINK POPOVER ---- */
-		.link-popover {
-			display: flex;
-			align-items: center;
-			gap: 4px;
-			padding: 1px;
 		}
 	}
 </style>
