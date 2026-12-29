@@ -568,13 +568,13 @@ export const meta: Record<string, Meta> = {
     title: "Canvas",
     icon: "move",
     description: "A board for cards, arrows, shapes and freehand pen strokes.",
-    height: 460,
+    height: 2760,
   },
   "slide-deck": {
     title: "Slide deck",
     icon: "deck",
     description: "A deck with reveals, overview and print, on a canvas that scales.",
-    height: 380,
+    height: 1620,
   },
   "ai-prompt": {
     title: "Prompt input",

@@ -235,7 +235,7 @@
   }
 }
 
-/* How a slide enters. The slide it replaces stays put underneath, so no frame shows the page behind. */
+/* How a slide enters, over its own ground, so no frame shows the page behind. */
 @keyframes deck-fade {
   from {
     opacity: 0;

@@ -24,9 +24,17 @@
     --cv-edge: 12px;
   }
 
-  @media (pointer: coarse) {
+  /* 40px to look at and 44px to press: the hit area takes the gap between two buttons too. */
+  @media (any-pointer: coarse) {
     :root {
       --cv-btn: 40px;
+    }
+
+    .cv-btn::before,
+    .cv-swatch::after {
+      position: absolute;
+      inset: -2px;
+      content: "";
     }
   }
 
@@ -34,10 +42,36 @@
   @media (max-width: 639px) {
     .cv-dock > .cv-row {
       flex-direction: column-reverse;
+      max-width: 100%;
     }
 
     .cv-dock .cv-rail {
       flex-direction: row;
+    }
+
+    /* The pen's bar holds 14 buttons, so it scrolls inside its own frame. */
+    .cv-row > .cv-bar:not(.cv-rail) {
+      max-width: 100%;
+    }
+
+    .cv-row > .cv-bar:not(.cv-rail) > .cv-group {
+      min-width: 0;
+      margin: -4px;
+      padding: 4px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--cv-fade-start),
+        black calc(100% - var(--cv-fade-end)),
+        transparent
+      );
+      animation:
+        cv-fade-start linear both,
+        cv-fade-end linear both;
+      animation-timeline: scroll(self inline);
     }
   }
 
@@ -202,6 +236,39 @@
       scale: 1;
     }
   }
+
+  /* High contrast drops every fill, so the picked tool, the inks and the dots name their colours. */
+  @media (forced-colors: active) {
+    .cv-btn[aria-pressed="true"],
+    .cv-btn[data-state="on"],
+    .cv-btn[aria-expanded="true"],
+    .cv-btn[data-state="open"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .cv-swatch::before {
+      forced-color-adjust: none;
+      outline-color: CanvasText;
+    }
+
+    .cv-swatch[aria-pressed="true"]::before,
+    .cv-swatch[data-state="on"]::before {
+      box-shadow:
+        0 0 0 2px Canvas,
+        0 0 0 5px Highlight;
+    }
+
+    .cv-dot {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+
+    .cv-btn[data-state="on"] .cv-dot {
+      background: HighlightText;
+    }
+  }
 }
 
 @property --cv-fade-start {
@@ -257,13 +324,15 @@
   pointer-events: none;
 }
 
-/* xyflow's centring assumes a 15px margin. */
+/* xyflow's centring assumes a 15px margin. Along the centred axis ours goes, or it shifts the bar by it. */
 .svelte-flow .svelte-flow__panel.cv-dock.left.center {
+  margin-block: 0;
   transform: translateY(-50%);
 }
 
 .svelte-flow .svelte-flow__panel.cv-dock.top.center,
 .svelte-flow .svelte-flow__panel.cv-dock.bottom.center {
+  margin-inline: 0;
   transform: translateX(-50%);
 }
 
@@ -274,6 +343,9 @@
     top: auto;
     bottom: 0;
     left: 50%;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--cv-edge));
+    margin: var(--cv-edge) 0;
     transform: translateX(-50%);
   }
 }

@@ -42,6 +42,7 @@
 	{style}
 	style:--frag-i={order}
 	data-reveal={reveal}
+	data-step={step}
 	data-visible={visible}
 	aria-hidden={!visible}
 	inert={!visible}

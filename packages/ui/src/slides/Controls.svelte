@@ -1,46 +1,57 @@
 <script lang="ts">
 	import { Toolbar } from "bits-ui";
+	import {
+		CaretLeft,
+		CaretRight,
+		CornersIn,
+		CornersOut,
+		PresentationChart,
+		SquaresFour,
+	} from "phosphor-svelte";
+	import type { Component } from "svelte";
 	import type { DeckController } from "#src/slides/deck-controller.svelte.js";
+	import { Button } from "#src/ui/button/index.js";
 
 	interface Props {
 		deck: DeckController;
+		isFullscreen: boolean;
 		/** Shown only when the deck has somewhere to open the presenter view. */
 		onPresenter?: () => void;
-		onFullscreen: () => void;
+		/** Shown only where the browser can fill the screen. */
+		onFullscreen?: () => void;
 	}
 
-	let { deck, onPresenter, onFullscreen }: Props = $props();
+	let { deck, isFullscreen, onPresenter, onFullscreen }: Props = $props();
 
-	const icons = {
-		prev: "M15 5 8 12l7 7",
-		next: "m9 5 7 7-7 7",
-		overview: "M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z",
-		presenter: "M4 5h16v10H4zM8 19h8M12 15v4",
-		fullscreen: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
-	};
+	/* 32px for a mouse. Under a finger 36 by 44, and Button's own hit area makes it 44 tall. */
+	const SIZE = "size-8 any-pointer-coarse:h-9 any-pointer-coarse:w-11 [&_svg]:size-4";
+	const PRESSED =
+		"aria-pressed:bg-(--deck-accent) aria-pressed:text-(--deck-on-accent) aria-pressed:hover:bg-(--deck-accent) aria-pressed:hover:text-(--deck-on-accent) forced-colors:aria-pressed:bg-[Highlight]! forced-colors:aria-pressed:text-[HighlightText]! forced-colors:aria-pressed:forced-color-adjust-none";
 </script>
 
+<!-- `aria-disabled`, not `disabled`: a native one drops focus on the last slide, and the arrow keys with it. -->
 {#snippet button(
-	icon: keyof typeof icons,
+	Icon: Component,
 	label: string,
 	onclick: () => void,
-	disabled = false,
-	pressed?: boolean,
+	{ disabled = false, pressed }: { disabled?: boolean; pressed?: boolean } = {},
 )}
-	<Toolbar.Button {onclick} {disabled} aria-label={label} aria-pressed={pressed}>
+	<Toolbar.Button
+		{onclick}
+		aria-disabled={disabled || undefined}
+		aria-label={label}
+		aria-pressed={pressed}
+	>
 		{#snippet child({ props })}
-			<button {...props} class="deck__button">
-				<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-					<path
-						d={icons[icon]}
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.75"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-					/>
-				</svg>
-			</button>
+			<Button
+				{...props}
+				variant="ghost"
+				size="sm"
+				icon
+				class={[SIZE, PRESSED, "aria-disabled:hover:bg-transparent"]}
+			>
+				<Icon aria-hidden="true" />
+			</Button>
 		{/snippet}
 	</Toolbar.Button>
 {/snippet}
@@ -49,21 +60,25 @@
 <Toolbar.Root>
 	{#snippet child({ props })}
 		<div {...props} class="deck__controls deck__chrome">
-			{@render button("prev", deck.labels.previous, () => deck.prev(), deck.atStart)}
+			{@render button(CaretLeft, deck.labels.previous, () => deck.prev(), {
+				disabled: deck.atStart,
+			})}
 			<span class="deck__counter" aria-hidden="true">{deck.ordinal.n} / {deck.ordinal.of}</span>
-			{@render button("next", deck.labels.next, () => deck.next(), deck.atEnd)}
+			{@render button(CaretRight, deck.labels.next, () => deck.next(), { disabled: deck.atEnd })}
 			<span class="deck__divider" aria-hidden="true"></span>
-			{@render button(
-				"overview",
-				deck.labels.overview,
-				() => deck.toggleOverview(),
-				false,
-				deck.overview,
-			)}
+			{@render button(SquaresFour, deck.labels.overview, () => deck.toggleOverview(), {
+				pressed: deck.overview,
+			})}
 			{#if onPresenter}
-				{@render button("presenter", deck.labels.presenter, onPresenter)}
+				{@render button(PresentationChart, deck.labels.presenter, onPresenter)}
 			{/if}
-			{@render button("fullscreen", deck.labels.fullscreen, onFullscreen)}
+			{#if onFullscreen}
+				{@render button(
+					isFullscreen ? CornersIn : CornersOut,
+					deck.labels.fullscreen,
+					onFullscreen,
+				)}
+			{/if}
 		</div>
 	{/snippet}
 </Toolbar.Root>
@@ -73,6 +88,10 @@
 
 	@layer components {
 		.deck__controls {
+			/* The kit's Button reads the page's colours, and a dark deck can sit on a light page. */
+			--foreground: var(--deck-fg);
+			--color-foreground: var(--deck-fg);
+
 			position: absolute;
 			right: 12px;
 			bottom: 14px;
@@ -98,41 +117,6 @@
 				opacity: 1;
 			}
 		}
-		.deck__button {
-			display: grid;
-			place-items: center;
-			width: 32px;
-			height: 32px;
-			padding: 0;
-			color: inherit;
-			background: transparent;
-			border: 0;
-			border-radius: var(--radius-lg, 10px);
-			cursor: pointer;
-			transition:
-				background-color var(--deck-t-quick) var(--deck-ease),
-				transform var(--deck-t-quick) var(--deck-ease);
-		}
-		@media (hover: hover) and (pointer: fine) {
-			.deck__button:hover:not(:disabled) {
-				background: var(--deck-line);
-			}
-		}
-		.deck__button:active:not(:disabled) {
-			transform: scale(var(--scale-medium, 0.97));
-		}
-		.deck__button[aria-pressed="true"] {
-			color: var(--deck-on-accent);
-			background: var(--deck-accent);
-		}
-		.deck__button:disabled {
-			opacity: 0.3;
-			cursor: default;
-		}
-		.deck__button:focus-visible {
-			outline: none;
-			box-shadow: var(--ring-focus);
-		}
 		.deck__counter {
 			min-width: 52px;
 			font: 500 12px/1 var(--deck-font);
@@ -151,16 +135,11 @@
 				opacity: 0.9;
 			}
 		}
-		/* On a small deck the controls shrink and drop the extras, so they don't cover the slide. */
+		/* On a small deck the controls drop the extras, so they don't cover the slide. */
 		@container (max-width: 520px) {
 			.deck__controls {
 				right: 6px;
-				bottom: 10px;
 				padding: 2px;
-			}
-			.deck__button {
-				width: 28px;
-				height: 28px;
 			}
 			.deck__counter,
 			.deck__divider {

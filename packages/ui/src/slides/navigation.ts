@@ -66,7 +66,10 @@ export function prevPosition(
 /** Where slide `index` sits among the visible ones, 1 based, for "3 of 12". */
 export function ordinalOf(slides: readonly SlideState[], index: number): { n: number; of: number } {
   const visible = visibleIndexes(slides);
-  return { n: Math.max(0, visible.indexOf(index)) + 1, of: visible.length };
+  return {
+    n: Math.min(visible.length, Math.max(0, visible.indexOf(index)) + 1),
+    of: visible.length,
+  };
 }
 
 /** How far through the deck a position is, 0 to 1. A slide's fragments split its own share. */

@@ -7,7 +7,11 @@ export type Size = { w: number; h: number };
 /** A slide's place: its top-left corner in stage px and its scale. */
 export type Box = { x: number; y: number; scale: number };
 
-export type Grid = { cols: number; boxes: Box[] };
+/** `height` is the grid's own, past the view's when it has to scroll. */
+export type Grid = { cols: number; boxes: Box[]; height: number };
+
+/** A thumbnail narrower than this can't be read or pressed, so the grid scrolls instead. */
+const MIN_THUMB = 96;
 
 export function fitBox(view: Size, canvas: Canvas): Box {
   const scale = Math.max(0, Math.min(view.w / canvas.w, view.h / canvas.h));
@@ -30,9 +34,9 @@ function scaleFor(
   return Math.min(byWidth, byHeight);
 }
 
-/** Lays `count` canvases in the roomiest grid that shows them all, centred. */
+/** Lays `count` canvases in the roomiest grid that shows them all, or one that scrolls down. */
 export function gridBoxes(view: Size, canvas: Canvas, count: number): Grid {
-  if (count === 0 || view.w <= 0 || view.h <= 0) return { cols: 1, boxes: [] };
+  if (count === 0 || view.w <= 0 || view.h <= 0) return { cols: 1, boxes: [], height: 0 };
   const pad = Math.min(56, Math.max(16, view.w * 0.04));
   /* The gap holds the slide number that hangs below each cell. */
   const gap = Math.max(26, pad * 0.6);
@@ -43,17 +47,21 @@ export function gridBoxes(view: Size, canvas: Canvas, count: number): Grid {
     const candidate = scaleFor(c, count, view, canvas, pad, gap);
     if (candidate > scale) [cols, scale] = [c, candidate];
   }
+  if (scale * canvas.w < MIN_THUMB) {
+    cols = Math.max(1, Math.min(count, Math.floor((view.w - 2 * pad + gap) / (MIN_THUMB + gap))));
+    scale = Math.max(0, (view.w - 2 * pad - (cols - 1) * gap) / cols / canvas.w);
+  }
 
   const cellW = canvas.w * scale;
   const cellH = canvas.h * scale;
   const rows = Math.ceil(count / cols);
   const left = (view.w - (cols * cellW + (cols - 1) * gap)) / 2;
-  const top = (view.h - rows * (cellH + gap)) / 2;
+  const top = Math.max(pad, (view.h - rows * (cellH + gap)) / 2);
 
   const boxes = Array.from({ length: count }, (_, i) => ({
     x: left + (i % cols) * (cellW + gap),
     y: top + Math.floor(i / cols) * (cellH + gap),
     scale,
   }));
-  return { cols, boxes };
+  return { cols, boxes, height: Math.max(view.h, 2 * pad + rows * (cellH + gap)) };
 }

@@ -4,7 +4,7 @@
 	import { flushSync, onMount, setContext, untrack } from "svelte";
 	import { attachBridge, attachChannel, attachUrlSync } from "#src/slides/bridges.js";
 	import Controls from "#src/slides/Controls.svelte";
-	import { DeckController } from "#src/slides/deck-controller.svelte.js";
+	import { DeckController, titleOf } from "#src/slides/deck-controller.svelte.js";
 	import Overview from "#src/slides/Overview.svelte";
 	import SlideList from "#src/slides/SlideList.svelte";
 	import { DECK_KEY, DEFAULT_CANVAS, type DeckProps } from "#src/slides/types.js";
@@ -100,6 +100,35 @@
 
 	onMount(() => deck.mount());
 
+	let fullscreenElement = $state<Element | null>();
+	const isFullscreen = $derived(!!root && fullscreenElement === root);
+	/* An iPhone, or a frame without the permission, can't fill the screen, so the button goes. */
+	let canFullscreen = $state(true);
+	onMount(() => {
+		canFullscreen = !!document.fullscreenEnabled;
+	});
+
+	/* A reveal changes no slide number, so its own words are what a screen reader gets. */
+	const where = $derived(deck.labels.slide(deck.ordinal.n, deck.ordinal.of));
+	const slideTitle = $derived(titleOf(deck.current));
+	let revealed = $state("");
+	let last = { index: 0, step: 0 };
+	$effect(() => {
+		const { index, step } = deck.position;
+		const forward = index === last.index && step > last.step;
+		last = { index, step };
+		const shown = forward ? deck.current?.el?.querySelectorAll(`[data-step="${step}"]`) : undefined;
+		revealed = Array.from(shown ?? [], (el) => el.textContent?.trim())
+			.filter(Boolean)
+			.join(". ");
+	});
+
+	const inOverview = $derived(deck.overview || !!deck.zoom);
+	$effect(() => {
+		const top = inOverview ? deck.scroll : 0;
+		if (stage && Math.abs(stage.scrollTop - top) > 1) stage.scrollTop = top;
+	});
+
 	$effect(() => deck.listen((position) => onIndexChange?.(position.index, position.step)));
 	$effect(() => {
 		const options = urlSync;
@@ -117,7 +146,9 @@
 	$effect(() => {
 		const el = stage;
 		if (!el) return;
-		const measure = () => (deck.size = { w: el.offsetWidth, h: el.offsetHeight });
+		const measure = () => {
+			deck.size = { w: el.offsetWidth, h: el.offsetHeight };
+		};
 		measure();
 		const observer = new ResizeObserver(measure);
 		observer.observe(el);
@@ -168,6 +199,7 @@
 	{@html `<style>@page{size:${canvas.w}px ${canvas.h}px;margin:0}</style>`}
 </svelte:head>
 <svelte:window {onkeydown} />
+<svelte:document bind:fullscreenElement />
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -189,7 +221,14 @@
 	{onpointerdown}
 	{onpointerup}
 >
-	<div bind:this={stage} class="deck__stage">
+	<div
+		bind:this={stage}
+		class="deck__stage"
+		data-scrolls={inOverview && deck.scrollHeight !== null ? "" : undefined}
+		onscroll={() => {
+			if (stage && inOverview) deck.scroll = stage.scrollTop;
+		}}
+	>
 		{#if slides && registry}
 			<SlideList {slides} {registry} unknownLabel={deck.labels.unknownType} />
 		{:else}
@@ -199,10 +238,13 @@
 		{#if deck.overview && !deck.zoom?.framed}
 			<Overview {deck} returnFocus={root} />
 		{/if}
+		{#if inOverview && deck.scrollHeight !== null}
+			<div class="deck__chrome" style:height="{deck.scrollHeight}px"></div>
+		{/if}
 	</div>
 
 	<div class="deck__sr" aria-live="polite" aria-atomic="true">
-		{deck.labels.slide(deck.ordinal.n, deck.ordinal.of)}
+		{revealed || (slideTitle ? `${where}: ${slideTitle}` : where)}
 	</div>
 
 	{#if progress}
@@ -211,7 +253,7 @@
 			max={deck.ordinal.of}
 			value={deck.ordinal.n}
 			aria-label={deck.labels.progress}
-			aria-valuetext={deck.labels.slide(deck.ordinal.n, deck.ordinal.of)}
+			aria-valuetext={where}
 		>
 			{#snippet child({ props })}
 				<div {...props} class="deck__progress deck__chrome">
@@ -222,7 +264,12 @@
 	{/if}
 
 	{#if controls}
-		<Controls {deck} onPresenter={openPresenter} onFullscreen={toggleFullscreen} />
+		<Controls
+			{deck}
+			{isFullscreen}
+			onPresenter={openPresenter}
+			onFullscreen={canFullscreen ? toggleFullscreen : undefined}
+		/>
 	{/if}
 </div>
 
@@ -242,7 +289,8 @@
 			color: var(--deck-fg);
 			font-family: var(--deck-font);
 			outline: none;
-			touch-action: pan-y;
+			/* Pinching stays the browser's: on a phone a slide's words are small. */
+			touch-action: pan-y pinch-zoom;
 			-webkit-tap-highlight-color: transparent;
 		}
 
@@ -263,6 +311,7 @@
 
 		.deck:fullscreen {
 			background: var(--deck-bg);
+			border-radius: 0 !important;
 		}
 
 		.deck__stage {
@@ -270,15 +319,23 @@
 			inset: 0;
 			overflow: hidden;
 		}
+		.deck__stage[data-scrolls] {
+			overflow: hidden auto;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+		}
 
+		/* Off the edge: a light fill along the bottom of a dark deck read as a bite out of it. */
 		.deck__progress {
 			position: absolute;
-			right: 0;
-			bottom: 0;
-			left: 0;
+			right: 12px;
+			bottom: 6px;
+			left: 12px;
 			z-index: 5;
 			height: 3px;
+			overflow: hidden;
 			background: var(--deck-line);
+			border-radius: 999px;
 		}
 
 		.deck__progress-fill {
@@ -300,6 +357,23 @@
 		@media (prefers-reduced-motion: reduce) {
 			.deck__progress-fill {
 				transition: none;
+			}
+		}
+
+		/* High contrast drops both grounds, so the deck and the bar draw their edges. */
+		@media (forced-colors: active) {
+			.deck {
+				outline: 1px solid CanvasText;
+				outline-offset: -1px;
+			}
+			.deck__progress {
+				height: 6px;
+				bottom: 4px;
+				border: 1px solid CanvasText;
+			}
+			.deck__progress-fill {
+				forced-color-adjust: none;
+				background: Highlight;
 			}
 		}
 	}
