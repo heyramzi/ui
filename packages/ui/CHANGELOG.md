@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.1.0](https://github.com/heyramzi/ui/compare/ui-v4.0.2...ui-v4.1.0) (2026-12-29)
+
+### Features
+
+* feat(work): the hours button reads cleanly and its hint follows the locale (TSK-5279)
+* feat(work): a library row is a plain link, and its usage snippet matches the import (TSK-5279)
+* feat(work): the load bar sits as far from two lines of text as from one (TSK-5279)
+* feat(work): WorkloadView, a week per person beside the tasks that still need a day (TSK-5279)
+* feat(work): TaskLibrary lists the jobs a team repeats and opens each one's SOP (TSK-5279)
+
+
 ## [4.0.2](https://github.com/heyramzi/ui/compare/ui-v4.0.1...ui-v4.0.2) (2026-12-29)
 
 ### Bug Fixes
