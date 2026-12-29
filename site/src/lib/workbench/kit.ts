@@ -4,7 +4,7 @@ import type { Tone } from "@heyramzi/ui/lib/tone.js";
 import { cards, sectionById } from "#lib/nav.js";
 import { originOf } from "#lib/origin.js";
 import json from "#lib/workbench/atlas.json";
-import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
+import type { Atlas, AtlasItem, Finding } from "#lib/workbench/types.js";
 import usage from "#lib/workbench/usage.json";
 
 export const atlas = json as Atlas;
@@ -35,14 +35,56 @@ export function librariesOf(own: AtlasItem[]) {
   return [...libraries].map(([title, parts]) => ({ title, parts }));
 }
 
-/** Every component in the order it's reviewed: by layer, shadcn's parts then ours by library, in the site's order. */
-export const items: AtlasItem[] = LAYERS.flatMap((layer) => {
-  const own = atlas.items.filter((item) => item.layer === layer);
-  return HALVES.flatMap((half) => {
-    const held = own.filter(half.holds);
-    return half.key === "ours" ? librariesOf(held).flatMap(({ parts }) => parts) : held;
-  });
-});
+/** The rail's groups, in the site's order: each one is the job its parts do. */
+const GROUPS = [
+  "Tokens",
+  "Actions",
+  "Feedback",
+  "Data display",
+  "Layout",
+  "Inputs",
+  "Overlays",
+  "Navigation",
+  "Effects",
+  "Charts",
+  "Chat",
+  "Work",
+  "Surfaces",
+] as const;
+type Group = (typeof GROUPS)[number];
+
+/** The site sections that are one group here, whatever their categories. */
+const SECTION_GROUP: Record<string, Group | undefined> = {
+  foundations: "Tokens",
+  effects: "Effects",
+  charts: "Charts",
+};
+const isGroup = (title: string): title is Group => GROUPS.some((group) => group === title);
+
+function groupOf(item: AtlasItem): Group {
+  const card = placed.get(item.slug);
+  if (!card) return "Surfaces";
+  const whole = SECTION_GROUP[card.section];
+  if (whole) return whole;
+  if (card.category === "Agents") return "Chat";
+  // The site's small block categories (Editor, Slides, Canvas) are each a surface.
+  return isGroup(card.category) ? card.category : "Surfaces";
+}
+
+/** Parts by the job they do. The layer is a fact about one part, so its own header says it. */
+export const groupsOf = (parts: AtlasItem[]) =>
+  GROUPS.map((title) => ({
+    title,
+    parts: parts.filter((item) => groupOf(item) === title),
+  })).filter((group) => group.parts.length);
+
+const siteOrder = new Map(cards.map((card, index) => [card.slug, index]));
+const orderOf = (item: AtlasItem) => siteOrder.get(item.slug) ?? cards.length;
+
+/** Every component in the order the rail lists it, which is the order it's reviewed. */
+export const items: AtlasItem[] = groupsOf(
+  atlas.items.toSorted((a, b) => orderOf(a) - orderOf(b)),
+).flatMap(({ parts }) => parts);
 
 const bySlug = new Map(items.map((item) => [item.slug, item]));
 export const itemBySlug = (slug: string) => bySlug.get(slug);
