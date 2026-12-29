@@ -82,7 +82,9 @@
 		{/if}
 		<span class="ib"><ChatGlyph src={I.sidebar} /></span>
 		<span class="model">
-			{model}<span class="dim"><ChatGlyph src={I.chevron} size={16} /></span>
+			<span class="model-name">{model}</span><span class="dim">
+				<ChatGlyph src={I.chevron} size={16} />
+			</span>
 		</span>
 		<span class="share wide"><ChatGlyph src={I.share} />{text.share}</span>
 		<span class="ib end"><ChatGlyph src={I.more} /></span>
@@ -297,12 +299,18 @@
 			white-space: nowrap;
 		}
 
+		.model-name {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
 		.dim {
 			color: var(--gpt-soft);
 		}
 
 		.share {
 			display: inline-flex;
+			flex: none;
 			align-items: center;
 			gap: 6px;
 			height: 36px;
@@ -538,6 +546,18 @@
 			line-height: 1.3333;
 			color: var(--gpt-soft);
 			text-align: center;
+		}
+
+		/* High contrast mode drops the fills and shadows these shapes are made of, so each gets a line. */
+		@media (forced-colors: active) {
+			.gpt,
+			.bubble,
+			.composer,
+			.voice,
+			.lights i {
+				outline: 1px solid CanvasText;
+				outline-offset: -1px;
+			}
 		}
 
 		/* At phone width the app drops its secondary controls and the disclaimer. */

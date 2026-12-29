@@ -34,5 +34,13 @@
 			background: currentColor;
 			mask: var(--glyph) center / contain no-repeat;
 		}
+
+		/* High contrast mode drops the background the icon is painted with. */
+		@media (forced-colors: active) {
+			.chat-glyph {
+				forced-color-adjust: none;
+				background: CanvasText;
+			}
+		}
 	}
 </style>
