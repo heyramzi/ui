@@ -34,9 +34,10 @@ function rowOf(
   person: WorkloadPerson | null,
   tasks: readonly WorkloadTask[],
   days: readonly string[],
+  daysOff: ReadonlySet<string>,
 ): WorkloadRow {
   const capacity = person?.capacityMinutes ?? null;
-  const perDay = dayCapacity(capacity, days.length);
+  const perDay = dayCapacity(capacity, days.filter((date) => !daysOff.has(date)).length);
   const cells: WorkloadCell[] = days.map((date) => {
     const entries = tasks.flatMap((task): WorkloadEntry[] => {
       const share = task.days.find((day) => day.date === date);
@@ -45,7 +46,7 @@ function rowOf(
       const known = task.estimateMinutes !== null || share.minutes > 0;
       return [{ task, minutes: known ? share.minutes : null }];
     });
-    return { date, entries, load: loadOf(entries, perDay) };
+    return { date, entries, load: loadOf(entries, daysOff.has(date) ? null : perDay) };
   });
   return {
     person,
@@ -65,7 +66,9 @@ export function buildRows(
   people: readonly WorkloadPerson[],
   tasks: readonly WorkloadTask[],
   days: readonly string[],
+  daysOff: readonly string[] = [],
 ): WorkloadRow[] {
+  const off = new Set(daysOff);
   const known = new Set(people.map((person) => person.id));
   const byPerson = new Map<string | null, WorkloadTask[]>();
   for (const task of tasks) {
@@ -75,8 +78,8 @@ export function buildRows(
     if (list) list.push(task);
     else byPerson.set(key, [task]);
   }
-  const rows = people.map((person) => rowOf(person, byPerson.get(person.id) ?? [], days));
-  const loose = rowOf(null, byPerson.get(null) ?? [], days);
+  const rows = people.map((person) => rowOf(person, byPerson.get(person.id) ?? [], days, off));
+  const loose = rowOf(null, byPerson.get(null) ?? [], days, off);
   return loose.load.count > 0 ? [...rows, loose] : rows;
 }
 

@@ -28,8 +28,10 @@
 	interface Props {
 		people: WorkloadPerson[];
 		tasks: WorkloadTask[];
-		/** The working days on show, as ISO dates. A person's hours are shared out over them. */
+		/** The days on show, as ISO dates. A person's hours are shared out over them, bar `daysOff`. */
 		days: string[];
+		/** Those of `days` nobody works, shown because they hold tasks. They take no share of the hours. */
+		daysOff?: string[];
 		/** Marks today's column, and is the day a plan opens on. */
 		today?: string;
 		locale?: string;
@@ -53,6 +55,7 @@
 		people,
 		tasks,
 		days,
+		daysOff,
 		today,
 		locale = "en-US",
 		labels: overrides,
@@ -75,7 +78,7 @@
 	const moves = createMoves({ tasks: () => tasks, days: () => days, onPlan: () => onPlan });
 
 	let labels = $derived<WorkloadLabels>({ ...DEFAULT_WORKLOAD_LABELS, ...overrides });
-	let rows = $derived(buildRows(people, moves.tasks, days));
+	let rows = $derived(buildRows(people, moves.tasks, days, daysOff));
 	let waiting = $derived(moves.tasks.filter((task) => task.days.length === 0).length);
 
 	// ---- days in words
@@ -97,7 +100,7 @@
 	// On a phone one person's days start open: whoever is over, or else the first with work.
 	let toggled = $state.raw(new Map<string | null, boolean>());
 	// svelte-ignore state_referenced_locally
-	const opening = buildRows(people, tasks, days);
+	const opening = buildRows(people, tasks, days, daysOff);
 	const firstOpen = (
 		opening.find((row) => row.load.over > 0) ?? opening.find((row) => row.load.count > 0)
 	)?.person?.id;
@@ -202,6 +205,9 @@
 	setWorkload({
 		get labels() {
 			return labels;
+		},
+		get locale() {
+			return locale;
 		},
 		get canPlan() {
 			return onPlan !== undefined;

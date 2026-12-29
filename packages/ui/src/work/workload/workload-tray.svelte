@@ -245,7 +245,7 @@
 					>
 						{group.label}
 						<span class="font-normal text-muted-foreground tabular-nums">
-							{group.tasks.length.toLocaleString()}
+							{group.tasks.length.toLocaleString(view.locale)}
 						</span>
 					</h4>
 					<ul>

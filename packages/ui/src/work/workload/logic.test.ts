@@ -155,9 +155,18 @@ describe("hours", () => {
     expect(dayCapacity(0, 5)).toBe(0);
   });
 
+  it("gives a day off no share of the week", () => {
+    const sat = "2026-10-24";
+    const work = [task("a", { estimateMinutes: 60, days: on(sat, 60) })];
+    const cells = buildRows([person("ana")], work, [...days, sat], [sat])[0].cells;
+    expect(cells[0].load.capacity).toBe(420);
+    expect(cells.at(-1)?.load).toMatchObject({ minutes: 60, capacity: null, over: 0 });
+  });
+
   it("reads a bare number as hours", () => {
     expect(parseHours("35")).toBe(2100);
     expect(parseHours("37,5")).toBe(2250);
+    expect(parseHours("45 min")).toBe(45);
     expect(parseHours("7h 30m")).toBe(450);
     expect(parseHours("0")).toBe(0);
     expect(parseHours("lots")).toBeNull();

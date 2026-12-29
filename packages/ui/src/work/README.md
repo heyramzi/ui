@@ -273,7 +273,8 @@ Under 768px the people stack, with their days folded under them, and the tray ge
 | --- | --- | --- |
 | `people` | `WorkloadPerson[]` | `{ id, name, avatarUrl?, capacityMinutes }`. A null capacity means not set, which isn't 0. |
 | `tasks` | `WorkloadTask[]` | `{ id, title, context?, personId, estimateMinutes, days, overdue?, href? }`. `days` holds each day's share, and an empty one puts the task in the tray. |
-| `days` | `string[]` | The working days on show. A person's capacity is shared out over them. |
+| `days` | `string[]` | The days on show. A person's capacity is shared out over them, bar `daysOff`. |
+| `daysOff` | `string[]` | Those of `days` nobody works, shown because they hold tasks. They take no share of the capacity. |
 | `today` | `string` | Marks the column, and is the day a plan opens on. |
 | `onPlan` | `(taskId, { personId, date }) => void \| Promise<void>` | `date` is the day the task starts, or null for the tray. A task sent back keeps its person. Resolve once `tasks` is up to date. Left out, the view is read only. |
 | `onCapacityChange` | `(personId, minutes) => void \| Promise<void>` | Left out, the hours are plain text. |

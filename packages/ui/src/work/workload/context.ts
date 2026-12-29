@@ -4,6 +4,7 @@ import type { WorkloadLabels, WorkloadTask } from "#src/work/workload/types.js";
 /** What the grid, the days and the tray share. Read it live: every field is a getter. */
 export type WorkloadContext = {
   readonly labels: WorkloadLabels;
+  readonly locale: string;
   /** False on a read-only view: nothing drags and no task offers a plan. */
   readonly canPlan: boolean;
   /** The task being dragged. */

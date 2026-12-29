@@ -1,7 +1,7 @@
 import { localDay as dayOf } from "#src/lib/dates.js";
 import type { Tone } from "#src/lib/tone.js";
 
-/** "90", "45m", "1h", "1.5h", "1h30", "1h 30m" and "1:30" to whole minutes. Null when it isn't a duration. */
+/** "90", "45m", "45 min", "1h", "1.5h", "1h30", "1h 30m" and "1:30" to whole minutes. Null when it isn't a duration. */
 export function parseMinutes(text: string): number | null {
   const value = text.trim().toLowerCase();
   if (!value) return null;
@@ -10,7 +10,7 @@ export function parseMinutes(text: string): number | null {
   if (clock) return Number(clock[1]) * 60 + Number(clock[2]);
   const decimalHours = /^(\d+(?:[.,]\d+)?)\s*h$/.exec(value);
   if (decimalHours?.[1]) return Math.round(Number(decimalHours[1].replace(",", ".")) * 60);
-  const parts = /^(?:(\d+)\s*h)?\s*(?:(\d+)\s*m?)?$/.exec(value);
+  const parts = /^(?:(\d+)\s*h)?\s*(?:(\d+)\s*(?:m|min)?)?$/.exec(value);
   if (!parts || (!parts[1] && !parts[2])) return null;
   return Number(parts[1] ?? 0) * 60 + Number(parts[2] ?? 0);
 }
