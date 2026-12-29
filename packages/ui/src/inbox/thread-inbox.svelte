@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick, type Snippet } from "svelte";
+	import { tick, untrack, type Snippet } from "svelte";
 	import {
 		ArrowRight,
 		ArrowSquareOut,
@@ -12,6 +12,7 @@
 		EnvelopeSimpleOpen,
 		EyeSlash,
 		Sparkle,
+		Tray,
 		UserPlus,
 	} from "phosphor-svelte";
 	import { rowIn, rowOut } from "#src/animations/list-row.js";
@@ -26,10 +27,13 @@
 	import RailRow from "#src/components/list-page/rail-row.svelte";
 	import { filterSectionClass } from "#src/components/list-page/filter-section.js";
 	import { queueRailClass, queueRailWidth } from "#src/components/list-page/queue-rail.js";
+	import { setToolbarDensity } from "#src/components/toolbar/toolbar-density.js";
 	import SegmentedFilter from "#src/components/segmented/segmented-filter.svelte";
 	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import { Button } from "#src/ui/button/index.js";
 	import { Kbd, KbdGroup } from "#src/ui/kbd/index.js";
+	import { focusAfterRender } from "#src/lib/focus.js";
+	import LiveRegion from "#src/lib/live-region.svelte";
 	import { cn } from "#src/lib/utils.js";
 	import StatusPill from "#src/status/status-pill.svelte";
 	import {
@@ -153,7 +157,28 @@
 	let visible = $derived(filterThreads(all, filter));
 	let types = $derived(subjectTypes(all));
 	let people = $derived(actorNames(all));
-	let current = $derived(visible.find((thread) => thread.key === selected) ?? visible[0]);
+	// Plain, not state: only `current` reads them, to find its way back to the thread that was open.
+	let openKey: string | undefined;
+	let openAt = 0;
+	// WHY not `visible[0]` as the fallback: a new message moves its thread to the top, which swapped
+	// the thread someone was reading. When the open thread leaves, the one below takes its place.
+	let current = $derived.by(() => {
+		const at = (key?: string) => visible.findIndex((thread) => thread.key === key);
+		const found = [at(selected), at(openKey), Math.min(openAt, visible.length - 1)].find(
+			(index) => index >= 0,
+		);
+		if (found === undefined) return undefined;
+		openAt = found;
+		openKey = visible[found].key;
+		return visible[found];
+	});
+	let emptyTitle = $derived(
+		filtered
+			? labels.emptyFiltered
+			: filter.view === "needs-you"
+				? labels.emptyNeedsYou
+				: labels.empty,
+	);
 	let needsYouCount = $derived(all.filter((thread) => thread.needsYou).length);
 	let filtered = $derived(filter.type !== ALL || filter.who !== ALL);
 	let narrowed = $derived(
@@ -167,6 +192,15 @@
 	let readThreads = $derived(
 		all.filter((thread) => thread.unread === 0 && thread.pending.length === 0),
 	);
+	let canReadAll = $derived(Boolean(onReadAll) && anyUnread);
+	let canClearRead = $derived(Boolean(onClearRead) && readThreads.length > 0);
+	// Beside those two buttons the tabs had no room for their words, so the filter keeps its icon alone.
+	setToolbarDensity({
+		compact: false,
+		get tight() {
+			return canReadAll || canClearRead;
+		},
+	});
 	let pinned = $derived(current?.pending[0]);
 	let rest = $derived(current?.entries.filter((entry) => !current.pending.includes(entry)) ?? []);
 	let byId = $derived(new Map(rest.map((entry) => [entry.id, entry])));
@@ -189,16 +223,77 @@
 		})),
 	);
 
+	let live = $state<ReturnType<typeof LiveRegion>>();
+	const heard = new Set<string>();
+	let mounted = false;
+
+	// The rail redraws in silence, so an entry that arrives is read out. The open thread reads its
+	// own comments, and a first load of many isn't news.
+	$effect(() => {
+		const fresh = entries.filter((entry) => !heard.has(entry.id));
+		const filling = !mounted || (heard.size === 0 && fresh.length > 1);
+		mounted = true;
+		for (const entry of fresh) heard.add(entry.id);
+		if (filling) return;
+		untrack(() => {
+			const ids = new Set(fresh.map((entry) => entry.id));
+			const thread = all.find(
+				(one) =>
+					!one.subject.snoozedUntil &&
+					(one.key !== current?.key || isEvent(lastEntry(one))) &&
+					ids.has(lastEntry(one).id) &&
+					!lastEntry(one).read,
+			);
+			if (thread) {
+				void live?.announce(`${thread.subject.title}: ${sentenceOf(lastEntry(thread), labels)}`);
+			}
+		});
+	});
+
+	// An answer, a snooze or the host itself can take the open thread away, and the focused button
+	// with it. Focus then goes to the thread that opens in its place, or the keys go dead.
+	let held = false;
+	$effect.pre(() => {
+		void current?.key;
+		held = Boolean(root?.contains(document.activeElement));
+	});
+	let shownKey = untrack(() => current?.key);
+	$effect(() => {
+		const key = current?.key;
+		untrack(() => {
+			if (key === shownKey) return;
+			shownKey = key;
+			const detail = root?.querySelector(".inbox-detail");
+			if (detail) detail.scrollTop = 0;
+			if (!key) {
+				// Stacked, the record pane has nothing left to show.
+				pane = "rail";
+				void live?.announce(emptyTitle);
+			}
+			const active = document.activeElement;
+			const lost = !root?.contains(active) || active?.closest("[inert]");
+			if (held && lost) void focusCurrent();
+		});
+	});
+
 	function refilter(change: () => void): void {
+		openAt = 0;
 		filtering = true;
 		change();
 		void tick().then(() => (filtering = false));
 	}
 
-	/** Puts focus on the open thread's row. One on its way out still reads as current. */
+	/**
+	 * Puts focus on the open thread's row, or on the record where a phone hides the rail. A row on
+	 * its way out still reads as current.
+	 */
 	async function focusCurrent(): Promise<void> {
-		await tick();
-		root?.querySelector<HTMLElement>('.md-rail li:not([inert]) [aria-current="page"]')?.focus();
+		await focusAfterRender(
+			root,
+			'.md-rail li:not([inert]) [aria-current="page"]',
+			current ? ".md-detail" : undefined,
+			root,
+		);
 	}
 
 	/** Runs a job that takes the open thread away. Focus in its row or the snooze row moves on, or the keys go dead. */
@@ -272,7 +367,11 @@
 				return;
 			}
 			if (event.key === "Escape") {
+				const inside = document.activeElement?.closest(`#${CSS.escape(snoozeChoicesId)}`);
 				snoozing = false;
+				if (inside) {
+					void focusAfterRender(root, `[aria-controls="${CSS.escape(snoozeChoicesId)}"]`);
+				}
 				return;
 			}
 		}
@@ -329,23 +428,25 @@
 	role="region"
 	aria-label={labels.title}
 	bind:this={root}
-	class={cn("flex h-full min-h-0 flex-col gap-3", className)}
+	tabindex="-1"
+	class={cn("flex h-full min-h-0 flex-col gap-3 outline-none focus-visible:shadow-none", className)}
 	{onkeydown}
 >
+	<LiveRegion bind:this={live} />
 	<!-- WHY *:shrink-0: the header and panels clip their overflow, so they squashed to a sliver
 	     when an expanded card filled the pane. Now the pane scrolls. -->
 	<MasterDetail
 		bind:pane
 		railWidth={queueRailWidth}
 		railClass={queueRailClass}
-		detailClass="flex flex-col gap-4 overflow-y-auto *:shrink-0"
+		detailClass="inbox-detail flex flex-col gap-4 overflow-y-auto *:shrink-0"
 		pad={false}
 		backLabel={labels.title}
 		class="min-h-0 flex-1"
 	>
 		{#snippet rail()}
 			<RailHead>
-				<div class="flex items-center gap-2">
+				<div class="flex items-center gap-2 any-pointer-coarse:gap-1">
 					<SegmentedFilter
 						options={views}
 						value={filter.view}
@@ -395,7 +496,7 @@
 							</FilterItem>
 						{/each}
 					</FilterPopover>
-					{#if onReadAll && anyUnread}
+					{#if canReadAll}
 						<Button
 							size="sm"
 							variant="ghost"
@@ -408,7 +509,7 @@
 							<EnvelopeSimpleOpen aria-hidden="true" />
 						</Button>
 					{/if}
-					{#if onClearRead && readThreads.length > 0}
+					{#if canClearRead}
 						<Button
 							size="sm"
 							variant="ghost"
@@ -464,15 +565,8 @@
 						</li>
 					{:else}
 						<li class="flex h-full flex-col items-center">
-							<EmptyState
-								size="sm"
-								class="h-full"
-								title={filtered
-									? labels.emptyFiltered
-									: filter.view === "needs-you"
-										? labels.emptyNeedsYou
-										: labels.empty}
-							/>
+							<!-- Beside the record pane, that pane says it. -->
+							<EmptyState size="sm" class="lg:hidden" icon={Tray} title={emptyTitle} />
 							{#if filtered}
 								<Button
 									size="sm"
@@ -548,7 +642,7 @@
 							>
 								{#each snoozeChoices(new Date()) as choice, index (choice.id)}
 									<Button size="sm" variant="outline" onclick={() => snooze(choice.until)}>
-										<Kbd>{index + 1}</Kbd>{snoozeLabel(choice.id)}
+										<Kbd class="max-sm:hidden">{index + 1}</Kbd>{snoozeLabel(choice.id)}
 									</Button>
 								{/each}
 							</div>
@@ -596,7 +690,7 @@
 					</DetailPanel>
 				{/if}
 			{:else}
-				<EmptyState size="sm" class="h-full" title={labels.selectThread} />
+				<EmptyState class="h-full" icon={Tray} title={emptyTitle} />
 			{/if}
 		{/snippet}
 	</MasterDetail>

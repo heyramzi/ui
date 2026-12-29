@@ -81,6 +81,8 @@ export type ThreadLabels = {
   replyPlaceholder: string;
   send: string;
   sending: string;
+  /** A comment, a reply or an edit that didn't go through. */
+  failed: string;
   reply: string;
   edit: string;
   delete: string;
@@ -106,6 +108,7 @@ export const DEFAULT_THREAD_LABELS: ThreadLabels = {
   replyPlaceholder: "Reply",
   send: "Comment",
   sending: "Sending",
+  failed: "That didn't go through. Your text is still here.",
   reply: "Reply",
   edit: "Edit comment",
   delete: "Delete comment",

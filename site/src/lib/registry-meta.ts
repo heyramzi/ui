@@ -536,20 +536,20 @@ export const meta: Record<string, Meta> = {
     icon: "conversation",
     description:
       "One comment thread for any subject: replies, person and agent authors, resolve, a canvas pin and labels you can translate.",
-    height: 640,
+    height: 2570,
   },
   "threaded-inbox": {
     title: "Threaded inbox",
     icon: "inbox",
     description:
       "One thread per task, project or doc, with filters, j and k to move, u to read, h to snooze and the agent's ask pinned on top.",
-    height: 640,
+    height: 1920,
   },
   "agent-avatar": {
     title: "Agent avatar",
     icon: "avatar",
     description: "A bot face in 18 shapes, with hats and glasses.",
-    height: 260,
+    height: 1340,
   },
   canvas: {
     title: "Canvas",
@@ -667,7 +667,7 @@ export const meta: Record<string, Meta> = {
     icon: "sidepanel",
     description:
       "A sheet for one record: badges, doors out to other tools, a copy-a-prompt handoff and a stats strip.",
-    height: 220,
+    height: 620,
   },
   "rich-editor": {
     title: "Rich editor",

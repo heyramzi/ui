@@ -128,6 +128,7 @@ export type InboxLabels = {
   markAllRead: string;
   clear: string;
   clearRead: string;
+  /** No longer drawn: a thread is always open, and an empty inbox says what's empty. */
   selectThread: string;
   filterType: string;
   filterWho: string;
