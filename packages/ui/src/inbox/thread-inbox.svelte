@@ -172,6 +172,7 @@
 		openKey = visible[found].key;
 		return visible[found];
 	});
+	let filtered = $derived(filter.type !== ALL || filter.who !== ALL);
 	let emptyTitle = $derived(
 		filtered
 			? labels.emptyFiltered
@@ -180,7 +181,6 @@
 				: labels.empty,
 	);
 	let needsYouCount = $derived(all.filter((thread) => thread.needsYou).length);
-	let filtered = $derived(filter.type !== ALL || filter.who !== ALL);
 	let narrowed = $derived(
 		Number(filter.type !== ALL) + Number(filter.who !== ALL) + Number(showSnoozed),
 	);
