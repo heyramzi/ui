@@ -183,6 +183,7 @@
 	});
 
 	function build(host: HTMLElement) {
+		const marksOnly = untrack(() => inline);
 		const keys = Extension.create({
 			name: "cardKeys",
 			priority: 1000,
@@ -197,13 +198,12 @@
 						onExit();
 						return true;
 					},
-					// Lists stay flat: the stored text has no nesting, so Tab does nothing.
-					Tab: () => true,
+					// Lists stay flat: the stored text has no nesting, so Tab does nothing. With no lists it leaves.
+					Tab: () => !marksOnly,
 				};
 			},
 		});
 
-		const marksOnly = untrack(() => inline);
 		const editor = new Editor({
 			element: host,
 			content: doc,

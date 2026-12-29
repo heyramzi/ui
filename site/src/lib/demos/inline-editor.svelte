@@ -21,6 +21,9 @@
 		{ command: "taskList", name: "taskList", label: "Checklist", icon: ListChecks },
 	];
 
+	/** 14px, and 16px under a finger, where iOS zooms into anything smaller. */
+	const SIZE = "[--content-size:0.875rem] any-pointer-coarse:[--content-size:1rem]";
+
 	let docs = $state<Record<Field, InlineDoc>>({
 		note: scopeNote,
 		name: projectName,
@@ -57,7 +60,7 @@
 		{inline}
 		{label}
 		placeholder="Write a note"
-		class={`focus-bare tiptap-content [--content-size:0.875rem] ${style}`}
+		class={`focus-bare tiptap-content ${SIZE} ${style}`}
 		onDocChange={(next) => (docs[name] = next)}
 		onExit={() => close(name)}
 		onReady={(ready) => (api = ready)}
@@ -71,7 +74,7 @@
 			class="focus-box mx-[calc(-0.75rem-1px)] rounded-lg border border-border bg-card"
 			onfocusout={left}
 		>
-			{@render field(name, label, "min-h-9 px-3 py-1.5 [--content-gap:0]", inline)}
+			{@render field(name, label, "min-h-8.5 px-3 py-1.5 [--content-gap:0]", inline)}
 		</div>
 	{:else}
 		<!-- The button lies over the words: a paragraph can't sit inside one. -->
@@ -79,9 +82,11 @@
 			class="relative mx-[calc(-0.75rem-1px)] flex min-h-9 items-center rounded-lg border border-transparent px-3 py-1.5 transition-colors duration-(--duration-quick) hover:bg-muted"
 		>
 			{#if isBlank(docs[name])}
-				<span aria-hidden="true" class="text-sm text-muted-foreground">{hint}</span>
+				<span aria-hidden="true" class="text-sm text-muted-foreground any-pointer-coarse:text-base">
+					{hint}
+				</span>
 			{:else}
-				<div class="[--content-gap:0] [--content-size:0.875rem]">
+				<div class={["min-w-0 [--content-gap:0]", SIZE]}>
 					<RichRenderer content={docs[name]} />
 				</div>
 			{/if}
@@ -129,7 +134,7 @@
 			{#if editing === "note"}
 				{@render field("note", "Call note", "p-4")}
 			{:else}
-				<div class="p-4 [--content-size:0.875rem]"><RichRenderer content={docs.note} /></div>
+				<div class={["p-4", SIZE]}><RichRenderer content={docs.note} /></div>
 			{/if}
 		</div>
 	</section>

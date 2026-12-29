@@ -18,7 +18,10 @@ export const blockNotes: Record<string, A11yNote> = {
         keys: ["Shift+Tab"],
         does: "In a list, lifts the item out. From a plain paragraph, leaves the field.",
       },
-      { keys: ["Tab"], does: "Does nothing, so lists stay flat." },
+      {
+        keys: ["Tab"],
+        does: "Does nothing, so lists stay flat. With inline set, leaves the field.",
+      },
       { keys: ["Esc"], does: "Calls onExit. The host decides where focus goes." },
     ],
     notes: [
