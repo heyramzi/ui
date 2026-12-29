@@ -3,6 +3,8 @@ const CHAR = 6;
 const GAP = 8;
 /** How far a label may stick out of the plot before it runs into the value axis, in px. */
 const OVERHANG = 12;
+/** Drops the bottom labels 5px, clear of the value axis's lowest one. LayerChart's own is 4. */
+export const TICK_DROP = 9;
 /** LayerChart's own spacing for a bottom axis. */
 const SPACING = 80;
 

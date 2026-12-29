@@ -32,7 +32,7 @@
 		Plus,
 		SlidersHorizontal,
 		Tray,
-		WarningCircle,
+		XCircle,
 	} from "phosphor-svelte";
 
 	type Status = "draft" | "sent" | "won";
@@ -492,7 +492,7 @@
 				<EmptyState
 					size="sm"
 					class="h-full"
-					icon={WarningCircle}
+					icon={XCircle}
 					title="The quotes didn't load"
 					description="Check your connection, then try again."
 				>

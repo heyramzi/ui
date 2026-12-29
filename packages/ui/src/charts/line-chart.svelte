@@ -31,7 +31,7 @@
 	import HoverFocus from "#src/charts/hover-focus.svelte";
 	import LoneDots from "#src/charts/lone-dots.svelte";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
-	import { labelTicks } from "#src/charts/label-ticks.js";
+	import { labelTicks, TICK_DROP } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import Reveal from "#src/charts/reveal.svelte";
 	import TailClip from "#src/charts/tail-clip.svelte";
@@ -276,7 +276,12 @@
 				>
 					<Svg aria-hidden="true">
 						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
-						<Axis placement="bottom" format={(v) => formatX(v)} ticks={labelTicks(formatX)} />
+						<Axis
+							placement="bottom"
+							tickLength={TICK_DROP}
+							format={(v) => formatX(v)}
+							ticks={labelTicks(formatX)}
+						/>
 						{#if backdrop}
 							<Backdrop pattern={backdrop} />
 						{:else}

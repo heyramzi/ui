@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FunnelSimple, MagnifyingGlass } from "phosphor-svelte";
+	import { Funnel, MagnifyingGlass } from "phosphor-svelte";
 	import {
 		EmptyState,
 		FilterItem,
@@ -67,7 +67,7 @@
 	const empty = $derived(
 		queue.query
 			? { icon: MagnifyingGlass, title: "No match", actionLabel: "Clear the search" }
-			: { icon: FunnelSimple, title: "No match", actionLabel: "Clear the filters" },
+			: { icon: Funnel, title: "No match", actionLabel: "Clear the filters" },
 	);
 	const reveal = (row: HTMLElement) => revealInScroller(row, "center");
 	function reset() {

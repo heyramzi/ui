@@ -20,6 +20,7 @@
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import { chartTable } from "#src/charts/chart-a11y.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
+	import { TICK_DROP } from "#src/charts/label-ticks.js";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
@@ -356,7 +357,12 @@
 								/>
 							</g>
 						{/if}
-						<Axis placement="bottom" format={(v) => formatX(v)} ticks={ticksForWidth(xTicks)} />
+						<Axis
+							placement="bottom"
+							tickLength={TICK_DROP}
+							format={(v) => formatX(v)}
+							ticks={ticksForWidth(xTicks)}
+						/>
 						{#if backdrop}
 							<Backdrop pattern={backdrop} />
 						{:else}

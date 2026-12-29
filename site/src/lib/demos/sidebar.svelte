@@ -190,7 +190,9 @@
 				<Sidebar.Content>
 					<Sidebar.Group>
 						<Sidebar.GroupLabel>Teams</Sidebar.GroupLabel>
-						<Sidebar.GroupAction aria-label="Add a team"><Plus /></Sidebar.GroupAction>
+						<Sidebar.GroupAction aria-label="Add a team">
+							<Plus aria-hidden="true" />
+						</Sidebar.GroupAction>
 						<Sidebar.GroupContent>
 							<Sidebar.Menu>
 								{#each ["Design", "Sales", "Finance"] as name (name)}

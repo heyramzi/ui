@@ -18,7 +18,7 @@
 	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
-	import { labelTicks } from "#src/charts/label-ticks.js";
+	import { labelTicks, TICK_DROP } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
 	import { stackSeries } from "#src/charts/stack.js";
 	import { valueAxis } from "#src/charts/value-axis.js";
@@ -390,6 +390,7 @@
 						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
 						<Axis
 							placement="bottom"
+							tickLength={TICK_DROP}
 							format={(v) => (formatTick ?? formatX)(v)}
 							ticks={labelTicks(formatTick ?? formatX)}
 						/>
