@@ -6398,6 +6398,188 @@
       "bases": []
     }
   ],
+  "filter-chip": [
+    {
+      "name": "FilterChip",
+      "file": "packages/ui/src/components/chip/filter-chip.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onclick",
+          "type": "() => void",
+          "required": true,
+          "description": "Clears the filter, or flips it when `pressed` is set."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "default": "`Clear ${label}`",
+          "description": "The chip's name for a screen reader. Translate at the call site, and keep the label in it."
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Set on a chip that stays in the row and turns its filter on and off."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "filter-facets": [
+    {
+      "name": "FilterFacets",
+      "file": "packages/ui/src/components/list-page/filter-facets.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The button's word."
+        },
+        {
+          "name": "facets",
+          "type": "readonly FilterFacet[]",
+          "required": true,
+          "description": "What the list can be filtered by. One with no options is left out."
+        },
+        {
+          "name": "mark",
+          "type": "Snippet<[option: FilterFacetOption, facet: FilterFacet]>",
+          "description": "Draws what an icon can't ahead of an option: a flag, a status."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "description": "Shows a clear button under the rows while a filter is on."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string"
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "default": "\"Back from\"",
+          "description": "Read out before the facet's name on the row that goes back."
+        },
+        {
+          "name": "width",
+          "type": "`w-${string}`",
+          "default": "\"w-60\""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "FilterPopover",
+      "file": "packages/ui/src/components/list-page/filter-popover.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "PhosphorIcon",
+          "default": "DefaultFunnelIcon"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "default": "0"
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        },
+        {
+          "name": "onClear",
+          "type": "() => void"
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "\"start\""
+        },
+        {
+          "name": "width",
+          "type": "`w-${string}`",
+          "default": "\"w-52\""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "default": "\"Clear\""
+        },
+        {
+          "name": "triggerClass",
+          "type": "string"
+        },
+        {
+          "name": "contentClass",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "trailing",
+          "type": "Snippet"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "FilterItem",
+      "file": "packages/ui/src/components/list-page/filter-item.svelte",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onclick",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"checkbox\" | \"radio\"",
+          "default": "\"checkbox\""
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        }
+      ],
+      "bases": []
+    }
+  ],
   "flag": [
     {
       "name": "Flag",
@@ -8807,6 +8989,148 @@
         }
       ],
       "bases": []
+    },
+    {
+      "name": "FilterFacets",
+      "file": "packages/ui/src/components/list-page/filter-facets.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The button's word."
+        },
+        {
+          "name": "facets",
+          "type": "readonly FilterFacet[]",
+          "required": true,
+          "description": "What the list can be filtered by. One with no options is left out."
+        },
+        {
+          "name": "mark",
+          "type": "Snippet<[option: FilterFacetOption, facet: FilterFacet]>",
+          "description": "Draws what an icon can't ahead of an option: a flag, a status."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "description": "Shows a clear button under the rows while a filter is on."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string"
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "default": "\"Back from\"",
+          "description": "Read out before the facet's name on the row that goes back."
+        },
+        {
+          "name": "width",
+          "type": "`w-${string}`",
+          "default": "\"w-60\""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "bindable": true
+        }
+      ],
+      "bases": []
+    }
+  ],
+  "list-row": [
+    {
+      "name": "ListRow",
+      "file": "packages/ui/src/components/list-row/list-row.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string | null",
+          "description": "One quiet line under the label."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "description": "The row's own content, in place of `label` and `description`: a marked name, a bar."
+        },
+        {
+          "name": "leading",
+          "type": "Snippet",
+          "description": "Ahead of the label: an icon, a dot, a tile, an index. A bare icon is drawn at 16px."
+        },
+        {
+          "name": "end",
+          "type": "Snippet",
+          "description": "At the row's end: a count, an amount, a badge. Never a button, since the row is one."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Makes the row a link."
+        },
+        {
+          "name": "onclick",
+          "type": "MouseEventHandler<HTMLElement> | null",
+          "description": "Makes the row a button. Beside `href` the row stays a link."
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\"",
+          "description": "`submit` sends the form around the row."
+        },
+        {
+          "name": "caret",
+          "type": "boolean",
+          "default": "false",
+          "description": "A caret at the end, for a row that opens something."
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "description": "Set on a row that folds what's under it: the caret turns and the state is announced."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": "false",
+          "description": "The row whose page or record is open."
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Set on a row that turns something on and off, such as a filter."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"roomy\"",
+          "default": "\"default\"",
+          "description": "`default` is one line at 32px. `roomy` is 44px, for a tile or a figure over a figure."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": [
+        {
+          "kind": "package",
+          "label": "HTMLAttributes<HTMLElement>",
+          "from": "svelte/elements",
+          "omit": ["children", "class"]
+        }
+      ]
     }
   ],
   "magic-card": [

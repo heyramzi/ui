@@ -5,6 +5,7 @@
 	import type { Snippet } from "svelte";
 	import { DropdownMenu } from "bits-ui";
 	import { Check } from "phosphor-svelte";
+	import { filterRowClass } from "#src/components/list-page/filter-section.js";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -33,7 +34,7 @@
 	bind:checked={() => checked, () => onclick()}
 	closeOnSelect={false}
 	data-slot="dropdown-menu-checkbox-item"
-	class="flex min-h-8 items-center gap-2 rounded-lg px-2 text-sm outline-hidden select-none transition-colors duration-quick ease-smooth-out hover:bg-foreground/6 data-highlighted:bg-foreground/6 motion-reduce:transition-none any-pointer-coarse:min-h-11"
+	class={filterRowClass}
 >
 	{#if variant === "radio"}
 		<!-- Radio's look, drawn, for the same reason as the checkbox below. -->

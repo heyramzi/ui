@@ -119,6 +119,23 @@ export const overlays: Record<string, string> = {
   </Command.List>
 </Command.Root>`,
 
+  "filter-facets": `
+<FilterFacets
+  label="Filters"
+  facets={[
+    {
+      id: "status",
+      label: "Status",
+      options: [
+        { value: "won", label: "Won" },
+        { value: "lost", label: "Lost" },
+      ],
+      selected: statuses,
+      onToggle: toggleStatus,
+    },
+  ]}
+/>`,
+
   picker: `
 <Picker
   options={[{ value: "high", label: "High", hint: "P1" }]}

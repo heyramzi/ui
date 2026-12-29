@@ -36,4 +36,8 @@ export const actions: Record<string, string> = {
   {#snippet idle()}Hold to delete{/snippet}
   {#snippet holding()}Keep holding{/snippet}
 </HoldToConfirm>`,
+
+  "filter-chip": `
+<FilterChip label="Client work" onclick={() => (scope = "all")} />
+<FilterChip label="4 start later" pressed={later} onclick={() => (later = !later)} />`,
 };
