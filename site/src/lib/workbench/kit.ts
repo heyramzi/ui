@@ -1,10 +1,10 @@
-import { Flag } from "phosphor-svelte";
+import { ArrowsClockwise, Flag } from "phosphor-svelte";
 import { defineStatuses } from "@heyramzi/ui/status";
 import type { Tone } from "@heyramzi/ui/lib/tone.js";
 import { cards, sectionById } from "#lib/nav.js";
 import { originOf } from "#lib/origin.js";
 import json from "#lib/workbench/atlas.json";
-import type { Atlas, AtlasItem, Finding } from "#lib/workbench/types.js";
+import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
 import usage from "#lib/workbench/usage.json";
 
 export const atlas = json as Atlas;
@@ -103,6 +103,22 @@ export const LAYER_TITLE = {
   organism: "Organisms",
 } as const;
 
+/** One part's level, in a row. */
+export const LAYER_ONE = {
+  token: "Token",
+  atom: "Atom",
+  molecule: "Molecule",
+  organism: "Organism",
+} as const;
+
+/** Parts by level, tokens first. A level only builds on the ones before it. */
+export const levelsOf = (parts: AtlasItem[]) =>
+  LAYERS.map((layer) => ({
+    title: LAYER_TITLE[layer],
+    means: LAYER_MEANS[layer],
+    parts: parts.filter((item) => item.layer === layer),
+  })).filter((group) => group.parts.length);
+
 /** What puts a component in its layer: the job it does, never what it's built from. */
 export const LAYER_MEANS = {
   token: "the shared values",
@@ -128,8 +144,17 @@ export const states = defineStatuses({
   },
   approved: { label: "Approved", tone: "success", variant: "completed" },
   flagged: { label: "Flagged", tone: "destructive", icon: Flag },
-  changed: { label: "Changed", tone: "warning", variant: "progress", progress: 0.5 },
+  // A half-filled disc read as a switch.
+  changed: { label: "Changed", tone: "warning", icon: ArrowsClockwise },
 });
+
+/** What each mark in the list means, in words. */
+export const STATE_HINT = {
+  unreviewed: "not reviewed yet",
+  approved: "approved",
+  flagged: "flagged, needs a fix",
+  changed: "its code changed since you approved it",
+} as const;
 
 export const SEVERITIES = ["high", "medium", "low"] as const;
 export const SEVERITY: Record<Finding["severity"], { title: string; tone: Tone }> = {

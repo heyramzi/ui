@@ -1,11 +1,13 @@
 import type { Origin } from "#lib/origin.js";
-import { isUnused, items, originFor, titleOf } from "#lib/workbench/kit.js";
+import { groupsOf, isUnused, items, levelsOf, originFor, titleOf } from "#lib/workbench/kit.js";
 import type { AtlasItem } from "#lib/workbench/types.js";
 import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 /** The list the rail shows, which J and K walk. */
 export class Queue {
   query = $state("");
+  /** Groups the list by the job a part does, or by its atomic level. */
+  by = $state<"job" | "level">("job");
   origin = $state<Origin | "all">("all");
   /** Keeps only what no app uses. */
   unused = $state(false);
@@ -32,7 +34,7 @@ export class Queue {
     (this.origin === "all" || originFor(item).origin === this.origin) &&
     (!this.unused || isUnused(item));
 
-  shown = $derived.by(() => {
+  #kept = $derived.by(() => {
     const query = this.query.trim().toLowerCase();
     if (query)
       return items.filter((item) =>
@@ -40,4 +42,10 @@ export class Queue {
       );
     return items.filter(this.#picked);
   });
+
+  groups = $derived<{ title: string; means?: string; parts: AtlasItem[] }[]>(
+    this.by === "level" ? levelsOf(this.#kept) : groupsOf(this.#kept),
+  );
+  /** The list in the order it's drawn. */
+  shown = $derived(this.groups.flatMap((group) => group.parts));
 }
