@@ -1,25 +1,196 @@
 <script lang="ts">
+	import type { Snippet } from "svelte";
 	import { LineChart } from "@heyramzi/ui/charts";
+	import { SectionHeader } from "@heyramzi/ui/components/section-header";
+	import { Skeleton } from "@heyramzi/ui/shadcn/skeleton";
 
-	const data = [
-		{ day: "Mon", visits: 1240, signups: 120 },
-		{ day: "Tue", visits: 1480, signups: 160 },
-		{ day: "Wed", visits: 1390, signups: 148 },
-		{ day: "Thu", visits: 1810, signups: 210 },
-		{ day: "Fri", visits: 2090, signups: 260 },
-		{ day: "Sat", visits: 1760, signups: 190 },
-		{ day: "Sun", visits: 1950, signups: 240 },
+	const week = [
+		{ day: "Mon", visits: 1240, signups: 620, trials: 180 },
+		{ day: "Tue", visits: 1480, signups: 710, trials: 260 },
+		{ day: "Wed", visits: 1390, signups: 640, trials: 240 },
+		{ day: "Thu", visits: 1810, signups: 905, trials: 310 },
+		{ day: "Fri", visits: 2090, signups: 980, trials: 420 },
+		{ day: "Sat", visits: 1760, signups: 760, trials: 290 },
+		{ day: "Sun", visits: 1950, signups: 890, trials: 380 },
 	];
+
+	const cash = [
+		{ month: "Jan", net: 4200 },
+		{ month: "Feb", net: 1800 },
+		{ month: "Mar", net: -2600 },
+		{ month: "Apr", net: -4100 },
+		{ month: "May", net: -900 },
+		{ month: "Jun", net: 3300 },
+		{ month: "Jul", net: 5200 },
+	];
+
+	const outage = [
+		{ day: "Mon", web: 320, api: 210 },
+		{ day: "Tue", web: 340, api: 225 },
+		{ day: "Wed", web: 310, api: null },
+		{ day: "Thu", web: 365, api: null },
+		{ day: "Fri", web: 390, api: 260 },
+		{ day: "Sat", web: 300, api: 205 },
+		{ day: "Sun", web: 330, api: 230 },
+	];
+
+	const arr = [2021, 2022, 2023, 2024, 2025, 2026].map((year, i) => ({
+		year: `Fiscal year ${year}`,
+		arr: [1_250_000, 2_480_000, 4_900_000, 7_350_000, 10_800_000, 14_620_000][i],
+	}));
+
+	const euro = (v: number) => `${v < 0 ? "-" : ""}€${Math.abs(v).toLocaleString("en-GB")}`;
 </script>
 
-<LineChart
-	{data}
-	xKey="day"
-	series={[
-		{ key: "visits", label: "Visits", color: "var(--chart-1)" },
-		{ key: "signups", label: "Signups", color: "var(--chart-2)" },
-	]}
-	showMarkers
-	dashFromIndex={5}
-	height={260}
-/>
+{#snippet row(part: Snippet, name: string, use: string)}
+	<li class="flex min-w-0 flex-col gap-4">
+		<div class="text-sm">
+			<p class="font-medium">{name}</p>
+			<p class="text-pretty text-muted-foreground">{use}</p>
+		</div>
+		{@render part()}
+	</li>
+{/snippet}
+
+{#snippet one()}
+	<LineChart
+		data={week}
+		xKey="day"
+		series={[{ key: "visits", label: "Visits" }]}
+		label="Visits this week"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet several()}
+	<LineChart
+		data={week}
+		xKey="day"
+		series={[
+			{ key: "visits", label: "Visits" },
+			{ key: "signups", label: "Signups" },
+			{ key: "trials", label: "Trials" },
+		]}
+		area={false}
+		label="Visits, signups and trials this week"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet progress()}
+	<LineChart
+		data={week}
+		xKey="day"
+		series={[{ key: "signups", label: "Signups", color: "var(--chart-2)" }]}
+		showMarkers
+		dashFromIndex={5}
+		label="Signups this week"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet target()}
+	<LineChart
+		data={week}
+		xKey="day"
+		series={[{ key: "visits", label: "Visits" }]}
+		reference={{ value: 1500, label: "Goal 1,500" }}
+		label="Visits against the goal"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet negative()}
+	<LineChart
+		data={cash}
+		xKey="month"
+		series={[{ key: "net", label: "Net cash" }]}
+		formatValue={euro}
+		label="Net cash by month"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet gap()}
+	<LineChart
+		data={outage}
+		xKey="day"
+		series={[
+			{ key: "web", label: "Web" },
+			{ key: "api", label: "API" },
+		]}
+		formatValue={(v) => `${v} ms`}
+		label="Response speed this week"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet big()}
+	<LineChart
+		data={arr}
+		xKey="year"
+		series={[{ key: "arr", label: "Revenue" }]}
+		formatValue={euro}
+		label="Yearly revenue"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet single()}
+	<LineChart
+		data={week.slice(0, 1)}
+		xKey="day"
+		series={[{ key: "visits", label: "Visits" }]}
+		label="Visits on the first day"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet loading()}
+	<div class="flex flex-col gap-2" role="status" aria-label="Loading visits">
+		<Skeleton class="h-10 w-24" />
+		<Skeleton class="h-50 w-full" />
+	</div>
+{/snippet}
+
+{#snippet empty()}
+	<LineChart
+		data={[]}
+		xKey="day"
+		series={[{ key: "visits", label: "Visits" }]}
+		label="Visits this week"
+		height={200}
+	/>
+{/snippet}
+
+<div class="@container flex w-full max-w-5xl flex-col gap-12">
+	<section class="flex flex-col gap-5">
+		<SectionHeader title="Kinds" />
+		<ul class="grid grid-cols-1 gap-x-12 gap-y-10 @3xl:grid-cols-2">
+			{@render row(one, "One line", "Point at a day, or press the arrow keys, to read its value.")}
+			{@render row(several, "Several lines", "The numbers on top wear each line's colour.")}
+			{@render row(progress, "Still in progress", "The last part is dashed until the day ends.")}
+			{@render row(target, "With a goal", "The scale always reaches the goal line.")}
+		</ul>
+	</section>
+
+	<section class="flex flex-col gap-5">
+		<SectionHeader title="States" />
+		<ul class="grid grid-cols-1 gap-x-12 gap-y-10 @3xl:grid-cols-2">
+			{@render row(negative, "Below zero", "A solid line marks zero when a value drops under it.")}
+			{@render row(
+				gap,
+				"Missing days",
+				"The line breaks where nobody measured. It never drops to 0.",
+			)}
+			{@render row(
+				big,
+				"Big numbers and long names",
+				"The scale shortens its numbers, and names that would touch are skipped.",
+			)}
+			{@render row(single, "One point", "A single value is a dot, since a line needs two.")}
+			{@render row(loading, "Loading", "A skeleton holds the chart's place, so nothing jumps.")}
+			{@render row(empty, "Empty", "The chart says it has no data and keeps its height.")}
+		</ul>
+	</section>
+</div>

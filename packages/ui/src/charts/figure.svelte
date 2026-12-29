@@ -14,7 +14,8 @@
 	// =========================
 	type Trend = "up" | "down" | "neutral";
 	type SeriesValue = {
-		value: number;
+		/** Text, such as a dash for a missing value, is shown as it is. */
+		value: number | string;
 		label?: string;
 		color?: string;
 		/** Writes this row's value, when its unit isn't the others'. */
@@ -102,13 +103,17 @@
 				<!-- names its series and the text still clears AA in either theme. -->
 				<span class="hr-figure-value-row" style:--hr-series={row.color}>
 					<span class="hr-figure-value is-series">
-						<AnimatedValue
-							value={row.value}
-							format={row.format ?? format}
-							{formatOptions}
-							{locale}
-							duration={450}
-						/>
+						{#if typeof row.value === "number"}
+							<AnimatedValue
+								value={row.value}
+								format={row.format ?? format}
+								{formatOptions}
+								{locale}
+								duration={450}
+							/>
+						{:else}
+							{row.value}
+						{/if}
 					</span>
 					{#if rows.length > 1 && row.label}
 						<span class="hr-figure-series-label is-series">{row.label}</span>

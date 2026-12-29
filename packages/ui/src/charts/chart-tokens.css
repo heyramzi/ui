@@ -38,4 +38,30 @@
     --chart-card-shadow: var(--elev-card);
     --chart-card-shadow-hover: var(--elev-card-hover);
   }
+
+  /* An SVG keeps its own paint in high contrast mode, so a dark line vanished on a system black.
+     The charts take the system's text and page colours, and each hue is pulled toward them. */
+  @media (forced-colors: active) {
+    :where(
+      .hr-area-chart,
+      .hr-bar-chart,
+      .hr-line-chart,
+      .hr-sparkline,
+      .hr-number-chart,
+      .hr-legend,
+      .hr-donut-chart,
+      .hr-ring,
+      .hr-gauge,
+      .lc-tooltip-container
+    ) {
+      --foreground: CanvasText;
+      --color-foreground: CanvasText;
+      --background: Canvas;
+      --card: Canvas;
+      --color-brand: CanvasText;
+      --chart-label: CanvasText;
+      --chart-crosshair: CanvasText;
+      --chart-grid: color-mix(in srgb, CanvasText 25%, transparent);
+    }
+  }
 }

@@ -20,6 +20,11 @@ describe("labelTicks", () => {
     expect(ticks(scaleBand().domain(ages).range([0, 170]))).toEqual(ages);
   });
 
+  it("starts on the second name when the first would run into the value axis", () => {
+    const years = [2021, 2022, 2023, 2024, 2025, 2026].map((y) => `Fiscal year ${y}`);
+    expect(ticks(scaleBand().domain(years).range([0, 298]))).toEqual([years[1], years[4]]);
+  });
+
   it("gives a narrow plot of dates more than one", () => {
     const dates = scaleUtc()
       .domain([Date.UTC(2026, 9, 15), Date.UTC(2026, 10, 28)])
