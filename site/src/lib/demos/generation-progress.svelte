@@ -54,7 +54,7 @@
 {#snippet long()}
 	<GenerationProgress
 		status="generating"
-		label="Writing the proposal for Northwind's rebrand and new website"
+		label="Writing the proposal for Marlow Bakery's rebrand and new website"
 		progress={{
 			completed: 11,
 			total: 12,

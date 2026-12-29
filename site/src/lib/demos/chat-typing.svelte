@@ -45,7 +45,7 @@
 			{#if thinking}
 				Thinking <TypingDots />
 			{:else}
-				The invoice was paid on 3 December.
+				Halden Studio paid the invoice on 3 December.
 			{/if}
 		</p>
 		<Button variant="outline" size="sm" onclick={() => (thinking = !thinking)}>

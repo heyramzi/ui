@@ -23,7 +23,7 @@
 	];
 	const projects = [
 		{ title: "Halden Studio", pages: ["Brief", "Timeline", "Files"] },
-		{ title: "Northwind rebrand and new website", pages: ["Brief", "Invoices"] },
+		{ title: "Marlow Bakery rebrand and new website", pages: ["Brief", "Invoices"] },
 	];
 	const settings = ["General", "Members", "Billing"];
 
