@@ -33,6 +33,8 @@ test.beforeEach(async ({ page }) => {
 
 for (const path of galleryPages()) {
   test(path, async ({ page }, info) => {
+    // The load, axe and a stable full-page shot of the longest pages passed 90 s on CI (run 52553295730).
+    test.setTimeout(180_000);
     const errors: string[] = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(`console: ${msg.text()} (${msg.location().url})`);

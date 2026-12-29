@@ -12,7 +12,8 @@ export const test = base.extend({
     page.goto = async (url, options) => {
       const response = await goto(url, options);
       if (response?.ok()) {
-        await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+        // /blocks and /components mount every demo and passed 15 s on CI's shared CPU (run 52553295730).
+        await page.locator("html[data-hydrated]").waitFor({ state: "attached", timeout: 60_000 });
       }
       return response;
     };
