@@ -128,7 +128,7 @@ export function applyPlan(
   if (plan.date === null) return { ...task, personId: plan.personId, days: [] };
   const from = days.indexOf(plan.date);
   const shares = task.days.length
-    ? task.days.toSorted((a, b) => a.date.localeCompare(b.date)).map((day) => day.minutes)
+    ? [...task.days].sort((a, b) => a.date.localeCompare(b.date)).map((day) => day.minutes)
     : [task.estimateMinutes ?? 0];
   const spread =
     from === -1

@@ -182,7 +182,7 @@
 </section>
 
 {#snippet nobody()}
-	<AvatarFallback><User class="size-3.5" /></AvatarFallback>
+	<AvatarFallback><User aria-hidden="true" class="size-3.5" /></AvatarFallback>
 {/snippet}
 
 <style>
