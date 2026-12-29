@@ -22,6 +22,7 @@
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand } from "d3-scale";
 	import { curveMonotoneX } from "d3-shape";
+	import LoneDots from "#src/charts/lone-dots.svelte";
 	import Reveal from "#src/charts/reveal.svelte";
 	import { smoothSeries, type Smoothing } from "#src/charts/smoothing.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
@@ -164,6 +165,15 @@
 	const texty = $derived(typeof data[0]?.[xKey] === "string");
 	const place = $derived(new Map(data.map((d, i) => [d, i])));
 	const x = $derived(texty && !bars ? (d: TData) => place.get(d) ?? 0 : xKey);
+	// One point has no span to sit in, so it takes the middle instead of a corner.
+	const xDomain = $derived(texty && !bars && data.length === 1 ? [-1, 1] : undefined);
+	const yDomain = $derived.by(() => {
+		if (bars) return barDomain;
+		const levels = data.flatMap((d) => (d[yKey] == null ? [] : [Number(d[yKey])]));
+		const low = Math.min(...levels);
+		// A line that never moves runs through the middle: along the floor it reads as a zero.
+		return levels.length > 0 && low === Math.max(...levels) ? [low - 1, low + 1] : undefined;
+	});
 	const dot = $derived(endCap && !edge && !bars);
 	// A bar stands on zero, or its length lies.
 	const barDomain = $derived.by(() => {
@@ -187,7 +197,7 @@
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="hr-sparkline {className ?? ''}"
+	class={["hr-sparkline", className, { "hr-sparkline-has-active": active !== null }]}
 	aria-hidden={bare ? "true" : undefined}
 	data-bare={bare ? "" : undefined}
 	onpointerleave={(e) => {
@@ -207,7 +217,8 @@
 				{x}
 				xScale={band}
 				y={yKey}
-				yDomain={bars ? barDomain : undefined}
+				{xDomain}
+				{yDomain}
 				{padding}
 				tooltipContext={{ mode: bars ? "band" : "quadtree-x" }}
 				bind:context
@@ -221,12 +232,13 @@
 					</LinearGradient>
 					<Reveal bleed={3}>
 						{#if bars}
-							<Bars rounded="edge" radius={2} style="fill: {color}" />
+							<Bars rounded="edge" radius={2} style="fill: {color}" class="hr-sparkline-bars" />
 						{:else}
 							<!-- WHY no `y0`: it defaults to the bottom of the plot, which is what
 						     a fill under a sparkline wants whatever its domain is. -->
 							<Area y1={yKey} {curve} fill="url(#{uid})" />
 							<Spline {curve} style="stroke: {color}; fill: none" stroke-width="1.5" />
+							<LoneDots {data} y={yKey} {color} />
 						{/if}
 					</Reveal>
 					{#if dot && last}
@@ -239,7 +251,9 @@
 					{/if}
 					{#if !bare}
 						{#if bars}
+							<!-- WHY motion "none": the picked bar would slide between two bars. -->
 							<Highlight
+								motion="none"
 								bar={{ rounded: "edge", radius: 2, fill: color, class: "hr-sparkline-bar" }}
 							/>
 						{:else}
@@ -263,9 +277,16 @@
 			</Chart>
 		</ChartPlot>
 		{#if showLast && display}
-			<span class="hr-sparkline-value" style:color>
-				{formatValue(Number(display[yKey]))}
+			<span class="hr-sparkline-value" style:--hr-series={color}>
+				{display[yKey] == null ? "—" : formatValue(Number(display[yKey]))}
 			</span>
 		{/if}
+	{:else}
+		<p
+			class="hr-sparkline-empty"
+			style:height={typeof height === "number" ? `${height}px` : height}
+		>
+			{bare ? "" : words.noData}
+		</p>
 	{/if}
 </div>
