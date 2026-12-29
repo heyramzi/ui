@@ -76,6 +76,36 @@ export const PART_CREDIT: Record<string, Credit | undefined> = {
   },
 };
 
+/** The library's own name, short enough for a row. The rest are already short. */
+const LIBRARY: Record<string, string | undefined> = {
+  "Jakub Antalík": "Libraries.dev",
+  "motion-primitives": "Motion Primitives",
+  "Vercel's AI Elements": "AI Elements",
+  "Bklit UI": "Bklit",
+  "Aceternity UI": "Aceternity",
+};
+
+/** The library a part comes from, for its label. Only shadcn's code is kept in sync with the original;
+ * the others are where ours started. */
+export function libraryOf(
+  slug: string,
+  shadcnDocs: string | undefined,
+): { label: string; href: string; hint: string } | undefined {
+  if (shadcnDocs)
+    return {
+      label: "shadcn",
+      href: shadcnDocs,
+      hint: "Kept in sync with shadcn. Open the original",
+    };
+  const part = PART_CREDIT[slug];
+  if (!part) return;
+  return {
+    label: LIBRARY[part.by] ?? part.by,
+    href: part.href,
+    hint: `${part.name}, from ${part.by}. Open the original`,
+  };
+}
+
 /** Every original behind a part: the component it started from, then each motion it uses. */
 export function creditsOf(item: AtlasItem, shadcnDocs: string | undefined): Credit[] {
   const part = PART_CREDIT[item.slug];
