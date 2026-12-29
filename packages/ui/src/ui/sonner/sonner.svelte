@@ -51,11 +51,13 @@
 		box-shadow: var(--ring-focus);
 	}
 
+	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"]) {
+		box-shadow: var(--elev-raised);
+	}
+
 	/* A toast takes focus too, and keeps the shadow it floats on. */
 	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"]:focus-visible) {
-		box-shadow:
-			var(--ring-focus),
-			0 4px 12px rgb(0 0 0 / 0.1);
+		box-shadow: var(--ring-focus), var(--elev-raised);
 	}
 
 	/* High contrast mode drops shadows, so there the ring is an outline. */

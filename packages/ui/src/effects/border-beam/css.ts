@@ -43,8 +43,8 @@ function commonHostRules(id: string, still = ""): string {
 [data-beam="${id}"][data-paused] [data-beam-bloom] { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-beam="${id}"][data-active] { animation: beam-fade-in-${id} 0.6s ease forwards; ${still} }
-  [data-beam="${id}"][data-fading] { animation: beam-fade-out-${id} 0.5s ease forwards; ${still} }
+  [data-beam="${id}"][data-active] { animation: beam-fade-in-${id} var(--duration-overlay, 500ms) ease forwards; ${still} }
+  [data-beam="${id}"][data-fading] { animation: beam-fade-out-${id} var(--duration-overlay, 500ms) ease forwards; ${still} }
   [data-beam="${id}"]::before,
   [data-beam="${id}"]::after,
   [data-beam="${id}"] [data-beam-bloom] { animation: none !important; }
@@ -62,8 +62,8 @@ function spinHeader(id: string, borderRadius: number, duration: number): string 
 @property --beam-opacity-${id} { syntax: "<number>"; initial-value: 0; inherits: true; }
 
 [data-beam="${id}"] { position: relative; border-radius: ${borderRadius}px; overflow: hidden; }
-[data-beam="${id}"][data-active] { animation: beam-spin-${id} ${duration}s linear infinite, beam-fade-in-${id} 0.6s ease forwards; }
-[data-beam="${id}"][data-fading] { animation: beam-spin-${id} ${duration}s linear infinite, beam-fade-out-${id} 0.5s ease forwards; }
+[data-beam="${id}"][data-active] { animation: beam-spin-${id} ${duration}s linear infinite, beam-fade-in-${id} var(--duration-overlay, 500ms) ease forwards; }
+[data-beam="${id}"][data-fading] { animation: beam-spin-${id} ${duration}s linear infinite, beam-fade-out-${id} var(--duration-overlay, 500ms) ease forwards; }
 `;
 }
 
@@ -448,7 +448,7 @@ function generateLineCss(o: CssOptions): string {
     beam-breathe-${id} ${(duration * 1.3).toFixed(1)}s ease-in-out infinite,
     beam-spike-${id} ${(duration * 1.33).toFixed(1)}s ease-in-out infinite,
     beam-spike2-${id} ${(duration * 1.7).toFixed(1)}s ease-in-out infinite,
-    beam-fade-in-${id} 0.6s ease forwards;
+    beam-fade-in-${id} var(--duration-overlay, 500ms) ease forwards;
 }
 
 [data-beam="${id}"][data-fading] {
@@ -458,7 +458,7 @@ function generateLineCss(o: CssOptions): string {
     beam-breathe-${id} ${(duration * 1.3).toFixed(1)}s ease-in-out infinite,
     beam-spike-${id} ${(duration * 1.33).toFixed(1)}s ease-in-out infinite,
     beam-spike2-${id} ${(duration * 1.7).toFixed(1)}s ease-in-out infinite,
-    beam-fade-out-${id} 0.5s ease forwards;
+    beam-fade-out-${id} var(--duration-overlay, 500ms) ease forwards;
 }
 
 [data-beam="${id}"][data-active]::after,

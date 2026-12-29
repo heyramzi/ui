@@ -50,7 +50,7 @@ const RULES: Rule[] = [
     severity: "medium",
     layers: ALL,
     where: "both",
-    test: /\bduration-(?:\d+|\[\d+m?s\])(?![\w-])|(?:transition|animation)(?:-duration)?:[^;]*(?<![\w(,-])(?!0m?s)\d*\.?\d+m?s\b/,
+    test: /\bduration-(?:(?!0\b)\d+|\[\d+m?s\])(?![\w-])|(?:transition|animation)(?:-duration)?:[^;]*(?<![\w(,-])(?!0m?s)\d*\.?\d+m?s\b/,
     // A loop runs at the pace of what it shows. The scale is for a change of state.
     unless: /\binfinite\b/,
     fix: "Use a --duration-* token.",
@@ -103,7 +103,7 @@ const RULES: Rule[] = [
     // Read on the whole tag: a full-width row, a cover over a card, a hidden input, a bare field inside
     // a box that draws its edge, and a row on a shared recipe aren't small controls redrawn by hand.
     unless:
-      /type="(?:hidden|file)"|sr-only|\bw-full\b|\binset-0\b|(?<!:)bg-transparent\b|TriggerClass\(/,
+      /type="(?:hidden|file)"|sr-only|\bw-full\b|\bw-\[calc\(100%|\binset-0\b|(?<!:)bg-transparent\b|TriggerClass\(/,
     fix: "Build on the kit's Button, Input or Textarea.",
   },
   {
