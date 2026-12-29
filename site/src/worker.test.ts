@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
+import { moved } from "#lib/moved.js";
+import { cardBySlug } from "#lib/nav.js";
 import worker from "#src/worker.js";
 
 const files: Record<string, [body: string, type: string]> = {
@@ -60,5 +62,22 @@ describe("the site's Markdown twins", () => {
     expect(missing.status).toBe(404);
     expect(missing.headers.get("content-type")).toContain("text/markdown");
     expect(await missing.text()).toContain("/llms.txt");
+  });
+});
+
+describe("a page whose part was renamed", () => {
+  it("lands on the part that replaced it, its twin too", async () => {
+    const page = await get("/components/language-flag");
+    expect(page.status).toBe(301);
+    expect(page.headers.get("location")).toBe("https://ui.heyramzi.com/components/flag");
+    const twin = await get("/components/bubble.md");
+    expect(twin.headers.get("location")).toBe("https://ui.heyramzi.com/components/message.md");
+  });
+
+  it("points only at pages that exist, from names that don't", () => {
+    for (const [from, to] of Object.entries(moved)) {
+      expect(cardBySlug(from), from).toBeUndefined();
+      expect(cardBySlug(to ?? ""), to).toBeDefined();
+    }
   });
 });

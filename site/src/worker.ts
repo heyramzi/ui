@@ -1,3 +1,4 @@
+import { moved } from "#lib/moved.js";
 import { twinOf } from "#lib/twin.js";
 import { assetDocs, handleMcp } from "#src/mcp/server.js";
 
@@ -7,23 +8,18 @@ export interface Env {
   ASSETS: { fetch: typeof fetch };
 }
 
-// WHY: a removed or renamed page keeps its links on the web, and Google reports the 404 until it
-// lands on the page that replaced it. ThinkingDots became a label on TypingDots (TSK-2171), and
-// /components/ai-thinking still drew "Not found (404)" in Search Console (TSK-4921). Bubble's parts
-// moved into Message (TSK-5090). Data table was the parts Table view is made of (TSK-5159).
-const moved: Record<string, string> = {
-  "/components/ai-thinking": "/components/chat-typing",
-  "/components/bubble": "/components/message",
-  "/components/bubble.md": "/components/message.md",
-  "/components/data-table": "/components/table-view",
-  "/components/data-table.md": "/components/table-view.md",
-};
+/** Where an old component page went, its Markdown twin too. */
+function movedTo(pathname: string): string | undefined {
+  const [, slug = "", twin = ""] = /^\/components\/([^/.]+)(\.md)?\/?$/.exec(pathname) ?? [];
+  const to = moved[slug];
+  return to && `/components/${to}${twin}`;
+}
 
 // The site is public: the Worker serves the built assets, and `/mcp` answers agents from them.
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const to = moved[url.pathname.replace(/\/$/, "")];
+    const to = movedTo(url.pathname);
     if (to) return Response.redirect(`${url.origin}${to}`, 301);
     if (url.pathname === "/mcp" || url.pathname === "/mcp/")
       return handleMcp(request, assetDocs(env.ASSETS, url.origin));

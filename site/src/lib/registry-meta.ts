@@ -32,7 +32,7 @@ export const meta: Record<string, Meta> = {
     title: "Flag",
     icon: "tag",
     description: "A country's flag from its ISO code or a language, sized to the text beside it.",
-    height: 560,
+    height: 960,
   },
   "file-drop-zone": {
     title: "File drop zone",
