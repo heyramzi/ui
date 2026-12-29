@@ -29,6 +29,33 @@ export function softTop(values: number[]): number {
   return top > usual * 2 ? usual * 1.3 : top;
 }
 
+/** The ends a caller sets on a value axis. `target` is a reference line's value. */
+type Ends = { yMin?: number; yMax?: number; softMax?: boolean; target?: number };
+
+/** Where the value axis ends. A `yMax` holds whatever the values do, and only a target lifts it. */
+export function axisTop(
+  values: number[],
+  { yMax, softMax = false, target = -Infinity }: Ends = {},
+): number {
+  if (yMax !== undefined) return Math.max(yMax, target);
+  return softMax ? softTop(values) : Math.max(0, ...values);
+}
+
+/** The value axis for every value a chart draws, its target included, with the ends the caller set. */
+export function fitAxis(values: number[], ends: Ends = {}): ValueAxis {
+  const { yMin, yMax } = ends;
+  const top = axisTop(values, ends);
+  const axis: ValueAxis =
+    yMin === undefined || yMin <= 0
+      ? valueAxis(Math.min(yMin ?? 0, ...values), top)
+      : { domain: [yMin, top], nice: true, ticks: 4 };
+  const from = axis.domain[0];
+  if (yMax === undefined || top <= from) return axis;
+  // A set end stays where it is, so nothing rounds it up.
+  const ticks = Array.isArray(axis.ticks) ? axis.ticks.filter((t) => t <= top) : axis.ticks;
+  return { domain: [from, top], nice: false, ticks };
+}
+
 /** Whether a target's label, which sits over its line, has more room at the end of the plot. */
 export function labelAtEnd(target: number, first: number[], last: number[]): boolean {
   const room = (values: number[]) =>

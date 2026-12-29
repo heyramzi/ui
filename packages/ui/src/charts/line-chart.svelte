@@ -4,6 +4,7 @@
 	// =========================
 	import "#src/charts/chart-tokens.css";
 	import "#src/charts/line-chart.css";
+	import "#src/charts/chart-fill.css";
 	import {
 		Area,
 		Axis,
@@ -17,37 +18,43 @@
 	} from "layerchart";
 	import AxisPill from "#src/charts/axis-pill.svelte";
 	import Backdrop from "#src/charts/backdrop.svelte";
-	import { chartTable } from "#src/charts/chart-a11y.js";
-	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
+	import ReferenceLine, {
+		type ChartReference,
+		type ChartXReference,
+	} from "#src/charts/reference-line.svelte";
+	import ChartHead from "#src/charts/chart-head.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { curveMonotoneX } from "d3-shape";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
-	import Figure from "#src/charts/figure.svelte";
 	import type { ChartBackdrop } from "#src/charts/fills.js";
 	import HoverDots from "#src/charts/hover-dots.svelte";
 	import HoverFocus from "#src/charts/hover-focus.svelte";
+	import {
+		nameSeries,
+		SERIES_DASH,
+		type ChartResting,
+		type LineSeries,
+	} from "#src/charts/line-series.js";
 	import LoneDots from "#src/charts/lone-dots.svelte";
 	import { DOMAIN_MOTION, TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import { labelTicks, TICK_DROP } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
+	import { readoutTable, tooltipRows, type ChartDetail } from "#src/charts/readout.js";
 	import Reveal from "#src/charts/reveal.svelte";
+	import { ticksForWidth } from "#src/charts/smoothing.js";
 	import TailClip from "#src/charts/tail-clip.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks } from "#src/charts/stack.js";
-	import { labelAtEnd, softTop, valueAxis } from "#src/charts/value-axis.js";
+	import { fitAxis, labelAtEnd } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
 	// TYPES
 	// =========================
-	type Series = {
-		key: keyof TData & string;
-		label?: string;
-		color?: string;
-	};
+	type Series = LineSeries<keyof TData & string>;
 
 	interface Props {
 		data: TData[];
@@ -55,7 +62,9 @@
 		yKey?: keyof TData & string;
 		series?: Series[];
 		color?: string;
-		height?: number;
+		/** Body height in px, or "fill" to grow to the parent's height. The parent needs one: a
+		 * `height`, or a flex column with a `min-height`. */
+		height?: number | "fill";
 		smooth?: boolean;
 		/**
 		 * Softens the left and right ends of the gradient fill instead of cutting them off at the plot edge.
@@ -69,7 +78,7 @@
 		backdrop?: ChartBackdrop;
 		/** `"light"` runs a glow in the series colours along the edge of the entrance. */
 		reveal?: "light";
-		/** The gradient under each line. Turn it off when several lines cross. */
+		/** The gradient under each line. Turn it off when several lines cross. A series' own `area` wins. */
 		area?: boolean;
 		/** Draw a ring marker at every data point. */
 		showMarkers?: boolean;
@@ -81,10 +90,31 @@
 		softMax?: boolean;
 		/** Where the value axis starts. Raise it to look closer at values far from zero. */
 		yMin?: number;
+		/** Where the value axis ends, like 1 for a share. A value over it runs off the top. */
+		yMax?: number;
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
+		/** X axis tick label. Return "" to skip a tick. Defaults to formatX. */
+		formatTick?: (v: unknown) => string;
+		/** The most labels on the x axis. Left out, every label that fits is drawn. */
+		xTicks?: number;
 		/** A dashed line at a target, budget or limit. The value axis always reaches it. */
 		reference?: ChartReference;
+		/** An upright dashed line at an x value, like today. Outside the data it isn't drawn. */
+		xReference?: ChartXReference;
+		/**
+		 * The headline while no point is hovered, like a period total. Defaults to the last point.
+		 * `values`, keyed by series, shows one figure per series side by side in its colour, so it also reads as the legend.
+		 */
+		resting?: ChartResting<keyof TData & string>;
+		/** The figures above the plot. Turn them off where the numbers are already on the page. */
+		showFigure?: boolean;
+		/** A dot and a name per series above the plot, for when the figures don't name them. */
+		showLegend?: boolean;
+		/** Extra tooltip rows under the values, for a second measure of the same row. */
+		details?: (d: TData) => ChartDetail[];
+		/** Adds the series up in a last tooltip row. A lone series has none. */
+		showTotal?: boolean;
 		/** The chart's accessible name. Its data range and values are read after it. */
 		label?: string;
 		/** Column header for the x values in the hidden table. Defaults to xKey. */
@@ -114,9 +144,18 @@
 		dashArray = "5 4",
 		softMax = false,
 		yMin,
+		yMax,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
+		formatTick,
+		xTicks,
 		reference,
+		xReference,
+		resting,
+		showFigure = true,
+		showLegend = false,
+		details,
+		showTotal = false,
 		label = "Line chart",
 		xLabel,
 		labels,
@@ -129,6 +168,8 @@
 	const propsId = $props.id();
 	const uid = `hr-line-${propsId}`;
 	let active = $state<TData | null>(null);
+	/** The legend row under the pointer: its line stays, the others step back. */
+	let pointedAt = $state<number | null>(null);
 	let context = $state<ChartState<TData>>();
 
 	// ========================= FUNCTIONS ========================= WHY: called from the tooltip header's value expression so it re-runs on every active-point change; an unread {@const} side effect only evaluates once.
@@ -141,9 +182,9 @@
 		return formatX(d[xKey]);
 	}
 
-	/** A missing point reads as no data, never the 0 Number(null) would claim. */
-	function shown(value: unknown): string {
-		return value == null ? words.noData : formatValue(Number(value));
+	/** Another series is pointed at in the legend. */
+	function stepsBack(i: number): boolean {
+		return pointedAt !== null && pointedAt !== i;
 	}
 
 	function step(i: number | null) {
@@ -159,27 +200,13 @@
 	// DERIVED
 	// =========================
 	const words = $derived(chartLabels(labels));
-	const series = $derived(
-		seriesInput && seriesInput.length > 0
-			? seriesInput.map((s, i) => ({
-					key: s.key,
-					label: s.label ?? s.key,
-					color: s.color ?? `var(--chart-series-${(i % 6) + 1})`,
-				}))
-			: yKey
-				? [{ key: yKey, label: yKey, color }]
-				: [],
-	);
+	const grows = $derived(height === "fill");
+	const series = $derived(nameSeries<Series>(seriesInput, yKey ? { key: yKey, color } : undefined));
 	const levels = $derived([
 		reference?.value ?? 0,
 		...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))),
 	]);
-	const top = $derived(softMax ? softTop(levels) : Math.max(0, ...levels));
-	const axis = $derived(
-		yMin === undefined || yMin <= 0
-			? valueAxis(Math.min(yMin ?? 0, ...levels), top)
-			: { domain: [yMin, top] as [number, number], nice: true, ticks: 4 },
-	);
+	const axis = $derived(fitAxis(levels, { yMin, yMax, softMax, target: reference?.value }));
 	/** The fill stands on zero, or on the axis when it starts above zero. */
 	const base = () => Math.max(0, axis.domain[0]);
 	const ends = (d: TData) => series.map((s) => Number(d[s.key] ?? 0));
@@ -197,24 +224,15 @@
 			? data[dashFromIndex]
 			: null,
 	);
-	const figureRows = $derived(
-		display
-			? series.map((s) => ({
-					value: display[s.key] == null ? "—" : Number(display[s.key]),
-					label: s.label,
-					color: s.color,
-				}))
-			: null,
-	);
-	const table = $derived(
-		chartTable(
-			data,
-			(d) => formatX(d[xKey]),
-			series.map((s) => ({ label: s.label, value: (d: TData) => d[s.key] })),
-			formatValue,
-			{ xLabel: xLabel ?? xKey, labels: words },
-		),
-	);
+	const tickLabel = $derived(formatTick ?? formatX);
+	const readout = $derived({
+		series,
+		totalOf: showTotal && series.length > 1 ? series.map((s) => s.key) : [],
+		details,
+		format: formatValue,
+		words,
+	});
+	const table = $derived(readoutTable(data, (d) => formatX(d[xKey]), readout, xLabel ?? xKey));
 </script>
 
 <!-- =========================== -->
@@ -223,16 +241,23 @@
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="hr-line-chart {className ?? ''}"
+	class={["hr-line-chart", { "hr-chart-fill": grows }, className]}
 	onpointerleave={(e) => {
 		if (e.pointerType !== "touch") active = null;
 	}}
 >
-	{#if figureRows && display}
-		<Figure series={figureRows} eyebrow={formatX(display[xKey])} format={formatValue} size="md" />
-	{:else}
-		<Figure value="—" eyebrow={words.latest} size="md" />
-	{/if}
+	<ChartHead
+		{series}
+		row={display}
+		hovered={active !== null}
+		{resting}
+		eyebrow={display ? formatX(display[xKey]) : ""}
+		format={formatValue}
+		{words}
+		{showFigure}
+		{showLegend}
+		bind:pointedAt
+	/>
 
 	{#snippet strokes(s: (typeof series)[number])}
 		<!-- WHY clips and not two shorter lines: a curve through fewer points bends differently, and the fill leaves it. -->
@@ -242,7 +267,8 @@
 				{curve}
 				style="stroke: {s.color}; fill: none"
 				stroke-width="2"
-				stroke-linecap="round"
+				stroke-linecap={s.dashed ? undefined : "round"}
+				stroke-dasharray={s.dashed ? SERIES_DASH : undefined}
 			/>
 		</g>
 		{#if tailFrom}
@@ -258,7 +284,13 @@
 		{/if}
 	{/snippet}
 
-	<ChartPlot class="hr-chart-body" height="{height}px" {label} {table} onStep={step}>
+	<ChartPlot
+		class="hr-chart-body"
+		height={grows ? null : `${height}px`}
+		{label}
+		{table}
+		onStep={step}
+	>
 		{#if data.length === 0}
 			<div class="empty"><p>{words.noData}</p></div>
 		{:else}
@@ -269,7 +301,7 @@
 					y={series[0]?.key}
 					yDomain={axis.domain}
 					yNice={axis.nice}
-					padding={{ left: 48, bottom: 28, top: 8, right: 12 }}
+					padding={{ left: 48, bottom: 28, top: xReference ? 24 : 8, right: 12 }}
 					tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 					motion={several ? DOMAIN_MOTION : undefined}
 					bind:context
@@ -279,8 +311,8 @@
 						<Axis
 							placement="bottom"
 							tickLength={TICK_DROP}
-							format={(v) => formatX(v)}
-							ticks={labelTicks(formatX)}
+							format={(v) => tickLabel(v)}
+							ticks={xTicks === undefined ? labelTicks(tickLabel) : ticksForWidth(xTicks)}
 						/>
 						{#if backdrop}
 							<Backdrop pattern={backdrop} />
@@ -290,6 +322,12 @@
 							</g>
 						{/if}
 						<ZeroLine />
+						{#if xReference}
+							<ReferenceLine
+								reference={{ ...xReference, color: xReference.color ?? "var(--chart-label)" }}
+								upright
+							/>
+						{/if}
 						{#if tailFrom}
 							<TailClip id={uid} from={tailFrom} />
 						{/if}
@@ -300,41 +338,47 @@
 						<HoverFocus>
 							<Reveal effect={reveal}>
 								{#each series as s, i (s.key)}
-									{#if area}
-										{const under = $derived(sinks(data, s.key))}
-										<LinearGradient id="{uid}-{i}" vertical>
-											{#snippet stopsContent()}
-												<stop offset="0%" stop-color={s.color} stop-opacity={under ? 0.01 : 0.22} />
-												<stop
-													offset="100%"
-													stop-color={s.color}
-													stop-opacity={under ? 0.22 : 0.01}
-												/>
-											{/snippet}
-										</LinearGradient>
-										<Area
-											y0={base}
-											y1={s.key}
-											{curve}
-											fill="url(#{uid}-{i})"
-											mask={fadeMask}
-											line={false}
-											class="hr-line-area"
-										/>
-									{/if}
-									{@render strokes(s)}
-									{#if !showMarkers}
-										<LoneDots {data} y={s.key} color={s.color} />
-									{:else}
-										<Points
-											y={s.key}
-											r={3}
-											fill="var(--background, white)"
-											stroke={s.color}
-											stroke-width={2}
-											class="hr-line-marker"
-										/>
-									{/if}
+									<g class={["hr-hover-dim", { "hr-hover-dimmed": stepsBack(i) }]}>
+										{#if s.area ?? area}
+											{const under = $derived(sinks(data, s.key))}
+											<LinearGradient id="{uid}-{i}" vertical>
+												{#snippet stopsContent()}
+													<stop
+														offset="0%"
+														stop-color={s.color}
+														stop-opacity={under ? 0.01 : 0.22}
+													/>
+													<stop
+														offset="100%"
+														stop-color={s.color}
+														stop-opacity={under ? 0.22 : 0.01}
+													/>
+												{/snippet}
+											</LinearGradient>
+											<Area
+												y0={base}
+												y1={s.key}
+												{curve}
+												fill="url(#{uid}-{i})"
+												mask={fadeMask}
+												line={false}
+												class="hr-line-area"
+											/>
+										{/if}
+										{@render strokes(s)}
+										{#if !showMarkers}
+											<LoneDots {data} y={s.key} color={s.color} />
+										{:else}
+											<Points
+												y={s.key}
+												r={3}
+												fill="var(--background, white)"
+												stroke={s.color}
+												stroke-width={2}
+												class="hr-line-marker"
+											/>
+										{/if}
+									</g>
 								{/each}
 							</Reveal>
 							{#snippet segment()}
@@ -356,8 +400,8 @@
 						{#snippet children({ data: d })}
 							<Tooltip.Header value={trackActive(d as TData)} />
 							<Tooltip.List>
-								{#each series as s (s.key)}
-									<Tooltip.Item label={s.label} value={shown(d[s.key])} color={s.color} />
+								{#each tooltipRows(d as TData, readout) as row, i (i)}
+									<Tooltip.Item label={row.label} value={row.value} color={row.color} />
 								{/each}
 							</Tooltip.List>
 						{/snippet}

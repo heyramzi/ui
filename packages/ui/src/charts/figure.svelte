@@ -38,7 +38,7 @@
 		caption?: string;
 		/** Uppercase context label under the value (chart headers, e.g. "JUN"). */
 		eyebrow?: string;
-		/** Left header (md, monospace) vs centered overlay reuse later. */
+		/** Left for a chart header, centered over a round chart. */
 		align?: "start" | "center";
 		/** Value scale: md = chart header, lg = KPI card. */
 		size?: "md" | "lg";

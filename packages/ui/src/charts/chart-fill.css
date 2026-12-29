@@ -1,0 +1,26 @@
+@layer theme, base, components, utilities;
+
+/* `height="fill"` on LineChart and AreaChart. Plain stylesheet (see area-chart.css for why). */
+
+@layer components {
+  /* Takes what's left of a flex column, or all of a parent with a height of its own. */
+  .hr-chart-fill {
+    flex: 1 1 0%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .hr-chart-fill .hr-chart-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0px;
+    min-height: 0;
+  }
+
+  /* WHY flex and not the 100% height it comes with: under a parent sized by `min-height`, a
+     percentage resolves to 0. */
+  .hr-chart-fill .hr-chart-body > * {
+    flex: 1 1 0px;
+    min-height: 0;
+  }
+}

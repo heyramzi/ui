@@ -1110,8 +1110,9 @@
         },
         {
           "name": "height",
-          "type": "number",
-          "default": "240"
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height. The parent needs one: a `height`, or a flex column with a `min-height`."
         },
         {
           "name": "stacked",
@@ -1158,9 +1159,20 @@
           "default": "(v) => String(v)"
         },
         {
+          "name": "formatTick",
+          "type": "(v: unknown) => string",
+          "description": "X axis tick label. Return \"\" to skip a tick. Defaults to formatX."
+        },
+        {
           "name": "xTicks",
           "type": "number",
-          "default": "6"
+          "default": "6",
+          "description": "The most labels on the x axis."
+        },
+        {
+          "name": "yMax",
+          "type": "number",
+          "description": "Where the left value axis ends, like 1 for a share. A value over it runs off the top."
         },
         {
           "name": "reference",
@@ -1168,9 +1180,37 @@
           "description": "A target drawn across the plot, like the deal a cost runs up to."
         },
         {
+          "name": "xReference",
+          "type": "ChartXReference",
+          "description": "An upright dashed line at an x value, like today. Outside the data it isn't drawn."
+        },
+        {
           "name": "resting",
-          "type": "{ value?: number; values?: Partial<Record<keyof TData & string, number>>; label: string; }",
+          "type": "ChartResting<keyof TData & string>",
           "description": "The headline while no point is hovered, like a period total. Defaults to the last point. `values`, keyed by series, shows one figure per series side by side in its colour, so it also reads as the legend."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "The figures above the plot. Turn them off where the numbers are already on the page."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "false",
+          "description": "A dot and a name per series above the plot, for when the figures don't name them."
+        },
+        {
+          "name": "details",
+          "type": "(d: TData) => ChartDetail[]",
+          "description": "Extra tooltip rows under the values, for a second measure of the same row."
+        },
+        {
+          "name": "showTotal",
+          "type": "boolean",
+          "default": "false",
+          "description": "Adds the left-axis series up in a last tooltip row. A lone series has none."
         },
         {
           "name": "smoothing",
@@ -7834,8 +7874,9 @@
         },
         {
           "name": "height",
-          "type": "number",
-          "default": "240"
+          "type": "number | \"fill\"",
+          "default": "240",
+          "description": "Body height in px, or \"fill\" to grow to the parent's height. The parent needs one: a `height`, or a flex column with a `min-height`."
         },
         {
           "name": "smooth",
@@ -7863,7 +7904,7 @@
           "name": "area",
           "type": "boolean",
           "default": "true",
-          "description": "The gradient under each line. Turn it off when several lines cross."
+          "description": "The gradient under each line. Turn it off when several lines cross. A series' own `area` wins."
         },
         {
           "name": "showMarkers",
@@ -7894,6 +7935,11 @@
           "description": "Where the value axis starts. Raise it to look closer at values far from zero."
         },
         {
+          "name": "yMax",
+          "type": "number",
+          "description": "Where the value axis ends, like 1 for a share. A value over it runs off the top."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -7904,9 +7950,52 @@
           "default": "(v) => String(v)"
         },
         {
+          "name": "formatTick",
+          "type": "(v: unknown) => string",
+          "description": "X axis tick label. Return \"\" to skip a tick. Defaults to formatX."
+        },
+        {
+          "name": "xTicks",
+          "type": "number",
+          "description": "The most labels on the x axis. Left out, every label that fits is drawn."
+        },
+        {
           "name": "reference",
           "type": "ChartReference",
           "description": "A dashed line at a target, budget or limit. The value axis always reaches it."
+        },
+        {
+          "name": "xReference",
+          "type": "ChartXReference",
+          "description": "An upright dashed line at an x value, like today. Outside the data it isn't drawn."
+        },
+        {
+          "name": "resting",
+          "type": "ChartResting<keyof TData & string>",
+          "description": "The headline while no point is hovered, like a period total. Defaults to the last point. `values`, keyed by series, shows one figure per series side by side in its colour, so it also reads as the legend."
+        },
+        {
+          "name": "showFigure",
+          "type": "boolean",
+          "default": "true",
+          "description": "The figures above the plot. Turn them off where the numbers are already on the page."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "false",
+          "description": "A dot and a name per series above the plot, for when the figures don't name them."
+        },
+        {
+          "name": "details",
+          "type": "(d: TData) => ChartDetail[]",
+          "description": "Extra tooltip rows under the values, for a second measure of the same row."
+        },
+        {
+          "name": "showTotal",
+          "type": "boolean",
+          "default": "false",
+          "description": "Adds the series up in a last tooltip row. A lone series has none."
         },
         {
           "name": "label",

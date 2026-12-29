@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+/* The legend over a plot. Plain stylesheet (see area-chart.css for why). */
+
+@layer components {
+  /* A legend row is padded for its hover fill, so it's pulled back to line its dot up with the plot. */
+  .hr-chart-head-legend.hr-legend {
+    width: auto;
+    margin-inline: -0.375rem;
+  }
+}

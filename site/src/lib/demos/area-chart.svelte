@@ -34,6 +34,16 @@
 		visitors: i > 11 && i < 17 ? null : 420 + i * 9 + ((i * 37) % 90),
 	}));
 
+	const flat = [
+		{ year: "2020", value: 240_000, debt: 212_000 },
+		{ year: "2021", value: 251_000, debt: 203_000 },
+		{ year: "2022", value: 268_000, debt: 193_000 },
+		{ year: "2023", value: 262_000, debt: 183_000 },
+		{ year: "2024", value: 271_000, debt: 164_000 },
+		{ year: "2025", value: 284_000, debt: 151_000 },
+		{ year: "2026", value: 296_000, debt: 138_000 },
+	];
+
 	const euro = (v: number) => `${v < 0 ? "-" : ""}€${Math.abs(v).toLocaleString("en-GB")}`;
 	const day = (d: unknown) =>
 		(d as Date).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -104,6 +114,50 @@
 		label="Revenue"
 		height={200}
 	/>
+{/snippet}
+
+{#snippet against()}
+	<AreaChart
+		data={flat}
+		xKey="year"
+		series={[
+			{ key: "value", label: "Value", color: "var(--chart-2)" },
+			{ key: "debt", label: "Debt", color: "var(--destructive)", dashed: true, area: false },
+		]}
+		showFigure={false}
+		showLegend
+		xReference={{ value: "2023", label: "New loan" }}
+		details={(d) => [
+			{
+				label: "Owned",
+				value: `${euro(d.value - d.debt)} (${Math.round((1 - d.debt / d.value) * 100)}%)`,
+			},
+		]}
+		formatValue={euro}
+		label="Value of the flat and what is left to pay"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet fills()}
+	<div class="flex min-h-68 flex-col">
+		<AreaChart
+			data={hours}
+			xKey="week"
+			series={[
+				{ key: "design", label: "Design" },
+				{ key: "build", label: "Build" },
+				{ key: "support", label: "Support" },
+			]}
+			stacked
+			showFigure={false}
+			showLegend
+			showTotal
+			formatValue={(v) => `${v} h`}
+			label="Hours by team, with their total"
+			height="fill"
+		/>
+	</div>
 {/snippet}
 
 {#snippet negative()}
@@ -178,6 +232,16 @@
 				pattern,
 				"Pattern fill",
 				"The number on top is the total until you point at a month.",
+			)}
+			{@render row(
+				against,
+				"One area, one line",
+				"The debt is a dashed line with no fill, so the two colours never mix.",
+			)}
+			{@render row(
+				fills,
+				"As tall as its panel",
+				"The chart takes the height that's left. Point at a week to add the teams up.",
 			)}
 		</ul>
 	</section>
