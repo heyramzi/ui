@@ -70,6 +70,18 @@
 	// DERIVED
 	// =========================
 	let facts = $derived((meta ?? []).filter((item): item is string => Boolean(item)));
+	let rowClass = $derived(
+		cn(
+			"t-press flex w-full items-start gap-3 px-3 text-left",
+			density === "compact" ? "py-1 any-pointer-coarse:py-2.5" : "py-3 any-pointer-coarse:py-3.5",
+			workLooks.row,
+			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
+			"focus-visible:outline-none focus-visible:shadow-(--ring-focus-inset)",
+			// Room for the actions only where they always show; a hover-only reserve
+			// cost every title 96px. The overlay below sits on its own surface instead.
+			actions && "any-pointer-coarse:pr-24",
+		),
+	);
 
 	// =========================
 	// FUNCTIONS
@@ -96,6 +108,52 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
+{#snippet content()}
+	{#if leading}
+		<span class="shrink-0">{@render leading()}</span>
+	{/if}
+	<!-- The title owns its column. A chip beside it took a third of the width
+		     and clamped two-line titles. -->
+	<span class={cn("flex min-w-0 flex-1 flex-col", density === "default" && "gap-1")}>
+		<span
+			class={cn("text-sm font-medium leading-snug", titleLines === 2 ? "line-clamp-2" : "truncate")}
+			{title}
+		>
+			{title}
+		</span>
+		<!-- The state rides the preview, not the facts. Facts are `shrink-0`, so
+			     at 280px the chip got pushed off the row. Prose can give up width. -->
+		{#if preview || trailing}
+			<span class="flex min-w-0 items-center text-xs text-muted-foreground">
+				{#if preview}
+					<span class="truncate" title={preview}>{preview}</span>
+				{/if}
+				{#if trailing}
+					<span class="ml-auto flex shrink-0 items-center gap-1.5 pl-2">
+						{@render trailing()}
+					</span>
+				{/if}
+			</span>
+		{/if}
+		{#if facts.length > 0 || metaTrail}
+			<span class="flex min-w-0 items-center text-xs text-muted-foreground">
+				{#each facts as fact, i (i)}
+					{#if i > 0}
+						<span aria-hidden="true" class="mx-1.5 shrink-0 opacity-40">&middot;</span>
+					{/if}
+					{const flexible = $derived(i === (metaTruncate === "last" ? facts.length - 1 : 0))}
+					<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}>
+						{fact}
+					</span>
+				{/each}
+				{#if metaTrail}
+					<span class="ml-1.5 flex shrink-0 items-center gap-1">{@render metaTrail()}</span>
+				{/if}
+			</span>
+		{/if}
+	</span>
+{/snippet}
+
 <!-- Rows part by space, and only the open one is a card (DESIGN.md, List rows). p-px holds that
      card's 1px shadow edge inside the row, so no scroller cuts it and `revealInScroller`
      brings the whole edge into view. -->
@@ -107,70 +165,20 @@
 		className,
 	)}
 >
-	<svelte:element
-		this={href ? "a" : "button"}
-		{href}
-		type={href ? undefined : "button"}
-		class={cn(
-			"t-press flex w-full items-start gap-3 px-3 text-left",
-			density === "compact" ? "py-1 any-pointer-coarse:py-2.5" : "py-3 any-pointer-coarse:py-3.5",
-			workLooks.row,
-			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
-			"focus-visible:outline-none focus-visible:shadow-(--ring-focus-inset)",
-			// Room for the actions only where they always show; a hover-only reserve
-			// cost every title 96px. The overlay below sits on its own surface instead.
-			actions && "any-pointer-coarse:pr-24",
-		)}
-		onclick={select}
-		aria-current={selected ? "page" : undefined}
-	>
-		{#if leading}
-			<span class="shrink-0">{@render leading()}</span>
-		{/if}
-		<!-- The title owns its column. A chip beside it took a third of the width
-		     and clamped two-line titles. -->
-		<span class={cn("flex min-w-0 flex-1 flex-col", density === "default" && "gap-1")}>
-			<span
-				class={cn(
-					"text-sm font-medium leading-snug",
-					titleLines === 2 ? "line-clamp-2" : "truncate",
-				)}
-				{title}
-			>
-				{title}
-			</span>
-			<!-- The state rides the preview, not the facts. Facts are `shrink-0`, so
-			     at 280px the chip got pushed off the row. Prose can give up width. -->
-			{#if preview || trailing}
-				<span class="flex min-w-0 items-center text-xs text-muted-foreground">
-					{#if preview}
-						<span class="truncate" title={preview}>{preview}</span>
-					{/if}
-					{#if trailing}
-						<span class="ml-auto flex shrink-0 items-center gap-1.5 pl-2">
-							{@render trailing()}
-						</span>
-					{/if}
-				</span>
-			{/if}
-			{#if facts.length > 0 || metaTrail}
-				<span class="flex min-w-0 items-center text-xs text-muted-foreground">
-					{#each facts as fact, i (i)}
-						{#if i > 0}
-							<span aria-hidden="true" class="mx-1.5 shrink-0 opacity-40">&middot;</span>
-						{/if}
-						{const flexible = $derived(i === (metaTruncate === "last" ? facts.length - 1 : 0))}
-						<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}>
-							{fact}
-						</span>
-					{/each}
-					{#if metaTrail}
-						<span class="ml-1.5 flex shrink-0 items-center gap-1">{@render metaTrail()}</span>
-					{/if}
-				</span>
-			{/if}
-		</span>
-	</svelte:element>
+	{#if href}
+		<a {href} class={rowClass} onclick={select} aria-current={selected ? "page" : undefined}>
+			{@render content()}
+		</a>
+	{:else}
+		<button
+			type="button"
+			class={rowClass}
+			onclick={select}
+			aria-current={selected ? "page" : undefined}
+		>
+			{@render content()}
+		</button>
+	{/if}
 	{#if actions}
 		<!-- WHY visible on a coarse pointer: there is no hover on a touchscreen, so
 		     the row's actions would be unreachable there. -->

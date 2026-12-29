@@ -183,7 +183,7 @@ export const blocks: Record<string, string> = {
   {headings}
 >
   {#snippet document(task)}
-    <DocumentBody html={task.html} />
+    <div>{@html task.html}</div>
   {/snippet}
 </TaskLibrary>`,
 
