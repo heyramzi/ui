@@ -10,3 +10,16 @@ No app used any of these, so they're gone:
 
 * A toast's action button is an outline, so the message reads first.
 * The success check is flat and uses `--color-success`.
+* A chart's headline and a sparkline's value use the text font with tabular numbers.
+
+### New
+
+* `ListRow`, the plain row you press, from `components/list-row`.
+* `FilterFacets`, a filter menu that opens one filter at a time, from `components/list-page`.
+* `FilterChip`, a filter you press to clear, from `components/chip`.
+* `PointerMenu`, a menu that opens at a point, from `components/pointer-menu`.
+* `CanvasButton`, the canvas bar's button with its tooltip, from `canvas/ui/CanvasButton.svelte`.
+* `LineChart` and `AreaChart` take `showFigure`, `showLegend`, `xTicks`, `yMax`, `formatTick`, `xReference`, `details`, `showTotal` and `showMissing`. A series can be `dashed`, or go without its fill with `area: false`.
+* `LineChart` takes `yTicks`, `joinGaps` and `legendIcon`.
+* `BarChart` takes `stacked={false}` for bars side by side, and `showLegend`.
+* `DonutChart` binds `hoveredIndex`.
