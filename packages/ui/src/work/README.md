@@ -21,7 +21,8 @@ pnpm add @heyramzi/ui phosphor-svelte
 The board owns the layout, the drag state and the drop logic. Drag and drop is
 native HTML5 (`draggable`, `dragover`, `drop`), so cards can also land on
 elements outside the board if you wire those up. Keyboard users move the
-focused card with Alt plus Left or Right arrow. A column with
+focused card to another column with Alt plus Left or Right arrow. With `boardOrder`, Alt plus Up or Down
+arrow moves it one slot in its own column. A screen reader hears where a card landed, however it moved. A column with
 `droppable: false` is display only: it never calls `preventDefault`, so it
 isn't a drop target (an Overdue lane, say).
 
@@ -106,7 +107,7 @@ in one white card. The header folds the group, and a folded well holds only its
 header. An empty group shows a dashed hole in place of the card, and a group
 tints with its hue while a row is held over it. Drag a row to another group or
 another slot, or focus it and press Alt plus Up or Down to send it to the next
-group. Rows slide into their new place when the order changes.
+group. With `boardOrder`, Alt plus Shift plus Up or Down moves it one row. Rows slide into their new place when the order changes.
 
 ```svelte
 <TaskList
@@ -190,12 +191,14 @@ its end. Leave out `onDatesChange` and the chart is read only.
 | `getParent`    | `(item: T) => string \| null \| undefined` | Nests a task under another by id: indented, foldable, depth first. |
 | `collapsed`    | `string[]`                                | Parent ids that start folded.                               |
 | `isMilestone`  | `(item: T) => boolean`                    | Draws a flag at the end date instead of a bar. Not draggable. |
+| `emptyLabel`   | `string`                                  | Shown in the one row of a chart with no tasks. Default "Nothing here yet". |
 | `noDatesLabel` | `string`                                  | Shown for a task with no dates. Default "No dates".         |
 | `renderLabel`  | `Snippet<[T, { depth, hasChildren, open }]>` | The left column. Defaults to the title.                  |
 | `from`, `to`   | `string`                                  | The shown range. Defaults to the tasks' span, padded, from a Monday. |
 | `today`        | `string`                                  | Where the today line sits. Defaults to the viewer's today.  |
 | `dayWidth`     | `number`                                  | Default 32. Under 18 the header shows week starts only.     |
-| `rowHeight`, `labelWidth`, `labelHeading`, `locale` |      | Layout and text.                                            |
+| `rowHeight`    | `number`                                  | Default 32, and 44 on a touch screen, like a list row.      |
+| `labelWidth`, `labelHeading`, `locale` |      | Layout and text.                                            |
 
 It opens scrolled to today, a third of the way in. Call `scrollToToday()` on a
 `bind:this` reference to go back there.

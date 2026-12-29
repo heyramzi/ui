@@ -99,11 +99,19 @@
 		.g-arrow-line {
 			stroke-dasharray: 1;
 			stroke-dashoffset: 0;
-			animation: g-draw var(--duration-slow) var(--ease-smooth-out) 300ms backwards;
+			animation: g-draw var(--duration-slow) var(--ease-smooth-out) var(--duration-slow) backwards;
 		}
 
 		.g-arrow-head {
-			animation: g-fade var(--duration-quick) var(--ease-smooth-out) 700ms backwards;
+			animation: g-fade var(--duration-quick) var(--ease-smooth-out) calc(2 * var(--duration-slow))
+				backwards;
+		}
+
+		@media (forced-colors: active) {
+			.g-today {
+				forced-color-adjust: none;
+				background: Highlight;
+			}
 		}
 
 		@media (prefers-reduced-motion: reduce) {

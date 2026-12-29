@@ -2,6 +2,7 @@
 	import { ganttLooks } from "#src/components/work-parts/looks.js";
 	import WorkWell from "#src/components/work-parts/work-well.svelte";
 	import type { Snippet } from "svelte";
+	import { MediaQuery } from "svelte/reactivity";
 	import { cn } from "#src/lib/utils.js";
 	import LiveRegion from "#src/lib/live-region.svelte";
 	import { focusAfterRender } from "#src/lib/focus.js";
@@ -47,6 +48,8 @@
 		collapsed?: string[];
 		/** Shown in place of a bar for an undated task. */
 		noDatesLabel?: string;
+		/** Shown in the one empty row of a chart with no tasks. */
+		emptyLabel?: string;
 		/** Any CSS color for the bar. Falls back to the group hue, then the primary color. */
 		getHue?: (item: T) => string | undefined;
 		/** 0 to 1. Fills the bar from the left. */
@@ -60,7 +63,7 @@
 		onDatesChange?: (id: string, change: GanttChange) => void | Promise<void>;
 		/** Called on a click or Enter that did not move the bar. */
 		onSelect?: (id: string) => void;
-		/** What a screen reader hears after an arrow key moves a bar, given its new dates. */
+		/** What a screen reader hears after a bar moves, by arrow key, pointer or touch, given its new dates. */
 		movedLabel?: (dates: string) => string;
 		/** The left column for a row. Defaults to the title. */
 		renderLabel?: Snippet<[T, GanttLabelContext]>;
@@ -70,6 +73,7 @@
 		/** The day the today line marks. Defaults to the viewer's today. */
 		today?: string;
 		dayWidth?: number;
+		/** Default 32, and 44 on a touch screen, like a list row. */
 		rowHeight?: number;
 		/** Width of the task column in px. It never takes more than 40% of a narrow screen. */
 		labelWidth?: number;
@@ -92,6 +96,7 @@
 		isMilestone,
 		collapsed = [],
 		noDatesLabel = "No dates",
+		emptyLabel = "Nothing here yet",
 		getHue,
 		getProgress,
 		getDependsOn,
@@ -105,7 +110,7 @@
 		to,
 		today = todayIso(),
 		dayWidth = 32,
-		rowHeight = 40,
+		rowHeight: givenRowHeight,
 		labelWidth = 240,
 		labelHeading = "Task",
 		timelineLabel = "Timeline",
@@ -119,6 +124,9 @@
 	// A bar narrower than this shows its title outside, to the right.
 	const INLINE_TITLE_MIN = 72;
 	const INDENT = 14;
+
+	const touch = new MediaQuery("any-pointer: coarse");
+	let rowHeight = $derived(givenRowHeight ?? (touch.current ? 44 : 32));
 
 	let scroller = $state<HTMLDivElement>();
 	let corner = $state<HTMLDivElement>();
@@ -183,7 +191,7 @@
 	}
 
 	// A chart sorted by date can reorder the moved bar, and a moved node loses focus.
-	async function onKeyMove(id: string, span: Span): Promise<void> {
+	async function onMoved(id: string, span: Span): Promise<void> {
 		void live?.announce(movedLabel(describe(span)));
 		await focusAfterRender(scroller, `[data-bar="${CSS.escape(id)}"]`);
 	}
@@ -261,6 +269,15 @@
 					{flat}
 				/>
 
+				{#if rows.length === 0}
+					<!-- Opaque, like a row's own label, so the weekends never show through the pinned column. -->
+					<p
+						class="sticky left-0 z-10 flex h-(--g-row) w-(--g-label) items-center border-r border-border bg-card px-3 text-xs text-muted-foreground"
+					>
+						<span class="truncate">{emptyLabel}</span>
+					</p>
+				{/if}
+
 				<div role="list" aria-label={timelineLabel}>
 					{#each rows as row, index (row.kind === "group" ? `g:${row.group.id}` : row.id)}
 						{#if row.kind === "group"}
@@ -287,7 +304,7 @@
 								onToggle={toggle}
 								{onDatesChange}
 								{onSelect}
-								onKeyMove={(id, span) => void onKeyMove(id, span)}
+								onMoved={(id, span) => void onMoved(id, span)}
 								{renderLabel}
 								{describe}
 							/>

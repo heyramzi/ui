@@ -79,7 +79,8 @@
 								ganttLooks.day,
 								layout.dayWidth < 18 && "absolute whitespace-nowrap",
 								layout.dayWidth < 18 && (flat ? "left-1" : "left-1/2 -translate-x-1/2"),
-								isToday && "bg-primary text-primary-foreground",
+								isToday &&
+									"bg-primary text-primary-foreground forced-colors:outline-1 forced-colors:outline-solid",
 							)}
 						>
 							{d.date}

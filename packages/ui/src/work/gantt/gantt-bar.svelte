@@ -27,8 +27,8 @@
 		onHover: (id: string, on: boolean) => void;
 		onDatesChange?: (id: string, change: GanttChange) => void | Promise<void>;
 		onSelect?: (id: string) => void;
-		/** After an arrow key's change is saved, with the bar's new dates. */
-		onKeyMove?: (id: string, span: Span) => void;
+		/** After a drag or an arrow key's change is saved, with the bar's new dates. */
+		onMoved?: (id: string, span: Span) => void;
 		describe: (span: Span) => string;
 	}
 
@@ -49,11 +49,15 @@
 		onHover,
 		onDatesChange,
 		onSelect,
-		onKeyMove,
+		onMoved,
 		describe,
 	}: Props = $props();
 
 	let editable = $derived(!!onDatesChange);
+	// A bar that neither moves nor opens is a picture of the dates, so it takes no focus.
+	let pressable = $derived(editable || !!onSelect);
+	/** The click that ends a drag isn't a pick. */
+	let justMoved = false;
 	let dragging = $derived(drag?.id === id);
 	let width = $derived(barWidth(span, layout));
 	let left = $derived(dayX(layout, span.start) + layout.inset);
@@ -62,6 +66,7 @@
 	let inlineTitle = $derived(shown >= inlineTitleMin);
 
 	function onPointerDown(e: PointerEvent, mode: Drag["mode"]): void {
+		justMoved = false;
 		if (!editable || e.button !== 0) return;
 		e.stopPropagation();
 		(e.currentTarget as HTMLElement)
@@ -76,13 +81,19 @@
 		if (dx !== drag.dx) setDrag({ ...drag, dx });
 	}
 
-	function onPointerUp(): void {
+	async function onPointerUp(): Promise<void> {
 		if (!drag || drag.id !== id) return;
-		const moved = drag.dx !== 0;
+		justMoved = drag.dx !== 0;
+		const next = { ...span };
 		setDrag(null);
-		if (moved)
-			void onDatesChange?.(id, { start: isoFromDay(span.start), end: isoFromDay(span.end) });
-		else onSelect?.(id);
+		if (!justMoved) return;
+		await onDatesChange?.(id, { start: isoFromDay(next.start), end: isoFromDay(next.end) });
+		onMoved?.(id, next);
+	}
+
+	function onClick(): void {
+		if (!justMoved) onSelect?.(id);
+		justMoved = false;
 	}
 
 	/** Arrow keys move a bar a day. Shift plus an arrow moves its end, so the task grows or shrinks. */
@@ -100,33 +111,36 @@
 			: { start: span.start + step, end: span.end + step };
 		if (next.start === span.start && next.end === span.end) return;
 		await onDatesChange?.(id, { start: isoFromDay(next.start), end: isoFromDay(next.end) });
-		onKeyMove?.(id, next);
+		onMoved?.(id, next);
 	}
 </script>
 
+<!-- The tab stop comes with the button role, and an image gets neither. -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
 	data-bar={id}
-	role="button"
-	tabindex="0"
-	aria-roledescription="task bar"
+	role={pressable ? "button" : "img"}
+	tabindex={pressable ? 0 : undefined}
+	aria-roledescription={pressable ? "task bar" : undefined}
 	aria-label="{title}, {describe(span)}.{editable
 		? ' Arrow keys move it a day, Shift plus arrow keys change its end.'
 		: ''}"
 	class={cn(
-		"g-bar g-enter absolute top-1/2 flex -translate-y-1/2 items-center outline-none focus-visible:shadow-(--ring-focus)",
+		"g-bar g-enter g-hit absolute top-1/2 flex -translate-y-1/2 items-center focus-visible:shadow-(--ring-focus)",
 		ganttLooks.bar,
-		editable && "cursor-grab",
+		editable ? "g-bar-editable cursor-grab" : onSelect && "cursor-pointer",
 		dragging && "g-bar-dragging cursor-grabbing",
 	)}
 	style:--g-hue={hue}
 	style:--g-i={Math.min(order, staggerCap)}
 	style:left="{left}px"
 	style:width="{width}px"
-	style:height="{layout.rowHeight - 14}px"
+	style:height="{Math.max(24, layout.rowHeight - 14)}px"
 	onpointerdown={(e) => onPointerDown(e, "move")}
 	onpointermove={onPointerMove}
-	onpointerup={onPointerUp}
+	onpointerup={() => void onPointerUp()}
 	onpointercancel={() => setDrag(null)}
+	onclick={onClick}
 	onpointerenter={() => onHover(id, true)}
 	onpointerleave={() => onHover(id, false)}
 	onkeydown={(e) => void onKeyDown(e)}
@@ -183,7 +197,6 @@
 
 	@layer components {
 		.g-bar {
-			touch-action: pan-y;
 			background: color-mix(in oklab, var(--g-hue) 16%, var(--color-card, white));
 			box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--g-hue) 34%, transparent);
 			/* Snapping to whole days reads as a glide, not a jump. */
@@ -191,6 +204,11 @@
 				left var(--duration-quick) var(--ease-smooth-out),
 				width var(--duration-quick) var(--ease-smooth-out),
 				box-shadow var(--duration-quick) var(--ease-smooth-out);
+		}
+
+		/* A finger drags the bar sideways. A bar that doesn't move leaves the swipe to the chart. */
+		.g-bar-editable {
+			touch-action: pan-y;
 		}
 
 		@media (hover: hover) and (pointer: fine) {
@@ -256,6 +274,18 @@
 
 		.g-tip {
 			animation: g-tip-in var(--duration-quick) var(--ease-smooth-out) both;
+		}
+
+		/* High contrast drops fills and shadows: the bar gets a line, and its progress a rule below. */
+		@media (forced-colors: active) {
+			.g-bar,
+			.g-tip {
+				border: 1px solid;
+			}
+
+			.g-progress {
+				border-bottom: 4px solid Highlight;
+			}
 		}
 
 		@media (prefers-reduced-motion: reduce) {
