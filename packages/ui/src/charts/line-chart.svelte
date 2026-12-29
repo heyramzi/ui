@@ -224,9 +224,7 @@
 		reference?.value ?? 0,
 		...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))),
 	]);
-	const axis = $derived(
-		fitAxis(levels, { yMin, yMax, yTicks, softMax, target: reference?.value }),
-	);
+	const axis = $derived(fitAxis(levels, { yMin, yMax, yTicks, softMax, target: reference?.value }));
 	/** The fill stands on zero, or on the axis when it starts above zero. */
 	const base = () => Math.max(0, axis.domain[0]);
 	const ends = (d: TData) => series.map((s) => Number(d[s.key] ?? 0));
