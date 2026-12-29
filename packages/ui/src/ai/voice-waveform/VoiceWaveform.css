@@ -26,6 +26,13 @@
     animation-delay: var(--delay);
   }
 
+  /* High contrast mode paints every fill the page's colour, and the bars are fills. */
+  @media (forced-colors: active) {
+    .waveform span {
+      background: CanvasText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .waveform.active span {
       animation: none;
