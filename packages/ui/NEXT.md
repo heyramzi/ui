@@ -11,6 +11,8 @@ No app used any of these, so they're gone:
 * A toast's action button is an outline, so the message reads first.
 * The success check is flat and uses `--color-success`.
 * A chart's headline and a sparkline's value use the text font with tabular numbers.
+* A slide deck shows its first slide and its count in the served page, before any script.
+* A deck's control bar is solid, so a full slide's words don't run through the counter.
 
 ### New
 
