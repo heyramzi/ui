@@ -104,13 +104,13 @@ export const workNotes: Record<string, A11yNote> = {
       "It's a dialog named by its title and described by its description.",
       "On open, focus goes to the panel itself, or to the first field when a text field comes first.",
       "Tab can't leave the panel while it's open.",
-      'The close button is named "Close". Open-in links open a new tab and are named by their label.',
+      'The close button is named "Close", or by closeLabel. Open-in links open a new tab and are named by their label.',
     ],
   },
   thread: {
     keys: [
       { keys: ["Tab"], does: "Moves through each comment's buttons, then the composer." },
-      { keys: ["Cmd+Enter", "Ctrl+Enter"], does: "Sends the comment or reply from its text box." },
+      { keys: ["Cmd+Enter", "Ctrl+Enter"], does: "Sends the comment, reply or edit from its box." },
       { keys: ["Esc"], does: "In a reply or edit box, cancels it." },
     ],
     notes: [
@@ -118,7 +118,8 @@ export const workNotes: Record<string, A11yNote> = {
       "Resolve, edit and delete show on hover, or as soon as focus enters the comment.",
       "Opening a reply or an edit puts focus in its box.",
       "Save, Cancel and Esc return focus to Edit. Closing or sending a reply returns it to Reply.",
-      "After a delete, focus goes to the next comment, or the one before when it was the last.",
+      "After a delete or a resolve, focus goes to the next comment, or the one before when it was the last.",
+      "A comment that arrives while the thread is open is read out, and a send that fails is an alert.",
       'Resolve and "Show resolved" are toggles that report pressed.',
       "An agent's name is followed by a hidden word saying it's an agent.",
     ],
@@ -151,6 +152,7 @@ export const workNotes: Record<string, A11yNote> = {
       "A key does nothing unless the host passes its handler, like onReadAll for Alt+U or onClear for Backspace.",
       "The buttons announce their keys through aria-keyshortcuts.",
       "Threads are a list, and the open row reports itself as current.",
+      "When the open thread leaves, focus goes to the one that takes its place. An entry for another thread is read out.",
       "The key hints under the inbox are hidden on a phone.",
     ],
   },
