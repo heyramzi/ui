@@ -53,7 +53,10 @@ test("a hovered legend row drives the ring chart, and the legend takes no focus"
 
   // The first Legend on the page is the one bound to the ring; the second stands on its own.
   // Its rows are plain list items: hover only highlights, so they are no Tab stop.
-  const legend = page.getByRole("list").filter({ hasText: "Organic" }).first();
+  const legend = page
+    .getByRole("list")
+    .filter({ hasText: "Organic", hasNot: page.getByRole("list") })
+    .first();
   await expect(legend.getByRole("button")).toHaveCount(0);
   const organic = legend.getByRole("listitem").filter({ hasText: "Organic" });
   const paid = legend.getByRole("listitem").filter({ hasText: "Paid" });

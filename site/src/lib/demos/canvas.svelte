@@ -90,7 +90,13 @@
 	<CanvasButton label="Zoom out" shortcut="-" disabled={zoom <= 50} onclick={() => (zoom -= 25)}>
 		<ToolIcon name="minus" />
 	</CanvasButton>
-	<CanvasButton label="Fit to view" shortcut={["shift", "1"]} readout onclick={() => (zoom = 100)}>
+	<CanvasButton
+		label="{zoom}%, fit to view"
+		tip="Fit to view"
+		shortcut={["shift", "1"]}
+		readout
+		onclick={() => (zoom = 100)}
+	>
 		{zoom}%
 	</CanvasButton>
 	<CanvasButton label="Zoom in" shortcut="+" disabled={zoom >= 200} onclick={() => (zoom += 25)}>

@@ -58,7 +58,7 @@
 		type="button"
 		aria-haspopup="menu"
 		aria-expanded={open?.name === name}
-		aria-label="{name} example"
+		aria-label="Click anywhere here: {name}"
 		class="flex h-20 w-full items-center justify-center rounded-lg border border-dashed border-input text-sm text-muted-foreground focus-visible:shadow-(--ring-focus) focus-visible:outline-hidden aria-expanded:bg-muted"
 		onclick={(event) => show(event, name)}
 		oncontextmenu={(event) => show(event, name)}

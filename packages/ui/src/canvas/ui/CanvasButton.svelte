@@ -28,7 +28,7 @@
 		disabled?: boolean;
 		/** Working: it pulses, takes no press and keeps focus. */
 		busy?: boolean;
-		/** As wide as its words, for a value such as the zoom. */
+		/** As wide as its words, for a value such as the zoom. Put those words in `label` too. */
 		readout?: boolean;
 		ref?: HTMLButtonElement | null;
 		/** The icon, or a readout's words. */

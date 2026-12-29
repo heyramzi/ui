@@ -2532,7 +2532,7 @@
           "name": "readout",
           "type": "boolean",
           "default": "false",
-          "description": "As wide as its words, for a value such as the zoom."
+          "description": "As wide as its words, for a value such as the zoom. Put those words in `label` too."
         },
         {
           "name": "ref",
