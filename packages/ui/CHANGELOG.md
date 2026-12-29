@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/heyramzi/ui/compare/ui-v4.2.0...ui-v4.2.1) (2026-12-29)
+
+### Bug Fixes
+
+* fix(work): WorkloadView's tray loads folded on a narrow page, and a list toolbar marks itself for the shell (TSK-5298)
+
+
 ## [4.2.0](https://github.com/heyramzi/ui/compare/ui-v4.1.0...ui-v4.2.0) (2026-12-29)
 
 ### Before you upgrade
