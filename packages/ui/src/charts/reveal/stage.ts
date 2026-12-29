@@ -75,7 +75,7 @@ export function playStage(
   canvas.ariaHidden = "true";
   canvas.dataset.slot = "chart-reveal";
   canvas.style.cssText = `position:absolute;pointer-events:none;max-width:none;left:${-room.left}px;top:${-room.top}px;width:${width}px;height:${height}px`;
-  host.append(canvas);
+  host.appendChild(canvas);
 
   let frame = 0;
   let open = true;
@@ -99,7 +99,7 @@ export function playStage(
   const rgb = (color: string) => {
     const probe = document.createElement("span");
     probe.style.color = color;
-    host.append(probe);
+    host.appendChild(probe);
     const computed = getComputedStyle(probe).color;
     probe.remove();
     return resolveColor(computed, host);

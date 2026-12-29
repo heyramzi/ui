@@ -6,3 +6,23 @@
 
 @import "./craft.css";
 @import "./primitives.css";
+
+/* The palette's names that the kit's own parts read. An app that loads this file alone has no
+ * palette, so an unset name dropped the shadow or drew a chart black (Glance, TSK-5128).
+ * `default` lets any value the app sets win, wherever it sets it.
+ */
+@theme default static {
+  --elev-tint: black;
+  --gray-300: var(--color-border, var(--border));
+  --color-brand: var(--color-primary, var(--primary));
+  --color-success: var(--success, oklch(0.6 0.15 150));
+  --color-warning: var(--warning, oklch(0.75 0.16 75));
+  --color-info: var(--info, var(--color-primary, var(--primary)));
+  --color-cat-blue: oklch(0.62 0.18 250);
+  --color-cat-green: oklch(0.65 0.17 150);
+  --color-cat-amber: oklch(0.75 0.14 75);
+  --color-cat-pink: oklch(0.65 0.21 350);
+  --color-cat-teal: oklch(0.68 0.12 195);
+  --color-cat-orange: oklch(0.7 0.19 45);
+  --color-cat-purple: oklch(0.58 0.22 305);
+}
