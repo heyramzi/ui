@@ -12,7 +12,9 @@ function ticksBelowZero(domain: [number, number], count: number): number[] {
 /** The value axis for data from `low` to `high`, always with zero on it. */
 export function valueAxis(low: number, high: number, count = 4): ValueAxis {
   const top = Math.max(0, high);
-  if (!(low < 0)) return { domain: [0, top || 1], nice: true, ticks: count };
+  // All zero: only the 0 is worth a label, since 0.2 of a user means nothing.
+  if (!(low < 0) && top === 0) return { domain: [0, 1], nice: false, ticks: [0] };
+  if (!(low < 0)) return { domain: [0, top], nice: true, ticks: count };
   const [from, to] = scaleLinear().domain([low, top]).nice().domain();
   const ticks = ticksBelowZero([from, to], count);
   return { domain: [Math.min(from, ticks[0]), to], nice: false, ticks };

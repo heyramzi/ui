@@ -222,9 +222,18 @@
 	);
 	// With lines the figure is one row's values, bars then lines, so it's the legend too.
 	const reading = $derived(lines.length > 0 ? (active ?? data.at(-1)) : undefined);
-	/** Where zero sits in px once bars go under it, for them to grow from. */
+	/** A stack's figure is one number per part, so its colours have a name before anyone points at a bar. */
+	const parts = $derived(
+		series && lines.length === 0 && data.length > 0
+			? barSeries.map((s) => ({
+					...s,
+					value: (active ? [active] : data).reduce((sum, d) => sum + s.at(d), 0),
+				}))
+			: null,
+	);
+	/** Where zero sits in px, for bars under it and for the parts of a stack to grow from as one. */
 	const zeroAt = $derived.by(() => {
-		if (axis.domain[0] >= 0 || !context) return undefined;
+		if ((axis.domain[0] >= 0 && !series) || !context) return undefined;
 		return Number(horizontal ? context.xScale(0) : context.yScale(0));
 	});
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
@@ -255,8 +264,8 @@
 	});
 
 	const tick = $derived(valueTick(formatValue, axis.domain));
-	const table = $derived(
-		chartTable(
+	const table = $derived.by(() => {
+		const values = chartTable(
 			data,
 			(d) => formatX(d[xKey]),
 			[
@@ -271,8 +280,23 @@
 			],
 			formatValue,
 			{ xLabel: xLabel ?? xKey, labels: words },
-		),
-	);
+		);
+		if (!details) return values;
+		// The tooltip's extra rows are read out too.
+		const extra = data.map(details);
+		const names = [...new Set(extra.flatMap((rows) => rows.map((r) => r.label)))];
+		return {
+			...values,
+			columns: [...values.columns, ...names],
+			rows: values.rows.map((row, i) => ({
+				...row,
+				cells: [
+					...row.cells,
+					...names.map((name) => extra[i].find((r) => r.label === name)?.value ?? words.noData),
+				],
+			})),
+		};
+	});
 </script>
 
 <!-- =========================== -->
@@ -286,7 +310,7 @@
 		{
 			"hr-bar-horizontal": horizontal,
 			"hr-bar-fill": grows,
-			"hr-bar-has-active": active !== null && !series,
+			"hr-bar-has-active": active !== null,
 			"hr-bar-signed": zeroAt !== undefined,
 		},
 	]}
@@ -307,9 +331,16 @@
 			format={formatValue}
 			size="md"
 		/>
+	{:else if showFigure && parts}
+		<Figure
+			series={parts}
+			eyebrow={active ? formatX(active[xKey]) : words.total}
+			format={formatValue}
+			size="md"
+		/>
 	{:else if showFigure}
 		<Figure
-			value={active ? valueOf(active) : total}
+			value={active ? valueOf(active) : data.length > 0 ? total : "—"}
 			color="var(--chart-series-1)"
 			eyebrow={active ? formatX(active[xKey]) : words.total}
 			format={formatValue}
@@ -431,9 +462,19 @@
 							motion="none"
 							bar={{ rounded: "edge", radius: 4, fill: activePaint, class: "hr-bar-active" }}
 						/>
+					{:else if active}
+						{#each layers as layer, i (layer.key)}
+							{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
+							<Bars
+								data={[active]}
+								{...span}
+								style="fill: {paint(i, active)}"
+								class="hr-bar-active"
+							/>
+						{/each}
 					{/if}
 					{#if reference}
-						<ReferenceLine {reference} upright={horizontal} />
+						<ReferenceLine {reference} upright={horizontal} edge />
 					{/if}
 					{#if lines.length > 0}
 						<BarLines {lines} />
@@ -455,6 +496,12 @@
 										color={s.color}
 									/>
 								{/each}
+								<!-- WHY a clear dot: it keeps this label in line with the ones above. -->
+								<Tooltip.Item
+									label={words.total}
+									value={formatValue(valueOf(d as TData))}
+									color="transparent"
+								/>
 							{:else}
 								<Tooltip.Item
 									label={valueLabel}
@@ -462,7 +509,7 @@
 									color={colorOf ? colorOf(d as TData) : color}
 								/>
 								{#each details?.(d as TData) ?? [] as row (row.label)}
-									<Tooltip.Item label={row.label} value={row.value} />
+									<Tooltip.Item label={row.label} value={row.value} color="transparent" />
 								{/each}
 							{/if}
 							{#each lines as l (l.key)}

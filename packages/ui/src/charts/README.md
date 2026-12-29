@@ -77,7 +77,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 ## Lines over bars
 
-`lines` on `BarChart` draws lines over vertical bars, on the same rows and in the same tooltip. `axis: "right"` gives a line a second axis, and `format` its own unit. With lines, the figure above shows one row's values and names every colour.
+`lines` on `BarChart` draws lines over vertical bars, on the same rows and in the same tooltip. `axis: "right"` gives a line a second axis, and `format` its own unit. With lines, the figure above shows one row's values and names every colour. With `series` alone it shows each part's total.
 
 ```svelte
 <BarChart
@@ -103,6 +103,10 @@ The charts take `labels`, a partial `ChartLabels`. It holds every word they writ
   labels={{ chart: "graphique", noData: "Aucune donnée", total: "Total" }}
 />
 ```
+
+## Missing values
+
+A `null` is a gap: the line stops, and the tooltip says "No data". A value with no neighbour is drawn as a dot. A chart with no rows keeps its height and says "No data".
 
 ## Hover
 
