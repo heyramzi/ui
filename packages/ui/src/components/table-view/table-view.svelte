@@ -11,7 +11,6 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { CaretDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import * as Table from "#src/ui/table/index.js";
 	import * as ContextMenu from "#src/ui/context-menu/index.js";
@@ -26,6 +25,7 @@
 	} from "#src/components/data-table/index.js";
 	import { rowIn, rowOut } from "#src/animations/list-row.js";
 	import Hint from "#src/components/table-view/hint.svelte";
+	import FoldArrow from "#src/components/work-parts/fold-arrow.svelte";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { toggleSort, type SortState } from "#src/components/data-table/data-table.js";
 	import { MENU_KEYS, openMenuFromKey } from "#src/components/data-table/menu-key.js";
@@ -542,13 +542,7 @@
 											class="t-press flex h-8 w-full items-center any-pointer-coarse:h-11 gap-2 px-2 text-start outline-none focus-visible:shadow-(--ring-focus-inset)"
 											onclick={() => toggleGroup(tableGroup.key)}
 										>
-											<CaretDown
-												class={cn(
-													"size-3.5 shrink-0 transition-transform duration-fast ease-smooth-out motion-reduce:transition-none",
-													folded && "-rotate-90",
-												)}
-												aria-hidden="true"
-											/>
+											<FoldArrow open={!folded} />
 											{@render groupTitle(tableGroup)}
 										</button>
 									{:else}

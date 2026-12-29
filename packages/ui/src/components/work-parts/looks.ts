@@ -10,12 +10,18 @@ export const workLooks = {
   card: "rounded-xl",
   /** A list row or a rail entry: control radius. */
   row: "rounded-lg",
-  /** A one-line row: 32px, 44px on touch (DESIGN.md, Patterns: list rows). The snippet stretches to fill it; a two-line row grows. */
-  rowHeight: "grid min-h-8 any-pointer-coarse:min-h-11",
+  /** A one-line row: 32px, 44px on touch (DESIGN.md, Patterns: list rows). The snippet stretches to fill it and never widens it, so a long title is cut; a two-line row grows. */
+  rowHeight: "grid grid-cols-[minmax(0,1fr)] min-h-8 any-pointer-coarse:min-h-11",
   /** A row-sized hole: an empty list group. */
   rowHole: "rounded-lg outline-1 outline-dashed outline-border -outline-offset-1",
   /** A link wrapped round a chip: the focus ring takes the chip's corners. */
-  chipLink: "rounded-sm outline-none focus-visible:shadow-(--ring-focus)",
+  chipLink: "rounded-sm focus-visible:shadow-(--ring-focus)",
+  /**
+   * A button that folds. The Button atom greys while its part is open, which here is most of the
+   * time, so it rests clear and only answers the pointer.
+   */
+  foldButton:
+    "hover:bg-foreground/5 aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-foreground/5 dark:hover:bg-foreground/5",
   /** A quiet grey box inside a card: a command, a quote. Chip radius, no edge. */
   inset: "rounded-sm bg-muted/50",
   /** A surface that holds a whole list: the card step, whose shadow draws its own hairline. */
@@ -51,7 +57,7 @@ export const ganttLooks = {
   /** The white card's edge, drawn over the rows so it holds still while they scroll. */
   frame: "rounded-xl shadow-card",
   /** Paints the well back over the card's four corners. */
-  corners: "rounded-xl outline-8 outline-(--g-well)",
+  corners: "rounded-xl outline-8 outline-(--g-well) forced-colors:outline-none",
 } as const;
 
 /**

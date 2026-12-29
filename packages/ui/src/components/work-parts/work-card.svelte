@@ -23,7 +23,7 @@
 		className,
 	)}
 >
-	<div class="text-sm leading-snug text-pretty">{@render children()}</div>
+	<div class="text-sm leading-snug text-pretty wrap-anywhere">{@render children()}</div>
 	{#if meta}
 		<div
 			class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
