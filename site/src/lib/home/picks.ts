@@ -42,7 +42,7 @@ const chosen: Pick[] = [
   },
   {
     slug: "gauge-chart",
-    load: () => import("#lib/demos/gauge-chart.svelte"),
+    load: () => import("#lib/home/GaugeTile.svelte"),
     height: 260,
     span: "sm:col-span-2 lg:col-span-3",
   },
