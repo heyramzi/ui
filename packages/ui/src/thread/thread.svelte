@@ -306,7 +306,14 @@
 			{#if avatar}
 				{@render avatar(comment)}
 			{:else if comment.author.kind === "agent"}
-				<AgentAvatar name={comment.author.name} size={24} paused interactive={false} />
+				<!-- Hidden, like a person's face: the name beside it is the one to read. -->
+				<AgentAvatar
+					name={comment.author.name}
+					size={24}
+					paused
+					interactive={false}
+					aria-hidden="true"
+				/>
 			{:else}
 				<Avatar.Root size="sm" aria-hidden="true">
 					<Avatar.Image src={comment.author.avatar} alt="" />
