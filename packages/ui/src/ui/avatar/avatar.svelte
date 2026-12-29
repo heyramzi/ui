@@ -10,9 +10,10 @@
 		lg: "size-10",
 	};
 
-	/** A logo is drawn whole, with no edge over it: many are transparent, and a ring would box them. */
+	/** A logo is drawn whole, with no edge over it: many are transparent, and a ring would box them.
+	 * High contrast mode drops the tile under a letter, so there the letter gets the edge back. */
 	const SQUARE =
-		"drop:rounded-full rounded-xs after:hidden *:data-[slot=avatar-image]:rounded-none *:data-[slot=avatar-image]:object-contain *:data-[slot=avatar-fallback]:rounded-xs";
+		"drop:rounded-full rounded-xs after:hidden after:rounded-xs forced-colors:has-[[data-slot=avatar-fallback]:not([data-status=loaded])]:after:block *:data-[slot=avatar-image]:rounded-none *:data-[slot=avatar-image]:object-contain *:data-[slot=avatar-fallback]:rounded-xs";
 </script>
 
 <script lang="ts">
