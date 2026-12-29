@@ -10,7 +10,6 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 async function openList(page: Page) {
   await page.goto("/work", { waitUntil: "networkidle" });

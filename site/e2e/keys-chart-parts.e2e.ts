@@ -8,7 +8,6 @@ import { expect, test, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 /** Focuses a plot and gives back the live region that reads out where the keys land. */
 async function plotOf(page: Page, name: string) {

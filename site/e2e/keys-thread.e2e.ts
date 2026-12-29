@@ -9,7 +9,6 @@ import { expect, test, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 const FIRST = "The three plans fit one screen on a laptop";
 const PINNED = "Pin this on the pricing node";

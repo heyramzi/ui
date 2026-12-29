@@ -11,7 +11,6 @@ import { expect, test, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 async function openEditor(page: Page) {
   await page.goto("/components/rich-editor", { waitUntil: "networkidle" });

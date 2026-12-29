@@ -9,7 +9,6 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 test("table view: a sort button sorts on Enter and flips on Space", async ({ page }) => {
   await page.goto("/components/table-view", { waitUntil: "networkidle" });

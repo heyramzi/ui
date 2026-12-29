@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "viewer specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000, permissions: ["clipboard-read", "clipboard-write"] });
+test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
 test("a variant changes the preview, the prompt and what gets copied", async ({ page }) => {
   await page.goto("/components/button", { waitUntil: "networkidle" });

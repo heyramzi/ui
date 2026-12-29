@@ -42,6 +42,7 @@ export default defineConfig({
     : [["dot"], ["html", { open: "never", outputFolder: "e2e/report" }]],
   globalTeardown: "./e2e/axe-record.ts",
   expect: {
+    timeout: 15_000,
     toHaveScreenshot: {
       animations: "disabled",
       caret: "hide",
@@ -51,6 +52,8 @@ export default defineConfig({
   },
   use: {
     baseURL,
+    // The one limit for every spec: on CI's shared CPU a page stays busy over 3 s after load (run 52539837596).
+    actionTimeout: 15_000,
     reducedMotion: "reduce",
     timezoneId: "UTC",
     locale: "en-US",

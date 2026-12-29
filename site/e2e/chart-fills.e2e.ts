@@ -5,7 +5,6 @@ import { expect, test, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "chart fill specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 const open = (page: Page, slug: string) =>
   page.goto(`/components/${slug}`, { waitUntil: "networkidle" });

@@ -5,7 +5,7 @@ test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
 // At 1440 the docs stage is wide enough for the grid, with the tray folded beside it.
-test.use({ actionTimeout: 3000, viewport: { width: 1440, height: 1100 } });
+test.use({ viewport: { width: 1440, height: 1100 } });
 
 const TASK = "Reply to the accessibility audit";
 

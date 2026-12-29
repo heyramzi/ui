@@ -9,7 +9,6 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 test("the line chart steps its points by keyboard", async ({ page }) => {
   await page.goto("/components/line-chart", { waitUntil: "networkidle" });

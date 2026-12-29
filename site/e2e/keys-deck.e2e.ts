@@ -9,7 +9,6 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 async function openDeck(page: Page): Promise<{ deck: Locator; progress: Locator; of: number }> {
   await page.goto("/slides", { waitUntil: "networkidle" });

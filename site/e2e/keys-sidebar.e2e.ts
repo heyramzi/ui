@@ -6,7 +6,6 @@ import { expect, test, type Page } from "@playwright/test";
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
-test.use({ actionTimeout: 3000 });
 
 const PAGE = "/components/sidebar";
 
