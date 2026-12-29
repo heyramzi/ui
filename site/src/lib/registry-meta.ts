@@ -32,7 +32,7 @@ export const meta: Record<string, Meta> = {
     title: "Flag",
     icon: "tag",
     description: "A country's flag from its ISO code or a language, sized to the text beside it.",
-    height: 560,
+    height: 960,
   },
   "file-drop-zone": {
     title: "File drop zone",
@@ -68,7 +68,7 @@ export const meta: Record<string, Meta> = {
     title: "Generation progress",
     icon: "thinking",
     description: "A progress strip for a long generation, with steps, timer and a failed state.",
-    height: 260,
+    height: 860,
   },
   "inline-editor": {
     title: "Inline editor",
@@ -252,7 +252,7 @@ export const meta: Record<string, Meta> = {
     title: "Sidebar",
     icon: "sidepanel",
     description: "An app's side rail: header, grouped menu, badges and a footer, beside the page.",
-    height: 440,
+    height: 1700,
   },
   card: {
     title: "Card",
@@ -607,7 +607,7 @@ export const meta: Record<string, Meta> = {
     title: "Typing dots",
     icon: "typing",
     description: "Who is typing, or a labelled line while the answer forms.",
-    height: 200,
+    height: 620,
   },
   "doc-page": {
     title: "Doc page",
@@ -697,7 +697,7 @@ export const meta: Record<string, Meta> = {
   "voice-waveform": {
     title: "Voice waveform",
     icon: "activity",
-    description: "Bars that move while someone speaks. Click to pause.",
-    height: 200,
+    description: "Bars that move while someone speaks, and go flat when they stop.",
+    height: 660,
   },
 };

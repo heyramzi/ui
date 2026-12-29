@@ -116,7 +116,7 @@ export const chatNotes: Record<string, A11yNote> = {
   "chat-typing": {
     notes: [
       "With no label, the dots are hidden from screen readers.",
-      "Set label and the dots become a status, and the label is read out.",
+      'Set label and the dots become a status, and the label is read out. With no visible words, pass label="" and an aria-label.',
       "With reduced motion on, the dots stop bouncing.",
     ],
   },
@@ -125,13 +125,13 @@ export const chatNotes: Record<string, A11yNote> = {
       'The bar is a progressbar named by the label, with a value like "2 of 5" once it knows the step count.',
       'A polite status says each new step, like "Writing the proposal: Outlining 3 sections", and says "Generation failed".',
       "The copy of the label drawn for the shimmer is hidden from screen readers.",
-      "With reduced motion on, the shimmer, the pulse and the sweep stop.",
+      "With reduced motion on, the shimmer and the pulse stop, and a bar with no known length fades in place.",
     ],
   },
   "voice-waveform": {
     notes: [
       "The waveform is hidden from screen readers and doesn't say whether it's live.",
-      "Put it inside a control that carries the name and state, like the demo's button that reports pressed.",
+      "Put it inside a control that carries the name and state, like the demo's button that says what a click does.",
       "With reduced motion on, the bars stop moving.",
     ],
   },

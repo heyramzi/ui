@@ -27,10 +27,10 @@ describe("TypingDots", () => {
     expect(root.querySelector(".typing-dots")?.getAttribute("aria-hidden")).toBe("true");
   });
 
-  it("keeps the status role and the caller's aria-label for an empty label", () => {
+  it("puts the caller's aria-label in the status as text, which is what gets read out", () => {
     const root = render({ label: "", "aria-label": "Thinking" });
     expect(root.getAttribute("role")).toBe("status");
-    expect(root.getAttribute("aria-label")).toBe("Thinking");
-    expect(root.textContent?.trim()).toBe("");
+    expect(root.querySelector(".sr-only")?.textContent).toBe("Thinking");
+    expect(root.textContent?.trim()).toBe("Thinking");
   });
 });

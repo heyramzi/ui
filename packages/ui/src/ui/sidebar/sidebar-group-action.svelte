@@ -1,7 +1,12 @@
 <script lang="ts" module>
-	/** The wider hit area stays until `lg`, where the kit's sidebar stops being a drawer. */
+	import { CONTRAST } from "#src/ui/sidebar/sidebar-contrast.js";
+
+	/** The hit area is 36px until `lg`, where the kit's sidebar stops being a drawer, then 24px. */
 	const LOOK =
-		"drop:focus-visible:ring-2 drop:md:after:hidden focus-visible:shadow-(--ring-focus) lg:after:hidden";
+		"drop:focus-visible:ring-2 drop:md:after:hidden focus-visible:shadow-(--ring-focus) lg:after:-inset-0.5 any-pointer-coarse:after:-inset-3";
+
+	/** Our group has 4px above its label where shadcn has 8px, so the action moves up with it. */
+	const PLACE = "top-2.5";
 </script>
 
 <script lang="ts">
@@ -15,4 +20,4 @@
 	}: ComponentProps<typeof RawSidebarGroupAction> = $props();
 </script>
 
-<RawSidebarGroupAction bind:ref class={[LOOK, className]} {...restProps} />
+<RawSidebarGroupAction bind:ref class={[LOOK, PLACE, CONTRAST, className]} {...restProps} />
