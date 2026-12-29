@@ -27,7 +27,7 @@ export type Motion = {
 export type AtlasItem = {
   slug: string;
   layer: Layer;
-  /** Changes when any of `files` changes, so an old verdict can say it's out of date. */
+  /** Changes when any of `files` changes, so an approval given to older code shows as changed. */
   hash: string;
   /** Repo-relative, the main component first. */
   files: string[];
@@ -43,7 +43,7 @@ export type AtlasItem = {
 
 export type Atlas = {
   items: AtlasItem[];
-  /** Exported component files no demo page covers, so nobody can review them. */
+  /** Exported component files no demo page covers, so the workbench can't show them. */
   unlisted: {
     file: string;
     usedBy: string[];

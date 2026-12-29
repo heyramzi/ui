@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Snippet } from "svelte";
 	import * as Accordion from "@heyramzi/ui/shadcn/accordion";
 	import { ArrowSquareOut } from "phosphor-svelte";
 	import { Badge, type BadgeVariant } from "@heyramzi/ui/shadcn/badge";
@@ -24,21 +23,16 @@
 	import MotionList from "#lib/workbench/MotionList.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
 	import type { AtlasItem, Finding } from "#lib/workbench/types.js";
-	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 	let {
 		item,
-		verdicts,
 		played,
 		onclear,
-		verdict,
 	}: {
 		item: AtlasItem;
-		verdicts: Verdicts;
 		played: Played[];
 		/** Empties the list of played motions. */
 		onclear: () => void;
-		verdict: Snippet;
 	} = $props();
 
 	const known = (slugs: string[]) => slugs.flatMap((slug) => itemBySlug(slug) ?? []);
@@ -85,7 +79,7 @@
 			<SectionHeader {title} count={list.length} countLabel="components" />
 			<ul class="grid grid-cols-2 gap-1">
 				{#each list as one (one.slug)}
-					<li class="min-w-0"><ItemLink item={one} state={verdicts.stateOf(one)} /></li>
+					<li class="min-w-0"><ItemLink item={one} /></li>
 				{/each}
 			</ul>
 		</section>
@@ -93,8 +87,6 @@
 {/snippet}
 
 <div class="space-y-7 p-4 pb-10">
-	{@render verdict()}
-
 	<section class="space-y-2">
 		<SectionHeader title="Origin" />
 		<div

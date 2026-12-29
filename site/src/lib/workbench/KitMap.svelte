@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { ArrowRight } from "phosphor-svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	import { StatusIcon } from "@heyramzi/ui/status";
+	import { TONE_TEXT } from "@heyramzi/ui/lib/tone.js";
+	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
+	import * as ToggleGroup from "@heyramzi/ui/shadcn/toggle-group";
 	import { cn } from "@heyramzi/ui/lib/utils.js";
 	import ItemLink, { type Relation } from "#lib/workbench/ItemLink.svelte";
 	import {
@@ -14,14 +16,42 @@
 		librariesOf,
 		plural,
 		ruleTitle,
-		states,
+		SEVERITIES,
+		SEVERITY,
 		titleOf,
 	} from "#lib/workbench/kit.js";
 	import { LAYERS } from "#lib/workbench/types.js";
-	import type { State, Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
-	// Every component in its layer. Pointing at one lights what it's built from and what uses it.
-	let { verdicts, rule }: { verdicts: Verdicts; rule: string | undefined } = $props();
+	// Every component in its layer. Pointing at one lights what it's built from and what uses it,
+	// and a rule lights the ones that break it.
+	let {
+		rule = $bindable(),
+	}: {
+		/** The rule held lit. */
+		rule: string | undefined;
+	} = $props();
+
+	/** Each rule broken somewhere and its count, worst severity first. */
+	const rules = SEVERITIES.flatMap((severity) => {
+		const counts = new Map<string, number>();
+		for (const finding of items.flatMap((item) => item.findings))
+			if (finding.severity === severity)
+				counts.set(finding.rule, (counts.get(finding.rule) ?? 0) + 1);
+		return [...counts]
+			.toSorted(([, a], [, b]) => b - a)
+			.map(([id, count]) => ({ id, count, severity }));
+	});
+	const total = rules.reduce((sum, { count }) => sum + count, 0);
+
+	let hovered = $state<string>();
+	/** The rule under the pointer wins over the one held. */
+	const shown = $derived(hovered ?? rule);
+
+	/** The kit in three counts, for the strip at rest. */
+	const totals = [
+		...HALVES.map(({ title, holds }) => ({ title, count: items.filter(holds).length })),
+		{ title: "Unlisted", count: atlas.unlisted.length },
+	];
 
 	const bands = LAYERS.map((layer) => {
 		const own = items.filter((item) => item.layer === layer);
@@ -53,20 +83,12 @@
 			for (const key of links.uses) out.set(key, "uses");
 			// Alone, it has nothing to light, and the rest stays readable.
 			if (out.size) out.set(pointed, "self");
-		} else if (rule) {
+		} else if (shown) {
 			for (const item of items)
-				if (item.findings.some((f) => f.rule === rule)) out.set(item.slug, "hit");
+				if (item.findings.some((f) => f.rule === shown)) out.set(item.slug, "hit");
 		}
 		return out;
 	});
-
-	const tally = $derived.by(() => {
-		const counts: Record<State, number> = { unreviewed: 0, approved: 0, flagged: 0, changed: 0 };
-		for (const item of items) counts[verdicts.stateOf(item)]++;
-		return counts;
-	});
-	const reviewed = (own: typeof items) =>
-		own.filter((item) => ["approved", "flagged"].includes(verdicts.stateOf(item))).length;
 
 	// A pointer crossing the map on its way somewhere else lights nothing.
 	const INTENT_MS = 80;
@@ -100,12 +122,7 @@
 	<ul class={GRID}>
 		{#each parts as item (item.slug)}
 			<li class="min-w-0">
-				<ItemLink
-					{item}
-					state={verdicts.stateOf(item)}
-					relation={lit.get(item.slug)}
-					dim={lit.size > 0 && !lit.has(item.slug)}
-				/>
+				<ItemLink {item} relation={lit.get(item.slug)} dim={lit.size > 0 && !lit.has(item.slug)} />
 			</li>
 		{/each}
 	</ul>
@@ -121,10 +138,55 @@
 {/snippet}
 
 <div class="flex min-h-0 flex-1 flex-col">
+	<!-- On a phone the rules take a line of their own, which scrolls sideways. -->
+	<header
+		class="flex min-h-13 shrink-0 flex-wrap items-center gap-x-3 border-b border-border px-2 lg:px-5"
+	>
+		<Sidebar.Trigger class="lg:hidden" aria-label="Components" />
+		<div class="flex shrink-0 items-baseline gap-2 py-2">
+			<h1 class="text-lg font-semibold tracking-tight">Map</h1>
+			{#if total}
+				<span class="text-xs text-muted-foreground tabular-nums">
+					{plural(total, "rule break")}
+				</span>
+			{/if}
+		</div>
+		{#if total}
+			<ToggleGroup.Root
+				type="single"
+				size="sm"
+				spacing={0.5}
+				aria-label="Light what breaks a rule"
+				class="scroll-fade-x no-scrollbar min-w-0 overflow-x-auto py-1 max-lg:w-full max-lg:pb-2"
+				bind:value={() => rule ?? "", (next) => (rule = next || undefined)}
+			>
+				{#each rules as { id, count, severity } (id)}
+					<ToggleGroup.Item
+						value={id}
+						title="{SEVERITY[severity].title} severity"
+						class="shrink-0 px-2 text-muted-foreground"
+						onpointerenter={(event: PointerEvent) => {
+							if (event.pointerType !== "touch") hovered = id;
+						}}
+						onpointerleave={() => (hovered = undefined)}
+						onfocus={(event: FocusEvent) => {
+							if ((event.target as Element).matches(":focus-visible")) hovered = id;
+						}}
+						onblur={() => (hovered = undefined)}
+					>
+						{ruleTitle(id)}
+						<span class={["text-xs tabular-nums", TONE_TEXT[SEVERITY[severity].tone]]}>
+							{count}<span class="sr-only">{count === 1 ? " break" : " breaks"}</span>
+						</span>
+					</ToggleGroup.Item>
+				{/each}
+			</ToggleGroup.Root>
+		{/if}
+	</header>
 	<div
 		role="group"
 		aria-label="Map"
-		class="relative space-y-8 px-4 py-5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-6"
+		class="relative min-h-0 flex-1 space-y-8 overflow-y-auto px-4 py-5 lg:px-5"
 		onpointerover={point}
 		onpointerleave={leave}
 		onfocusin={focus}
@@ -133,7 +195,7 @@
 		{#each bands as { layer, own, breaks } (layer)}
 			<section class="grid gap-x-4 gap-y-2 xl:grid-cols-[8rem_minmax(0,1fr)]">
 				{@render band(LAYER_TITLE[layer], [
-					`${reviewed(own)} of ${own.length} reviewed`,
+					plural(own.length, "component"),
 					...(breaks ? [plural(breaks, "break")] : []),
 				])}
 				<div class="space-y-3">
@@ -221,9 +283,9 @@
 		{/if}
 	{/snippet}
 
-	<!-- One strip for both: the states at rest, the relations while something is pointed at. -->
+	<!-- One strip for both: the counts at rest, the relations while something is pointed at. -->
 	<footer
-		class="sticky bottom-0 flex h-10 shrink-0 items-center gap-5 overflow-hidden border-t border-border bg-card px-4 text-xs whitespace-nowrap max-lg:gap-3 max-lg:overflow-x-auto max-lg:[scrollbar-width:none] lg:px-6"
+		class="flex h-10 shrink-0 items-center gap-5 overflow-hidden border-t border-border bg-card px-4 text-xs whitespace-nowrap max-lg:gap-3 max-lg:overflow-x-auto max-lg:[scrollbar-width:none] lg:px-5"
 	>
 		{#if links}
 			<strong class="shrink-0 font-semibold">{links.title}</strong>
@@ -233,17 +295,16 @@
 				links.usedBy,
 				"bg-foreground/8 inset-ring inset-ring-foreground/60",
 			)}
-		{:else if rule}
-			<strong class="shrink-0 font-semibold">{ruleTitle(rule)}</strong>
+		{:else if shown}
+			<strong class="shrink-0 font-semibold">{ruleTitle(shown)}</strong>
 			<span class="truncate text-muted-foreground">
 				{plural(lit.size, "component")}
 			</span>
 		{:else}
-			{#each states.ids as id (id)}
+			{#each totals as { title, count } (title)}
 				<span class="flex items-center gap-1.5 text-muted-foreground">
-					<StatusIcon statuses={states} status={id} size={12} animate={false} />
-					{states.label(id)}
-					<span class="font-medium text-foreground tabular-nums">{tally[id]}</span>
+					{title}
+					<span class="font-medium text-foreground tabular-nums">{count}</span>
 				</span>
 			{/each}
 		{/if}

@@ -14,7 +14,7 @@ export const SPEEDS = [
 ] as const;
 
 export type Theme = "light" | "dark";
-export type Panel = "design" | "review";
+export type Panel = "design" | "details";
 
 const STOPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4];
 const LEAST = STOPS[0];
@@ -30,8 +30,6 @@ export class StageSettings {
   /** The side panel's tab, for a part that has controls. */
   panel = $state<Panel>("design");
   replays = $state(0);
-  /** The frame's viewport as drawn, px. */
-  viewport = $state(0);
   /** `fit` shows the whole frame, and never blows it up past its real size. */
   zoom = $state<number | "fit">("fit");
   /** The zoom as drawn, whichever way it was set. */
@@ -68,10 +66,4 @@ export class StageSettings {
   replay = () => {
     this.replays++;
   };
-
-  /** What a verdict records, such as "390 px, dark, 0.1x speed". */
-  get seen(): string {
-    const speed = SPEEDS.find((s) => s.value === this.speed)?.label;
-    return `${this.viewport} px, ${this.theme}, ${speed} speed`;
-  }
 }

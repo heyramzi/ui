@@ -1,7 +1,6 @@
 import type { Origin } from "#lib/origin.js";
 import { groupsOf, isUnused, items, levelsOf, originFor, titleOf } from "#lib/workbench/kit.js";
 import type { AtlasItem } from "#lib/workbench/types.js";
-import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 /** The list the rail shows, which J and K walk. */
 export class Queue {
@@ -11,17 +10,10 @@ export class Queue {
   origin = $state<Origin | "all">("all");
   /** Keeps only what no app uses. */
   unused = $state(false);
-  readonly #verdicts: Verdicts;
 
-  constructor(verdicts: Verdicts, unused = false) {
-    this.#verdicts = verdicts;
+  constructor(unused = false) {
     this.unused = unused;
   }
-
-  /** A verdict given to older code is to give again. */
-  isLeft = (item: AtlasItem) => ["unreviewed", "changed"].includes(this.#verdicts.stateOf(item));
-
-  left = $derived.by(() => items.filter(this.isLeft));
 
   /** How many of the Filter menu's sections are set, and the way back to none. */
   narrowed = $derived(Number(this.origin !== "all") + Number(this.unused));

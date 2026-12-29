@@ -1,8 +1,8 @@
-import { ArrowsClockwise, Flag } from "phosphor-svelte";
 import { defineStatuses } from "@heyramzi/ui/status";
 import type { Tone } from "@heyramzi/ui/lib/tone.js";
 import { cards, sectionById } from "#lib/nav.js";
 import { originOf } from "#lib/origin.js";
+import approved from "#lib/workbench/approved.json";
 import json from "#lib/workbench/atlas.json";
 import { LAYERS, type Atlas, type AtlasItem, type Finding } from "#lib/workbench/types.js";
 import usage from "#lib/workbench/usage.json";
@@ -81,7 +81,7 @@ export const groupsOf = (parts: AtlasItem[]) =>
 const siteOrder = new Map(cards.map((card, index) => [card.slug, index]));
 const orderOf = (item: AtlasItem) => siteOrder.get(item.slug) ?? cards.length;
 
-/** Every component in the order the rail lists it, which is the order it's reviewed. */
+/** Every component in the order the rail lists it, which J and K walk. */
 export const items: AtlasItem[] = groupsOf(
   atlas.items.toSorted((a, b) => orderOf(a) - orderOf(b)),
 ).flatMap(({ parts }) => parts);
@@ -135,7 +135,7 @@ const appCounts: Record<string, number | undefined> = usage;
 export const appsOf = (item: AtlasItem) => appCounts[item.slug];
 export const isUnused = (item: AtlasItem) => appsOf(item) === 0;
 
-/** The ring stays faint: 133 of them in full grey drown the few states that say something. */
+/** The ring stays faint: a column of them in full grey drowns the few marks that say something. */
 export const states = defineStatuses({
   unreviewed: {
     label: "To review",
@@ -143,18 +143,26 @@ export const states = defineStatuses({
     color: "color-mix(in oklab, var(--color-muted-foreground) 55%, transparent)",
   },
   approved: { label: "Approved", tone: "success", variant: "completed" },
-  flagged: { label: "Flagged", tone: "destructive", icon: Flag },
-  // A half-filled disc read as a switch.
-  changed: { label: "Changed", tone: "warning", icon: ArrowsClockwise },
+  // A third, since a half-filled disc reads as a switch.
+  changed: { label: "Changed", tone: "warning", variant: "progress", progress: 1 / 3 },
 });
+export type State = "unreviewed" | "approved" | "changed";
 
 /** What each mark in the list means, in words. */
-export const STATE_HINT = {
+export const STATE_HINT: Record<State, string> = {
   unreviewed: "not reviewed yet",
   approved: "approved",
-  flagged: "flagged, needs a fix",
-  changed: "its code changed since you approved it",
-} as const;
+  changed: "its code changed since it was approved",
+};
+
+/** Each approval given in chat, with the hash of the code it was given to. */
+const approvals: Record<string, string | undefined> = approved;
+/** Read from `approved.json` alone, which `site/scripts/approve.ts` writes. */
+export function stateOf(item: AtlasItem): State {
+  const hash = approvals[item.slug];
+  if (hash === undefined) return "unreviewed";
+  return hash === item.hash ? "approved" : "changed";
+}
 
 export const SEVERITIES = ["high", "medium", "low"] as const;
 export const SEVERITY: Record<Finding["severity"], { title: string; tone: Tone }> = {
@@ -182,4 +190,4 @@ export const fileName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 export const sourceUrl = (file: string, line?: number) =>
   `https://github.com/heyramzi/ui/blob/main/${file}${line ? `#L${line}` : ""}`;
 
-export const reviewUrl = (slug: string) => `/workbench?c=${slug}`;
+export const componentUrl = (slug: string) => `/workbench?c=${slug}`;

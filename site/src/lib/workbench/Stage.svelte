@@ -60,7 +60,6 @@
 	const fit = $derived(Math.min(1, free.w / frame.w, free.h / frame.h));
 	const scale = $derived(settings.zoom === "fit" ? fit : settings.zoom);
 	$effect(() => {
-		settings.viewport = frame.w;
 		settings.scale = scale;
 	});
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount, tick, type Snippet } from "svelte";
 	import { browser } from "$app/env";
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
@@ -22,34 +21,29 @@
 	import Inspector from "#lib/workbench/Inspector.svelte";
 	import { shortcutOf } from "#lib/workbench/keys.js";
 	import {
+		componentUrl,
 		isOurs,
 		itemBySlug,
 		items,
 		LAYER_MEANS,
 		LAYER_TITLE,
-		reviewUrl,
 		titleOf,
 	} from "#lib/workbench/kit.js";
 	import KitMap from "#lib/workbench/KitMap.svelte";
-	import Overview from "#lib/workbench/Overview.svelte";
 	import { Queue } from "#lib/workbench/queue.svelte.js";
 	import Rail from "#lib/workbench/Rail.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
 	import Stage from "#lib/workbench/Stage.svelte";
 	import { StageSettings, type Panel } from "#lib/workbench/stage.svelte.js";
-	import Verdict from "#lib/workbench/Verdict.svelte";
-	import { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 	// The query names the component. Only the browser reads it, so the server draws no
 	// screen and the browser never flashes the map on the way to a component.
 	const slug = $derived(browser ? (page.url.searchParams.get("c") ?? undefined) : undefined);
 	const item = $derived(slug ? itemBySlug(slug) : undefined);
 
-	const verdicts = new Verdicts();
-	onMount(() => verdicts.load());
 	// `&usage=unused` in a link opens the list on what no app uses.
 	const unused = browser && page.url.searchParams.get("usage") === "unused";
-	const queue = new Queue(verdicts, unused);
+	const queue = new Queue(unused);
 	const settings = new StageSettings();
 
 	// ========================= THE LIVE PART
@@ -75,12 +69,12 @@
 
 	const PANELS = [
 		{ value: "design", label: "Design" },
-		{ value: "review", label: "Review" },
+		{ value: "details", label: "Details" },
 	] as const;
-	// Each part opens on the tab in use, or on Review when it has no controls.
+	// Each part opens on the tab in use, or on Details when it has no controls.
 	let tab = $derived.by((): Panel => {
 		void slug;
-		return live ? settings.panel : "review";
+		return live ? settings.panel : "details";
 	});
 	function pickTab(next: Panel) {
 		if (playable) {
@@ -90,16 +84,12 @@
 		tab = next;
 	}
 
-	// The map: a rule held lit, and the one under the pointer, which wins.
+	/** The rule held lit on the map. It stays held through a visit to a component. */
 	let rule = $state<string>();
-	let hovered = $state<string>();
 
 	let played = $state.raw<Played[]>([]);
-	let judged = $state<string>();
-	let spoken = $state("");
 	let codeOpen = $state(false);
 	let stage = $state<Stage>();
-	let verdictPanel = $state<Verdict>();
 
 	const wideLabel = $derived(settings.wide ? "Show the panels" : "Hide the panels");
 
@@ -111,43 +101,12 @@
 	});
 
 	const open = (next: string | null | undefined) =>
-		goto(next ? reviewUrl(next) : "/workbench", { reset: false });
+		goto(next ? componentUrl(next) : "/workbench", { reset: false });
 
 	function step(by: 1 | -1) {
-		if (!item) {
-			if (by === 1 && queue.left.length) void open(queue.left[0].slug);
-			return;
-		}
-		const next = stepTo(ids, slug, by);
+		// The map stands before the first one.
+		const next = slug ? stepTo(ids, slug, by) : by === 1 && ids[0];
 		if (next) void open(next);
-	}
-
-	/** The next one down the list still to review, then any other, then the map. */
-	function advance(from: string) {
-		const left = new Set(queue.left.map((one) => one.slug));
-		left.delete(from);
-		const at = ids.indexOf(from);
-		const around = [...ids.slice(at + 1), ...ids.slice(0, at)];
-		void open(around.find((id) => left.has(id)) ?? [...left][0]);
-	}
-
-	function approve() {
-		if (!item) return;
-		const { slug: done } = item;
-		// Read before the verdict, which can take this one off the list.
-		advance(done);
-		verdicts.set(item, "approved", "", settings.seen);
-		judged = done;
-		spoken = `${titleOf(done)} approved`;
-	}
-
-	async function flag() {
-		if (!item) return;
-		settings.wide = false;
-		judged = item.slug;
-		pickTab("review");
-		await tick();
-		verdictPanel?.flag();
 	}
 
 	const PANE = "min-h-0 flex-1 lg:overflow-y-auto lg:[scrollbar-width:thin]";
@@ -155,8 +114,6 @@
 	const SHORTCUTS: Record<string, () => void> = {
 		j: () => step(1),
 		k: () => step(-1),
-		a: approve,
-		f: flag,
 		r: settings.replay,
 	};
 	function onkeydown(event: KeyboardEvent) {
@@ -178,46 +135,29 @@
 
 <svelte:window onkeydown={(event) => !inPopup(event) && onkeydown(event)} />
 
-<p class="sr-only" role="status">{spoken}</p>
-
 {#if browser}
 	<!-- Not `persist`: every app on localhost reads the same sidebar cookie. -->
 	<Sidebar.Provider
 		persist={false}
-		bind:open={() => !settings.wide, (open) => (settings.wide = !open)}
+		bind:open={() => !item || !settings.wide, (open) => (settings.wide = !open)}
 		style="--sidebar-width: 17rem"
-		class={[!item && "max-lg:flex-col max-lg:overflow-y-auto"]}
 	>
-		{#if item}
-			<Rail {verdicts} {queue} current={slug} {judged} />
-			{@render inset(review)}
-		{:else}
-			<Overview
-				{verdicts}
-				next={queue.left[0]}
-				left={queue.left.length}
-				bind:rule
-				onhover={(id) => (hovered = id)}
-			/>
-			{@render inset(slug ? missing : map)}
-		{/if}
+		<Rail {queue} current={slug} />
+		<Sidebar.Inset
+			id="content"
+			tabindex={-1}
+			class="min-w-0 bg-card outline-none lg:overflow-hidden"
+		>
+			{#if item}
+				{@render component()}
+			{:else if slug}
+				{@render missing()}
+			{:else}
+				<KitMap bind:rule />
+			{/if}
+		</Sidebar.Inset>
 	</Sidebar.Provider>
 {/if}
-
-{#snippet inset(content: Snippet)}
-	<!-- On a phone the map runs on under the overview, and the page around both scrolls. -->
-	<Sidebar.Inset
-		id="content"
-		tabindex={-1}
-		class={["min-w-0 bg-card outline-none lg:overflow-hidden", !item && "max-lg:flex-none"]}
-	>
-		{@render content()}
-	</Sidebar.Inset>
-{/snippet}
-
-{#snippet map()}
-	<KitMap {verdicts} rule={hovered ?? rule} />
-{/snippet}
 
 {#snippet missing()}
 	<EmptyState
@@ -229,7 +169,7 @@
 	/>
 {/snippet}
 
-{#snippet review()}
+{#snippet component()}
 	{#if item && slug}
 		<header class="flex min-h-13 items-center gap-x-3 border-b border-border px-2 lg:pr-3 lg:pl-5">
 			<Sidebar.Trigger class="lg:hidden" aria-label="Components" />
@@ -304,23 +244,12 @@
 								{/if}
 							</div>
 						</Tabs.Content>
-						<Tabs.Content value="review" class={PANE}>
-							<Inspector {item} {verdicts} {played} onclear={() => stage?.clear()}>
-								{#snippet verdict()}
-									<Verdict
-										bind:this={verdictPanel}
-										{item}
-										{verdicts}
-										seen={settings.seen}
-										onapprove={approve}
-										onnext={() => advance(item.slug)}
-									/>
-								{/snippet}
-							</Inspector>
+						<Tabs.Content value="details" class={PANE}>
+							<Inspector {item} {played} onclear={() => stage?.clear()} />
 						</Tabs.Content>
 					{/key}
 				</AnimatedTabs>
-				<!-- Review has its own two buttons, so these stay with the controls. -->
+				<!-- The code says what the controls set, so it stays with them. -->
 				{#if playground && tab === "design"}
 					<footer
 						class="shrink-0 border-t border-border bg-card p-4 max-lg:sticky max-lg:bottom-0 max-lg:z-20 max-lg:py-3"

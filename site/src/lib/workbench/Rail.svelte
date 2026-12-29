@@ -17,36 +17,31 @@
 	import { libraryOf } from "#lib/credits.js";
 	import { ORIGIN_LABEL, ORIGINS } from "#lib/origin.js";
 	import Brand from "#lib/workbench/Brand.svelte";
-	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import {
+		componentUrl,
 		isUnused,
 		itemBySlug,
 		items,
 		LAYER_ONE,
 		originFor,
 		plural,
-		reviewUrl,
 		SEVERITY,
 		STATE_HINT,
+		stateOf,
 		states,
 		titleOf,
 		worstOf,
 	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
 	import type { AtlasItem } from "#lib/workbench/types.js";
-	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 	let {
-		verdicts,
 		queue,
 		current,
-		judged,
 	}: {
-		verdicts: Verdicts;
 		queue: Queue;
+		/** The component on screen. The map has none. */
 		current: string | undefined;
-		/** The component judged last, whose mark draws in. */
-		judged: string | undefined;
 	} = $props();
 
 	const sidebar = Sidebar.useSidebar();
@@ -89,7 +84,7 @@
 			<Sidebar.MenuSubItem>
 				<Sidebar.MenuSubButton
 					size="sm"
-					href={reviewUrl(slug)}
+					href={componentUrl(slug)}
 					onclick={() => sidebar.setOpenMobile(false)}
 				>
 					<span class="flex-1">{titleOf(slug)}</span>
@@ -115,7 +110,7 @@
 	<Sidebar.Menu>
 		{#each parts as item (item.slug)}
 			{const active = $derived(item.slug === current)}
-			{const state = $derived(verdicts.stateOf(item))}
+			{const state = $derived(stateOf(item))}
 			{const breaks = $derived(item.findings.length)}
 			{const worst = $derived(worstOf(item.findings))}
 			{const library = libraryOf(item.slug, originFor(item).docs)}
@@ -124,7 +119,7 @@
 					{#snippet child({ props })}
 						<a
 							{...props}
-							href={reviewUrl(item.slug)}
+							href={componentUrl(item.slug)}
 							aria-current={active ? "page" : undefined}
 							title="{titleOf(item.slug)}: {STATE_HINT[state]}"
 							style:padding-right="{(library ? library.label.length * 6 + 20 : 8) +
@@ -132,7 +127,7 @@
 							onclick={() => sidebar.setOpenMobile(false)}
 							{@attach active && reveal}
 						>
-							<StatusIcon statuses={states} status={state} animate={item.slug === judged} />
+							<StatusIcon statuses={states} status={state} animate={false} />
 							<span>
 								{titleOf(item.slug)}<span class="sr-only">
 									, {states.label(state)}{breaks ? `, ${plural(breaks, "break")}` : ""}
@@ -238,5 +233,4 @@
 			{/each}
 		</nav>
 	</Sidebar.Content>
-	<Sidebar.Footer><CopyNotes {verdicts} /></Sidebar.Footer>
 </Sidebar.Root>
