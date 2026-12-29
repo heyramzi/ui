@@ -151,7 +151,11 @@
 		<aside
 			bind:this={railEl}
 			tabindex="-1"
-			class={cn("md-rail min-h-0 focus-visible:shadow-none", railClass, stackBelow && pane === "detail" && hideWhileStacked)}
+			class={cn(
+				"md-rail min-h-0 focus-visible:shadow-none",
+				railClass,
+				stackBelow && pane === "detail" && hideWhileStacked,
+			)}
 		>
 			{@render rail()}
 		</aside>
