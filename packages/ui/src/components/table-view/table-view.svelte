@@ -51,7 +51,10 @@
 		 * Pass "0" for a table that should squeeze.
 		 */
 		minWidth?: string;
-		/** Holds each column at its width and gives the rest to the one without, so a long name truncates. */
+		/**
+		 * Holds each column at its width and gives the rest to the one without. Plain text that
+		 * doesn't fit is cut on one line, so give that column a `title` to read it all.
+		 */
 		fixed?: boolean;
 		/** Drawn, muted, where a value is missing. */
 		emptyLabel?: string;
@@ -283,6 +286,16 @@
 		onRowLink?.(row, event);
 	}
 
+	// The hint sits over the row's link, or the pointer never reaches it. So a click on it is handed
+	// to the link, modifier keys and all.
+	function hintClick(event: MouseEvent) {
+		if ((event.target as Element).closest(OWN_CLICK)) return;
+		(event.currentTarget as Element)
+			.closest("tr")
+			?.querySelector("[data-row-link]")
+			?.dispatchEvent(new MouseEvent("click", event));
+	}
+
 	function linkName(row: Row): string {
 		return rowLabel?.(row) ?? (columns[0] ? textOf(columns[0], row) : label);
 	}
@@ -310,14 +323,19 @@
 		<span class="font-normal text-muted-foreground">{emptyLabel}</span>
 	{:else if column.bar}
 		<span class="flex items-center justify-end gap-3">
-			<span class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+			<!-- High contrast mode drops both fills, so the track is an outline there and the share is text-coloured. -->
+			<span
+				class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted forced-colors:outline"
+			>
 				<span
-					class="block h-full origin-left rounded-full bg-primary/70"
+					class="block h-full origin-left rounded-full bg-primary/70 forced-colors:bg-[CanvasText]"
 					style:transform="scaleX({Math.min(1, Math.max(0, column.bar(row)))})"
 				></span>
 			</span>
 			<span>{text}</span>
 		</span>
+	{:else if fixed && !column.numeric}
+		<span class="block truncate">{text}</span>
 	{:else}
 		{text}
 	{/if}
@@ -343,7 +361,13 @@
 		>
 			{const title = $derived(column.title?.(row))}
 			{#if title}
-				<Hint text={title} class="relative z-10 block">{@render content(column, row)}</Hint>
+				<Hint
+					text={title}
+					class={cn("relative z-10 block", opens && "cursor-pointer")}
+					onclick={hintClick}
+				>
+					{@render content(column, row)}
+				</Hint>
 			{:else}
 				{@render content(column, row)}
 			{/if}
@@ -403,6 +427,7 @@
 			<td class="p-0">
 				<a
 					{href}
+					data-row-link
 					aria-label={linkName(row)}
 					onclick={onRowLink ? (event: MouseEvent) => linkClick(event, row) : undefined}
 					class="absolute inset-0 z-0 outline-none focus-visible:shadow-(--ring-focus-inset)"

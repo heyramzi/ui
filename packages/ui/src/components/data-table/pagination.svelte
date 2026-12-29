@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from "svelte";
 	import { CaretLeft, CaretRight } from "phosphor-svelte";
 	import { Button } from "#src/ui/button/index.js";
 	import { totalPages as calcTotalPages } from "#src/components/data-table/data-table.js";
@@ -33,11 +34,22 @@
 	let hasNext = $derived(page < pages);
 	let start = $derived((page - 1) * pageSize + 1);
 	let end = $derived(Math.min(page * pageSize, total));
+
+	// The last page turns the pressed button off, and a keyboard's focus went with it.
+	async function turn(event: MouseEvent, next: number) {
+		const pressed = event.currentTarget as HTMLButtonElement;
+		onPageChange?.(next);
+		await tick();
+		if (pressed.disabled) {
+			pressed.parentElement?.querySelector<HTMLButtonElement>("button:enabled")?.focus();
+		}
+	}
 </script>
 
 {#if pages > 1}
 	<div class="flex items-center justify-between border-t px-4 py-3 text-sm text-muted-foreground">
-		<span class="tabular-nums">
+		<!-- Read out as the page turns, since the rows change without a word. -->
+		<span class="tabular-nums" aria-live="polite">
 			{start.toLocaleString()}-{end.toLocaleString()} of {total.toLocaleString()}
 		</span>
 		<div class="flex items-center gap-1">
@@ -80,7 +92,7 @@
 					icon
 					disabled={!hasPrev}
 					aria-label={previousLabel}
-					onclick={() => onPageChange?.(page - 1)}
+					onclick={(event: MouseEvent) => void turn(event, page - 1)}
 				>
 					<CaretLeft class="size-4" aria-hidden="true" />
 				</Button>
@@ -91,7 +103,7 @@
 					icon
 					disabled={!hasNext}
 					aria-label={nextLabel}
-					onclick={() => onPageChange?.(page + 1)}
+					onclick={(event: MouseEvent) => void turn(event, page + 1)}
 				>
 					<CaretRight class="size-4" aria-hidden="true" />
 				</Button>

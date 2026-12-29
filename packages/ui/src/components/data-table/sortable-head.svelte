@@ -7,6 +7,7 @@
 	import type { Snippet } from "svelte";
 	import { CaretDown, CaretUp, CaretUpDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import * as Table from "#src/ui/table/index.js";
 	import type { SortDirection, SortState } from "#src/components/data-table/data-table.js";
 
@@ -18,7 +19,7 @@
 		onSort: (key: keyof T & string) => void;
 		/** Numbers right-align to their digits, so their caret leads the label. */
 		numeric?: boolean;
-		/** The long form of an abbreviated head, as the browser tooltip. */
+		/** The long form of an abbreviated head, on hover and on focus. */
 		title?: string;
 		class?: string;
 		style?: string;
@@ -37,6 +38,9 @@
 		children,
 	}: Props = $props();
 
+	const BUTTON =
+		"inline-flex cursor-pointer items-center gap-1 align-top outline-none after:absolute after:inset-0 focus-visible:shadow-none";
+
 	// ========================= DERIVED
 	let direction = $derived<SortDirection | null>(sort?.key === key ? sort.direction : null);
 	let ariaSort = $derived<"ascending" | "descending" | "none">(
@@ -48,7 +52,6 @@
      Its ::after covers the cell, so the whole head takes the click. -->
 <Table.Head
 	scope="col"
-	{title}
 	{style}
 	class={cn(
 		"relative select-none",
@@ -61,18 +64,25 @@
 >
 	<!-- Pinned to the line's top, not its baseline: a leading caret gave the span the icon's foot
 	     as its baseline and lifted a numeric label 1.5px above the plain heads beside it. -->
-	<button
-		type="button"
-		class="inline-flex cursor-pointer items-center gap-1 align-top outline-none after:absolute after:inset-0 focus-visible:shadow-none"
-		onclick={() => onSort(key)}
-	>
-		{#if numeric}
-			{@render caret()}{@render children()}
-		{:else}
-			{@render children()}{@render caret()}
-		{/if}
-	</button>
+	{#if title}
+		<Tooltip.Root>
+			<Tooltip.Trigger class={BUTTON} onclick={() => onSort(key)}>
+				{@render label()}
+			</Tooltip.Trigger>
+			<Tooltip.Content>{title}</Tooltip.Content>
+		</Tooltip.Root>
+	{:else}
+		<button type="button" class={BUTTON} onclick={() => onSort(key)}>{@render label()}</button>
+	{/if}
 </Table.Head>
+
+{#snippet label()}
+	{#if numeric}
+		{@render caret()}{@render children()}
+	{:else}
+		{@render children()}{@render caret()}
+	{/if}
+{/snippet}
 
 {#snippet caret()}
 	{#if direction === "asc"}

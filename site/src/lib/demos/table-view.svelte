@@ -73,6 +73,55 @@
 		setTimeout(() => (loading = false), 1200);
 	}
 
+	// Ranked by the table itself: it sorts, cuts and pages.
+	type Ranked = Client & { change: number | null };
+	const longName = "Atelier Morel, Vandenbroucke, Oyelaran and Associates";
+	const changes = [12, -8, null, 31, 4, -15, 9, 0, 22, -3];
+	const ranked: Ranked[] = clients.map((client, index) => ({
+		...client,
+		name: client.id === "c4" ? longName : client.name,
+		change: changes[index],
+	}));
+	const top = Math.max(...ranked.map((client) => client.revenue));
+	const rankedColumns: TableColumn<Ranked>[] = [
+		{
+			key: "name",
+			label: "Client",
+			strong: true,
+			title: (client) => (client.name.length > 20 ? client.name : undefined),
+		},
+		{
+			key: "change",
+			label: "Change",
+			hint: "Against the same month last year",
+			numeric: true,
+			width: "6.5rem",
+			sort: (client) => client.change ?? -Infinity,
+			negative: (client) => (client.change ?? 0) < 0,
+			format: (value) => (value === null ? "" : `${Number(value) > 0 ? "+" : ""}${value}%`),
+		},
+		{
+			key: "revenue",
+			label: "Revenue",
+			numeric: true,
+			width: "7rem",
+			sort: (client) => client.revenue,
+			format: euros,
+		},
+		{
+			key: "share",
+			label: "Of the best",
+			hint: "Revenue against the client who pays the most",
+			numeric: true,
+			width: "12rem",
+			hideBelow: "sm",
+			value: (client) => client.revenue / top,
+			bar: (client) => client.revenue / top,
+			format: (value) => `${Math.round(Number(value) * 100)}%`,
+		},
+	];
+	let rank = $state<SortState>({ key: "revenue", direction: "desc" });
+
 	type Line = { id: string; item: string; hours: number; total: number };
 	let lines = $state<Line[]>([
 		{ id: "audit", item: "Audit and scoping", hours: 12, total: 1800 },
@@ -192,6 +241,22 @@
 			</TableView>
 			<Pagination {page} {pageSize} total={matches.length} onPageChange={(p) => (page = p)} />
 		</div>
+	</div>
+{/snippet}
+
+{#snippet ranking()}
+	<div class="overflow-hidden rounded-xl bg-card shadow-card">
+		<TableView
+			columns={rankedColumns}
+			rows={ranked}
+			rowKey={(client) => client.id}
+			rowHref={() => "#table-view-kinds"}
+			label="Best clients"
+			emptyLabel="New"
+			fixed
+			pageSize={4}
+			bind:sort={rank}
+		/>
 	</div>
 {/snippet}
 
@@ -371,6 +436,11 @@
 		<SectionHeader title="Kinds" />
 		<ul class="flex flex-col gap-8">
 			{@render row(list, "A list", "Search it, sort it and turn the page. Each row is a link.")}
+			{@render row(
+				ranking,
+				"A ranking",
+				"The best comes first. A long name is cut, and you can point at it to read it all.",
+			)}
 			{@render row(
 				quote,
 				"With a total",
