@@ -90,8 +90,9 @@
 			>
 				<span class="hr-legend-marker" style:background={item.color}></span>
 				<span class="hr-legend-label">
-					{#if icon}<span class="hr-legend-icon" aria-hidden="true">{@render icon(i)}</span
-						>{/if}{item.label}
+					{#if icon}<span class="hr-legend-icon" aria-hidden="true">
+							{@render icon(i)}
+						</span>{/if}{item.label}
 				</span>
 				{#if showValue && item.value !== undefined}
 					<span class="hr-legend-value">
