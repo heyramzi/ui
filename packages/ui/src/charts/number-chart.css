@@ -227,6 +227,24 @@
       animation: none;
     }
   }
+
+  /* High contrast mode drops shadows and fills, so the card and its track get a drawn edge. */
+  @media (forced-colors: active) {
+    .hr-number-chart:not([data-bare]),
+    .hr-number-track {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+
+    .hr-number-track {
+      height: 0.5rem;
+    }
+
+    .hr-number-fill {
+      forced-color-adjust: none;
+      background: CanvasText !important;
+    }
+  }
 }
 
 @keyframes hr-number-fill-in {

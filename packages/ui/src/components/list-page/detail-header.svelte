@@ -75,12 +75,17 @@
 			{/if}
 			<!-- The badge sits inline in the h2 so it trails the last word. As a
 			     flex sibling it wrapped to its own row on every two-line title. -->
+			<!-- A space parts them, not a margin: a badge that wraps starts at the line's edge. -->
 			<!-- No text-balance: it evens the lines out, so a two-line title stopped
 			     short of the corner instead of running the full width. -->
 			<h2
 				class="min-w-0 font-heading text-lg [overflow-wrap:anywhere] font-semibold leading-snug tracking-tight"
 			>
-				{title}{#if badge}<span class="ms-2 inline-flex align-middle">{@render badge()}</span>{/if}
+				{title}{#if badge}<span class="[word-spacing:0.25em]">{" "}</span><span
+						class="inline-flex align-middle"
+					>
+						{@render badge()}
+					</span>{/if}
 			</h2>
 			{#if facts.length > 0}
 				<!-- Each dot hangs off the fact it leads, so a wrapped line's dot stays

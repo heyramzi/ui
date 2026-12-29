@@ -25,4 +25,22 @@ describe("MasterDetail focus while stacked", () => {
     void unmount(app);
     target.remove();
   });
+
+  it("puts focus on the list when the record isn't one of its rows", async () => {
+    const target = document.createElement("div");
+    document.body.appendChild(target);
+    const others = createRawSnippet(() => ({ render: () => `<div><button>Ada</button></div>` }));
+    const app = mount(MasterDetail, { target, props: { rail: others, detail, pane: "detail" } });
+    flushSync();
+    const columns = target.querySelector("[data-pane]");
+    expect(columns?.hasAttribute("data-flipped")).toBe(false);
+
+    [...target.querySelectorAll("button")].find((b) => b.textContent?.includes("Back"))?.click();
+    for (let i = 0; i < 3; i++) await tick();
+
+    expect(document.activeElement?.tagName).toBe("ASIDE");
+    expect(columns?.hasAttribute("data-flipped")).toBe(true);
+    void unmount(app);
+    target.remove();
+  });
 });

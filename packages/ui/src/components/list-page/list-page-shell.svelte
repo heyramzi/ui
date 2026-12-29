@@ -2,8 +2,9 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import type { Snippet } from "svelte";
+	import { untrack, type Snippet } from "svelte";
 	import EmptyState from "#src/components/list-page/empty-state.svelte";
+	import { focusAfterRender } from "#src/lib/focus.js";
 	import { cn } from "#src/lib/utils.js";
 	import { pageGutterClass } from "#src/lib/layout.js";
 	import { getSectionHost } from "#src/components/list-page/section-host.js";
@@ -75,6 +76,8 @@
 	// =========================
 	// Null off an app shell, where the toolbar just has no section strip to draw.
 	const section = getSectionHost();
+	let shellEl = $state<HTMLElement>();
+	let emptyEl = $state<HTMLElement>();
 
 	// =========================
 	// DERIVED
@@ -94,6 +97,13 @@
 	$effect(() => {
 		if (!hasToolbar) return;
 		return section?.claim();
+	});
+	// "Clear filters" leaves with the message it sits in, so focus goes to the page's body, and
+	// the next Tab lands in the toolbar.
+	$effect.pre(() => {
+		if (isEmpty) return;
+		const hadFocus = untrack(() => emptyEl)?.contains(document.activeElement);
+		if (hadFocus) void focusAfterRender(null, shellEl);
 	});
 	// The shared gutter from `lib/layout.ts`. A typed one put the search field
 	// 8px left of the section tabs above it.
@@ -118,7 +128,11 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-<div class={outerClass}>
+<div
+	bind:this={shellEl}
+	tabindex="-1"
+	class={cn(outerClass, "outline-none focus-visible:shadow-none")}
+>
 	<div class={innerClass} style={innerStyle}>
 		{#if hasToolbar}
 			<!-- One row on every list page: search and filters left, then tabs,
@@ -159,13 +173,17 @@
 			{@render extra()}
 		{/if}
 
-		{#if isEmpty}
-			{#if empty}
-				{@render empty()}
-			{:else if emptyState}
-				<EmptyState {...emptyState} />
+		<!-- Always here, so a screen reader hears the message when a search finds nothing. -->
+		<div bind:this={emptyEl} class="contents" aria-live={empty ? undefined : "polite"}>
+			{#if isEmpty}
+				{#if empty}
+					{@render empty()}
+				{:else if emptyState}
+					<EmptyState {...emptyState} />
+				{/if}
 			{/if}
-		{:else if content}
+		</div>
+		{#if !isEmpty && content}
 			{@render content()}
 		{/if}
 	</div>

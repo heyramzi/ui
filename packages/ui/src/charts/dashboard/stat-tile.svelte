@@ -119,6 +119,10 @@
 		) ?? [],
 	);
 	let hasSeries = $derived(points.length > 2);
+	// How many characters the figure takes, so a long one can shrink to its card.
+	let chars = $derived(
+		(typeof value === "number" && format ? format(value) : String(value)).length,
+	);
 	// WHY not on a link: the chart takes focus to step through its points, and a link can't hold another stop.
 	let readable = $derived(typeof series?.[0] === "object" && !href);
 </script>
@@ -135,10 +139,11 @@
 	target={href ? target : undefined}
 	rel={href && target === "_blank" ? "noopener noreferrer" : undefined}
 	data-series={hasSeries ? "" : undefined}
+	style:--stat-chars={chars}
 	style:--stat-chart={hasSeries ? `${seriesHeight}px` : undefined}
 	class={cn(
 		"hr-stat-tile group/tile relative block rounded-xl",
-		href && "t-press focus-visible:shadow-(--ring-focus) focus-visible:outline-none",
+		href && "t-press focus-visible:shadow-(--ring-focus) focus-visible:outline-hidden",
 		className,
 	)}
 >
@@ -160,8 +165,13 @@
 		caption={hint}
 		class={cn(
 			"h-full",
-			// A label is never clipped: a chip that doesn't fit drops under it.
-			"[&_.hr-number-label]:flex-wrap [&_.hr-number-label-text]:shrink-0",
+			// Words are never clipped: a long label or hint takes a second line, and a chip that
+			// doesn't fit drops under the label.
+			"[&_.hr-number-label]:flex-wrap [&_.hr-number-label-text]:shrink-0 [&_.hr-number-label-text]:whitespace-normal",
+			Icon
+				? "[&_.hr-number-label-text]:max-w-[calc(100%-1.25rem)]"
+				: "[&_.hr-number-label-text]:max-w-full",
+			"[&_.hr-number-caption]:whitespace-normal",
 			deltaPct === undefined && "[&_.hr-number-delta]:hidden!",
 		)}
 		{negative}
@@ -196,7 +206,12 @@
 </svelte:element>
 
 {#snippet linkHint()}
-	<span class="opacity-0 transition-opacity group-hover/tile:opacity-100">{hrefLabel}</span>
+	<!-- Gone from a phone's half-width card, where it took a line of its own while hidden. -->
+	<span
+		class="opacity-0 transition-opacity duration-quick ease-smooth-out group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 any-pointer-coarse:opacity-100 @max-[12rem]:hidden"
+	>
+		{hrefLabel}
+	</span>
 {/snippet}
 
 <!-- =========================== -->
@@ -210,6 +225,26 @@
 		   series, so the sparkline's bottom room is added on the tile that draws it. */
 		.hr-stat-tile[data-series] :global(.hr-number-chart) {
 			padding-bottom: calc(var(--stat-chart) + 1.25rem);
+		}
+
+		/* The card's own edge sat on the focus ring and hid its dark line. */
+		.hr-stat-tile:focus-visible :global(.hr-number-chart) {
+			box-shadow: none;
+		}
+
+		/* A long figure shrinks to its card, whose width `StatBand` measures. A figure
+		   runs about 0.52em a character, and 2.5rem is the card's padding. */
+		.hr-stat-tile :global(.hr-number-chart .hr-number-value) {
+			--stat-fit: calc((100cqi - 2.5rem) / (var(--stat-chars) * 0.54));
+			overflow-wrap: anywhere;
+		}
+
+		.hr-stat-tile :global(.hr-number-chart[data-size="md"] .hr-number-value) {
+			font-size: clamp(0.75rem, var(--stat-fit), 1.25rem);
+		}
+
+		.hr-stat-tile :global(.hr-number-chart[data-size="lg"] .hr-number-value) {
+			font-size: clamp(0.75rem, var(--stat-fit), 1.5rem);
 		}
 	}
 </style>

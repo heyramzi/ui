@@ -80,7 +80,7 @@ export const meta: Record<string, Meta> = {
     title: "List page",
     icon: "list",
     description: "A toolbar with search and filters over a list and detail split.",
-    height: 520,
+    height: 3400,
   },
   "area-chart": {
     title: "Area chart",
@@ -137,7 +137,7 @@ export const meta: Record<string, Meta> = {
     title: "Dashboard",
     icon: "dashboard",
     description: "A named section, number cards with a trend behind them, and panels in a row.",
-    height: 560,
+    height: 2400,
   },
   "chart-variants": {
     title: "Chart parts",
@@ -574,7 +574,7 @@ export const meta: Record<string, Meta> = {
     icon: "prompt",
     description:
       "A picture of a ChatGPT conversation that calls your connector, for a product page.",
-    height: 620,
+    height: 2900,
   },
   message: {
     title: "Message",
