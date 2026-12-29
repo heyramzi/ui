@@ -11,6 +11,7 @@ export type {
   KanbanColumn as KanbanColumnDef,
   KanbanColumnContext,
   KanbanMove,
+  KanbanPlace,
   KanbanSortKey,
 } from "#src/work/kanban-types.js";
 export { default as TaskList } from "#src/work/task-list.svelte";

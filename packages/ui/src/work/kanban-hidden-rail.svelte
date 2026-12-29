@@ -1,9 +1,9 @@
 <script lang="ts" generics="C extends KanbanColumnDef">
 	import type { Snippet } from "svelte";
-	import { CaretDown } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";
 	import * as Collapsible from "#src/ui/collapsible/index.js";
+	import FoldArrow from "#src/components/work-parts/fold-arrow.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import type { KanbanRailState } from "#src/work/kanban-rail-state.svelte.js";
 	import type { KanbanColumn as KanbanColumnDef } from "#src/work/kanban-types.js";
@@ -29,17 +29,12 @@
 				{...props}
 				variant="ghost"
 				size="sm"
-				class="justify-start px-2 text-xs font-normal text-muted-foreground"
+				class={cn(
+					"justify-start px-2 text-xs font-normal text-muted-foreground",
+					workLooks.foldButton,
+				)}
 			>
-				<span
-					class={cn(
-						"size-3.5 transition-transform duration-fast ease-smooth-out motion-reduce:transition-none [&>svg]:size-full",
-						!rail.railOpen && "-rotate-90",
-					)}
-					aria-hidden="true"
-				>
-					<CaretDown aria-hidden="true" />
-				</span>
+				<FoldArrow open={rail.railOpen} />
 				{hiddenLabel}
 			</Button>
 		{/snippet}
@@ -52,6 +47,7 @@
 			{const hue = $derived(column.hue ?? "var(--color-primary)")}
 			<div
 				role="region"
+				data-kanban-hidden={column.id}
 				aria-label={column.ariaLabel ?? column.label}
 				class={cn(
 					"kanban-rail-item transition-[background-color,outline-color] duration-quick ease-smooth-out",
@@ -77,7 +73,7 @@
 					{:else}
 						<span class="truncate whitespace-nowrap">{column.label}</span>
 						{#if count > 0}
-							<span class="ms-auto text-xs text-muted-foreground/60 tabular-nums">
+							<span class="ms-auto text-xs text-muted-foreground tabular-nums">
 								{count.toLocaleString()}
 							</span>
 						{/if}

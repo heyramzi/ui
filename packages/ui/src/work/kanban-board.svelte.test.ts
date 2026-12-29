@@ -65,7 +65,29 @@ describe("KanbanBoard keyboard move", () => {
     const moved = card("k1");
     expect(moved?.closest('[aria-label="In progress"]')).not.toBeNull();
     expect(document.activeElement).toBe(moved);
-    expect(target.querySelector('[role="status"]')?.textContent).toBe("Moved to In progress");
+    expect(target.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved to In progress, 2 of 2",
+    );
+    done();
+  });
+
+  it("moves a card one slot in its own column with Alt plus Up or Down", async () => {
+    const { target, card, done } = render();
+    const press = async (key: string) => {
+      card("k1")?.dispatchEvent(new KeyboardEvent("keydown", { key, altKey: true, bubbles: true }));
+      await settle();
+    };
+    const order = () =>
+      [...target.querySelectorAll<HTMLElement>("[data-kanban-card]")].map(
+        (el) => el.dataset.kanbanCard,
+      );
+    await press("ArrowRight");
+    expect(order()).toEqual(["k2", "k1"]);
+    await press("ArrowUp");
+    expect(order()).toEqual(["k1", "k2"]);
+    expect(target.querySelector('[role="status"]')?.textContent).toBe(
+      "Moved to In progress, 1 of 2",
+    );
     done();
   });
 
@@ -75,7 +97,7 @@ describe("KanbanBoard keyboard move", () => {
     expect(el?.hasAttribute("aria-label")).toBe(false);
     expect(el?.getAttribute("aria-labelledby")).toBe(el?.id);
     const hint = document.getElementById(el?.getAttribute("aria-describedby") ?? "");
-    expect(hint?.textContent).toBe("Press Alt plus Left or Right arrow to move between columns.");
+    expect(hint?.textContent).toContain("Alt plus Up or Down arrow");
     done();
   });
 
@@ -125,6 +147,7 @@ describe("KanbanBoard drag", () => {
         boardOrder: (t: Task) => t.boardOrder,
         renderCard,
         onMove: (id: string, move: KanbanMove) => void moves.push([id, move]),
+        movedLabel: () => "Moved",
       },
     });
     flushSync();
@@ -159,6 +182,9 @@ describe("KanbanBoard drag", () => {
     expect(slots()).toBe(1);
     drag("drop", root, 900);
     expect(moves).toMatchObject([["k1", { columnId: "doing", beforeId: "d1", afterId: null }]]);
+    // This caller never moves the card, so nothing says it moved.
+    await settle();
+    expect(root?.querySelector('[role="status"]')?.textContent).toBe("");
     done();
   });
 

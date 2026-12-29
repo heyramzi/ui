@@ -31,6 +31,9 @@ export type KanbanMove = {
   afterId?: string | null;
 };
 
+/** Where a moved card landed, counted from 1. */
+export type KanbanPlace = { position: number; total: number };
+
 /** A named sort the board can apply instead of manual (`boardOrder`) ordering. */
 export type KanbanSortKey<T> = {
   id: string;
