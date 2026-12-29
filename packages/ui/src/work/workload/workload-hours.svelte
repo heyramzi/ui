@@ -12,10 +12,12 @@
 		person: WorkloadPerson;
 		/** What the trigger says: "22h of 35h", or the prompt to set some. */
 		words: string;
+		/** More of the sentence follows the trigger. */
+		continues?: boolean;
 		onCapacityChange: (personId: string, minutes: number) => void | Promise<void>;
 	}
 
-	let { person, words, onCapacityChange }: Props = $props();
+	let { person, words, continues = false, onCapacityChange }: Props = $props();
 
 	const view = getWorkload();
 	const uid = $props.id();
@@ -63,7 +65,7 @@
 		})}
 		aria-label={`${words}. ${labels.hoursFor(person.name)}`}
 	>
-		{words}
+		{words}{continues ? "," : ""}
 	</Popover.Trigger>
 	<Popover.Content align="start" class="w-64 p-3" aria-label={labels.hoursFor(person.name)}>
 		<form class="flex flex-col gap-3" onsubmit={save}>
@@ -72,7 +74,7 @@
 				<Input
 					id={uid}
 					bind:value={text}
-					placeholder="35h"
+					placeholder={labels.duration(2100)}
 					autocomplete="off"
 					aria-invalid={error ? true : undefined}
 					aria-describedby={error ? `${uid}-error` : undefined}

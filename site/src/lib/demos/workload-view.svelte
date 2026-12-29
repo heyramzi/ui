@@ -59,45 +59,43 @@
 	}
 </script>
 
-{#key shown}
-	<WorkloadView
-		people={people[shown]}
-		tasks={lists[shown]}
-		days={workdays(monday)}
-		{today}
-		{onPlan}
-		{onCapacityChange}
-	>
-		{#snippet toolbar()}
-			<div class="flex items-center gap-1">
-				<Button
-					variant="ghost"
-					size="sm"
-					icon
-					aria-label="Previous week"
-					onclick={() => (monday = addDays(monday, -7))}
-				>
-					<CaretLeft aria-hidden="true" />
-				</Button>
-				<Button
-					variant="ghost"
-					size="sm"
-					icon
-					aria-label="Next week"
-					onclick={() => (monday = addDays(monday, 7))}
-				>
-					<CaretRight aria-hidden="true" />
-				</Button>
-				<h2 class="px-1 text-sm font-medium tabular-nums">
-					Week of {weekFormat.format(new Date(`${monday}T00:00:00Z`))}
-				</h2>
-				{#if monday !== thisWeek}
-					<Button variant="ghost" size="sm" onclick={() => (monday = thisWeek)}>This week</Button>
-				{/if}
-			</div>
-			<div class="ms-auto">
-				<SegmentedFilter options={states} bind:value={shown} ariaLabel="Demo data" block={false} />
-			</div>
-		{/snippet}
-	</WorkloadView>
-{/key}
+<WorkloadView
+	people={people[shown]}
+	tasks={lists[shown]}
+	days={workdays(monday)}
+	{today}
+	{onPlan}
+	{onCapacityChange}
+>
+	{#snippet toolbar()}
+		<div class="flex items-center gap-1">
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				aria-label="Previous week"
+				onclick={() => (monday = addDays(monday, -7))}
+			>
+				<CaretLeft aria-hidden="true" />
+			</Button>
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				aria-label="Next week"
+				onclick={() => (monday = addDays(monday, 7))}
+			>
+				<CaretRight aria-hidden="true" />
+			</Button>
+			<h2 class="px-1 text-sm font-medium tabular-nums">
+				Week of {weekFormat.format(new Date(`${monday}T00:00:00Z`))}
+			</h2>
+			{#if monday !== thisWeek}
+				<Button variant="ghost" size="sm" onclick={() => (monday = thisWeek)}>This week</Button>
+			{/if}
+		</div>
+		<div class="ms-auto">
+			<SegmentedFilter options={states} bind:value={shown} ariaLabel="Demo data" block={false} />
+		</div>
+	{/snippet}
+</WorkloadView>

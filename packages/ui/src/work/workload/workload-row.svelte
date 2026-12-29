@@ -77,11 +77,11 @@
 	);
 </script>
 
-{#snippet hours(words: string)}
+{#snippet hours(words: string, continues = false)}
 	{#if onCapacityChange && row.person}
-		<WorkloadHours person={row.person} {words} {onCapacityChange} />
+		<WorkloadHours person={row.person} {words} {continues} {onCapacityChange} />
 	{:else if capacity}
-		<span>{words}</span>
+		<span>{words}{continues ? "," : ""}</span>
 	{/if}
 {/snippet}
 
@@ -106,7 +106,7 @@
 			</span>
 			<div class="flex min-h-6 flex-wrap items-center gap-x-1 leading-6">
 				{#if inSummary}
-					{@render hours(missing ? `${summary},` : summary)}
+					{@render hours(summary, missing !== null)}
 				{:else}
 					<span>{missing ? `${summary},` : summary}</span>
 				{/if}
