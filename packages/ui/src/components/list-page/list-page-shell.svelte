@@ -139,7 +139,9 @@
 			     view toggle and primary action right. -->
 			<!-- Sticky, because the section tabs live here. `-mx-4 px-4` covers the
 			     gutter, `-mt-4 py-4` pulls the top padding inside the sticky box. -->
+			<!-- `data-section-host` lets a shell hide its own strip in the server's HTML, before the claim. -->
 			<div
+				data-section-host
 				class="@container/toolbar sticky top-0 z-20 -mx-4 -mt-4 bg-card/95 px-4 py-4 backdrop-blur supports-[backdrop-filter]:bg-card/70"
 			>
 				<!-- WHY the section strip sits outside the measured row: it's the nav

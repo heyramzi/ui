@@ -68,7 +68,7 @@
 
 	/** Side by side from here up: `@3xl`, the same line the container queries use. */
 	const WIDE = 768;
-	/** Under this an open tray would squeeze the days, so it starts folded. */
+	/** Under this an open tray would squeeze the days, so it starts folded. It's the 61rem of the classes below. */
 	const ROOMY = 976;
 
 	let root = $state<HTMLDivElement>();
@@ -336,7 +336,12 @@
 		<div
 			class={cn(
 				"workload-tray min-w-0 shrink-0 @max-3xl/workload:w-full @3xl/workload:min-h-120 @3xl/workload:contain-size",
-				folded ? "@3xl/workload:w-11" : "@3xl/workload:w-68",
+				// Before the first measure CSS folds it, or it would load open and slide shut.
+				width === 0
+					? "@3xl/workload:w-11 @min-[61rem]/workload:w-68"
+					: folded
+						? "@3xl/workload:w-11"
+						: "@3xl/workload:w-68",
 				phoneView !== "tray" && "@max-3xl/workload:hidden",
 			)}
 		>
@@ -347,6 +352,7 @@
 					tasks={moves.tasks}
 					{people}
 					{folded}
+					measured={width > 0}
 					onFold={() => (trayOpen = folded)}
 					over={over?.date === null}
 					ondragover={(event) => onDragOver(event, { personId: null, date: null })}

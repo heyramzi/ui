@@ -21,6 +21,8 @@
 		tasks: readonly WorkloadTask[];
 		people: readonly WorkloadPerson[];
 		folded: boolean;
+		/** False until the view knows its width. CSS shows the right half until then. */
+		measured: boolean;
 		onFold: () => void;
 		/** A planned task is held over the tray. */
 		over: boolean;
@@ -29,7 +31,8 @@
 		ondrop: (event: DragEvent) => void;
 	}
 
-	let { tasks, people, folded, onFold, over, ondragover, ondragleave, ondrop }: Props = $props();
+	let { tasks, people, folded, measured, onFold, over, ondragover, ondragleave, ondrop }: Props =
+		$props();
 
 	const view = getWorkload();
 	const EVERYONE = "everyone";
@@ -171,7 +174,9 @@
 	<div
 		class={cn(
 			"pointer-events-none absolute inset-x-0 top-11 flex justify-center transition-opacity duration-quick ease-smooth-out",
-			!folded && "opacity-0",
+			measured
+				? !folded && "opacity-0"
+				: "@max-3xl/workload:opacity-0 @min-[61rem]/workload:opacity-0",
 		)}
 		aria-hidden="true"
 	>
@@ -183,7 +188,9 @@
 		inert={folded}
 		class={cn(
 			"flex min-h-0 flex-1 flex-col gap-1.5 p-1.5 transition-opacity duration-quick ease-smooth-out @3xl/workload:w-68",
-			folded && "opacity-0",
+			measured
+				? folded && "opacity-0"
+				: "@3xl/workload:opacity-0 @min-[61rem]/workload:opacity-100",
 		)}
 	>
 		<!-- On a phone the tab above already says both. -->

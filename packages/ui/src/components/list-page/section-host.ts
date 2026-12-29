@@ -3,7 +3,8 @@ import type { SectionStrip } from "#src/components/segmented/section-runs.svelte
 
 /**
  * What an app shell gives a list page's toolbar to draw the section strip; `strip` must be
- * reactive (a `$state` field), and `claim` returns the release.
+ * reactive (a `$state` field), and `claim` returns the release. A toolbar that draws the strip
+ * carries `data-section-host`, which a shell can match with `:has()` before any effect runs.
  */
 export interface SectionHost {
   readonly strip: SectionStrip | null;
