@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/heyramzi/ui/compare/ui-v4.0.0...ui-v4.0.1) (2026-12-29)
+
+### Bug Fixes
+
+* fix(ui): the last column of a clickable table lines up with its panel header (TSK-5128)
+
+
 ## [4.0.0](https://github.com/heyramzi/ui/compare/ui-v3.21.1...ui-v4.0.0) (2026-12-28)
 
 ### Breaking changes
