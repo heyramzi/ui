@@ -41,6 +41,8 @@
 		footer?: Snippet;
 		children: Snippet;
 		width?: SidePanelWidth;
+		/** What a screen reader calls the close button, in the app's language. */
+		closeLabel?: string;
 		/** The body brings its own header: the title is read out but not drawn, and
 	    the body is neither padded nor scrolled by the panel. */
 		bare?: boolean;
@@ -60,6 +62,7 @@
 		footer,
 		children,
 		width = "sm",
+		closeLabel,
 		bare = false,
 		onOpenChange,
 	}: Props = $props();
@@ -110,6 +113,7 @@
 		bind:ref={panel}
 		tabindex={-1}
 		floating
+		{closeLabel}
 		class={cn("flex w-full flex-col gap-0 overflow-hidden p-0", WIDTH[width])}
 		{onOpenAutoFocus}
 	>
@@ -119,21 +123,22 @@
 			</Sheet.Header>
 			{@render children()}
 		{:else}
-			<Sheet.Header class="gap-1 border-b border-border">
-				<!-- WHY the right padding: the close button sits over this corner and
-				     a long title runs straight under it. -->
-				<Sheet.Title class={cn("pr-9 text-base leading-snug", titleClass)}>{title}</Sheet.Title>
+			<Sheet.Header class="gap-1 border-b border-border in-data-close:pe-4">
+				<!-- Only the words stop short of the close button. The row and the figures under it run to
+				     the panel's own edge. -->
+				<Sheet.Title class={cn("pe-9 leading-snug wrap-anywhere", titleClass)}>{title}</Sheet.Title>
 				{#if description}
-					<Sheet.Description>{description}</Sheet.Description>
+					<Sheet.Description class="pe-9 wrap-anywhere">{description}</Sheet.Description>
 				{/if}
 				{#if hasRow}
-					<div class="flex items-center justify-between gap-3 pt-1.5">
+					<!-- Wraps, so a long badge or a third door drops a line instead of leaving the panel. -->
+					<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1.5">
 						<div class="flex min-w-0 flex-wrap items-center gap-2">
 							{#each badges as badge (`${badge.tone}:${badge.label}`)}
 								<StatusBadge tone={badge.tone}>{badge.label}</StatusBadge>
 							{/each}
 						</div>
-						<div class="flex shrink-0 items-center gap-1">
+						<div class="flex min-w-0 flex-wrap items-center gap-1">
 							{#each openIn as door (door.href)}
 								<OpenIn
 									tool={door.tool}
@@ -178,11 +183,10 @@
 				{/if}
 			</Sheet.Header>
 
-			<!-- WHY the body pads and spaces its sections itself: a panel that lets the
-			     caller choose drifts, one with a grey band and one with a white page. -->
-			<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+			<!-- The panel has no gap of its own, so the body gives back the margins that close one. -->
+			<Sheet.Body class="mt-0 has-[+[data-slot=sheet-footer]]:mb-0">
 				{@render children()}
-			</div>
+			</Sheet.Body>
 
 			{#if footer}
 				<Sheet.Footer class="mt-0 flex-row items-center justify-end border-t border-border">
