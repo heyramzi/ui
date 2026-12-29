@@ -114,6 +114,7 @@ Components import by path:
 
 - `@heyramzi/ui/canvas/ui/CanvasToolbar.svelte`
 - `@heyramzi/ui/canvas/ui/PenLayer.svelte`
+- `@heyramzi/ui/canvas/ui/CanvasButton.svelte`, the button for a bar of your own (`<div class="cv-bar">`), with its tooltip
 - `@heyramzi/ui/canvas/ui/canvas-grid.svelte`, a dot grid that fades as you zoom out
 
 The tool bar's styles read your theme tokens (`--card`, `--border`, `--foreground`, `--ring`) and fall back to plain colours when you have none.

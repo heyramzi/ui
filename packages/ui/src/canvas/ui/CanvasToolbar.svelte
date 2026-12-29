@@ -21,13 +21,14 @@
 	// IMPORTS
 	// =========================
 	import { Panel, useSvelteFlowStore } from "@xyflow/svelte";
-	import { mergeProps, Toolbar } from "bits-ui";
+	import { Toolbar } from "bits-ui";
 	import type { Snippet } from "svelte";
 	import "#src/canvas/pen/pen.css";
 	import { PEN_COLORS } from "#src/canvas/pen/types.js";
 	import "#src/canvas/ui/canvas-ui.css";
 	import ToolIcon from "#src/canvas/components/icons/ToolIcon.svelte";
 	import BarTooltip from "#src/canvas/ui/BarTooltip.svelte";
+	import CanvasButton from "#src/canvas/ui/CanvasButton.svelte";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
 	import {
 		hasBrush,
@@ -234,13 +235,13 @@
 					{@render railItem("frame", labels.tools.frame, keyForTool("frame"), "frame")}
 				</Toolbar.Group>
 				{#if onNote}
-					<BarTooltip label={labels.tools.note} shortcut="N" side="right">
+					<Toolbar.Button onclick={onNote}>
 						{#snippet child({ props })}
-							<Toolbar.Button {...mergeProps(props, { onclick: onNote })} class="cv-btn">
+							<CanvasButton {...props} label={labels.tools.note} shortcut="N" side="right">
 								<ToolIcon name="note" />
-							</Toolbar.Button>
+							</CanvasButton>
 						{/snippet}
-					</BarTooltip>
+					</Toolbar.Button>
 				{/if}
 
 				{#if extra}
@@ -256,13 +257,17 @@
 							{#if brushActive || shapeActive}
 								<Toolbar.Group type="single" class="cv-group" bind:value={() => tool, pickTool}>
 									{#each brushActive ? BRUSHES : SHAPES as kind (kind)}
-										<BarTooltip label={labels.tools[kind]} shortcut={keyForTool(kind)}>
+										<Toolbar.GroupItem value={kind}>
 											{#snippet child({ props })}
-												<Toolbar.GroupItem {...props} value={kind} class="cv-btn">
+												<CanvasButton
+													{...props}
+													label={labels.tools[kind]}
+													shortcut={keyForTool(kind)}
+												>
 													<ToolIcon name={kind} />
-												</Toolbar.GroupItem>
+												</CanvasButton>
 											{/snippet}
-										</BarTooltip>
+										</Toolbar.GroupItem>
 									{/each}
 								</Toolbar.Group>
 							{/if}
@@ -293,13 +298,13 @@
 									bind:value={() => String(level), pickLevel}
 								>
 									{#each BRUSH_DOT as dot, index (index)}
-										<BarTooltip label={labels.sizes[index]}>
+										<Toolbar.GroupItem value={String(index)}>
 											{#snippet child({ props })}
-												<Toolbar.GroupItem {...props} value={String(index)} class="cv-btn">
+												<CanvasButton {...props} label={labels.sizes[index]}>
 													<span class="cv-dot" style:--dot="{dot}px"></span>
-												</Toolbar.GroupItem>
+												</CanvasButton>
 											{/snippet}
-										</BarTooltip>
+										</Toolbar.GroupItem>
 									{/each}
 								</Toolbar.Group>
 							{/if}
@@ -312,11 +317,11 @@
 </Panel>
 
 {#snippet railItem(value: string, label: string, shortcut: string, icon: CanvasTool)}
-	<BarTooltip {label} {shortcut} side="right">
+	<Toolbar.GroupItem {value}>
 		{#snippet child({ props })}
-			<Toolbar.GroupItem {...props} {value} class="cv-btn">
+			<CanvasButton {...props} {label} {shortcut} side="right">
 				<ToolIcon name={icon} />
-			</Toolbar.GroupItem>
+			</CanvasButton>
 		{/snippet}
-	</BarTooltip>
+	</Toolbar.GroupItem>
 {/snippet}

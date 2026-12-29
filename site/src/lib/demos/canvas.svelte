@@ -3,7 +3,11 @@
 	import type { Edge, Node } from "@xyflow/svelte";
 	import type { RawCanvasData } from "@heyramzi/ui/canvas";
 	import { buildShapeNode, buildTextNode, PEN_COLORS } from "@heyramzi/ui/canvas/pen/index.js";
+	import ToolIcon from "@heyramzi/ui/canvas/components/icons/ToolIcon.svelte";
+	import CanvasButton from "@heyramzi/ui/canvas/ui/CanvasButton.svelte";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
+	import * as DropdownMenu from "@heyramzi/ui/shadcn/dropdown-menu";
+	import * as Tooltip from "@heyramzi/ui/shadcn/tooltip";
 	import CanvasBoard from "#lib/demos/pages/canvas-board.svelte";
 
 	const KINDS = ["rectangle", "ellipse", "diamond"] as const;
@@ -57,6 +61,9 @@
 		},
 		text("address", "https://example.com/a/long/address/that/never/ends", 0, 160, 480),
 	] as Node[];
+
+	let zoom = $state(100);
+	let connecting = $state(true);
 </script>
 
 {#snippet row(part: Snippet, name: string, use: string)}
@@ -67,6 +74,58 @@
 			<p class="text-pretty text-muted-foreground">{use}</p>
 		</div>
 	</li>
+{/snippet}
+
+{#snippet bar(part: Snippet, name: string, use: string)}
+	<li class="grid items-center gap-x-8 gap-y-3 @2xl:grid-cols-[14rem_minmax(0,1fr)]">
+		<div class="cv-bar w-fit" role="toolbar" aria-label="{name} example">{@render part()}</div>
+		<div class="text-sm">
+			<p class="font-medium">{name}</p>
+			<p class="text-pretty text-muted-foreground">{use}</p>
+		</div>
+	</li>
+{/snippet}
+
+{#snippet zoomBar()}
+	<CanvasButton label="Zoom out" shortcut="-" disabled={zoom <= 50} onclick={() => (zoom -= 25)}>
+		<ToolIcon name="minus" />
+	</CanvasButton>
+	<CanvasButton label="Fit to view" shortcut={["shift", "1"]} readout onclick={() => (zoom = 100)}>
+		{zoom}%
+	</CanvasButton>
+	<CanvasButton label="Zoom in" shortcut="+" disabled={zoom >= 200} onclick={() => (zoom += 25)}>
+		<ToolIcon name="insert" />
+	</CanvasButton>
+{/snippet}
+
+{#snippet toggleBar()}
+	<CanvasButton label="Connect" pressed={connecting} onclick={() => (connecting = !connecting)}>
+		<ToolIcon name="connect" />
+	</CanvasButton>
+{/snippet}
+
+{#snippet menuBar()}
+	<DropdownMenu.Root>
+		<DropdownMenu.Trigger>
+			{#snippet child({ props })}
+				<CanvasButton {...props} label="More actions"><ToolIcon name="more" /></CanvasButton>
+			{/snippet}
+		</DropdownMenu.Trigger>
+		<DropdownMenu.Content>
+			<DropdownMenu.Item>Export as PNG</DropdownMenu.Item>
+			<DropdownMenu.Item>Version history</DropdownMenu.Item>
+		</DropdownMenu.Content>
+	</DropdownMenu.Root>
+{/snippet}
+
+{#snippet offBar()}
+	<CanvasButton label="Undo" shortcut={["mod", "Z"]} disabled>
+		<ToolIcon name="undo" />
+	</CanvasButton>
+{/snippet}
+
+{#snippet busyBar()}
+	<CanvasButton label="Expand with AI" tip="Expanding" busy><ToolIcon name="mm-ai" /></CanvasButton>
 {/snippet}
 
 {#snippet board()}
@@ -89,7 +148,7 @@
 	<CanvasBoard name="Long words" start={long} />
 {/snippet}
 
-<div class="flex w-full max-w-4xl flex-col gap-12">
+<div class="@container flex w-full max-w-4xl flex-col gap-12">
 	<section id="canvas-kinds" class="flex flex-col gap-5">
 		<SectionHeader title="Kinds" />
 		<ul class="flex flex-col gap-10">
@@ -104,6 +163,23 @@
 				"The pen, the shapes and the text open a second bar for their style.",
 			)}
 		</ul>
+	</section>
+
+	<section id="canvas-button" class="flex flex-col gap-5">
+		<SectionHeader title="Bar button" />
+		<Tooltip.Provider>
+			<ul class="flex flex-col gap-8">
+				{@render bar(
+					zoomBar,
+					"Icons and a value",
+					"The tooltip names the button and its key. The value is a button too.",
+				)}
+				{@render bar(toggleBar, "On or off", "It stays lit while it's on.")}
+				{@render bar(menuBar, "Opens a menu", "It stays lit while the menu is open.")}
+				{@render bar(offBar, "Off", "It fades and takes no press.")}
+				{@render bar(busyBar, "Busy", "The icon pulses until the work is done.")}
+			</ul>
+		</Tooltip.Provider>
 	</section>
 
 	<section id="canvas-states" class="flex flex-col gap-5">

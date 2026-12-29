@@ -344,6 +344,12 @@ export const meta: Record<string, Meta> = {
     description: "A menu that opens where you right-click, or where you press and hold.",
     height: 1300,
   },
+  "pointer-menu": {
+    title: "Pointer menu",
+    icon: "click",
+    description: "A menu your code opens at a point, or beside a box, with no trigger.",
+    height: 860,
+  },
   "alert-dialog": {
     title: "Alert dialog",
     icon: "dialog",
@@ -562,7 +568,7 @@ export const meta: Record<string, Meta> = {
     title: "Canvas",
     icon: "move",
     description: "A board for cards, arrows, shapes and freehand pen strokes.",
-    height: 2760,
+    height: 3240,
   },
   "slide-deck": {
     title: "Slide deck",

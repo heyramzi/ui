@@ -60,6 +60,20 @@ export const overlayNotes: Record<string, A11yNote> = {
       "Once open, it works like a dropdown menu: Home, End, submenus and typing a letter all work.",
     ],
   },
+  "pointer-menu": {
+    keys: [
+      { keys: ["ArrowDown", "ArrowUp", "Home", "End"], does: "Moves through the rows." },
+      { keys: ["Space", "Enter"], does: "Runs the row. On a section, opens or closes it." },
+      { keys: ["ArrowRight", "ArrowLeft"], does: "Opens and closes a submenu." },
+      { keys: ["Esc"], does: "Closes the menu, and focus goes back to where it was." },
+    ],
+    notes: [
+      "label names the menu for a screen reader.",
+      "It has no trigger, so what opens it is yours. Give a keyboard a way to open it too.",
+      "A press or a right-click outside closes it, and does nothing else on the page.",
+      "A section reports whether it's open, and its rows are a group named by it.",
+    ],
+  },
   dialog: {
     keys: [
       { keys: ["Space", "Enter"], does: "Opens or closes the dialog from its trigger." },

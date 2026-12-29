@@ -56,5 +56,5 @@ export {
   DropdownMenuTrigger,
 };
 
-// A panel with no trigger, such as the diagram canvas's menu, draws its own rows.
+// For a panel that still draws its own rows. A menu with no trigger is `components/pointer-menu`.
 export { menuItemClass } from "#src/ui/menu-classes.js";

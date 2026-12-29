@@ -33,6 +33,8 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/components/chip/tag-chip.svelte",
     "../../../packages/ui/src/components/chip/filter-chip.svelte",
     "../../../packages/ui/src/components/list-row/list-row.svelte",
+    "../../../packages/ui/src/components/pointer-menu/pointer-menu.svelte",
+    "../../../packages/ui/src/components/pointer-menu/pointer-menu-section.svelte",
     "../../../packages/ui/src/components/list-page/filter-facets.svelte",
     "../../../packages/ui/src/components/list-page/filter-popover.svelte",
     "../../../packages/ui/src/components/list-page/filter-item.svelte",
