@@ -5227,6 +5227,11 @@
           "required": true
         },
         {
+          "name": "byline",
+          "type": "string",
+          "description": "Who the page belongs to, right under the title."
+        },
+        {
           "name": "summary",
           "type": "string",
           "description": "One line under the title. Optional: a page with nothing to add leaves it out."
@@ -5244,6 +5249,11 @@
           "name": "updated",
           "type": "string",
           "description": "Already worded and localised: \"Updated 30 Jul 2026\"."
+        },
+        {
+          "name": "facts",
+          "type": "Snippet",
+          "description": "The page's own properties, as `PropertyRow`s at the foot of the header."
         },
         {
           "name": "actions",
@@ -5274,9 +5284,9 @@
         },
         {
           "name": "measure",
-          "type": "\"prose\" | \"wide\"",
+          "type": "\"narrow\" | \"prose\" | \"wide\"",
           "default": "\"prose\"",
-          "description": "The reading column's width. `wide` is for a document that brings tables and boards."
+          "description": "The reading column's width. `wide` is for a document that brings tables and boards, `narrow` holds about 80 characters a line for one read top to bottom."
         },
         {
           "name": "scroller",
@@ -8250,6 +8260,10 @@
           "default": "\"Back to the list\""
         },
         {
+          "name": "backHref",
+          "type": "string"
+        },
+        {
           "name": "pane",
           "type": "\"rail\" | \"detail\"",
           "default": "\"rail\"",
@@ -8335,8 +8349,11 @@
         },
         {
           "name": "onclick",
-          "type": "() => void",
-          "required": true
+          "type": "() => void"
+        },
+        {
+          "name": "href",
+          "type": "string"
         },
         {
           "name": "leading",
@@ -8371,6 +8388,11 @@
           "name": "titleLines",
           "type": "1 | 2",
           "default": "1"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "default": "\"default\""
         },
         {
           "name": "class",
@@ -13853,6 +13875,72 @@
       "bases": []
     }
   ],
+  "task-library": [
+    {
+      "name": "TaskLibrary",
+      "file": "packages/ui/src/work/library/task-library.svelte",
+      "props": [
+        {
+          "name": "tasks",
+          "type": "LibraryTask[]",
+          "required": true
+        },
+        {
+          "name": "groups",
+          "type": "LibraryGroup[]",
+          "required": true,
+          "description": "In the order the list shows them. An empty group isn't drawn."
+        },
+        {
+          "name": "selectedId",
+          "type": "string | null",
+          "default": "null",
+          "description": "The open task, read off the page's URL."
+        },
+        {
+          "name": "hrefFor",
+          "type": "(task: LibraryTask) => string",
+          "required": true,
+          "description": "Each task's own URL."
+        },
+        {
+          "name": "listHref",
+          "type": "string",
+          "description": "The library's URL with nothing open, for the way back on a phone."
+        },
+        {
+          "name": "document",
+          "type": "Snippet<[LibraryTask]>",
+          "description": "The open task's SOP. `DocumentBody` sets rendered markdown."
+        },
+        {
+          "name": "headings",
+          "type": "DocHeading[]",
+          "default": "[]",
+          "description": "The SOP's h2s, anchored by id. Under two, there's no contents list."
+        },
+        {
+          "name": "toolbar",
+          "type": "Snippet",
+          "description": "Above the list and the document. A phone hides it while a task is open."
+        },
+        {
+          "name": "detailActions",
+          "type": "Snippet<[LibraryTask]>",
+          "description": "Beside the task's name, or under \"No SOP yet\" while the task has none."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<TaskLibraryLabels>"
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "task-list": [
     {
       "name": "TaskList",
@@ -15109,6 +15197,70 @@
           "omit": ["children", "class"]
         }
       ]
+    }
+  ],
+  "workload-view": [
+    {
+      "name": "WorkloadView",
+      "file": "packages/ui/src/work/workload/workload-view.svelte",
+      "props": [
+        {
+          "name": "people",
+          "type": "WorkloadPerson[]",
+          "required": true
+        },
+        {
+          "name": "tasks",
+          "type": "WorkloadTask[]",
+          "required": true
+        },
+        {
+          "name": "days",
+          "type": "string[]",
+          "required": true,
+          "description": "The working days on show, as ISO dates. A person's hours are shared out over them."
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "description": "Marks today's column, and is the day a plan opens on."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "\"en-US\""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<WorkloadLabels>",
+          "description": "Overrides any string in `DEFAULT_WORKLOAD_LABELS`."
+        },
+        {
+          "name": "onPlan",
+          "type": "(taskId: string, plan: WorkloadPlan) => void | Promise<void>",
+          "description": "Saves a move. `date` is the day the task starts on, or null when it goes back to the tray. The task moves at once and goes back if this rejects. Leave it out for a read-only view."
+        },
+        {
+          "name": "onCapacityChange",
+          "type": "(personId: string, minutes: number) => void | Promise<void>",
+          "description": "Saves a person's week, in minutes. Leave it out and the hours are plain text."
+        },
+        {
+          "name": "onSelect",
+          "type": "(taskId: string) => void",
+          "description": "A click on a task's title. With an `href` too, a click with a modifier still follows it."
+        },
+        {
+          "name": "toolbar",
+          "type": "Snippet",
+          "description": "Above the grid: the week navigation."
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
     }
   ]
 }

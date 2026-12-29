@@ -61,6 +61,36 @@ export const ganttLooks = {
 } as const;
 
 /**
+ * The workload grid's marks. A planned task is a chip-sized line in a day, and a day that takes a
+ * drop lights up as a control. The rules between people and days live here too, so the grid itself
+ * draws no edge.
+ */
+export const workloadLooks = {
+  /** A task inside a day. */
+  item: "rounded-sm bg-foreground/5 transition-[background-color,opacity] duration-quick ease-smooth-out hover:bg-foreground/8 has-focus-visible:bg-foreground/8 has-aria-expanded:bg-foreground/8",
+  /** Behind the action that covers the end of an item on hover: the item's own fill, made solid. */
+  itemCover: "rounded-sm bg-[color-mix(in_oklab,var(--color-foreground)_8%,var(--color-card))]",
+  /** A task in the tray: a row on the tray's white card. */
+  trayRow:
+    "rounded-lg transition-[background-color,opacity] duration-quick ease-smooth-out hover:bg-[color-mix(in_oklab,var(--color-foreground)_4%,var(--color-card))] has-focus-visible:bg-[color-mix(in_oklab,var(--color-foreground)_4%,var(--color-card))] has-aria-expanded:bg-[color-mix(in_oklab,var(--color-foreground)_4%,var(--color-card))]",
+  trayCover: "rounded-lg bg-[color-mix(in_oklab,var(--color-foreground)_4%,var(--color-card))]",
+  /** The task being dragged stays in its place, faded. */
+  held: "opacity-40",
+  /** The day a task is held over. */
+  target: "rounded-lg bg-primary/8 outline-1 outline-primary/40 -outline-offset-1",
+  /** Today's column. */
+  today: "bg-foreground/[0.025]",
+  /** Today's number in the head, as the gantt marks it. */
+  todayNumber: "rounded-full bg-primary text-primary-foreground",
+  /** Between two people. */
+  rowRule: "border-t border-border/60 first:border-t-0",
+  /** Between two days, only where days stand side by side. */
+  dayRule: "@3xl/workload:border-s @3xl/workload:border-border/40",
+  /** The grid's grey, solid, for a head that rows scroll under. */
+  head: "bg-[color-mix(in_oklab,var(--color-muted)_70%,var(--color-card))] dark:bg-[color-mix(in_oklab,var(--color-muted)_60%,var(--color-card))]",
+} as const;
+
+/**
  * The doc pages' shapes. Their icon buttons and history button are controls, so they take the
  * Button atom's radius; the edited chip is a chip; the page's icon tile and the demo's frame are
  * card-sized.

@@ -16,6 +16,14 @@ export type {
 } from "#src/work/kanban-types.js";
 export { default as TaskList } from "#src/work/task-list.svelte";
 export { default as TaskGantt } from "#src/work/task-gantt.svelte";
+export { default as WorkloadView } from "#src/work/workload/workload-view.svelte";
+export { DEFAULT_WORKLOAD_LABELS } from "#src/work/workload/labels.js";
+export type {
+  WorkloadLabels,
+  WorkloadPerson,
+  WorkloadPlan,
+  WorkloadTask,
+} from "#src/work/workload/types.js";
 export { addDays, dayNumber, isoFromDay, todayIso } from "#src/work/dates.js";
 export type {
   GanttChange,
@@ -41,3 +49,12 @@ export type {
   TimeRunning,
   TimeStopInfo,
 } from "#src/work/time/time-types.js";
+export { default as TaskLibrary } from "#src/work/library/task-library.svelte";
+export { groupLibrary, searchLibrary } from "#src/work/library/library-logic.js";
+export type { LibraryHit, LibrarySection } from "#src/work/library/library-logic.js";
+export { DEFAULT_LIBRARY_LABELS } from "#src/work/library/library-types.js";
+export type {
+  LibraryGroup,
+  LibraryTask,
+  TaskLibraryLabels,
+} from "#src/work/library/library-types.js";

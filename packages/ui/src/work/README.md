@@ -156,6 +156,43 @@ matches no group is drawn at the top level.
 />
 ```
 
+## Library
+
+`TaskLibrary` lists the jobs a team repeats and shows how each one is done. The list sits on the
+left, grouped, with who runs each task. The open task's SOP is on the right, with its contents
+list. Below 1024px the list is the page, and a task takes it over with a link back.
+
+You own the URL: `selectedId` comes from it and `hrefFor` writes it, so each task has its own link
+and the browser's back works. The search box covers the title, the owner, the lead and the SOP's
+section names, and a row names the section that matched.
+
+```svelte
+<TaskLibrary
+  tasks={data.tasks}
+  groups={[{ id: "content", label: "Content" }]}
+  selectedId={page.params.task}
+  hrefFor={(task) => `/tasks/library/${task.id}`}
+  listHref="/tasks/library"
+  headings={data.headings}
+>
+  {#snippet document()}
+    <DocumentBody html={data.html} />
+  {/snippet}
+</TaskLibrary>
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `tasks` | `LibraryTask[]` | `{ id, title, owner, lead, group, steps, hasSop, skill? }`. `steps` are the SOP's section names. |
+| `groups` | `LibraryGroup[]` | `{ id, label }`, in list order. |
+| `selectedId`, `hrefFor` | | The open task, and each task's URL. |
+| `listHref` | `string` | The library's URL with nothing open. Without it the phone's way back is a button, and the URL keeps the task. |
+| `document` | `Snippet<[LibraryTask]>` | The SOP's body. `DocumentBody` from `@heyramzi/ui/components/docs` sets rendered markdown. |
+| `headings` | `DocHeading[]` | The SOP's h2s for the contents list. |
+| `toolbar` | `Snippet` | A strip above both columns. |
+| `detailActions` | `Snippet<[LibraryTask]>` | Beside the task's name, or under "No SOP yet" when `hasSop` is false. |
+| `labels` | `Partial<TaskLibraryLabels>` | Overrides any string in `DEFAULT_LIBRARY_LABELS`. |
+
 ## Gantt
 
 `TaskGantt` draws each task as a bar from its start to its end date, both
@@ -202,6 +239,51 @@ its end. Leave out `onDatesChange` and the chart is read only.
 
 It opens scrolled to today, a third of the way in. Call `scrollToToday()` on a
 `bind:this` reference to go back there.
+
+## Workload
+
+`WorkloadView` puts a week of people beside the tasks that still need a day. A row is a person,
+with their planned time against their hours, and a column is a working day. Drag a task from the
+"To plan" tray onto a day, from one day to another, or back to the tray. Each task also has a plan
+button that picks a person and a day, for the keyboard and for touch.
+
+A move shows at once. When `onPlan` rejects, the task goes back and a notice offers to try again.
+Under 768px the people stack, with their days folded under them, and the tray gets its own tab.
+
+```svelte
+<WorkloadView
+  people={[{ id: "ana", name: "Ana Silva", capacityMinutes: 2100 }]}
+  tasks={[
+    {
+      id: "t1",
+      title: "Homepage wireframes",
+      context: "Harbour Coffee",
+      personId: "ana",
+      estimateMinutes: 360,
+      days: [{ date: "2026-10-19", minutes: 360 }],
+    },
+  ]}
+  days={["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]}
+  today="2026-10-20"
+  onPlan={(id, { personId, date }) => save(id, personId, date)}
+/>
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `people` | `WorkloadPerson[]` | `{ id, name, avatarUrl?, capacityMinutes }`. A null capacity means not set, which isn't 0. |
+| `tasks` | `WorkloadTask[]` | `{ id, title, context?, personId, estimateMinutes, days, overdue?, href? }`. `days` holds each day's share, and an empty one puts the task in the tray. |
+| `days` | `string[]` | The working days on show. A person's capacity is shared out over them. |
+| `today` | `string` | Marks the column, and is the day a plan opens on. |
+| `onPlan` | `(taskId, { personId, date }) => void \| Promise<void>` | `date` is the day the task starts, or null for the tray. A task sent back keeps its person. Resolve once `tasks` is up to date. Left out, the view is read only. |
+| `onCapacityChange` | `(personId, minutes) => void \| Promise<void>` | Left out, the hours are plain text. |
+| `onSelect` | `(taskId) => void` | A click on a title. With an `href` too, a click with a modifier follows the link. |
+| `toolbar` | `Snippet` | Above the grid, for the week navigation. |
+| `locale`, `labels`, `class` | | `labels` overrides any string in `DEFAULT_WORKLOAD_LABELS`. |
+
+A task with no estimate counts as a task and never as 0h: "4 tasks, no estimates", or "6h,
+2 without an estimate". Give it a height and the grid and the tray scroll inside it; without one,
+the grid is as tall as its people and the tray scrolls beside it.
 
 ## View switch
 

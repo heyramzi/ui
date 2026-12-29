@@ -19,9 +19,11 @@ export default defineConfig({
       adapter: adapter({ fallback: "404.html" }),
       prerender: {
         // Demos keep placeholder anchors: upstream's `#/` in any tile, and the record demo's links
-        // to records it never renders. Every other anchor still has to land.
+        // to records it never renders. The task library's `#task=` holds its open task. Every other
+        // anchor still has to land.
         handleMissingId: ({ path, id, message }) => {
-          if (id !== "/" && path !== "/tasks/record") throw new Error(message);
+          if (id === "/" || id.startsWith("task=") || path === "/tasks/record") return;
+          throw new Error(message);
         },
       },
     }),

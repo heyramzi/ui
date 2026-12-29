@@ -173,6 +173,20 @@ export const blocks: Record<string, string> = {
   {/snippet}
 </TaskList>`,
 
+  "task-library": `
+<TaskLibrary
+  {tasks}
+  {groups}
+  selectedId={page.params.task}
+  hrefFor={(task) => \`/tasks/library/\${task.id}\`}
+  listHref="/tasks/library"
+  {headings}
+>
+  {#snippet document(task)}
+    <div>{@html task.html}</div>
+  {/snippet}
+</TaskLibrary>`,
+
   "task-gantt": `
 <TaskGantt
   items={tasks}
@@ -182,6 +196,16 @@ export const blocks: Record<string, string> = {
   getEnd={(task) => task.end}
   today={todayIso()}
   {onDatesChange}
+/>`,
+
+  "workload-view": `
+<WorkloadView
+  {people}
+  {tasks}
+  days={["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23"]}
+  today={todayIso()}
+  {onPlan}
+  {onCapacityChange}
 />`,
 
   "side-panel": `

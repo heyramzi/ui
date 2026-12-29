@@ -505,11 +505,24 @@ export const meta: Record<string, Meta> = {
       "Tasks sit in status groups that fold, and you drag a row from one group to another.",
     height: 2400,
   },
+  "task-library": {
+    title: "Task library",
+    icon: "list",
+    description: "Every job the team repeats, with its owner and the SOP to follow.",
+    height: 860,
+  },
   "task-gantt": {
     title: "Gantt",
     icon: "gantt",
     description: "Bars you drag and resize by the day, with arrows between tasks.",
     height: 2600,
+  },
+  "workload-view": {
+    title: "Workload",
+    icon: "cast",
+    description:
+      "A week per person, with who has room, who is over, and the tasks that still need a day.",
+    height: 820,
   },
   "status-badge": {
     title: "Status badge",

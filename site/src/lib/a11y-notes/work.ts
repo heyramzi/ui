@@ -56,6 +56,22 @@ export const workNotes: Record<string, A11yNote> = {
       "With reduced motion on, rows, folds and the drop line don't animate.",
     ],
   },
+  "task-library": {
+    keys: [
+      {
+        keys: ["Tab"],
+        does: "Moves from the search box through the tasks, then into the open document.",
+      },
+      { keys: ["Enter"], does: "On a task, opens its page." },
+    ],
+    notes: [
+      "The list is a navigation landmark, and each group is a list named by its label. The open task's link carries aria-current.",
+      "Each task is a link, so it opens in a new tab and the browser's back returns to the last one.",
+      "A search reads out how many tasks it found.",
+      "On a phone the list and the document take turns, and the pane that's away leaves the Tab order.",
+      "With reduced motion on, the document still fades in and nothing slides.",
+    ],
+  },
   "kanban-board": {
     keys: [
       { keys: ["Tab"], does: "Moves through each column's buttons and cards in order." },
@@ -100,6 +116,26 @@ export const workNotes: Record<string, A11yNote> = {
       "Milestone flags and a parent's summary bar can be selected but not moved.",
       'After an arrow key or a drag, a live region reads the new dates, like "Now Nov 5 to Nov 9, 5 days". movedLabel changes the words. Focus stays on the bar.',
       "With reduced motion on, bars, tips and folds don't animate.",
+    ],
+  },
+  "workload-view": {
+    keys: [
+      { keys: ["Tab"], does: "Moves through the hours, the tasks and their plan buttons." },
+      {
+        keys: ["Space", "Enter"],
+        does: "On a plan button, opens the card that picks a person and a day.",
+      },
+      { keys: ["ArrowLeft", "ArrowRight"], does: "In the card, moves between the days." },
+      { keys: ["Esc"], does: "Closes the card and returns focus to its plan button." },
+    ],
+    notes: [
+      "Every drag has a plan button that does the same: tasks in the tray and in a day, on touch too.",
+      "A task planned from the tray sends the focus to the next one waiting. A task moved in the week keeps it.",
+      'A live region reads each move, like "Homepage copy planned for Priya Shah, Tuesday, October 20". The planned and unplanned labels change the words.',
+      "A move that fails to save goes back, and an alert offers to try again.",
+      "A person is a region named with their total, and each of their days is a group named with its date and load.",
+      "Over capacity is always written out. The red only repeats it.",
+      "With reduced motion on, tasks, folds and the tray don't animate.",
     ],
   },
   "side-panel": {
