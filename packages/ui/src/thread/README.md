@@ -10,7 +10,7 @@ One comment thread for any subject: a task, a project, a doc or a diagram. The t
 
   async function onPost({ body, parentId }: ThreadPost) {
     const saved = await save(body, parentId);
-    if (!saved) return false; // keeps the draft
+    if (!saved) return false; // keeps the draft and says it failed
     comments = [...comments, saved];
   }
 </script>
@@ -27,7 +27,9 @@ One comment thread for any subject: a task, a project, a doc or a diagram. The t
 - **Events.** `events` takes `ThreadEvent`s (a whole sentence, a time, an optional Phosphor icon) and draws each as one `Trace` line between the conversations, in time order. `whenEvent(event)` formats its time. `interleave(nodes, events)` gives the same order without the component.
 - **Footer.** `footer` draws above the composer, such as an agent's question waiting on an answer. `onPost` decides where a root post goes.
 - **Heading.** `heading={false}` keeps the title for screen readers only, for a thread its tab already names.
-- **Long bodies.** A body over 6 lines folds behind `showMore` and `showLess`.
+- **Long bodies.** A body over 6 lines folds behind `showMore` and `showLess`. An http address in a plain body is a link.
+- **Failures.** `onPost` and `onEdit` keep the words and show `labels.failed` when they return `false` or throw. Say why in your own toast.
+- **News.** A comment that arrives after the thread opened is read out to a screen reader. Set `loading` while the first ones are on their way, so they stay quiet.
 - **Labels.** Every string comes from `labels`, a partial of `ThreadLabels`. `showResolved` holds a `{count}` slot. `when(comment)` formats the time.
 
 ```ts

@@ -536,7 +536,7 @@ export const meta: Record<string, Meta> = {
     icon: "conversation",
     description:
       "One comment thread for any subject: replies, person and agent authors, resolve, a canvas pin and labels you can translate.",
-    height: 640,
+    height: 2570,
   },
   "threaded-inbox": {
     title: "Threaded inbox",
