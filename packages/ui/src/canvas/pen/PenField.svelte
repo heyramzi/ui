@@ -20,6 +20,8 @@
 		ariaLabel: string;
 		/** Typing needs the canvas editor; without one the words are shown, not changed. */
 		readonly?: boolean;
+		/** Zoomed out too far to read, so a click falls to the node and Tab passes by. */
+		far?: boolean;
 		selected?: boolean;
 		color?: string;
 		fontSize?: number;
@@ -39,6 +41,7 @@
 		onCommit,
 		ariaLabel,
 		readonly = false,
+		far = false,
 		selected = false,
 		color,
 		fontSize,
@@ -105,7 +108,7 @@
 		{style}
 		class="pen-field is-{variant} is-rich {handDrawn() ? 'hand' : ''} {selected
 			? 'selected'
-			: ''} {column ? 'column' : ''}"
+			: ''} {column ? 'column' : ''} {far ? 'far' : ''}"
 		clickToEdit={variant === "label"}
 		onExit={close}
 	/>
@@ -114,13 +117,13 @@
 		bind:this={textarea}
 		class={[
 			`pen-field is-${variant}`,
-			{ selected, hand: handDrawn(), column, nodrag: variant === "label" || editing },
+			{ selected, far, hand: handDrawn(), column, nodrag: variant === "label" || editing },
 		]}
 		rows="1"
 		{value}
 		{style}
 		{readonly}
-		tabindex={readonly ? -1 : undefined}
+		tabindex={readonly || far ? -1 : undefined}
 		aria-label={ariaLabel}
 		oninput={(event) => onCommit(event.currentTarget.value, true)}
 		onfocus={() => (editing = true)}

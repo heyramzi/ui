@@ -53,6 +53,10 @@
     pointer-events: auto;
   }
 
+  .pen-field.far {
+    pointer-events: none;
+  }
+
   /* The host's field is as wide as its words, like the textarea it stands in for. */
   .pen-field.is-rich {
     min-height: 1.4em;

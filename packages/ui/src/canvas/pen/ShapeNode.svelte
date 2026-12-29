@@ -2,12 +2,13 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { NodeResizer, type NodeProps } from "@xyflow/svelte";
+	import { NodeResizer, useSvelteFlowStore, type NodeProps } from "@xyflow/svelte";
 	import ShapeOutline from "#src/canvas/components/shared/svg/ShapeOutline.svelte";
 	import PenField from "#src/canvas/pen/PenField.svelte";
 	import { getDiagramEditorContext } from "#src/canvas/editor/editor-context.js";
 	import { useHandDrawn } from "#src/canvas/editor/hand-context.js";
 	import { isLocked } from "#src/canvas/editor/lock.js";
+	import { lodMode } from "#src/canvas/lod/lod-mode.svelte.js";
 	import "#src/canvas/pen/pen.css";
 	import { penColorVar } from "#src/canvas/pen/colors.js";
 	import { shapeOutline } from "#src/canvas/pen/shapes.js";
@@ -24,6 +25,7 @@
 	// =========================
 	const editor = getDiagramEditorContext();
 	const handDrawn = useHandDrawn();
+	const lod = lodMode(useSvelteFlowStore());
 	let endResize: (() => void) | null = null;
 
 	// =========================
@@ -60,6 +62,7 @@
 		variant="label"
 		value={shape.label}
 		readonly={!editor || isLocked({ data })}
+		far={lod.low}
 		ariaLabel="Shape label"
 		color={ink}
 		onCommit={(next, live) =>

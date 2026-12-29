@@ -73,6 +73,17 @@
 		if (active) held = deck.position.step;
 	});
 
+	/* Too much text scrolls, and the arrows reach the rest of it only if the slide takes focus. */
+	let surface = $state<HTMLElement | null>(null);
+	let scrolls = $state(false);
+	$effect(() => {
+		if (!surface || !active || align === "bare") return;
+		const box = surface;
+		const observer = new ResizeObserver(() => (scrolls = box.scrollHeight > box.clientHeight + 1));
+		for (const part of [box, ...box.children]) observer.observe(part);
+		return () => observer.disconnect();
+	});
+
 	const recount = () => (steps = counts.size ? Math.max(...counts.keys()) : 0);
 
 	setContext<SlideContext>(SLIDE_KEY, {
@@ -121,7 +132,12 @@
 	aria-hidden={!active}
 	inert={!active || deck.overview}
 >
-	<div class="slide__surface" data-align={align}>
+	<div
+		bind:this={surface}
+		class="slide__surface"
+		data-align={align}
+		tabindex={scrolls ? 0 : undefined}
+	>
 		{@render children?.()}
 	</div>
 </section>
@@ -205,6 +221,19 @@
 			overflow: hidden auto;
 			overflow-wrap: anywhere;
 			padding: var(--deck-pad);
+		}
+		/* On a layer above, like the deck's own ring, since the words scroll under it. */
+		.slide__surface:focus-visible {
+			outline: none;
+			box-shadow: none;
+		}
+		.slide:has(> .slide__surface:focus-visible)::after {
+			position: absolute;
+			inset: calc(3px / var(--slide-scale, 1));
+			border-radius: calc(8px / var(--slide-scale, 1));
+			box-shadow: var(--ring-focus);
+			content: "";
+			pointer-events: none;
 		}
 		.slide__surface[data-align="center"] {
 			align-items: center;

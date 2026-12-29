@@ -109,46 +109,48 @@
 								<Sidebar.Menu>
 									{#each projects as project, i (project.title)}
 										<Collapsible.Root open={i === 0} class="group/project">
-											<Sidebar.MenuItem>
-												<Sidebar.MenuButton
-													isActive={active === project.title}
-													tooltipContent={project.title}
-													onclick={() => (active = project.title)}
-												>
-													<FolderSimple aria-hidden="true" />
-													<span>{project.title}</span>
-												</Sidebar.MenuButton>
-												<Collapsible.Trigger>
-													{#snippet child({ props })}
-														<Sidebar.MenuAction {...props} aria-label="Pages in {project.title}">
-															<CaretRight
-																aria-hidden="true"
-																class="transition-transform duration-fast ease-smooth-out group-data-[state=open]/project:rotate-90"
-															/>
-														</Sidebar.MenuAction>
-													{/snippet}
-												</Collapsible.Trigger>
-												<Collapsible.Content>
-													<Sidebar.MenuSub>
-														{#each project.pages as page (page)}
-															{const name = `${project.title}, ${page}`}
-															<Sidebar.MenuSubItem>
-																<Sidebar.MenuSubButton isActive={active === name}>
-																	{#snippet child({ props })}
-																		<button
-																			type="button"
-																			{...props}
-																			onclick={() => (active = name)}
-																		>
-																			<span>{page}</span>
-																		</button>
-																	{/snippet}
-																</Sidebar.MenuSubButton>
-															</Sidebar.MenuSubItem>
-														{/each}
-													</Sidebar.MenuSub>
-												</Collapsible.Content>
-											</Sidebar.MenuItem>
+											{#snippet child({ props })}
+												<Sidebar.MenuItem {...props}>
+													<Sidebar.MenuButton
+														isActive={active === project.title}
+														tooltipContent={project.title}
+														onclick={() => (active = project.title)}
+													>
+														<FolderSimple aria-hidden="true" />
+														<span>{project.title}</span>
+													</Sidebar.MenuButton>
+													<Collapsible.Trigger>
+														{#snippet child({ props })}
+															<Sidebar.MenuAction {...props} aria-label="Pages in {project.title}">
+																<CaretRight
+																	aria-hidden="true"
+																	class="transition-transform duration-fast ease-smooth-out group-data-[state=open]/project:rotate-90"
+																/>
+															</Sidebar.MenuAction>
+														{/snippet}
+													</Collapsible.Trigger>
+													<Collapsible.Content>
+														<Sidebar.MenuSub>
+															{#each project.pages as page (page)}
+																{const name = `${project.title}, ${page}`}
+																<Sidebar.MenuSubItem>
+																	<Sidebar.MenuSubButton isActive={active === name}>
+																		{#snippet child({ props })}
+																			<button
+																				type="button"
+																				{...props}
+																				onclick={() => (active = name)}
+																			>
+																				<span>{page}</span>
+																			</button>
+																		{/snippet}
+																	</Sidebar.MenuSubButton>
+																</Sidebar.MenuSubItem>
+															{/each}
+														</Sidebar.MenuSub>
+													</Collapsible.Content>
+												</Sidebar.MenuItem>
+											{/snippet}
 										</Collapsible.Root>
 									{/each}
 								</Sidebar.Menu>

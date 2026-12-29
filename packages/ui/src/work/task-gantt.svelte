@@ -225,7 +225,10 @@
 			className,
 		)}
 	>
-		<div class="relative flex min-h-0 flex-col">
+		<!-- The rows are opaque, so the scroller's focus ring sits on a layer above them. -->
+		<div
+			class="relative flex min-h-0 flex-col after:pointer-events-none after:absolute after:inset-0.75 after:z-30 after:rounded-xl has-[>[role=group]:focus-visible]:after:shadow-(--ring-focus)"
+		>
 			{@render chart("isolate")}
 			<!-- The card's edge lies over the scroller, so its corners stay round wherever the rows are. -->
 			<div class="pointer-events-none absolute inset-x-0 top-16 bottom-0" aria-hidden="true">
@@ -239,10 +242,16 @@
 {/if}
 
 {#snippet chart(rootClass: string)}
+	<!-- WHY: a chart nobody edits holds nothing to focus, so the arrows need the scroller itself to reach later dates. -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div
 		bind:this={scroller}
+		role="group"
+		tabindex="0"
+		aria-label={timelineLabel}
 		class={cn(
-			"relative min-h-0 overflow-auto overscroll-x-contain",
+			"relative min-h-0 overflow-auto overscroll-x-contain outline-none focus-visible:shadow-none",
+			flat && "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 			drag && "select-none",
 			rootClass,
 		)}
