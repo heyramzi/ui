@@ -26,7 +26,6 @@
     font-size: 0.8125rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    font-family: ui-monospace, SFMono-Regular, monospace;
     /* Mixed toward the foreground like the figures: a line colour clears 3:1, and text needs 4.5:1. */
     color: color-mix(
       in oklab,

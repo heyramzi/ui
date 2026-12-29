@@ -11,6 +11,8 @@ export type Readout<T> = {
   /** The keys the total row adds up. With none there's no total row. */
   totalOf: string[];
   details?: (d: T) => ChartDetail[];
+  /** `false` drops a missing value's tooltip row. The hidden table keeps its cell. */
+  showMissing: boolean;
   format: (v: number) => string;
   words: ChartLabels;
 };
@@ -24,18 +26,19 @@ function rowTotal(row: Record<string, unknown>, keys: string[]): number | null {
 /** The tooltip's rows for one point: each series, the total, then the caller's own. */
 export function tooltipRows<T extends Record<string, unknown>>(
   d: T,
-  { series, totalOf, details, format, words }: Readout<T>,
+  { series, totalOf, details, showMissing, format, words }: Readout<T>,
 ): { label: string; value: string; color: string }[] {
   // A missing point reads as no data, never the 0 Number(null) would claim.
-  const shown = (value: unknown) => (value == null ? words.noData : format(Number(value)));
+  const row = (label: string, value: unknown, color: string) => {
+    if (value == null) return showMissing ? [{ label, value: words.noData, color }] : [];
+    return [{ label, value: format(Number(value)), color }];
+  };
   // WHY a clear dot on the extra rows: it keeps their labels in line with the ones above.
-  const plain = { color: "transparent" };
+  const plain = "transparent";
   return [
-    ...series.map((s) => ({ label: s.label, value: shown(d[s.key]), color: s.color })),
-    ...(totalOf.length > 0
-      ? [{ label: words.total, value: shown(rowTotal(d, totalOf)), ...plain }]
-      : []),
-    ...(details?.(d) ?? []).map((row) => ({ ...row, ...plain })),
+    ...series.flatMap((s) => row(s.label, d[s.key], s.color)),
+    ...(totalOf.length > 0 ? row(words.total, rowTotal(d, totalOf), plain) : []),
+    ...(details?.(d) ?? []).map((extra) => ({ ...extra, color: plain })),
   ];
 }
 

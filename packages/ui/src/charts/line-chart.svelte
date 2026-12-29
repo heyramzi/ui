@@ -26,6 +26,7 @@
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { curveMonotoneX } from "d3-shape";
+	import type { Snippet } from "svelte";
 	import Crosshair from "#src/charts/crosshair.svelte";
 	import EdgeFade from "#src/charts/edge-fade.svelte";
 	import { resolveEdgeFade } from "#src/charts/edge-fade.js";
@@ -47,7 +48,7 @@
 	import { ticksForWidth } from "#src/charts/smoothing.js";
 	import TailClip from "#src/charts/tail-clip.svelte";
 	import { pointerMode } from "#src/charts/plot-x.js";
-	import { sinks } from "#src/charts/stack.js";
+	import { numeric, sinks } from "#src/charts/stack.js";
 	import { fitAxis, labelAtEnd } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
@@ -66,6 +67,8 @@
 		 * `height`, or a flex column with a `min-height`. */
 		height?: number | "fill";
 		smooth?: boolean;
+		/** Joins each line across its missing values, in place of a break. The tooltip still says what's missing. */
+		joinGaps?: boolean;
 		/**
 		 * Softens the left and right ends of the gradient fill instead of cutting them off at the plot edge.
 		 */
@@ -92,6 +95,8 @@
 		yMin?: number;
 		/** Where the value axis ends, like 1 for a share. A value over it runs off the top. */
 		yMax?: number;
+		/** The value axis's own labels and grid lines, like `[0, 0.5, 1]` for a share. The axis always reaches them. */
+		yTicks?: number[];
 		formatValue?: (v: number) => string;
 		formatX?: (v: unknown) => string;
 		/** X axis tick label. Return "" to skip a tick. Defaults to formatX. */
@@ -111,10 +116,14 @@
 		showFigure?: boolean;
 		/** A dot and a name per series above the plot, for when the figures don't name them. */
 		showLegend?: boolean;
+		/** Drawn beside a series' name in the legend, like its logo. */
+		legendIcon?: Snippet<[Series]>;
 		/** Extra tooltip rows under the values, for a second measure of the same row. */
 		details?: (d: TData) => ChartDetail[];
 		/** Adds the series up in a last tooltip row. A lone series has none. */
 		showTotal?: boolean;
+		/** `false` drops a series with no value at that x from the tooltip, in place of "No data". */
+		showMissing?: boolean;
 		/** The chart's accessible name. Its data range and values are read after it. */
 		label?: string;
 		/** Column header for the x values in the hidden table. Defaults to xKey. */
@@ -135,6 +144,7 @@
 		color = "var(--chart-series-1)",
 		height = 240,
 		smooth = true,
+		joinGaps = false,
 		edgeFade = true,
 		backdrop,
 		reveal,
@@ -145,6 +155,7 @@
 		softMax = false,
 		yMin,
 		yMax,
+		yTicks,
 		formatValue = (v) => v.toLocaleString(),
 		formatX = (v) => String(v),
 		formatTick,
@@ -154,8 +165,10 @@
 		resting,
 		showFigure = true,
 		showLegend = false,
+		legendIcon,
 		details,
 		showTotal = false,
+		showMissing = true,
 		label = "Line chart",
 		xLabel,
 		labels,
@@ -187,6 +200,11 @@
 		return pointedAt !== null && pointedAt !== i;
 	}
 
+	/** The rows a joined line runs through. Left out, a line takes the chart's and stops at a gap. */
+	function joined(key: keyof TData & string): TData[] | undefined {
+		return joinGaps ? data.filter((d) => numeric(d[key]) !== null) : undefined;
+	}
+
 	function step(i: number | null) {
 		if (i === null) {
 			context?.tooltip.hide();
@@ -206,7 +224,9 @@
 		reference?.value ?? 0,
 		...data.flatMap((d) => series.map((s) => Number(d[s.key] ?? 0))),
 	]);
-	const axis = $derived(fitAxis(levels, { yMin, yMax, softMax, target: reference?.value }));
+	const axis = $derived(
+		fitAxis(levels, { yMin, yMax, yTicks, softMax, target: reference?.value }),
+	);
 	/** The fill stands on zero, or on the axis when it starts above zero. */
 	const base = () => Math.max(0, axis.domain[0]);
 	const ends = (d: TData) => series.map((s) => Number(d[s.key] ?? 0));
@@ -229,6 +249,7 @@
 		series,
 		totalOf: showTotal && series.length > 1 ? series.map((s) => s.key) : [],
 		details,
+		showMissing,
 		format: formatValue,
 		words,
 	});
@@ -256,13 +277,16 @@
 		{words}
 		{showFigure}
 		{showLegend}
+		{legendIcon}
 		bind:pointedAt
 	/>
 
 	{#snippet strokes(s: (typeof series)[number])}
+		{const rows = $derived(joined(s.key))}
 		<!-- WHY clips and not two shorter lines: a curve through fewer points bends differently, and the fill leaves it. -->
 		<g clip-path={tailFrom ? `url(#${uid}-solid)` : undefined}>
 			<Spline
+				data={rows}
 				y={s.key}
 				{curve}
 				style="stroke: {s.color}; fill: none"
@@ -274,6 +298,7 @@
 		{#if tailFrom}
 			<g clip-path="url(#{uid}-tail)">
 				<Spline
+					data={rows}
 					y={s.key}
 					{curve}
 					style="stroke: {s.color}; fill: none"
@@ -356,6 +381,7 @@
 												{/snippet}
 											</LinearGradient>
 											<Area
+												data={joined(s.key)}
 												y0={base}
 												y1={s.key}
 												{curve}
@@ -367,7 +393,7 @@
 										{/if}
 										{@render strokes(s)}
 										{#if !showMarkers}
-											<LoneDots {data} y={s.key} color={s.color} />
+											<LoneDots data={joined(s.key) ?? data} y={s.key} color={s.color} />
 										{:else}
 											<Points
 												y={s.key}

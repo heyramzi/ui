@@ -29,27 +29,36 @@ export function softTop(values: number[]): number {
   return top > usual * 2 ? usual * 1.3 : top;
 }
 
-/** The ends a caller sets on a value axis. `target` is a reference line's value. */
-type Ends = { yMin?: number; yMax?: number; softMax?: boolean; target?: number };
+/** The ends and labels a caller sets on a value axis. `target` is a reference line's value. */
+type Ends = {
+  yMin?: number;
+  yMax?: number;
+  yTicks?: number[];
+  softMax?: boolean;
+  target?: number;
+};
 
 /** Where the value axis ends. A `yMax` holds whatever the values do, and only a target lifts it. */
 export function axisTop(
   values: number[],
-  { yMax, softMax = false, target = -Infinity }: Ends = {},
+  { yMax, yTicks = [], softMax = false, target = -Infinity }: Ends = {},
 ): number {
   if (yMax !== undefined) return Math.max(yMax, target);
-  return softMax ? softTop(values) : Math.max(0, ...values);
+  return Math.max(softMax ? softTop(values) : Math.max(0, ...values), ...yTicks);
 }
 
 /** The value axis for every value a chart draws, its target included, with the ends the caller set. */
 export function fitAxis(values: number[], ends: Ends = {}): ValueAxis {
-  const { yMin, yMax } = ends;
+  const { yMin, yMax, yTicks } = ends;
   const top = axisTop(values, ends);
   const axis: ValueAxis =
     yMin === undefined || yMin <= 0
-      ? valueAxis(Math.min(yMin ?? 0, ...values), top)
+      ? valueAxis(Math.min(yMin ?? 0, ...values, ...(yTicks ?? [])), top)
       : { domain: [yMin, top], nice: true, ticks: 4 };
   const from = axis.domain[0];
+  if (yTicks) {
+    return { domain: [from, top], nice: false, ticks: yTicks.filter((t) => t >= from && t <= top) };
+  }
   if (yMax === undefined || top <= from) return axis;
   // A set end stays where it is, so nothing rounds it up.
   const ticks = Array.isArray(axis.ticks) ? axis.ticks.filter((t) => t <= top) : axis.ticks;

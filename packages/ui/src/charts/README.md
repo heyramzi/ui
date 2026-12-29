@@ -73,7 +73,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 <AreaChart {data} xKey="month" yKey="revenue" fill="dither" backdrop="grid" />
 ```
 
-`stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value.
+`stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value. On `BarChart` it's the default, so it's `stacked={false}` that changes something (see "Bars side by side").
 
 ## Lines and areas
 
@@ -91,9 +91,18 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `xReference` | An upright line at an x value, `{ value, label, color }`, beside `reference` for a target. Outside the data it isn't drawn |
 | `details` | Extra tooltip rows, `(row) => { label, value }[]`, as on `BarChart` |
 | `showTotal` | A tooltip row that adds the series up, named by `labels.total`. Right-axis series stay out |
+| `showMissing={false}` | Drops a series with no value at that x from the tooltip, where it would say "No data". The hidden table keeps its cell |
 | `height="fill"` | Takes the height the parent has left. The parent needs a height, or a flex column with a `min-height` |
 
 The rows from `details` and `showTotal` are in the hidden table too.
+
+These are on `LineChart` alone.
+
+| Prop | What it does |
+| --- | --- |
+| `yTicks` | The value axis's own labels and grid lines, like `[0, 0.5, 1]`. The axis ends on the last one, unless a value or `yMax` says otherwise |
+| `joinGaps` | Joins each line across its missing values. Add `showMarkers`, so a reader sees which points were measured |
+| `legendIcon` | A snippet drawn beside each name in the legend, given the series. It needs `showLegend` |
 
 ```svelte
 <LineChart
@@ -110,6 +119,31 @@ The rows from `details` and `showTotal` are in the hidden table too.
   xReference={{ value: new Date(), label: "Today" }}
   formatX={(d) => monthAndYear.format(d as Date)}
   formatTick={(d) => String((d as Date).getFullYear())}
+/>
+```
+
+```svelte
+<LineChart {data} {series} xKey="week" yTicks={[0, 0.5, 1]} joinGaps showMarkers showLegend>
+  {#snippet legendIcon(s)}<img src={logos[s.key]} alt="" class="size-3.5" />{/snippet}
+</LineChart>
+```
+
+## Bars side by side
+
+`series` on `BarChart` stacks into one bar. `stacked={false}` sets the series side by side, for values that don't add up, and the tooltip then has no total. It works upright and sideways, with every `fill` and with `lines`. `showLegend` puts a dot and a name per series and line above the plot, and pointing at one fades the others.
+
+```svelte
+<BarChart
+  {data}
+  xKey="month"
+  series={[
+    { key: "in", label: "Cash in", color: "var(--chart-2)" },
+    { key: "out", label: "Cash out", color: "var(--chart-3)" },
+  ]}
+  stacked={false}
+  lines={[{ key: "balance", label: "Balance", color: "var(--chart-1)" }]}
+  showFigure={false}
+  showLegend
 />
 ```
 
@@ -144,11 +178,18 @@ The charts take `labels`, a partial `ChartLabels`. It holds every word they writ
 
 ## Missing values
 
-A `null` is a gap: the line stops, and the tooltip says "No data". A value with no neighbour is drawn as a dot. A chart with no rows keeps its height and says "No data".
+A `null` is a gap: the line stops, and the tooltip says "No data". `joinGaps` and `showMissing={false}` change that. A value with no neighbour is drawn as a dot. A chart with no rows keeps its height and says "No data".
 
 ## Hover
 
 `AreaChart` and `LineChart` name the hovered x value in a pill on the x axis. It follows the crosshair and stays inside the plot.
+
+`hoveredIndex` on `DonutChart`, `RingChart` and `Legend` is bindable. Bind the same variable to a chart and to the list beside it, and pointing at either lights both. It's the row's index in `data`, zero rows counted. Your own list sets it on `pointerenter` and `focus`, and back to `null` on `pointerleave` and `blur`.
+
+```svelte
+<DonutChart {data} valueKey="value" labelKey="label" colorKey="color" bind:hoveredIndex={hovered} />
+<Legend items={data} bind:hoveredIndex={hovered} />
+```
 
 The dither, the patterns, the backdrop and the pill come from [Bklit UI](https://bklit.com) by uixmat, MIT.
 

@@ -34,6 +34,8 @@
 		fill?: ChartFill;
 		/** `"particles"` gathers particles into the shape as it enters. */
 		reveal?: "particles";
+		/** The hovered row's index in `data`, bindable so a list beside the chart lights its slice and back. */
+		hoveredIndex?: number | null;
 		/** Center label shown when nothing is hovered */
 		centerLabel?: string;
 		/** Translates the words the chart writes itself. */
@@ -60,6 +62,7 @@
 		outerRadius = 100,
 		fill,
 		reveal,
+		hoveredIndex = $bindable(null),
 		centerLabel,
 		label,
 		xLabel,
@@ -73,7 +76,6 @@
 	// =========================
 	const propsId = $props.id();
 	const uid = `hr-donut-${propsId}`;
-	let hovered = $state<number | null>(null);
 	// Milliseconds into the entrance; each slice sweeps on its own offset.
 	const clock = new Tween(0);
 	let root = $state<HTMLDivElement>();
@@ -104,7 +106,7 @@
 	}
 
 	function step(i: number | null) {
-		hovered = i;
+		hoveredIndex = i === null ? null : rows[i];
 	}
 
 	function withParticles(host: HTMLElement) {
@@ -142,13 +144,11 @@
 	// =========================
 	const words = $derived(chartLabels(labels));
 	const half = $derived(Math.ceil(outerRadius / DITHER_CELL) * DITHER_CELL);
-	const filtered = $derived(data.filter((d) => Number(d[valueKey] ?? 0) > 0));
-	// WHY from `data`: a zero row draws no slice, and the next one must keep its legend's colour.
+	/** Each slice's index in `data`: a zero row draws none, and the next must keep its own colour and place. */
+	const rows = $derived(data.flatMap((d, i) => (Number(d[valueKey] ?? 0) > 0 ? [i] : [])));
+	const filtered = $derived(rows.map((i) => data[i]));
 	const colors = $derived(
-		data.flatMap((d, i) => {
-			if (!(Number(d[valueKey] ?? 0) > 0)) return [];
-			return colorKey ? String(d[colorKey]) : `var(--chart-series-${(i % 6) + 1})`;
-		}),
+		rows.map((i) => (colorKey ? String(data[i][colorKey]) : `var(--chart-series-${(i % 6) + 1})`)),
 	);
 	const total = $derived(filtered.reduce((sum, d) => sum + Number(d[valueKey] ?? 0), 0));
 	const idAccessor = $derived((d: TData) => String(d[labelKey] ?? ""));
@@ -173,7 +173,7 @@
 			{ xLabel: xLabel ?? labelKey, labels: words },
 		),
 	);
-	const hoveredItem = $derived(hovered === null ? null : (filtered[hovered] ?? null));
+	const hoveredItem = $derived(hoveredIndex === null ? null : (data[hoveredIndex] ?? null));
 	// The longest figure sets the size for all of them, so hovering never resizes the text.
 	const chars = $derived(
 		Math.max(
@@ -238,8 +238,8 @@
 						<Pie {innerRadius} {outerRadius} cornerRadius={CORNER} padAngle={PAD_ANGLE} sort={null}>
 							{#snippet children({ arcs })}
 								{#each arcs as arc, i (i)}
-									{const isHovered = $derived(hovered === i)}
-									{const dimmed = $derived(hovered !== null && !isHovered)}
+									{const isHovered = $derived(hoveredIndex === rows[i])}
+									{const dimmed = $derived(hoveredItem !== null && !isHovered)}
 									{const mid = $derived((arc.startAngle + arc.endAngle) / 2)}
 									{const dx = $derived(isHovered ? Math.sin(mid) * HOVER_OFFSET : 0)}
 									{const dy = $derived(isHovered ? -Math.cos(mid) * HOVER_OFFSET : 0)}
@@ -254,8 +254,8 @@
 										class="hr-donut-arc"
 										data-hovered={isHovered ? "" : undefined}
 										style="opacity: {dimmed ? 0.4 : 1}; translate: {dx}px {dy}px"
-										onmouseenter={() => (hovered = i)}
-										onmouseleave={() => (hovered = null)}
+										onmouseenter={() => step(i)}
+										onmouseleave={() => step(null)}
 									/>
 								{/each}
 							{/snippet}
@@ -270,7 +270,7 @@
 					style:--chars={chars}
 				>
 					<span class="hr-donut-center-value">
-						{formatValue(hoveredItem ? Number(hoveredItem[valueKey]) : total)}
+						{formatValue(hoveredItem ? Number(hoveredItem[valueKey] ?? 0) : total)}
 					</span>
 					<span class="hr-donut-center-label">
 						{hoveredItem ? idAccessor(hoveredItem) : center}

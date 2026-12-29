@@ -4,23 +4,25 @@
 	// =========================
 	import "#src/charts/chart-tokens.css";
 	import "#src/charts/bar-chart.css";
+	import "#src/charts/chart-head.css";
 	import { Axis, Bar, Bars, Chart, Highlight, Svg, Tooltip, type ChartState } from "layerchart";
 	import Backdrop from "#src/charts/backdrop.svelte";
 	import BarDither from "#src/charts/bar-dither.svelte";
 	import BarLines from "#src/charts/bar-lines.svelte";
-	import { chartTable } from "#src/charts/chart-a11y.js";
+	import { chartTable, withDetails } from "#src/charts/chart-a11y.js";
 	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand, type ScaleBand } from "d3-scale";
 	import { dualAxis } from "#src/charts/dual-axis.js";
 	import Figure from "#src/charts/figure.svelte";
+	import Legend from "#src/charts/legend.svelte";
 	import { FILL_TILES, FILL_TINT, type ChartBackdrop, type ChartFill } from "#src/charts/fills.js";
 	import { TOOLTIP_GAP, TOOLTIP_TOP } from "#src/charts/motion.js";
 	import PatternTile from "#src/charts/pattern-tile.svelte";
 	import { labelTicks, TICK_DROP } from "#src/charts/label-ticks.js";
 	import { valueTick } from "#src/charts/primitives/chart-utils.js";
-	import { stackSeries } from "#src/charts/stack.js";
+	import { numeric, stackSeries } from "#src/charts/stack.js";
 	import { valueAxis } from "#src/charts/value-axis.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
@@ -38,13 +40,26 @@
 		format?: (v: number) => string;
 	};
 
+	/** Bars that share a paint. */
+	type Layer = {
+		key: string;
+		color: string;
+		rows: TData[];
+		/** A series' value, or its two ends in a stack. Left out, the bar is the row's own value. */
+		at?: (d: TData) => number | [number, number];
+		/** The series' place in the band, side by side. */
+		slot?: () => string;
+	};
+
 	interface Props {
 		data: TData[];
 		xKey: keyof TData & string;
 		/** The bar's value. Required unless `series` is set. */
 		yKey?: keyof TData & string;
-		/** Stacks these keys into one bar per row; the bar's value is their sum. */
+		/** Several values per row, stacked into one bar whose value is their sum. */
 		series?: Series[];
+		/** `false` sets the series side by side, for values that don't add up, like cash in and cash out. */
+		stacked?: boolean;
 		/** Lines over the bars, on the same rows. For vertical bars only. */
 		lines?: Line[];
 		color?: string;
@@ -78,6 +93,8 @@
 		details?: (d: TData) => { label: string; value: string }[];
 		/** Show the value/label figure above the chart. */
 		showFigure?: boolean;
+		/** A dot and a name per series and line above the plot, for when the figures don't name them. */
+		showLegend?: boolean;
 		class?: string;
 	}
 
@@ -89,6 +106,7 @@
 		xKey,
 		yKey,
 		series,
+		stacked = true,
 		lines: linesInput,
 		color = "var(--chart-series-1)",
 		colorOf,
@@ -107,6 +125,7 @@
 		labels,
 		details,
 		showFigure = true,
+		showLegend = false,
 		class: className,
 	}: Props = $props();
 
@@ -116,6 +135,8 @@
 	const propsId = $props.id();
 	const uid = `hr-bar-${propsId}`;
 	let active = $state<TData | null>(null);
+	/** The legend row under the pointer: its bars or line stay, the others step back. */
+	let pointedAt = $state<number | null>(null);
 	let context = $state<ChartState<TData, ScaleBand<string>, ScaleBand<string>>>();
 
 	// =========================
@@ -158,6 +179,28 @@
 		return band ? [band.from, band.to] : [0, 0];
 	}
 
+	/** Which values a layer's bars run over, and which part of the band they take side by side. */
+	function place({ at, slot }: Layer) {
+		if (!at) return {};
+		return horizontal ? { x: at, y1: slot } : { y: at, x1: slot };
+	}
+
+	/** The parts of a stack meet flat. Every other bar has a round end. */
+	function radius({ at, slot }: Layer): number {
+		return at && !slot ? 0 : 4;
+	}
+
+	/** Where one row's bar starts and ends on the value axis. */
+	function ends({ at }: Layer, d: TData): [number, number] {
+		const value = at?.(d) ?? valueOf(d);
+		return Array.isArray(value) ? value : [0, value];
+	}
+
+	/** Another series is pointed at in the legend. */
+	function stepsBack(i: number): boolean {
+		return pointedAt !== null && pointedAt !== i;
+	}
+
 	/** What paints one row's bar: a dither has a pattern per bar, the others share one per layer. */
 	function paint(layer: number, d: TData): string {
 		if (!fill) return layers[layer].color;
@@ -185,10 +228,27 @@
 	);
 	const rightLines = $derived(lines.filter((l) => l.axis === "right"));
 	const seriesKeys = $derived((series ?? []).map((s) => s.key));
-	const stack = $derived(series ? stackSeries(data, seriesKeys) : null);
+	const stack = $derived(series && stacked ? stackSeries(data, seriesKeys) : null);
+	/** The scale inside each band that sets the series side by side. */
+	const slots = $derived.by(() => {
+		if (!series || stacked) return {};
+		const scale = scaleBand().paddingInner(0.1);
+		type Band = ScaleBand<string>;
+		return horizontal
+			? {
+					y1Domain: seriesKeys,
+					y1Scale: scale,
+					y1Range: ({ yScale }: { yScale: Band }) => [0, yScale.bandwidth()],
+				}
+			: {
+					x1Domain: seriesKeys,
+					x1Scale: scale,
+					x1Range: ({ xScale }: { xScale: Band }) => [0, xScale.bandwidth()],
+				};
+	});
 	const levels = $derived([
 		reference?.value ?? 0,
-		...(stack ? [stack.low, stack.high] : data.map(valueOf)),
+		...(stack ? [stack.low, stack.high] : series ? reach(series) : data.map(valueOf)),
 		...reach(lines.filter((l) => l.axis !== "right")),
 	]);
 	const low = $derived(Math.min(0, ...levels));
@@ -222,7 +282,7 @@
 	);
 	// With lines the figure is one row's values, bars then lines, so it's the legend too.
 	const reading = $derived(lines.length > 0 ? (active ?? data.at(-1)) : undefined);
-	/** A stack's figure is one number per part, so its colours have a name before anyone points at a bar. */
+	/** With several series the figure is one number each, so the colours have a name before anyone points at a bar. */
 	const parts = $derived(
 		series && lines.length === 0 && data.length > 0
 			? barSeries.map((s) => ({
@@ -233,20 +293,21 @@
 	);
 	/** Where zero sits in px, for bars under it and for the parts of a stack to grow from as one. */
 	const zeroAt = $derived.by(() => {
-		if ((axis.domain[0] >= 0 && !series) || !context) return undefined;
+		if ((axis.domain[0] >= 0 && !stack) || !context) return undefined;
 		return Number(horizontal ? context.xScale(0) : context.yScale(0));
 	});
 	const total = $derived(data.reduce((sum, d) => sum + valueOf(d), 0));
 	const valueLabel = $derived(yLabel ?? String(yKey ?? "value"));
 	const grows = $derived(height === "fill");
-	// One Bars layer per fill: a stacked series, a colorOf group, or the single color.
-	const layers = $derived.by(() => {
+	// One Bars layer per fill: a series, a colorOf group, or the single color.
+	const layers = $derived.by((): Layer[] => {
 		if (series) {
 			return series.map((s) => ({
 				key: s.key,
 				color: s.color,
 				rows: data,
-				at: (d: TData) => span(d, s.key),
+				at: (d: TData) => (stacked ? span(d, s.key) : (numeric(d[s.key]) ?? 0)),
+				slot: stacked ? undefined : () => s.key,
 			}));
 		}
 		const groups = new Map<string, TData[]>();
@@ -254,7 +315,7 @@
 			const c = colorOf?.(d) ?? color;
 			groups.set(c, [...(groups.get(c) ?? []), d]);
 		}
-		return [...groups].map(([c, rows]) => ({ key: c, color: c, rows, at: undefined }));
+		return [...groups].map(([c, rows]) => ({ key: c, color: c, rows }));
 	});
 	const activePaint = $derived.by(() => {
 		const d = active;
@@ -281,21 +342,7 @@
 			formatValue,
 			{ xLabel: xLabel ?? xKey, labels: words },
 		);
-		if (!details) return values;
-		// The tooltip's extra rows are read out too.
-		const extra = data.map(details);
-		const names = [...new Set(extra.flatMap((rows) => rows.map((r) => r.label)))];
-		return {
-			...values,
-			columns: [...values.columns, ...names],
-			rows: values.rows.map((row, i) => ({
-				...row,
-				cells: [
-					...row.cells,
-					...names.map((name) => extra[i].find((r) => r.label === name)?.value ?? words.noData),
-				],
-			})),
-		};
+		return details ? withDetails(values, data.map(details), words.noData) : values;
 	});
 </script>
 
@@ -347,6 +394,14 @@
 			size="md"
 		/>
 	{/if}
+	{#if showLegend}
+		<Legend
+			class="hr-chart-head-legend"
+			layout="horizontal"
+			items={[...barSeries, ...lines].map((s) => ({ label: s.label, color: s.color }))}
+			bind:hoveredIndex={pointedAt}
+		/>
+	{/if}
 
 	<ChartPlot
 		class="hr-chart-body"
@@ -368,6 +423,7 @@
 				yDomain={horizontal ? undefined : axis.domain}
 				xNice={horizontal && axis.nice}
 				yNice={!horizontal && axis.nice}
+				{...slots}
 				padding={{
 					left: horizontal ? leftPadding : 48,
 					bottom: 28,
@@ -418,9 +474,17 @@
 					{/if}
 					<ZeroLine {horizontal} />
 					{#each layers as layer, i (layer.key)}
-						{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
 						{const style = $derived(`fill: ${fill ? `url(#${uid}-${i})` : layer.color}`)}
-						{#if fill && fill !== "dither"}
+						{#if fill === "dither"}
+							{#each layer.rows as d, j (j)}
+								<BarDither
+									id="{uid}-{i}-{j}"
+									color={layer.color}
+									span={ends(layer, d)}
+									{horizontal}
+								/>
+							{/each}
+						{:else if fill}
 							<PatternTile
 								id="{uid}-{i}"
 								tile={FILL_TILES[fill]}
@@ -428,32 +492,31 @@
 								tint={FILL_TINT}
 							/>
 						{/if}
-						{#if fill === "dither"}
-							{#each layer.rows as d, j (j)}
-								<BarDither
-									id="{uid}-{i}-{j}"
-									color={layer.color}
-									span={layer.at?.(d) ?? [0, valueOf(d)]}
-									{horizontal}
+						<g class={["hr-hover-dim", { "hr-hover-dimmed": stepsBack(series ? i : 0) }]}>
+							{#if fill === "dither"}
+								<Bars data={layer.rows}>
+									{#each layer.rows as d, j (j)}
+										<Bar
+											data={d}
+											{...place(layer)}
+											rounded="edge"
+											radius={radius(layer)}
+											style="fill: {paint(i, d)}"
+											class="hr-bar-bars"
+										/>
+									{/each}
+								</Bars>
+							{:else}
+								<Bars
+									data={series ? undefined : layer.rows}
+									{...place(layer)}
+									rounded="edge"
+									radius={radius(layer)}
+									{style}
+									class="hr-bar-bars"
 								/>
-							{/each}
-							<Bars data={layer.rows}>
-								{#each layer.rows as d, j (j)}
-									<Bar
-										data={d}
-										{...layer.at ? span : {}}
-										rounded="edge"
-										radius={layer.at ? 0 : 4}
-										style="fill: {paint(i, d)}"
-										class="hr-bar-bars"
-									/>
-								{/each}
-							</Bars>
-						{:else if layer.at}
-							<Bars {...span} {style} class="hr-bar-bars" />
-						{:else}
-							<Bars data={layer.rows} rounded="edge" radius={4} {style} class="hr-bar-bars" />
-						{/if}
+							{/if}
+						</g>
 					{/each}
 					<!-- WHY: the band tooltip layer eats pointer events, so bar :hover never
 				     fires. The active bar is a Highlight copy; motion "none" keeps it from
@@ -465,10 +528,11 @@
 						/>
 					{:else if active}
 						{#each layers as layer, i (layer.key)}
-							{const span = $derived(horizontal ? { x: layer.at } : { y: layer.at })}
 							<Bars
 								data={[active]}
-								{...span}
+								{...place(layer)}
+								rounded="edge"
+								radius={radius(layer)}
 								style="fill: {paint(i, active)}"
 								class="hr-bar-active"
 							/>
@@ -478,7 +542,7 @@
 						<ReferenceLine {reference} upright={horizontal} edge />
 					{/if}
 					{#if lines.length > 0}
-						<BarLines {lines} />
+						<BarLines {lines} stepsBack={(i) => stepsBack(barSeries.length + i)} />
 					{/if}
 				</Svg>
 				<Tooltip.Root
@@ -497,22 +561,24 @@
 										color={s.color}
 									/>
 								{/each}
-								<!-- WHY a clear dot: it keeps this label in line with the ones above. -->
-								<Tooltip.Item
-									label={words.total}
-									value={formatValue(valueOf(d as TData))}
-									color="transparent"
-								/>
+								{#if stacked}
+									<!-- WHY a clear dot: it keeps this label in line with the ones above. -->
+									<Tooltip.Item
+										label={words.total}
+										value={formatValue(valueOf(d as TData))}
+										color="transparent"
+									/>
+								{/if}
 							{:else}
 								<Tooltip.Item
 									label={valueLabel}
 									value={formatValue(valueOf(d as TData))}
 									color={colorOf ? colorOf(d as TData) : color}
 								/>
-								{#each details?.(d as TData) ?? [] as row (row.label)}
-									<Tooltip.Item label={row.label} value={row.value} color="transparent" />
-								{/each}
 							{/if}
+							{#each details?.(d as TData) ?? [] as row (row.label)}
+								<Tooltip.Item label={row.label} value={row.value} color="transparent" />
+							{/each}
 							{#each lines as l (l.key)}
 								{#if d[l.key] != null}
 									<Tooltip.Item

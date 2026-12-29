@@ -66,6 +66,8 @@ const charts: Record<string, Override> = {
       "xTicks",
     ],
     says: { fill: { auto: "Gradient" }, backdrop: { auto: "None" }, reveal: { auto: "None" } },
+    // The sample has no gap for it to act on.
+    hide: ["showMissing"],
     when: { color: alone, stacked: (now) => !alone(now), showTotal: (now) => !alone(now) },
   },
   "line-chart": {
@@ -77,6 +79,8 @@ const charts: Record<string, Override> = {
       yMax: [0, 20000, 500],
     },
     options: { dashArray: ["5 4", "2 4", "10 6"] },
+    // The sample has no gap for them to act on.
+    hide: ["joinGaps", "showMissing"],
     order: [
       "backdrop",
       "reveal",
@@ -103,10 +107,21 @@ const charts: Record<string, Override> = {
   "bar-chart": {
     sample: { kind: "rows", points: [2, 24, 6], series: [1, 6, 1], lines: [0, 2, 0] },
     range: { height: [120, 600, 10], leftPadding: [0, 200, 5] },
-    order: ["orientation", "fill", "backdrop", "color", "showFigure", "height", "leftPadding"],
+    order: [
+      "orientation",
+      "stacked",
+      "fill",
+      "backdrop",
+      "color",
+      "showFigure",
+      "showLegend",
+      "height",
+      "leftPadding",
+    ],
     says: { fill: { auto: "Solid" }, backdrop: { auto: "None" } },
     when: {
       color: alone,
+      stacked: (now) => !alone(now),
       leftPadding: (now) => now.orientation === "horizontal",
       "data.lines": (now) => now.orientation !== "horizontal",
     },
