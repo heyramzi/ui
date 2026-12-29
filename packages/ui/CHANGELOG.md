@@ -2,6 +2,15 @@
 
 ## [4.2.0](https://github.com/heyramzi/ui/compare/ui-v4.1.0...ui-v4.2.0) (2026-12-29)
 
+### Before you upgrade
+
+- `ThreadLabels` has a new required key, `failed`: the line shown when a comment doesn't send. An app that types its own labels fails its typecheck until it adds one.
+- `onPost` and `onEdit` can return `false` to keep what the person typed.
+- `InboxLabels.selectThread` is no longer drawn. Kanban's `movedLabel` also gets `{ position, total }`, and `CanvasToolbar` labels take `selected` and `removed`.
+- `TaskGantt` rows are 32px, 44px on touch, with a new `emptyLabel`.
+- `TableView` with `fixed` cuts plain text to one line, so give that column a `title`.
+- Status and chart colours are names for one utility palette of 8 hues. Every token name stays. Info blue is darker, and the dark delete red no longer follows `--brand-signal`.
+
 ### Features
 
 * feat(ui): one utility palette of 8 hues, and the status and chart colours are names for them (TSK-5159)
