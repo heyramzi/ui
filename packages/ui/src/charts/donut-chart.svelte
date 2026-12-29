@@ -4,7 +4,7 @@
 	// =========================
 	import "#src/charts/chart-tokens.css";
 	import "#src/charts/donut-chart.css";
-	import { Arc, Chart, Group, Pie, Svg, Text } from "layerchart";
+	import { Arc, Chart, Group, Pie, Svg } from "layerchart";
 	import { scaleOrdinal } from "d3-scale";
 	import { expoInOut } from "svelte/easing";
 	import { prefersReducedMotion, Tween } from "svelte/motion";
@@ -73,7 +73,7 @@
 	// =========================
 	const propsId = $props.id();
 	const uid = `hr-donut-${propsId}`;
-	let hovered = $state<string | null>(null);
+	let hovered = $state<number | null>(null);
 	// Milliseconds into the entrance; each slice sweeps on its own offset.
 	const clock = new Tween(0);
 	let root = $state<HTMLDivElement>();
@@ -88,10 +88,8 @@
 	const HOVER_OFFSET = 6;
 	const PAD_ANGLE = 0.02;
 	const CORNER = 3;
-
-	function colorAt(d: TData, i: number): string {
-		return colorKey ? String(d[colorKey]) : `var(--chart-series-${(i % 6) + 1})`;
-	}
+	/** The share of the hole's width its text may fill, since the hole narrows above and below. */
+	const ROOM = 0.86;
 
 	/** Dense at the rim, thin at the hole. The tile's corner is `half` from the centre. */
 	function rim(x: number, y: number): number {
@@ -106,7 +104,7 @@
 	}
 
 	function step(i: number | null) {
-		hovered = i === null ? null : idAccessor(filtered[i]);
+		hovered = i;
 	}
 
 	function withParticles(host: HTMLElement) {
@@ -114,7 +112,7 @@
 			const { donutParticles } = await import("#src/charts/reveal/marks.js");
 			return () =>
 				donutParticles(host, {
-					slices: filtered.map((d, i) => ({ value: Number(d[valueKey]), color: colorAt(d, i) })),
+					slices: filtered.map((d, i) => ({ value: Number(d[valueKey]), color: colors[i] })),
 					innerRadius,
 					outerRadius,
 					padAngle: PAD_ANGLE,
@@ -145,17 +143,26 @@
 	const words = $derived(chartLabels(labels));
 	const half = $derived(Math.ceil(outerRadius / DITHER_CELL) * DITHER_CELL);
 	const filtered = $derived(data.filter((d) => Number(d[valueKey] ?? 0) > 0));
+	// WHY from `data`: a zero row draws no slice, and the next one must keep its legend's colour.
+	const colors = $derived(
+		data.flatMap((d, i) => {
+			if (!(Number(d[valueKey] ?? 0) > 0)) return [];
+			return colorKey ? String(d[colorKey]) : `var(--chart-series-${(i % 6) + 1})`;
+		}),
+	);
 	const total = $derived(filtered.reduce((sum, d) => sum + Number(d[valueKey] ?? 0), 0));
 	const idAccessor = $derived((d: TData) => String(d[labelKey] ?? ""));
 	const colorRange = $derived(colorKey ? filtered.map((d) => String(d[colorKey] ?? "")) : []);
 	const colorDomain = $derived(filtered.map(idAccessor));
 	const center = $derived(centerLabel ?? words.total);
+	// An empty center label hides the words on screen. A screen reader still needs them.
+	const spoken = $derived(center || words.total);
 	const table = $derived(
 		chartTable(
 			filtered,
 			idAccessor,
 			[
-				{ label: center, value: (d) => d[valueKey] },
+				{ label: spoken, value: (d) => d[valueKey] },
 				{
 					label: words.shareOfTotal,
 					value: (d) => Number(d[valueKey]) / total,
@@ -166,7 +173,13 @@
 			{ xLabel: xLabel ?? labelKey, labels: words },
 		),
 	);
-	const hoveredItem = $derived(filtered.find((d) => idAccessor(d) === hovered) ?? null);
+	const hoveredItem = $derived(hovered === null ? null : (filtered[hovered] ?? null));
+	// The longest figure sets the size for all of them, so hovering never resizes the text.
+	const chars = $derived(
+		Math.max(
+			...[total, ...filtered.map((d) => Number(d[valueKey]))].map((v) => formatValue(v).length),
+		),
+	);
 </script>
 
 <!-- =========================== -->
@@ -181,7 +194,7 @@
 	<ChartPlot
 		class="hr-donut-plot"
 		height="{height}px"
-		label="{label ?? center}: {formatValue(total)}"
+		label="{label ?? spoken}: {formatValue(total)}"
 		{table}
 		onStep={filtered.length > 1 ? step : undefined}
 	>
@@ -205,7 +218,7 @@
 								{#if fill === "dither"}
 									<DitherTile
 										id="{uid}-{i}"
-										color={colorAt(d, i)}
+										color={colors[i]}
 										x={-half}
 										y={-half}
 										width={half * 2}
@@ -216,7 +229,7 @@
 									<PatternTile
 										id="{uid}-{i}"
 										tile={FILL_TILES[fill]}
-										color={colorAt(d, i)}
+										color={colors[i]}
 										tint={FILL_TINT}
 									/>
 								{/if}
@@ -225,8 +238,7 @@
 						<Pie {innerRadius} {outerRadius} cornerRadius={CORNER} padAngle={PAD_ANGLE} sort={null}>
 							{#snippet children({ arcs })}
 								{#each arcs as arc, i (i)}
-									{const id = $derived(idAccessor(arc.data as TData))}
-									{const isHovered = $derived(hovered === id)}
+									{const isHovered = $derived(hovered === i)}
 									{const dimmed = $derived(hovered !== null && !isHovered)}
 									{const mid = $derived((arc.startAngle + arc.endAngle) / 2)}
 									{const dx = $derived(isHovered ? Math.sin(mid) * HOVER_OFFSET : 0)}
@@ -238,31 +250,33 @@
 										{innerRadius}
 										{outerRadius}
 										cornerRadius={CORNER}
-										fill={fill ? `url(#${uid}-${i})` : colorAt(arc.data as TData, i)}
+										fill={fill ? `url(#${uid}-${i})` : colors[i]}
 										class="hr-donut-arc"
 										data-hovered={isHovered ? "" : undefined}
 										style="opacity: {dimmed ? 0.4 : 1}; translate: {dx}px {dy}px"
-										onmouseenter={() => (hovered = id)}
+										onmouseenter={() => (hovered = i)}
 										onmouseleave={() => (hovered = null)}
 									/>
 								{/each}
 							{/snippet}
 						</Pie>
-						<Text
-							value={hoveredItem ? formatValue(Number(hoveredItem[valueKey])) : formatValue(total)}
-							textAnchor="middle"
-							dy={-4}
-							class="hr-donut-center-value"
-						/>
-						<Text
-							value={hoveredItem ? String(hoveredItem[labelKey]) : center}
-							textAnchor="middle"
-							dy={14}
-							class="hr-donut-center-label"
-						/>
 					</Group>
 				</Svg>
 			</Chart>
+			{#if innerRadius > 0}
+				<div
+					class="hr-donut-center"
+					style:--room="{innerRadius * 2 * ROOM}px"
+					style:--chars={chars}
+				>
+					<span class="hr-donut-center-value">
+						{formatValue(hoveredItem ? Number(hoveredItem[valueKey]) : total)}
+					</span>
+					<span class="hr-donut-center-label">
+						{hoveredItem ? idAccessor(hoveredItem) : center}
+					</span>
+				</div>
+			{/if}
 		{/if}
 	</ChartPlot>
 </div>
