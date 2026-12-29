@@ -68,11 +68,11 @@
     transition: color var(--chart-motion-fast, var(--duration-quick, 150ms)) ease;
   }
 
-  /* md: chart header (monospace, compact). */
+  /* md: chart header, compact. In the text font: a monospace one opens wide gaps at the
+     spaces in "73 750 €". */
   .hr-figure[data-size="md"] .hr-figure-value {
     font-size: 1.25rem;
     font-weight: 600;
-    font-family: ui-monospace, SFMono-Regular, monospace;
   }
 
   /* lg: KPI card headline. */

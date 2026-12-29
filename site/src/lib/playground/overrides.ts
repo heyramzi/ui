@@ -50,7 +50,7 @@ const alone = (now: Record<string, ControlValue | undefined>) => now["data.serie
 const charts: Record<string, Override> = {
   "area-chart": {
     sample: { kind: "rows", points: [2, 40, 8], series: [1, 6, 2] },
-    range: { height: [120, 600, 10], xTicks: [2, 12, 1] },
+    range: { height: [120, 600, 10], xTicks: [2, 12, 1], yMax: [0, 20000, 500] },
     order: [
       "stacked",
       "fill",
@@ -59,15 +59,23 @@ const charts: Record<string, Override> = {
       "smooth",
       "edgeFade",
       "color",
+      "showFigure",
+      "showLegend",
+      "showTotal",
       "height",
       "xTicks",
     ],
     says: { fill: { auto: "Gradient" }, backdrop: { auto: "None" }, reveal: { auto: "None" } },
-    when: { color: alone, stacked: (now) => !alone(now) },
+    when: { color: alone, stacked: (now) => !alone(now), showTotal: (now) => !alone(now) },
   },
   "line-chart": {
     sample: { kind: "rows", points: [2, 40, 8], series: [1, 6, 2] },
-    range: { height: [120, 600, 10], dashFromIndex: [0, 39, 1] },
+    range: {
+      height: [120, 600, 10],
+      dashFromIndex: [0, 39, 1],
+      xTicks: [2, 12, 1],
+      yMax: [0, 20000, 500],
+    },
     options: { dashArray: ["5 4", "2 4", "10 6"] },
     order: [
       "backdrop",
@@ -79,10 +87,18 @@ const charts: Record<string, Override> = {
       "dashFromIndex",
       "dashArray",
       "color",
+      "showFigure",
+      "showLegend",
+      "showTotal",
       "height",
+      "xTicks",
     ],
     says: { backdrop: { auto: "None" }, reveal: { auto: "None" } },
-    when: { color: alone, dashArray: (now) => now.dashFromIndex !== undefined },
+    when: {
+      color: alone,
+      dashArray: (now) => now.dashFromIndex !== undefined,
+      showTotal: (now) => !alone(now),
+    },
   },
   "bar-chart": {
     sample: { kind: "rows", points: [2, 24, 6], series: [1, 6, 1], lines: [0, 2, 0] },

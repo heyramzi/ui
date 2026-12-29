@@ -39,6 +39,27 @@
 		arr: [1_250_000, 2_480_000, 4_900_000, 7_350_000, 10_800_000, 14_620_000][i],
 	}));
 
+	const loans = Array.from({ length: 13 }, (_, i) => ({
+		date: new Date(2022 + i, 0, 1),
+		flat: Math.max(0, 320_000 - i * 27_000),
+		office: i < 2 ? null : Math.max(0, 180_000 - (i - 2) * 24_000),
+	}));
+
+	const onTime = [
+		{ week: "W1", support: 0.72, design: 0.91, jobs: 64 },
+		{ week: "W2", support: 0.78, design: 0.88, jobs: 71 },
+		{ week: "W3", support: 0.75, design: 0.94, jobs: 58 },
+		{ week: "W4", support: 0.84, design: 0.93, jobs: 77 },
+		{ week: "W5", support: 0.86, design: 0.96, jobs: 69 },
+		{ week: "W6", support: 0.89, design: 0.95, jobs: 80 },
+	];
+	const mean = (key: "support" | "design") =>
+		onTime.reduce((sum, d) => sum + d[key], 0) / onTime.length;
+
+	const percent = (v: number) => `${Math.round(v * 100)}%`;
+	const year = (d: unknown) => String((d as Date).getFullYear());
+	const month = (d: unknown) =>
+		(d as Date).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 	const euro = (v: number) => `${v < 0 ? "-" : ""}€${Math.abs(v).toLocaleString("en-GB")}`;
 </script>
 
@@ -96,6 +117,50 @@
 		series={[{ key: "visits", label: "Visits" }]}
 		reference={{ value: 1500, label: "Goal 1,500" }}
 		label="Visits against the goal"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet ahead()}
+	<LineChart
+		data={loans}
+		xKey="date"
+		series={[
+			{ key: "flat", label: "Flat" },
+			{ key: "office", label: "Office" },
+		]}
+		area={false}
+		showFigure={false}
+		showLegend
+		showTotal
+		xReference={{ value: new Date(2026, 5, 15), label: "Today" }}
+		formatValue={euro}
+		formatX={month}
+		formatTick={year}
+		xTicks={6}
+		label="Left to pay on each loan"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet share()}
+	<LineChart
+		data={onTime}
+		xKey="week"
+		series={[
+			{ key: "design", label: "Design" },
+			{ key: "support", label: "Support" },
+		]}
+		area={false}
+		showMarkers
+		yMax={1}
+		resting={{
+			values: { design: mean("design"), support: mean("support") },
+			label: "Six-week average",
+		}}
+		details={(d) => [{ label: "Jobs", value: String(d.jobs) }]}
+		formatValue={percent}
+		label="Jobs delivered on time"
 		height={200}
 	/>
 {/snippet}
@@ -171,6 +236,16 @@
 			{@render row(several, "Several lines", "The numbers on top wear each line's colour.")}
 			{@render row(progress, "Still in progress", "The last part is dashed until the day ends.")}
 			{@render row(target, "With a goal", "The scale always reaches the goal line.")}
+			{@render row(
+				ahead,
+				"Past and future",
+				"A line marks today. Point at a year to add the loans up.",
+			)}
+			{@render row(
+				share,
+				"Shares",
+				"The scale ends at 100%, and the numbers on top rest on the average.",
+			)}
 		</ul>
 	</section>
 

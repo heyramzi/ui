@@ -75,6 +75,44 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 
 `stacked` on `AreaChart` sits each series on the one before it, with every `fill`. Negative values pile down from zero, and the tooltip keeps each series' own value.
 
+## Lines and areas
+
+`LineChart` and `AreaChart` share these.
+
+| Prop | What it does |
+| --- | --- |
+| `showFigure={false}` | Hides the figures above the plot, for a page that already says them |
+| `showLegend` | A dot and a name per series above the plot. Pointing at one fades the others |
+| `resting` | The figures while nothing is hovered: `{ value, label }`, or `{ values, label }` with one per series |
+| `dashed`, `area: false` on a series | A dashed line, and a line with no fill. On `LineChart`, a series' `area` wins over the chart's |
+| `yMax` | Where the value axis ends, like `1` for a share. A value over it runs off the top |
+| `xTicks` | The most labels on the x axis |
+| `formatTick` | The x axis labels, when the tooltip says more: "2026" under the plot, "June 2026" in the tooltip |
+| `xReference` | An upright line at an x value, `{ value, label, color }`, beside `reference` for a target. Outside the data it isn't drawn |
+| `details` | Extra tooltip rows, `(row) => { label, value }[]`, as on `BarChart` |
+| `showTotal` | A tooltip row that adds the series up, named by `labels.total`. Right-axis series stay out |
+| `height="fill"` | Takes the height the parent has left. The parent needs a height, or a flex column with a `min-height` |
+
+The rows from `details` and `showTotal` are in the hidden table too.
+
+```svelte
+<LineChart
+  data={loans}
+  xKey="date"
+  series={[
+    { key: "flat", label: "Flat" },
+    { key: "office", label: "Office", dashed: true },
+  ]}
+  area={false}
+  showFigure={false}
+  showLegend
+  showTotal
+  xReference={{ value: new Date(), label: "Today" }}
+  formatX={(d) => monthAndYear.format(d as Date)}
+  formatTick={(d) => String((d as Date).getFullYear())}
+/>
+```
+
 ## Lines over bars
 
 `lines` on `BarChart` draws lines over vertical bars, on the same rows and in the same tooltip. `axis: "right"` gives a line a second axis, and `format` its own unit. With lines, the figure above shows one row's values and names every colour. With `series` alone it shows each part's total.

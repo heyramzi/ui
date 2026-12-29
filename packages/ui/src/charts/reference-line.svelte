@@ -7,20 +7,29 @@
 		/** A status token when crossing it means something, e.g. `var(--destructive)`. */
 		color?: string;
 	};
+
+	/** A moment or a place on the x axis: today, a launch, a price change. */
+	export type ChartXReference = {
+		/** In the form `xKey` holds: a date on a time axis, one of the names on a text axis. */
+		value: Date | number | string;
+		label: string;
+		color?: string;
+	};
 </script>
 
 <script lang="ts">
 	/*
-	 * A dashed rule across the plot at a fixed value, labelled at its start. On horizontal bars it
-	 * stands up, and its label sits over the plot on the side with more room.
-	 * Drawn inside a layerchart `<Svg>`; the chart widens its domain to keep it in view.
+	 * A dashed rule across the plot at a fixed value, labelled at its start. On horizontal bars, and
+	 * for an x value, it stands up and its label sits over the plot on the side with more room.
+	 * Drawn inside a layerchart `<Svg>`. The chart widens its value axis to keep it in view. The x
+	 * axis is the data's own, so an x value outside it draws nothing.
 	 */
 	import "#src/charts/reference-line.css";
 	import { AnnotationLine, getChartContext } from "layerchart";
 
 	interface Props {
-		reference: ChartReference;
-		/** The chart's values run left to right. */
+		reference: ChartReference | ChartXReference;
+		/** Stands the line up on the x axis: an x value, or a chart whose values run left to right. */
 		upright?: boolean;
 		/** Puts the label at the end of the line, for data that starts right above it. */
 		atEnd?: boolean;
@@ -31,33 +40,41 @@
 	let { reference, upright = false, atEnd = false, edge = false }: Props = $props();
 
 	const ctx = getChartContext();
-	const late = $derived(upright && Number(ctx.xScale(reference.value)) > ctx.width / 2);
-	const at = $derived(Number((upright ? ctx.xScale : ctx.yScale)(reference.value)));
+	const scale = $derived(upright ? ctx.xScale : ctx.yScale);
+	// A text x axis is a band scale, which places a name at its band's left edge.
+	const at = $derived(Number(scale(reference.value)) + (scale.bandwidth?.() ?? 0) / 2);
+	const late = $derived(upright && at > ctx.width / 2);
+	const inside = $derived(!upright || (at >= -0.5 && at <= ctx.width + 0.5));
 	const stroke = $derived(reference.color ?? "var(--foreground)");
 </script>
 
-<g class="hr-reference-line" style:--hr-reference-color={stroke}>
-	{#if edge}
-		<line
-			class="hr-reference-edge"
-			x1={upright ? at : 0}
-			x2={upright ? at : ctx.width}
-			y1={upright ? 0 : at}
-			y2={upright ? ctx.height : at}
-		/>
-	{/if}
-	{#if upright}
-		<AnnotationLine
-			x={reference.value}
-			label={reference.label}
-			labelPlacement="top"
-			props={{ label: { y: 0, verticalAnchor: "end", textAnchor: late ? "end" : "start" } }}
-		/>
-	{:else}
-		<AnnotationLine
-			y={reference.value}
-			label={reference.label}
-			labelPlacement={atEnd ? "top-right" : "top-left"}
-		/>
-	{/if}
-</g>
+{#if inside}
+	<g class="hr-reference-line" style:--hr-reference-color={stroke}>
+		{#if edge}
+			<line
+				class="hr-reference-edge"
+				x1={upright ? at : 0}
+				x2={upright ? at : ctx.width}
+				y1={upright ? 0 : at}
+				y2={upright ? ctx.height : at}
+			/>
+		{/if}
+		{#if upright}
+			<AnnotationLine
+				x={reference.value}
+				label={reference.label}
+				labelPlacement="top"
+				props={{
+					line: { x1: at, x2: at },
+					label: { x: at, y: 0, verticalAnchor: "end", textAnchor: late ? "end" : "start" },
+				}}
+			/>
+		{:else}
+			<AnnotationLine
+				y={reference.value}
+				label={reference.label}
+				labelPlacement={atEnd ? "top-right" : "top-left"}
+			/>
+		{/if}
+	</g>
+{/if}

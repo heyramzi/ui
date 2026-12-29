@@ -51,6 +51,26 @@ export function chartTable<T>(
   };
 }
 
+/** Adds the tooltip's extra rows as columns, so they're read out too. `extra` holds one list per row. */
+export function withDetails(
+  table: ChartTable,
+  extra: { label: string; value: string }[][],
+  empty: string,
+): ChartTable {
+  const names = [...new Set(extra.flatMap((rows) => rows.map((r) => r.label)))];
+  return {
+    ...table,
+    columns: [...table.columns, ...names],
+    rows: table.rows.map((row, i) => ({
+      ...row,
+      cells: [
+        ...row.cells,
+        ...names.map((name) => extra[i].find((r) => r.label === name)?.value ?? empty),
+      ],
+    })),
+  };
+}
+
 const rangeOf = (xs: string[], labels: ChartLabels) =>
   xs.length === 1 ? xs[0] : labels.range(xs[0], xs[xs.length - 1]);
 

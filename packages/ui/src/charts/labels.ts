@@ -16,7 +16,7 @@ export type ChartLabels = {
   trend: (series: SeriesTrend) => string;
   /** The summary of a series with no value at all. */
   emptySeries: (name: string) => string;
-  /** The figure of BarChart and DonutChart while nothing is hovered. */
+  /** The figure of BarChart and DonutChart while nothing is hovered, and the tooltip's total row. */
   total: string;
   /** DonutChart's share of everything. */
   shareOfTotal: string;

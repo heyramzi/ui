@@ -11,7 +11,8 @@
 	// =========================
 	type LegendItem = {
 		label: string;
-		value: number;
+		/** Left out, the row is the marker and its label. */
+		value?: number;
 		/** Required when `showProgress` or `showPercentage` is set. */
 		maxValue?: number;
 		color: string;
@@ -58,7 +59,7 @@
 	// =========================
 	function pct(item: LegendItem): number {
 		if (!item.maxValue || item.maxValue <= 0) return 0;
-		return Math.max(0, Math.min(100, (item.value / item.maxValue) * 100));
+		return Math.max(0, Math.min(100, ((item.value ?? 0) / item.maxValue) * 100));
 	}
 
 	function setHover(index: number | null) {
@@ -85,7 +86,7 @@
 			>
 				<span class="hr-legend-marker" style:background={item.color}></span>
 				<span class="hr-legend-label">{item.label}</span>
-				{#if showValue}
+				{#if showValue && item.value !== undefined}
 					<span class="hr-legend-value">
 						{formatValue(item.value)}{#if showPercentage && item.maxValue}<span
 								class="hr-legend-pct"
