@@ -104,7 +104,7 @@
 			<span class="truncate text-sm leading-6 font-medium text-foreground" title={name}>
 				{name}
 			</span>
-			<div class="flex min-h-6 flex-wrap items-center gap-x-1 gap-y-0.5">
+			<div class="flex min-h-6 flex-wrap items-center gap-x-1 leading-6">
 				{#if inSummary}
 					{@render hours(missing ? `${summary},` : summary)}
 				{:else}
