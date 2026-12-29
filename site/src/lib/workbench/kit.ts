@@ -19,82 +19,23 @@ export const HALVES = [
 
 const placed = new Map(cards.map((card) => [card.slug, card]));
 /** The family a part of ours belongs to: its section on the site, or its category among the blocks. */
-function libraryOf(item: AtlasItem): string {
-  const card = placed.get(item.slug);
+function libraryOf(slug: string): string {
+  const card = placed.get(slug);
   if (!card) return "Other";
   return card.section === "blocks" ? card.category : (sectionById(card.section)?.title ?? "Other");
 }
 
-/** Parts of ours by library, in the site's order. */
-export function librariesOf(own: AtlasItem[]) {
-  const libraries = new Map<string, AtlasItem[]>();
-  for (const item of own) {
-    const title = libraryOf(item);
-    libraries.set(title, [...(libraries.get(title) ?? []), item]);
-  }
-  return [...libraries].map(([title, parts]) => ({ title, parts }));
-}
+/** Every library, in the site's order. */
+const LIBRARIES = [...new Set([...cards.map((card) => libraryOf(card.slug)), "Other"])];
 
-/** The rail's groups, in the site's order: each one is the job its parts do. */
-const GROUPS = [
-  "Tokens",
-  "Actions",
-  "Feedback",
-  "Data display",
-  "Layout",
-  "Inputs",
-  "Overlays",
-  "Navigation",
-  "Effects",
-  "Charts",
-  "Chat",
-  "Work",
-  "Surfaces",
-] as const;
-type Group = (typeof GROUPS)[number];
-
-/** The site sections that are one group here, whatever their categories. */
-const SECTION_GROUP: Record<string, Group | undefined> = {
-  foundations: "Tokens",
-  effects: "Effects",
-  charts: "Charts",
-};
-const isGroup = (title: string): title is Group => GROUPS.some((group) => group === title);
-
-function groupOf(item: AtlasItem): Group {
-  const card = placed.get(item.slug);
-  if (!card) return "Surfaces";
-  const whole = SECTION_GROUP[card.section];
-  if (whole) return whole;
-  if (card.category === "Agents") return "Chat";
-  // The site's small block categories (Editor, Slides, Canvas) are each a surface.
-  return isGroup(card.category) ? card.category : "Surfaces";
-}
-
-/** Parts by the job they do. The layer is a fact about one part, so its own header says it. */
-export const groupsOf = (parts: AtlasItem[]) =>
-  GROUPS.map((title) => ({
+/** Parts of ours by library. */
+export const librariesOf = (own: AtlasItem[]) =>
+  LIBRARIES.map((title) => ({
     title,
-    parts: parts.filter((item) => groupOf(item) === title),
-  })).filter((group) => group.parts.length);
+    parts: own.filter((item) => libraryOf(item.slug) === title),
+  })).filter((library) => library.parts.length);
 
-const siteOrder = new Map(cards.map((card, index) => [card.slug, index]));
-const orderOf = (item: AtlasItem) => siteOrder.get(item.slug) ?? cards.length;
-
-/** Every component in the order the rail lists it, which J and K walk. */
-export const items: AtlasItem[] = groupsOf(
-  atlas.items.toSorted((a, b) => orderOf(a) - orderOf(b)),
-).flatMap(({ parts }) => parts);
-
-const bySlug = new Map(items.map((item) => [item.slug, item]));
-export const itemBySlug = (slug: string) => bySlug.get(slug);
-
-const origins = new Map(items.map((item) => [item.slug, originOf(item)]));
-/** Whether a component is shadcn's, shadcn's with our changes, or ours. */
-export const originFor = (item: AtlasItem) => origins.get(item.slug) ?? originOf(item);
-
-const titles = new Map(cards.map((card) => [card.slug, card.title]));
-export const titleOf = (slug: string) => titles.get(slug) ?? slug;
+export const titleOf = (slug: string) => placed.get(slug)?.title ?? slug;
 
 export const LAYER_TITLE = {
   token: "Tokens",
@@ -103,21 +44,38 @@ export const LAYER_TITLE = {
   organism: "Organisms",
 } as const;
 
-/** One part's level, in a row. */
-export const LAYER_ONE = {
-  token: "Token",
-  atom: "Atom",
-  molecule: "Molecule",
-  organism: "Organism",
-} as const;
-
 /** Parts by level, tokens first. A level only builds on the ones before it. */
 export const levelsOf = (parts: AtlasItem[]) =>
   LAYERS.map((layer) => ({
+    layer,
     title: LAYER_TITLE[layer],
-    means: LAYER_MEANS[layer],
     parts: parts.filter((item) => item.layer === layer),
-  })).filter((group) => group.parts.length);
+  })).filter((level) => level.parts.length);
+export type Level = ReturnType<typeof levelsOf>[number];
+
+/** Every component in the order the rail lists it: by level, then A to Z. */
+export const items: AtlasItem[] = levelsOf(
+  atlas.items.toSorted((a, b) => titleOf(a.slug).localeCompare(titleOf(b.slug))),
+).flatMap((level) => level.parts);
+
+const bySlug = new Map(items.map((item) => [item.slug, item]));
+export const itemBySlug = (slug: string) => bySlug.get(slug);
+
+/** What a part is built from and what uses it, each by level. Empty for a part that stands alone. */
+export const relationsOf = (item: AtlasItem) =>
+  [
+    { title: "Built from", slugs: item.uses },
+    { title: "Used by", slugs: item.usedBy },
+  ]
+    .map(({ title, slugs }) => ({
+      title,
+      levels: levelsOf(items.filter((one) => slugs.includes(one.slug))),
+    }))
+    .filter((relation) => relation.levels.length);
+
+const origins = new Map(items.map((item) => [item.slug, originOf(item)]));
+/** Whether a component is shadcn's, shadcn's with our changes, or ours. */
+export const originFor = (item: AtlasItem) => origins.get(item.slug) ?? originOf(item);
 
 /** What puts a component in its layer: the job it does, never what it's built from. */
 export const LAYER_MEANS = {

@@ -1,3 +1,4 @@
+import { browser } from "$app/env";
 import { mode } from "@heyramzi/ui/components/theme";
 
 /** `auto` is the width the part reads best at. `full` is all the room the stage has. */
@@ -20,13 +21,42 @@ const STOPS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.25, 1.5, 2, 3, 4];
 const LEAST = STOPS[0];
 const MOST = STOPS[STOPS.length - 1];
 
+/** One side of the page, shown or hidden. A reload finds it as it was left. */
+class Side {
+  readonly #key: string;
+  #open = $state(true);
+
+  constructor(key: string) {
+    this.#key = key;
+    if (!browser) return;
+    try {
+      this.#open = localStorage.getItem(key) !== "hidden";
+    } catch {
+      // Storage throws when site data is blocked. The side then starts shown.
+    }
+  }
+
+  get open() {
+    return this.#open;
+  }
+  set open(next: boolean) {
+    this.#open = next;
+    try {
+      localStorage.setItem(this.#key, next ? "shown" : "hidden");
+    } catch {
+      // Held for the visit only.
+    }
+  }
+}
+
 /** How the stage is set. It holds from one component to the next. */
 export class StageSettings {
   width = $state<(typeof WIDTHS)[number]["value"]>("auto");
   speed = $state<(typeof SPEEDS)[number]["value"]>("1");
   examples = $state(false);
-  /** The stage takes the whole window, for a component with a desktop layout. */
-  wide = $state(false);
+  /** The list on the left and the panel on the right. Each folds alone, from `lg` up. */
+  readonly list = new Side("ui-workbench-list");
+  readonly inspector = new Side("ui-workbench-inspector");
   /** The side panel's tab, for a part that has controls. */
   panel = $state<Panel>("design");
   replays = $state(0);

@@ -12,9 +12,9 @@
 	import {
 		appsOf,
 		fileName,
-		itemBySlug,
 		originFor,
 		plural,
+		relationsOf,
 		ruleTitle,
 		SEVERITIES,
 		SEVERITY,
@@ -35,15 +35,9 @@
 		onclear: () => void;
 	} = $props();
 
-	const known = (slugs: string[]) => slugs.flatMap((slug) => itemBySlug(slug) ?? []);
-	const uses = $derived(known(item.uses));
-	const usedBy = $derived(known(item.usedBy));
-
 	const apps = $derived(appsOf(item));
 	const from = $derived(originFor(item));
 	const credits = $derived(creditsOf(item, from.docs));
-	const shadcnParts = $derived(uses.filter((one) => from.builtOn.includes(one.slug)));
-	const otherParts = $derived(uses.filter((one) => !from.builtOn.includes(one.slug)));
 	/** The more of it is ours, the heavier the badge. */
 	const WEIGHT: Record<Origin, BadgeVariant> = {
 		shadcn: "outline",
@@ -52,7 +46,7 @@
 	};
 	const story = $derived(
 		from.origin === "ours"
-			? !shadcnParts.length && "Uses no shadcn part"
+			? !from.builtOn.length && "Uses no shadcn part"
 			: `${plural(from.files, "file")} from shadcn, as shipped`,
 	);
 
@@ -73,20 +67,30 @@
 		file.slice(0, file.lastIndexOf("/") + 1).replace("packages/ui/src/", "");
 </script>
 
-{#snippet relatives(title: string, list: AtlasItem[])}
-	{#if list.length}
-		<section class="space-y-2">
-			<SectionHeader {title} count={list.length} countLabel="components" />
-			<ul class="grid grid-cols-2 gap-1">
-				{#each list as one (one.slug)}
-					<li class="min-w-0"><ItemLink item={one} /></li>
-				{/each}
-			</ul>
-		</section>
-	{/if}
-{/snippet}
-
 <div class="space-y-7 p-4 pb-10">
+	{#each relationsOf(item) as { title, levels } (title)}
+		<section class="space-y-3">
+			<SectionHeader
+				{title}
+				count={levels.reduce((sum, { parts }) => sum + parts.length, 0)}
+				countLabel="components"
+			/>
+			{#each levels as level (level.layer)}
+				<div class="space-y-1.5">
+					<h3 class="text-xs text-muted-foreground tabular-nums">
+						{level.title}
+						{level.parts.length}
+					</h3>
+					<ul class="grid grid-cols-2 gap-1">
+						{#each level.parts as one (one.slug)}
+							<li class="min-w-0"><ItemLink item={one} /></li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</section>
+	{/each}
+
 	<section class="space-y-2">
 		<SectionHeader title="Origin" />
 		<div
@@ -138,14 +142,6 @@
 		{/if}
 	</section>
 
-	{#if from.origin === "ours"}
-		{@render relatives("Built on shadcn", shadcnParts)}
-		{@render relatives("Built on our own", otherParts)}
-	{:else}
-		{@render relatives("Built from", uses)}
-	{/if}
-	{@render relatives("Used by", usedBy)}
-
 	<section class="space-y-3">
 		<SectionHeader title="Motion" count={played.length} countLabel="motions">
 			{#snippet actions()}
@@ -190,9 +186,9 @@
 		{/if}
 	</section>
 
-	<section class="space-y-3">
-		<SectionHeader title="Rules it breaks" count={item.findings.length} countLabel="breaks" />
-		{#if rules.length}
+	{#if rules.length}
+		<section class="space-y-3">
+			<SectionHeader title="Rules it breaks" count={item.findings.length} countLabel="breaks" />
 			<ul class="-mx-2.5">
 				{#each rules as group (group[0].rule + group[0].fix)}
 					{const first = $derived(group[0])}
@@ -232,8 +228,8 @@
 					</li>
 				{/each}
 			</ul>
-		{/if}
-	</section>
+		</section>
+	{/if}
 
 	<section class="space-y-2">
 		<SectionHeader title="Files" count={item.files.length} countLabel="files">
