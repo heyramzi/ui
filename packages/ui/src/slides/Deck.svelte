@@ -5,6 +5,7 @@
 	import { attachBridge, attachChannel, attachUrlSync } from "#src/slides/bridges.js";
 	import Controls from "#src/slides/Controls.svelte";
 	import { DeckController, titleOf } from "#src/slides/deck-controller.svelte.js";
+	import { slideName } from "#src/slides/labels.js";
 	import Overview from "#src/slides/Overview.svelte";
 	import SlideList from "#src/slides/SlideList.svelte";
 	import { DECK_KEY, DEFAULT_CANVAS, type DeckProps } from "#src/slides/types.js";
@@ -215,6 +216,7 @@
 	aria-label={title ?? deck.labels.deck}
 	tabindex="0"
 	data-deck={id}
+	data-served={deck.live ? undefined : ""}
 	data-view={deck.view}
 	data-transition={transition}
 	data-zoom={deck.zoom ? (deck.zoom.running ? "run" : "hold") : undefined}
@@ -244,7 +246,7 @@
 	</div>
 
 	<div class="deck__sr" aria-live="polite" aria-atomic="true">
-		{revealed || (slideTitle ? `${where}: ${slideTitle}` : where)}
+		{revealed || slideName(deck.labels, deck.ordinal.n, deck.ordinal.of, slideTitle)}
 	</div>
 
 	{#if progress}
@@ -318,6 +320,12 @@
 			position: absolute;
 			inset: 0;
 			overflow: hidden;
+		}
+		/* Slides fit themselves to it by its width and height until the script takes over. */
+		@media screen {
+			.deck[data-served] .deck__stage {
+				container-type: size;
+			}
 		}
 		.deck__stage[data-scrolls] {
 			overflow: hidden auto;

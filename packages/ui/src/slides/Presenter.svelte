@@ -4,6 +4,9 @@
 	import type { DeckController } from "#src/slides/deck-controller.svelte.js";
 	import { resolveLabels } from "#src/slides/labels.js";
 	import { DEFAULT_CANVAS, type DeckProps } from "#src/slides/types.js";
+	import { Button } from "#src/ui/button/index.js";
+
+	const TIMER = "border-(--deck-line) bg-(--deck-surface) hover:bg-(--deck-line)";
 
 	interface Props extends Pick<
 		DeckProps,
@@ -94,12 +97,12 @@
 		{/if}
 		<div class="presenter__timer" role="timer" aria-label={labels.timer}>
 			<span class="presenter__clock">{clock}</span>
-			<button type="button" class="presenter__button" onclick={() => (running = !running)}>
+			<Button variant="ghost" class={TIMER} onclick={() => (running = !running)}>
 				{running ? labels.pauseTimer : labels.startTimer}
-			</button>
-			<button type="button" class="presenter__button" onclick={() => (elapsed = 0)}>
+			</Button>
+			<Button variant="ghost" class={TIMER} onclick={() => (elapsed = 0)}>
 				{labels.resetTimer}
-			</button>
+			</Button>
 		</div>
 	</header>
 
@@ -232,26 +235,6 @@
 			font: 700 28px/1 var(--deck-font-display);
 			font-variant-numeric: tabular-nums;
 			letter-spacing: -0.02em;
-		}
-		.presenter__button {
-			min-height: 32px;
-			padding: 0 12px;
-			font: 500 13px/1 var(--deck-font);
-			color: var(--deck-fg);
-			background: var(--deck-surface);
-			border: 1px solid var(--deck-line);
-			border-radius: 8px;
-			cursor: pointer;
-			transition: background-color var(--deck-t-quick) var(--deck-ease);
-		}
-		@media (hover: hover) and (pointer: fine) {
-			.presenter__button:hover {
-				background: var(--deck-line);
-			}
-		}
-		.presenter__button:focus-visible {
-			outline: none;
-			box-shadow: var(--ring-focus);
 		}
 
 		.presenter__main {

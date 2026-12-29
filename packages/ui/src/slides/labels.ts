@@ -45,6 +45,10 @@ export const defaultLabels: DeckLabels = {
   unknownType: (type) => `Unknown slide type: ${type}`,
 };
 
+/** A slide's full name: "Slide 2 of 5: Pricing", or its place alone when it has no title. */
+export const slideName = (labels: DeckLabels, n: number, of: number, title?: string) =>
+  title ? `${labels.slide(n, of)}: ${title}` : labels.slide(n, of);
+
 export const resolveLabels = (labels?: Partial<DeckLabels>): DeckLabels => ({
   ...defaultLabels,
   ...labels,

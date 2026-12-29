@@ -76,6 +76,13 @@
     color-scheme: light dark;
   }
 
+  /* The kit's Button reads the page's colours, and a dark deck can sit on a light page. */
+  .deck__controls,
+  .presenter__timer {
+    --foreground: var(--deck-fg);
+    --color-foreground: var(--deck-fg);
+  }
+
   /* Authored type. Slides use these classes. */
   .deck .deck-display,
   .deck .deck-title,

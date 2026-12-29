@@ -100,6 +100,13 @@ export class DeckController {
   size = $state<Size>({ w: 0, h: 0 });
   /** How far down the overview is scrolled, in px. Deck keeps the stage at it. */
   scroll = $state(0);
+  /**
+   * False in the served page and until the slides have registered. Effects never run on the server,
+   * so until then the deck goes by the order its slides rendered in.
+   */
+  live = $state(false);
+  #served = 0;
+  #places = 0;
 
   readonly options!: ControllerOptions;
   #listeners = new Set<Listener>();
@@ -120,8 +127,16 @@ export class DeckController {
   );
   visible = $derived(visibleIndexes(this.slides));
   position = $derived(settle(this.slides, { index: this.options.index, step: this.options.step }));
-  ordinal = $derived(ordinalOf(this.slides, this.position.index));
-  progress = $derived(progressOf(this.slides, this.position));
+  ordinal = $derived(
+    this.live
+      ? ordinalOf(this.slides, this.position.index)
+      : { n: Math.min(this.options.index + 1, this.#served), of: this.#served },
+  );
+  progress = $derived(
+    this.live
+      ? progressOf(this.slides, this.position)
+      : this.ordinal.n / Math.max(1, this.ordinal.of),
+  );
   current = $derived(this.entries[this.position.index]);
   /** The slide after this one, for a presenter's preview. Null on the last. */
   upcoming = $derived(this.visible.find((i) => i > this.position.index) ?? null);
@@ -129,7 +144,11 @@ export class DeckController {
   /** True when every fragment shows: in the overview, or on a deck that doesn't stage reveals. */
   revealAll = $derived(this.overview || this.options.fragments === false);
   atStart = $derived(prevPosition(this.slides, this.position, this.options.loop) === null);
-  atEnd = $derived(nextPosition(this.slides, this.position, this.options.loop) === null);
+  atEnd = $derived(
+    this.live
+      ? nextPosition(this.slides, this.position, this.options.loop) === null
+      : !this.options.loop && this.ordinal.n >= this.ordinal.of,
+  );
   fit = $derived(fitBox(this.size, this.canvas));
   #room = $derived(this.options.controls === false ? 0 : CONTROLS_ROOM);
   grid = $derived(
@@ -146,6 +165,8 @@ export class DeckController {
 
   /** Where slide `index` sits right now: centred to fit, or in its overview cell. */
   boxOf(index: number): Box | undefined {
+    // Nothing is measured yet, so Slide's CSS fits it to the stage.
+    if (!this.live) return undefined;
     const zoom = this.zoom;
     const cell = this.grid.boxes[this.visible.indexOf(index)];
     if (zoom?.framed) {
@@ -154,6 +175,12 @@ export class DeckController {
       return cell && target ? frame(cell, target, fit) : fit;
     }
     return this.overview || zoom ? cell : this.fit;
+  }
+
+  /** A slide's place in render order, taken as it renders. A hidden one takes a place, not a number. */
+  serve(hidden: boolean): number {
+    if (!hidden) this.#served += 1;
+    return this.#places++;
   }
 
   register(entry: SlideEntry): () => void {
@@ -173,6 +200,7 @@ export class DeckController {
   }
 
   mount(): () => void {
+    this.live = true;
     return () => this.#stopZoom();
   }
 

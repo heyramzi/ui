@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { titleOf, type DeckController } from "#src/slides/deck-controller.svelte.js";
+	import { slideName } from "#src/slides/labels.js";
 
 	interface Props {
 		deck: DeckController;
@@ -35,9 +36,7 @@
 					class="deck__tile"
 					tabindex={n === deck.cursor ? 0 : -1}
 					aria-current={slideIndex === deck.position.index ? "step" : undefined}
-					aria-label={label
-						? `${deck.labels.slide(n + 1, deck.visible.length)}: ${label}`
-						: deck.labels.slide(n + 1, deck.visible.length)}
+					aria-label={slideName(deck.labels, n + 1, deck.visible.length, label)}
 					onclick={() => deck.select(slideIndex)}
 					onfocus={() => (deck.cursor = n)}
 				>

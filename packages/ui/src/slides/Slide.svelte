@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { getContext, setContext, type Snippet } from "svelte";
+	import { getContext, setContext, untrack, type Snippet } from "svelte";
 	import type { DeckController, SlideEntry } from "#src/slides/deck-controller.svelte.js";
+	import { slideName } from "#src/slides/labels.js";
 	import {
 		DECK_KEY,
 		SLIDE_KEY,
@@ -62,10 +63,13 @@
 
 	$effect(() => deck.register(entry));
 
-	const index = $derived(deck.entries.indexOf(entry));
-	const active = $derived(index >= 0 && deck.position.index === index);
+	const served = untrack(() => deck.serve(hidden));
+	const index = $derived(deck.live ? deck.entries.indexOf(entry) : served);
+	const active = $derived(
+		index >= 0 && index === (deck.live ? deck.position.index : deck.options.index),
+	);
 	const box = $derived(deck.boxOf(index));
-	const order = $derived(Math.max(0, deck.visible.indexOf(index)));
+	const order = $derived(deck.live ? Math.max(0, deck.visible.indexOf(index)) : served);
 
 	/* A slide that is leaving keeps the step it left at, so its fragments don't vanish mid-fade. */
 	let held = $state(0);
@@ -111,8 +115,10 @@
 			node.style.viewTransitionName = active ? (node.dataset.morph ?? "") : "";
 	});
 
-	const where = $derived(deck.labels.slide(order + 1, deck.visible.length));
-	const name = $derived(label ? `${where}: ${label}` : where);
+	/* A slide renders before the ones after it, so the served page can't say "of 5" yet. */
+	const name = $derived(
+		deck.live ? slideName(deck.labels, order + 1, deck.visible.length, label) : label,
+	);
 </script>
 
 <section
@@ -161,6 +167,17 @@
 		}
 		.slide[hidden] {
 			display: none;
+		}
+		/* The served page, before any script measures the stage: the same fit in CSS, so the first
+		   slide is there from the first paint. `tan(atan2())` turns two lengths into a scale. */
+		:global(.deck[data-served]) .slide {
+			--fit: min(tan(atan2(100cqw, var(--slide-w))), tan(atan2(100cqh, var(--slide-h))));
+
+			transform: translate(
+					calc((100cqw - var(--slide-w) * var(--fit)) / 2),
+					calc((100cqh - var(--slide-h) * var(--fit)) / 2)
+				)
+				scale(var(--fit));
 		}
 		.slide[data-active="true"] {
 			z-index: 2;

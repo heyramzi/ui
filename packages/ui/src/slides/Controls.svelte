@@ -88,10 +88,6 @@
 
 	@layer components {
 		.deck__controls {
-			/* The kit's Button reads the page's colours, and a dark deck can sit on a light page. */
-			--foreground: var(--deck-fg);
-			--color-foreground: var(--deck-fg);
-
 			position: absolute;
 			right: 12px;
 			bottom: 14px;
@@ -100,21 +96,20 @@
 			align-items: center;
 			gap: 2px;
 			padding: 4px;
-			color: var(--deck-fg);
-			background: color-mix(in srgb, var(--deck-bg) 72%, transparent);
+			/* Only the glyphs rest: a see-through bar let a full slide's words run through the counter.
+			   70% still reads 4.5:1 on a light or dark deck. */
+			color: color-mix(in srgb, var(--deck-fg) 70%, transparent);
+			background: var(--deck-bg);
 			border: 1px solid var(--deck-line);
 			border-radius: var(--radius-xl, 14px);
-			backdrop-filter: blur(var(--blur-large, 8px));
-			/* At rest the counter still reads 4.5:1 on a light or dark deck; 0.55 was 3.1:1. */
-			opacity: 0.7;
-			transition: opacity var(--deck-t-quick) var(--deck-ease);
+			transition: color var(--deck-t-quick) var(--deck-ease);
 		}
 		.deck__controls:focus-within {
-			opacity: 1;
+			color: var(--deck-fg);
 		}
 		@media (hover: hover) and (pointer: fine) {
 			.deck__controls:hover {
-				opacity: 1;
+				color: var(--deck-fg);
 			}
 		}
 		.deck__counter {
@@ -132,7 +127,7 @@
 
 		@media (hover: none) {
 			.deck__controls {
-				opacity: 0.9;
+				color: color-mix(in srgb, var(--deck-fg) 90%, transparent);
 			}
 		}
 		/* On a small deck the controls drop the extras, so they don't cover the slide. */
