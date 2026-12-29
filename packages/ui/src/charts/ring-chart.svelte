@@ -99,15 +99,19 @@
 	// =========================
 	const words = $derived(chartLabels(labels));
 	const resting = $derived(defaultLabel ?? words.total);
+	// An empty default label hides the words on screen. A screen reader still needs them.
+	const spoken = $derived(resting || words.total);
 	const rings = $derived.by(() =>
 		data.map((d, i) => {
 			const radius = baseInnerRadius + i * (strokeWidth + ringGap) + strokeWidth / 2;
-			const progress = d.maxValue > 0 ? Math.max(0, Math.min(1, d.value / d.maxValue)) : 0;
+			const share = d.maxValue > 0 ? Math.max(0, d.value / d.maxValue) : 0;
 			return {
 				...d,
 				index: i,
 				radius,
-				progress,
+				// The arc stops at full. The hidden table says the real share, so 107% never reads 100%.
+				share,
+				progress: Math.min(1, share),
 				color: d.color ?? `var(--chart-series-${(i % 6) + 1})`,
 			};
 		}),
@@ -123,12 +127,18 @@
 			rings,
 			(d) => d.label,
 			[
-				{ label: resting, value: (d) => d.value },
-				{ label: words.shareOfGoal, value: (d) => d.progress, format: shareText },
+				{ label: spoken, value: (d) => d.value },
+				{ label: words.shareOfGoal, value: (d) => d.share, format: shareText },
 			],
 			formatValue,
 			{ xLabel, labels: words },
 		),
+	);
+	// The clear center's width in cqmin, less a margin since a circle narrows above and below.
+	const room = $derived(((baseInnerRadius * 2) / vb) * 100 * 0.86);
+	// The longest figure sets the size for all of them, so hovering never resizes the text.
+	const chars = $derived(
+		Math.max(...[total, ...data.map((d) => d.value)].map((v) => formatValue(v).length)),
 	);
 	const hoveredRing = $derived(hoveredIndex != null ? (rings[hoveredIndex] ?? null) : null);
 
@@ -154,13 +164,13 @@
 <div
 	class={[cn("hr-ring", className), { glow: showGlow }]}
 	style:width={size ? `${size}px` : "100%"}
-	style:min-width="{minWidth}px"
+	style:min-width={size ? undefined : `${minWidth}px`}
 	{@attach reveal === "particles" && withParticles}
 >
 	<!-- WHY: one ring has nothing to step through, so it isn't a tab stop. -->
 	<ChartPlot
 		class="hr-ring-plot"
-		label={ariaLabel ?? `${resting}: ${formatValue(total)}`}
+		label={ariaLabel ?? `${spoken}: ${formatValue(total)}`}
 		{table}
 		onStep={rings.length > 1 ? setHover : undefined}
 	>
@@ -175,6 +185,9 @@
 						fill="none"
 						stroke={ring.color}
 						stroke-width={strokeWidth}
+						role="presentation"
+						onmouseenter={() => setHover(ring.index)}
+						onmouseleave={() => setHover(null)}
 					/>
 				{/each}
 				{#if fill}
@@ -207,6 +220,7 @@
 					<circle
 						class={["fill", { animate }]}
 						role="presentation"
+						data-hovered={hoveredIndex === ring.index ? "" : undefined}
 						cx={center}
 						cy={center}
 						r={ring.radius}
@@ -226,16 +240,24 @@
 			</g>
 		</svg>
 
-		<div class={["center", { custom: children }]}>
+		<div
+			class={["center", { custom: children, empty: rings.length === 0 }]}
+			style:--room="{room}cqmin"
+			style:--chars={chars}
+		>
 			{#if children}
 				{@render children()}
+			{:else if rings.length === 0}
+				<span class="label">{words.noData}</span>
 			{:else}
+				<!-- The total counts up once. A hovered ring's own figure is there at once. -->
 				<span class="value">
-					<AnimatedValue value={hoveredRing ? hoveredRing.value : total} format={formatValue} />
+					{#if hoveredRing}{formatValue(hoveredRing.value)}{/if}
+					<span hidden={!!hoveredRing}>
+						<AnimatedValue value={total} format={formatValue} />
+					</span>
 				</span>
-				{#key hoveredRing?.label ?? resting}
-					<span class="label">{hoveredRing ? hoveredRing.label : resting}</span>
-				{/key}
+				<span class="label">{hoveredRing ? hoveredRing.label : resting}</span>
 			{/if}
 		</div>
 	</ChartPlot>
