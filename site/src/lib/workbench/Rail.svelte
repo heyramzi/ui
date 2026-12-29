@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CheckCircle, Flag, MagnifyingGlass } from "phosphor-svelte";
+	import { FunnelSimple, MagnifyingGlass } from "phosphor-svelte";
 	import {
 		EmptyState,
 		FilterItem,
@@ -8,7 +8,6 @@
 		ToolbarSearch,
 	} from "@heyramzi/ui/components/list-page";
 	import { SectionLabel } from "@heyramzi/ui/components/section-header";
-	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { revealInScroller } from "@heyramzi/ui/lib/reveal-in-scroller.js";
 	import { TONE_TEXT } from "@heyramzi/ui/lib/tone.js";
 	import * as Sidebar from "@heyramzi/ui/shadcn/sidebar";
@@ -17,12 +16,9 @@
 	import Brand from "#lib/workbench/Brand.svelte";
 	import CopyNotes from "#lib/workbench/CopyNotes.svelte";
 	import {
-		HALVES,
+		groupsOf,
 		isUnused,
 		items,
-		LAYER_MEANS,
-		LAYER_TITLE,
-		librariesOf,
 		originFor,
 		plural,
 		reviewUrl,
@@ -32,7 +28,7 @@
 		worstOf,
 	} from "#lib/workbench/kit.js";
 	import type { Queue } from "#lib/workbench/queue.svelte.js";
-	import { LAYERS, type AtlasItem } from "#lib/workbench/types.js";
+	import type { AtlasItem } from "#lib/workbench/types.js";
 	import type { Verdicts } from "#lib/workbench/verdicts.svelte.js";
 
 	let {
@@ -49,17 +45,7 @@
 	} = $props();
 
 	const sidebar = Sidebar.useSidebar();
-	const groups = $derived(
-		LAYERS.map((layer) => ({
-			layer,
-			own: queue.shown.filter((item) => item.layer === layer),
-		})).filter((group) => group.own.length),
-	);
-	const filters = $derived([
-		{ value: "all", label: "All" },
-		{ value: "left", label: "To review", count: queue.counts.left },
-		{ value: "flagged", label: "Flagged", count: queue.counts.flagged },
-	] as const);
+	const groups = $derived(groupsOf(queue.shown));
 	const PICK = { ...ORIGIN_LABEL, all: "All", shadcn: "shadcn, as shipped" };
 	const origins = (["all", ...ORIGINS] as const).map((value) => ({
 		value,
@@ -70,17 +56,12 @@
 	const empty = $derived(
 		queue.query
 			? { icon: MagnifyingGlass, title: "No match", actionLabel: "Clear the search" }
-			: queue.filter === "flagged"
-				? { icon: Flag, title: "Nothing flagged", actionLabel: "Show all" }
-				: { icon: CheckCircle, title: "All reviewed", actionLabel: "Show all" },
+			: { icon: FunnelSimple, title: "No match", actionLabel: "Clear the filters" },
 	);
 	const reveal = (row: HTMLElement) => revealInScroller(row, "center");
 	function reset() {
 		if (queue.query) queue.query = "";
-		else {
-			queue.filter = "all";
-			queue.widen();
-		}
+		else queue.widen();
 	}
 </script>
 
@@ -89,8 +70,8 @@
 		{#each parts as item (item.slug)}
 			{const active = $derived(item.slug === current)}
 			{const state = $derived(verdicts.stateOf(item))}
-			{const breaks = item.findings.length}
-			{const worst = worstOf(item.findings)}
+			{const breaks = $derived(item.findings.length)}
+			{const worst = $derived(worstOf(item.findings))}
 			<Sidebar.MenuItem>
 				<Sidebar.MenuButton isActive={active}>
 					{#snippet child({ props })}
@@ -150,47 +131,20 @@
 				</FilterItem>
 			</FilterPopover>
 		</div>
-		<SegmentedFilter options={filters} bind:value={queue.filter} ariaLabel="Show" />
 	</Sidebar.Header>
 	<Sidebar.Content class="mask-y-from-[calc(100%-0.75rem)] py-2">
 		<nav aria-label="Components" data-sveltekit-reset="false">
-			{#each groups as { layer, own } (layer)}
+			{#each groups as { title, parts } (title)}
 				<Sidebar.Group class="not-first:mt-3">
 					<Sidebar.GroupLabel class="gap-1.5 tabular-nums">
 						{#snippet child({ props })}
 							<h2 {...props}>
-								<SectionLabel>{LAYER_TITLE[layer]}</SectionLabel>
-								{own.length}
-								<span class="ml-auto truncate font-normal">{LAYER_MEANS[layer]}</span>
+								<SectionLabel>{title}</SectionLabel>
+								<span class="font-normal">{parts.length}</span>
 							</h2>
 						{/snippet}
 					</Sidebar.GroupLabel>
-					{#each HALVES as { key, title, holds } (key)}
-						{const half = $derived(own.filter(holds))}
-						{#if half.length}
-							<h3 class="flex items-center gap-2 px-2 py-1 text-2xs tabular-nums">
-								{title}
-								{half.length}
-								<Sidebar.Separator class="mx-0 flex-1" />
-							</h3>
-							{const libraries = $derived(key === "ours" ? librariesOf(half) : [])}
-							{#if libraries.length > 1}
-								{#each libraries as { title: library, parts } (library)}
-									<Sidebar.GroupLabel class="gap-1.5 tabular-nums">
-										{#snippet child({ props })}
-											<h4 {...props}>
-												{library}
-												<span class="font-normal">{parts.length}</span>
-											</h4>
-										{/snippet}
-									</Sidebar.GroupLabel>
-									{@render list(parts)}
-								{/each}
-							{:else}
-								{@render list(half)}
-							{/if}
-						{/if}
-					{/each}
+					{@render list(parts)}
 				</Sidebar.Group>
 			{:else}
 				<EmptyState size="sm" {...empty} onAction={reset} />

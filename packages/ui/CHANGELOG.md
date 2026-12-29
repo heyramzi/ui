@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.2](https://github.com/heyramzi/ui/compare/ui-v4.0.1...ui-v4.0.2) (2026-12-29)
+
+### Bug Fixes
+
+* fix(ui): an app with its own palette gets the kit's shadows, status and chart colours (TSK-5128)
+
+
 ## [4.0.1](https://github.com/heyramzi/ui/compare/ui-v4.0.0...ui-v4.0.1) (2026-12-29)
 
 ### Bug Fixes

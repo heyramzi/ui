@@ -49,7 +49,7 @@
 	onMount(() => verdicts.load());
 	// `&usage=unused` in a link opens the list on what no app uses.
 	const unused = browser && page.url.searchParams.get("usage") === "unused";
-	const queue = new Queue(verdicts, () => slug, unused);
+	const queue = new Queue(verdicts, unused);
 	const settings = new StageSettings();
 
 	// ========================= THE LIVE PART
@@ -122,10 +122,13 @@
 		if (next) void open(next);
 	}
 
-	/** The next in the list, then anything still to review, then the map. */
+	/** The next one down the list still to review, then any other, then the map. */
 	function advance(from: string) {
-		const next = stepTo(ids, from, 1) ?? queue.left.find((one) => one.slug !== from)?.slug;
-		void open(next);
+		const left = new Set(queue.left.map((one) => one.slug));
+		left.delete(from);
+		const at = ids.indexOf(from);
+		const around = [...ids.slice(at + 1), ...ids.slice(0, at)];
+		void open(around.find((id) => left.has(id)) ?? [...left][0]);
 	}
 
 	function approve() {
