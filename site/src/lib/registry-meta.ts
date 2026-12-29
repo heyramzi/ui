@@ -252,7 +252,7 @@ export const meta: Record<string, Meta> = {
     title: "Sidebar",
     icon: "sidepanel",
     description: "An app's side rail: header, grouped menu, badges and a footer, beside the page.",
-    height: 440,
+    height: 1700,
   },
   card: {
     title: "Card",

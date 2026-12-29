@@ -95,3 +95,12 @@ describe("Sidebar that never folds", () => {
     done();
   });
 });
+
+describe("Sidebar rows", () => {
+  it("say which page is the current one, and only that one", () => {
+    const { target, done } = renderProvider();
+    const rows = [...target.querySelectorAll("[data-sidebar=menu-button]")];
+    expect(rows.map((row) => row.getAttribute("aria-current"))).toEqual(["page", null]);
+    done();
+  });
+});

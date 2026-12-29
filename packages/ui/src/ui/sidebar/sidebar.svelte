@@ -1,3 +1,9 @@
+<script lang="ts" module>
+	/** The drawer's close button shows on focus only. Hidden outright, it left a finger using a
+	    screen reader no way out: the backdrop takes no focus, and a phone has no Escape. */
+	const CLOSE = "[&>button]:not-focus-visible:sr-only";
+</script>
+
 <script lang="ts">
 	import * as Sheet from "#src/ui/sheet/index.js";
 	import { cn, type WithElementRef } from "#src/lib/utils.js";
@@ -52,10 +58,7 @@
 			data-sidebar="sidebar"
 			data-slot="sidebar"
 			data-mobile="true"
-			class={cn(
-				"bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden",
-				className,
-			)}
+			class={cn("bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0", CLOSE, className)}
 			style="--sidebar-width: {SIDEBAR_WIDTH_MOBILE};"
 			{side}
 		>

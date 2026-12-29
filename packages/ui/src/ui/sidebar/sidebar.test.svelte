@@ -9,6 +9,9 @@
 </script>
 
 <Sidebar.Provider {onOpenChange}>
-	<Sidebar.Root {...root} />
+	<Sidebar.Root {...root}>
+		<Sidebar.MenuButton isActive tooltipContent="Home">Home</Sidebar.MenuButton>
+		<Sidebar.MenuButton tooltipContent="Inbox">Inbox</Sidebar.MenuButton>
+	</Sidebar.Root>
 	<Sidebar.Trigger />
 </Sidebar.Provider>

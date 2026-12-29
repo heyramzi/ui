@@ -1,7 +1,16 @@
 <script lang="ts" module>
+	import { CONTRAST, CONTRAST_ON_ROW } from "#src/ui/sidebar/sidebar-contrast.js";
+
 	/** The wider hit area stays until `lg`, where the kit's sidebar stops being a drawer. */
 	const LOOK =
 		"drop:focus-visible:ring-2 drop:md:after:hidden focus-visible:shadow-(--ring-focus) lg:after:hidden hover:bg-sidebar-foreground/4 transition-[background-color,color,transform] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)]";
+
+	/** On touch the row is taller, so the action sits lower to stay on its middle, and 44px answer. */
+	const TOUCH =
+		"any-pointer-coarse:peer-data-[size=default]/menu-button:top-3 any-pointer-coarse:peer-data-[size=sm]/menu-button:top-2.5 any-pointer-coarse:after:-inset-3 any-pointer-coarse:after:block";
+
+	/** A finger can't hover, so the action stays up there. */
+	const ON_HOVER = "drop:md:opacity-0 lg:opacity-0 any-pointer-coarse:opacity-100";
 </script>
 
 <script lang="ts">
@@ -18,7 +27,7 @@
 
 <RawSidebarMenuAction
 	bind:ref
-	class={[LOOK, showOnHover && "drop:md:opacity-0 lg:opacity-0", className]}
+	class={[LOOK, TOUCH, CONTRAST, CONTRAST_ON_ROW, showOnHover && ON_HOVER, className]}
 	{showOnHover}
 	{...restProps}
 />

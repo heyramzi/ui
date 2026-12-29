@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import { CONTRAST_ROW } from "#src/ui/sidebar/sidebar-contrast.js";
+
 	const LOOK =
 		"drop:focus-visible:ring-2 focus-visible:shadow-(--ring-focus) hover:bg-sidebar-foreground/4 active:bg-sidebar-foreground/8 transition-[background-color,color] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] any-pointer-coarse:h-11";
 </script>
@@ -14,4 +16,9 @@
 	}: ComponentProps<typeof RawSidebarMenuSubButton> = $props();
 </script>
 
-<RawSidebarMenuSubButton bind:ref class={[LOOK, className]} {...restProps} />
+<RawSidebarMenuSubButton
+	bind:ref
+	class={[LOOK, CONTRAST_ROW, className]}
+	{...restProps.isActive ? { "aria-current": "page" } : {}}
+	{...restProps}
+/>

@@ -194,7 +194,9 @@ export const overlayNotes: Record<string, A11yNote> = {
       "The shortcut leaves typing alone: in a field it's still bold.",
       'The trigger is named "Toggle Sidebar" and reports whether the sidebar is open.',
       "The rail on the sidebar's edge is for the pointer only. It skips the Tab order.",
-      "On a phone the sidebar opens as a sheet, so focus is trapped in it and Esc closes it.",
+      "A row with isActive is the current page, and a screen reader says so.",
+      "Under 1024px the sidebar opens as a drawer. Focus stays in it, Esc closes it, and focus goes back to the trigger.",
+      "The drawer's close button shows when it has keyboard focus, and a screen reader always finds it.",
     ],
   },
 };

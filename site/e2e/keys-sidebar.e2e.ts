@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Keyboard behaviour from the sidebar entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
-// The demo is collapsible="none", so the rail never hides. The open state it toggles is read
-// from the cookie the provider writes on every change, which is the state an app reloads with.
+// The first demo folds to icons. Its open state is read from the cookie the provider writes on
+// every change, which is the state an app reloads with.
 test.beforeEach(() => {
   test.skip(test.info().project.name !== "1280-light", "keyboard specs run at 1280 light only");
 });
@@ -54,4 +54,18 @@ test("the shortcut still works after a sidebar row is used", async ({ page }) =>
   await page.keyboard.press("ControlOrMeta+b");
   await expect.poll(() => sidebarCookie(page)).toBe("false");
   await expect(inbox).toBeFocused();
+});
+
+// A row's tooltip opened on focus, unseen, and took the first Escape.
+test("one Escape closes the drawer and focus goes back to its button", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1000 });
+  const trigger = page.getByRole("button", { name: "Toggle Sidebar" }).first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const drawer = page.getByRole("dialog", { name: "Sidebar" });
+  await expect(drawer).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath("sidebar-drawer.png") });
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
