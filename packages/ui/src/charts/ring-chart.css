@@ -47,9 +47,13 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .hr-ring.glow .fill:hover {
-      filter: drop-shadow(0 0 5px var(--ring-color));
+    .hr-ring .track {
+      cursor: pointer;
     }
+  }
+
+  .hr-ring.glow .fill[data-hovered] {
+    filter: drop-shadow(0 0 5px var(--ring-color));
   }
 
   .hr-ring .center {
@@ -59,8 +63,8 @@
     align-items: center;
     justify-content: center;
     /* WHY: keep the readout inside the innermost ring's clear center so the
-  	   number never collides with the green ring. */
-    max-width: 40cqmin;
+  	   number never collides with the ring. */
+    width: var(--room);
     pointer-events: none;
     text-align: center;
   }
@@ -68,11 +72,19 @@
   /* WHY: a custom center fills the innermost ring's clear area instead of the
      readout's narrower cap. */
   .hr-ring .center.custom {
-    max-width: none;
+    width: auto;
+  }
+
+  .hr-ring .center.empty {
+    aspect-ratio: 1;
+    border: 1px dashed var(--chart-grid);
+    border-radius: 50%;
   }
 
   .hr-ring .value {
-    font-size: max(0.75rem, 9.5cqmin);
+    /* A digit is about 0.58em wide, so a long figure shrinks until it fits. */
+    font-size: clamp(0.5625rem, calc(var(--room) / var(--chars) / 0.58), max(0.75rem, 9.5cqmin));
+    white-space: nowrap;
     font-weight: 650;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -81,11 +93,30 @@
   }
 
   .hr-ring .label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-width: 90%;
     margin-top: 1.5cqmin;
-    font-size: max(0.5rem, 5cqmin);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: max(0.6875rem, 5cqmin);
     font-weight: 500;
+    line-height: 1.25;
     color: var(--muted-foreground);
-    animation: hr-ring-label-in var(--chart-motion-fast) var(--chart-ease-out) both;
+  }
+
+  .hr-ring .label:empty {
+    display: none;
+  }
+
+  /* A 14% track is lost on a black or white page, so it takes the system's text colour. */
+  @media (forced-colors: active) {
+    .hr-ring .track {
+      stroke: CanvasText;
+      opacity: 0.35;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -94,21 +125,11 @@
       transition: opacity var(--chart-motion-fast) ease;
       animation: none;
     }
-    .hr-ring .label {
-      animation: none;
-    }
   }
 }
 
 @keyframes hr-ring-sweep {
   from {
     stroke-dashoffset: 100;
-  }
-}
-
-@keyframes hr-ring-label-in {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
   }
 }

@@ -1,9 +1,3 @@
-<script module lang="ts">
-	// WHY: each gradient needs a document-unique <defs> id; a module counter keeps
-	// SSR and hydration in lockstep (def and ref share the same value per render).
-	let gradientSeq = 0;
-</script>
-
 <script lang="ts">
 	// =========================
 	// IMPORTS
@@ -112,7 +106,8 @@
 	const CX = 50;
 	const CY = 50;
 	const OUTER_R = 42;
-	const gradientId = `hr-gauge-grad-${(gradientSeq += 1)}`;
+	const propsId = $props.id();
+	const gradientId = `hr-gauge-grad-${propsId}`;
 
 	// =========================
 	// DERIVED
@@ -122,8 +117,23 @@
 	const effFill = $derived(color ?? activeFill);
 	const effGradient = $derived(gradient ?? useGradient);
 	const effLabel = $derived(label ?? defaultLabel);
+	const figure = $derived(
+		`${prefix ?? ""}${formatOptions ? new Intl.NumberFormat(locale, formatOptions).format(center) : center.toFixed(0)}${suffix ?? ""}`,
+	);
+	// The arc stops at full. The name says the real percent, so 130% never reads 100%.
+	const percent = $derived(`${Math.round(Math.max(0, value))}%`);
+	const spoken = $derived(
+		[
+			ariaLabel || effLabel,
+			[centerValue === undefined ? "" : figure, percent].filter(Boolean).join(", "),
+		]
+			.filter(Boolean)
+			.join(": "),
+	);
 	const band = $derived(14 * (Math.max(5, Math.min(100, notchLengthPercent)) / 100));
 	const innerR = $derived(OUTER_R - band);
+	// The clear center's width in cqmin, less a margin since a circle narrows above and below.
+	const room = $derived(innerR * 2 * 0.86);
 	const midR = $derived((OUTER_R + innerR) / 2);
 	const corner = $derived(notchCornerRadius ?? band * 0.22);
 	const totalAngle = $derived(endAngle - startAngle);
@@ -241,11 +251,9 @@
 <div
 	class={cn("hr-gauge", className)}
 	style:width={size ? `${size}px` : "100%"}
-	style:min-width="{minWidth}px"
+	style:min-width={size ? undefined : `${minWidth}px`}
 	role="img"
-	aria-label={ariaLabel
-		? `${ariaLabel}: ${Math.round(clamped)}%`
-		: `Gauge at ${Math.round(clamped)}%`}
+	aria-label={spoken}
 >
 	<svg viewBox="0 0 100 100" aria-hidden="true">
 		{#if effGradient}
@@ -277,21 +285,20 @@
 				<path class="track" d={notch.d} fill={trackFill} fill-opacity={inactiveFillOpacity} />
 			{/each}
 			{#each notches as notch (notch.index)}
-				{#if notch.active}
-					<path
-						class="fill"
-						d={notch.d}
-						fill={activePaint}
-						fill-opacity={activeFillOpacity}
-						style:animation-delay="{100 + notch.index * 18}ms"
-					/>
-				{/if}
+				<path
+					class="fill"
+					data-on={notch.active ? "" : undefined}
+					d={notch.d}
+					fill={activePaint}
+					fill-opacity={activeFillOpacity}
+					style:animation-delay="{100 + notch.index * 18}ms"
+				/>
 			{/each}
 		{/if}
 	</svg>
 
 	{#if showValue}
-		<div class="center">
+		<div class="center" style:--room="{room}cqmin" style:--chars={figure.length}>
 			<span class="value">
 				<AnimatedValue value={center} {formatOptions} {locale} {prefix} {suffix} />
 			</span>

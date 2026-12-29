@@ -9,6 +9,7 @@
   }
 
   .hr-donut-chart .hr-donut-plot {
+    position: relative;
     display: flex;
     justify-content: center;
   }
@@ -37,23 +38,64 @@
   }
 
   .hr-donut-chart .hr-donut-arc[data-hovered] {
+    /* The slice moved 6px out from under the pointer. This clear edge covers the gap it left,
+       or a pointer on the inner rim makes it slide back and forth forever. */
+    stroke: transparent;
+    stroke-width: 12px;
+    pointer-events: all;
     transition:
       opacity var(--chart-motion-fast, 150ms) ease,
       translate var(--duration-fast, 250ms) var(--ease-smooth-out);
   }
 
+  .hr-donut-chart .hr-donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: var(--room);
+    margin: auto;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  /* A digit is about 0.58em wide, so a long figure shrinks until it fits the hole. */
   .hr-donut-chart .hr-donut-center-value {
-    fill: var(--foreground, oklch(0.18 0.02 240));
-    font-size: 16px;
+    color: var(--foreground, oklch(0.18 0.02 240));
+    font-size: clamp(0.5625rem, calc(var(--room) / var(--chars) / 0.58), 1rem);
     font-weight: 600;
+    line-height: 1.25;
     font-variant-numeric: tabular-nums;
-    transition: opacity var(--chart-motion-fast) ease;
+    white-space: nowrap;
   }
 
   .hr-donut-chart .hr-donut-center-label {
-    fill: var(--chart-label, oklch(0.5 0.01 286));
-    font-size: 11px;
-    transition: opacity var(--chart-motion-fast) ease;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: var(--chart-label, oklch(0.5 0.01 286));
+    font-size: 0.6875rem;
+    line-height: 1.25;
+  }
+
+  .hr-donut-chart .hr-donut-center-label:empty {
+    display: none;
+  }
+
+  /* A dark slice would vanish on a black page, so each one gets the system's own edge. */
+  @media (forced-colors: active) {
+    .hr-donut-chart .hr-donut-arc,
+    .hr-donut-chart .hr-donut-arc[data-hovered] {
+      stroke: CanvasText;
+      stroke-width: 1px;
+      translate: none !important;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

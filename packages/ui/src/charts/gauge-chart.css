@@ -28,12 +28,15 @@
     gap: 0.15cqmin;
     /* WHY: keep the readout inside the inner ring so long values never collide
   	   with the notches. */
-    max-width: 62cqmin;
+    width: var(--room);
+    text-align: center;
     pointer-events: none;
   }
 
   .hr-gauge .value {
-    font-size: max(0.78rem, 11cqmin);
+    /* A digit is about 0.58em wide, so a long figure shrinks until it fits. */
+    font-size: clamp(0.5625rem, calc(var(--room) / var(--chars) / 0.58), max(0.78rem, 11cqmin));
+    white-space: nowrap;
     font-weight: 650;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -42,20 +45,33 @@
   }
 
   .hr-gauge .label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    max-width: 90%;
     margin-top: 1.5cqmin;
-    font-size: max(0.5rem, 5cqmin);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: max(0.6875rem, 5cqmin);
     font-weight: 500;
-    white-space: nowrap;
+    line-height: 1.25;
     color: var(--muted-foreground);
   }
 
   /* WHY: active paint comes from the fill attribute (flat or gradient url), so
      no CSS fill here, which would override it. */
   .hr-gauge .fill {
+    opacity: 0;
     /* WHY: active notches fade up in arc order, so the gauge reads as filling
-  	   instead of every notch popping in at once. */
+  	   instead of every notch popping in at once. A new value then fades both ways. */
     animation: hr-gauge-notch-in var(--chart-motion, 250ms)
-      var(--chart-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+      var(--chart-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    transition: opacity var(--chart-motion, 250ms) var(--chart-ease-out, ease);
+  }
+
+  .hr-gauge .fill[data-on] {
+    opacity: 1;
   }
 
   .hr-gauge .ring-track,
@@ -70,6 +86,24 @@
       var(--chart-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
     animation: hr-gauge-ring-sweep var(--chart-motion-reveal, 1100ms)
       var(--chart-ease-reveal, cubic-bezier(0.85, 0, 0.15, 1)) both;
+  }
+
+  /* A 12% track is lost on a black or white page, and a brand colour can match it. */
+  @media (forced-colors: active) {
+    .hr-gauge .track {
+      fill: CanvasText;
+      fill-opacity: 0.35;
+    }
+    .hr-gauge .fill {
+      fill: CanvasText;
+    }
+    .hr-gauge .ring-track {
+      stroke: CanvasText;
+      stroke-opacity: 0.35;
+    }
+    .hr-gauge .ring-fill {
+      stroke: CanvasText;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

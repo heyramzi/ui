@@ -124,6 +124,14 @@
 	// The track stops at full; the label says the real figure, so a 111% overrun never reads 100%.
 	const pct = $derived(share == null ? null : Math.max(0, Math.min(1, share)));
 	const sharePct = $derived(share == null ? null : Math.round(Math.max(0, share) * 100));
+	// Under 10% keeps one decimal, so a move of 0.6% never reads 1%.
+	const moveText = $derived(
+		move == null
+			? ""
+			: Math.abs(move).toLocaleString(locale, {
+					maximumFractionDigits: Math.abs(move) < 10 ? 1 : 0,
+				}),
+	);
 </script>
 
 <!-- =========================== -->
@@ -135,11 +143,13 @@
 	data-bare={bare ? "" : undefined}
 	data-negative={negative ? "" : undefined}
 >
-	<p class="hr-number-label">
-		{#if icon}<span class="hr-number-icon" style:color>{@render icon()}</span>{/if}
-		<span class="hr-number-label-text">{label}</span>
-		{#if trailing}<span class="hr-number-trailing">{@render trailing()}</span>{/if}
-	</p>
+	{#if label || icon || trailing}
+		<p class="hr-number-label">
+			{#if icon}<span class="hr-number-icon" style:color>{@render icon()}</span>{/if}
+			<span class="hr-number-label-text">{label}</span>
+			{#if trailing}<span class="hr-number-trailing">{@render trailing()}</span>{/if}
+		</p>
+	{/if}
 
 	<div class="hr-number-row">
 		<span class="hr-number-value">
@@ -158,7 +168,7 @@
 				{/if}
 				<span class="hr-number-delta-text">
 					<span class="hr-sr-only">{move > 0 ? "up" : "down"}</span>
-					{Math.abs(move).toFixed(0)}%
+					{moveText}%
 				</span>
 			</span>
 		{:else if delta !== undefined}
@@ -174,7 +184,9 @@
 		<div
 			class="hr-number-track"
 			role="img"
-			aria-label="{label}: {sharePct}% {shareLabel ?? 'of the total'}"
+			aria-label={[label, [`${sharePct}%`, shareLabel].filter(Boolean).join(" ")]
+				.filter(Boolean)
+				.join(": ")}
 		>
 			<span class="hr-number-fill" style:--hr-number-share={pct} style:background={color}></span>
 		</div>

@@ -40,27 +40,43 @@ export const chartNotes: Record<string, A11yNote> = {
     ],
   },
   "donut-chart": {
+    keys: [
+      { keys: ["Tab"], does: "Moves focus to the chart, when it has 2 slices or more." },
+      { keys: ["ArrowRight", "ArrowDown"], does: "Shows the next slice in the middle." },
+      { keys: ["ArrowLeft", "ArrowUp"], does: "Shows the previous slice in the middle." },
+      { keys: ["Home", "End"], does: "Shows the first or last slice." },
+      { keys: ["Esc"], does: "Brings the total back." },
+    ],
     notes: [
-      'The chart is an image named by centerLabel and the total, like "Revenue: 12,400 total". The slices aren\'t in the name, so list them in text or a legend.',
+      'The chart is named by label, or centerLabel, and the total, like "Visits: 10,000". The keys read out the slice they land on.',
+      "A hidden table lists every slice that draws. A row at zero isn't in it, so keep a legend beside the chart.",
       "With reduced motion on, the slices show without sweeping in.",
     ],
   },
   "ring-chart": {
+    keys: [
+      { keys: ["Tab"], does: "Moves focus to the chart, when it has 2 rings or more." },
+      { keys: ["ArrowRight", "ArrowDown"], does: "Shows the next ring in the middle." },
+      { keys: ["ArrowLeft", "ArrowUp"], does: "Shows the previous ring in the middle." },
+      { keys: ["Home", "End"], does: "Shows the first or last ring." },
+      { keys: ["Esc"], does: "Brings the total back." },
+    ],
     notes: [
-      'The chart is an image named "Total" and the sum, unless you pass ariaLabel. The rings aren\'t in the name.',
+      'The chart is named by defaultLabel and the sum, like "Total: 91", unless you pass ariaLabel. The keys read out the ring they land on.',
+      "A hidden table lists every ring with its share of the goal. A ring past its goal keeps its real share there, like 107%.",
       "With reduced motion on, the rings show without sweeping in.",
     ],
   },
   "gauge-chart": {
     notes: [
-      'The gauge is an image named by its value, like "Gauge at 72%". Pass ariaLabel to say what it measures.',
+      'The gauge is an image named by its label and percent, like "Health: 72%". A centerValue is read before the percent. ariaLabel replaces the label.',
       "With reduced motion on, the arc shows without filling in.",
     ],
   },
   "number-chart": {
     notes: [
       "The number is plain text. With reduced motion on, it shows the final value with no count.",
-      'The change reads with its direction, like "up 8%" or "down 1%". The arrow itself is hidden.',
+      'The change reads with its direction, like "up 8.2%" or "down 0.6%". The arrow itself is hidden.',
       "The share rail is an image named by its label and percent.",
     ],
   },

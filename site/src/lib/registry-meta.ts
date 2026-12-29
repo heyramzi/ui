@@ -107,19 +107,19 @@ export const meta: Record<string, Meta> = {
     icon: "pie",
     description:
       "A sweeping donut that shows the hovered slice in the middle, paired with a legend.",
-    height: 340,
+    height: 2050,
   },
   "ring-chart": {
     title: "Ring chart",
     icon: "ring",
     description: "Concentric progress rings with a hover glow and a counting center value.",
-    height: 340,
+    height: 1960,
   },
   "gauge-chart": {
     title: "Gauge chart",
     icon: "gauge",
     description: "A notched arc or a continuous ring, one number in the middle.",
-    height: 300,
+    height: 2020,
   },
   sparkline: {
     title: "Sparkline",
@@ -131,7 +131,7 @@ export const meta: Record<string, Meta> = {
     title: "Number chart",
     icon: "hash",
     description: "A big figure with a delta that knows whether up is good news.",
-    height: 240,
+    height: 1670,
   },
   dashboard: {
     title: "Dashboard",
