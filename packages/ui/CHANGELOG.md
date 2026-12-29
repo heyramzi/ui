@@ -1,5 +1,54 @@
 # Changelog
 
+## [4.2.0](https://github.com/heyramzi/ui/compare/ui-v4.1.0...ui-v4.2.0) (2026-12-29)
+
+### Features
+
+* feat(ui): one utility palette of 8 hues, and the status and chart colours are names for them (TSK-5159)
+
+### Bug Fixes
+
+* fix(work): a day off takes no share of the week's hours, and "45 min" reads as a duration (TSK-5279)
+* fix(ui): a sidebar sub-row keeps its fill when it is current and hovered (TSK-5291)
+* fix(ui): the inbox reads its filter after it is set (TSK-5159)
+* fix(work): WorkloadView sorts on older browsers and hides its empty avatar icon (TSK-5159)
+* fix(ui): the canvas says what is selected, and its bars fit a phone (TSK-5159)
+* fix(charts): the first date clears the value axis's zero (TSK-5159)
+* fix(ui): the slide deck's overview scrolls, and a reveal is read out (TSK-5159)
+* fix(ui): the ChatGPT window keeps its shapes and icons in high contrast mode (TSK-5159)
+* fix(ui): a dashboard card fits long figures and words, and shows in high contrast mode (TSK-5159)
+* fix(ui): a list page opens each record at its top, keeps focus and says when nothing matches (TSK-5159)
+* fix(ui): a doc page marks the section you picked, and each of the last ones as you scroll (TSK-5159)
+* fix(ui): Tab leaves a words-only inline editor, and its page wraps a long word (TSK-5159)
+* fix(ui): the editor links from the caret, shows a pressed tool in high contrast, fits a phone (TSK-5159)
+* fix(ui): a side panel's buttons run to its edge and wrap when they're many (TSK-5159)
+* fix(ui): the inbox keeps the thread you're reading open, and focus never drops out of it (TSK-5159)
+* fix(ui): the Gantt takes the height of a list row and answers a click (TSK-5159)
+* fix(ui): the board and the task list say where a card landed (TSK-5159)
+* fix(ui): Work parts share one fold arrow, and long titles stay in their card (TSK-5159)
+* fix(ui): a thread keeps what you wrote when a send fails, and reads new messages out (TSK-5159)
+* fix(ui): a sidebar row's action takes a 24px click, up from 20px (TSK-5159)
+* fix(ui): a sparkline says No data, centres a flat line and fades the bars around the picked one (TSK-5159)
+* fix(ui): a stacked bar names its colours, grows as one and marks the picked bar (TSK-5159)
+* fix(ui): an area chart shows a lone point and never writes 0 for a gap (TSK-5159)
+* fix(ui): a line chart shows a lone point, says No data for a gap, and holds in high contrast (TSK-5159)
+* fix(ui): GenerationProgress uses the kit's Progress, so its bar is always in view (TSK-5159)
+* fix(ui): VoiceWaveform shows its bars in high contrast mode (TSK-5159)
+* fix(ui): typing dots with only an aria-label are read out (TSK-5159)
+* fix(ui): a long figure on a number card shrinks to fit and never splits (TSK-5159)
+* fix(ui): a number card wraps its words and shows a 0.6% move as 0.6% (TSK-5159)
+* fix(ui): a gauge is named by its label and its real percent (TSK-5159)
+* fix(ui): a ring's figure fits its middle and swaps at once on hover (TSK-5159)
+* fix(ui): a donut slice holds still under the pointer and keeps its legend's colour (TSK-5159)
+* fix(ui): Sidebar closes on one Escape, says the current page and shows it in high contrast (TSK-5159)
+* fix(ui): Table view cuts a long name, and its hints work by mouse and keyboard (TSK-5159)
+* fix(ui): Simple field shows its button, level with any field on touch (TSK-5159)
+* fix(ui): Trace shows its running prop, and a cut title no longer widens a phone page (TSK-5159)
+* fix(ui): the picked segment can be read in high contrast in a dark app (TSK-5159)
+* fix(ui): a logo's stand-in letter keeps its tile in high contrast (TSK-5159)
+* fix(ui): toasts float on the kit's shadow, and the border beam fades on the token (TSK-5159)
+
+
 ## [4.1.0](https://github.com/heyramzi/ui/compare/ui-v4.0.2...ui-v4.1.0) (2026-12-29)
 
 ### Features
