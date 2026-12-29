@@ -19,10 +19,10 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Progress as ProgressPrimitive } from "bits-ui";
 	import "#src/animations/digit-pop-in.css";
 	import "#src/animations/shimmer-text.css";
 	import { cn } from "#src/lib/utils.js";
+	import { Progress } from "#src/ui/progress/index.js";
 
 	// =========================
 	// PROPS
@@ -51,9 +51,6 @@
 			: status === "generating"
 				? [heading, progress?.currentStep].filter(Boolean).join(": ")
 				: "",
-	);
-	let percent = $derived(
-		progress && progress.total > 0 ? (progress.completed / progress.total) * 100 : 0,
 	);
 
 	// =========================
@@ -107,22 +104,14 @@
 			</span>
 		</div>
 
-		<!-- Bits' root, not the shadcn bar: that one has no indeterminate look and fills with primary. -->
-		<ProgressPrimitive.Root
+		<Progress
+			size="sm"
 			value={progress ? progress.completed : null}
 			max={progress?.total}
+			class="mt-2 [--fill:var(--color-brand)]"
 			aria-label={heading}
 			aria-valuetext={progress ? `${progress.completed} of ${progress.total}` : undefined}
-		>
-			{#snippet child({ props })}
-				<div {...props} class="gen-track">
-					<div
-						class="gen-fill"
-						style:transform={progress ? `scaleX(${percent / 100})` : undefined}
-					></div>
-				</div>
-			{/snippet}
-		</ProgressPrimitive.Root>
+		/>
 
 		{#if progress?.currentStep}
 			{#key progress.currentStep}
@@ -230,33 +219,6 @@
 			color: var(--color-muted-foreground);
 		}
 
-		/* ── Track ───────────────────────────────────────────── */
-		.gen-track {
-			position: relative;
-			overflow: hidden;
-			margin-top: 0.5rem;
-			height: 0.25rem;
-			border-radius: 9999px;
-			background: color-mix(in oklab, var(--color-brand) 22%, transparent);
-		}
-
-		.gen-fill {
-			width: 100%;
-			height: 100%;
-			transform-origin: left;
-			border-radius: 9999px;
-			background: var(--color-brand);
-			transition: transform var(--duration-slow, 300ms) var(--ease-smooth-out, ease);
-		}
-
-		/* A job with no step count still has to look like it is running, so the fill
-		   becomes a band that sweeps instead of a length that grows. */
-		.gen-track[data-indeterminate] .gen-fill {
-			width: 38%;
-			transition: none;
-			animation: gen-sweep 1.5s var(--ease-in-out, ease-in-out) infinite;
-		}
-
 		.gen-step {
 			margin: 0.375rem 0 0;
 			overflow: hidden;
@@ -270,18 +232,22 @@
 			animation: gen-step-in var(--duration-quick, 150ms) var(--ease-in-out, ease-in-out) both;
 		}
 
+		/* High contrast mode paints every fill the page's colour, so the card and the dot vanished. */
+		@media (forced-colors: active) {
+			.gen {
+				outline: 1px solid;
+				outline-offset: -1px;
+			}
+			.gen-dot,
+			.gen-failed .gen-dot {
+				background: CanvasText;
+			}
+		}
+
 		@media (prefers-reduced-motion: reduce) {
 			.gen-dot,
 			.gen-step {
 				animation: none;
-			}
-			.gen-track[data-indeterminate] .gen-fill {
-				width: 100%;
-				animation: none;
-				opacity: 0.5;
-			}
-			.gen-fill {
-				transition: none;
 			}
 		}
 	}
@@ -293,15 +259,6 @@
 		}
 		50% {
 			opacity: 0.35;
-		}
-	}
-
-	@keyframes gen-sweep {
-		0% {
-			translate: -110% 0;
-		}
-		100% {
-			translate: 290% 0;
 		}
 	}
 
