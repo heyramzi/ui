@@ -1,5 +1,50 @@
 # Changelog
 
+## [5.0.0](https://github.com/heyramzi/ui/compare/ui-v4.2.1...ui-v5.0.0) (2026-12-29)
+
+### Breaking changes
+
+No app used any of these, so they're gone:
+
+* The `avatar-group-hover`, `card-tilt`, `input-clear-dissolve`, `like-button`, `number-subtle-change`, `plus-menu-morph`, `resize` and `spinning-counter` animations, and `changeNumber`. For a number that moves, use `digit-pop-in`.
+* `ChartTooltip`. The charts draw their own tooltip.
+* `Toolbar` from `components/toolbar`. Use `ListPageShell`, which draws the same row.
+
+### Looks
+
+* A toast's action button is an outline, so the message reads first.
+* The success check is flat and uses `--color-success`.
+* A chart's headline and a sparkline's value use the text font with tabular numbers.
+* A slide deck shows its first slide and its count in the served page, before any script.
+* A deck's control bar is solid, so a full slide's words don't run through the counter.
+
+### New
+
+* `ListRow`, the plain row you press, from `components/list-row`.
+* `FilterFacets`, a filter menu that opens one filter at a time, from `components/list-page`.
+* `FilterChip`, a filter you press to clear, from `components/chip`.
+* `PointerMenu`, a menu that opens at a point, from `components/pointer-menu`.
+* `CanvasButton`, the canvas bar's button with its tooltip, from `canvas/ui/CanvasButton.svelte`.
+* `LineChart` and `AreaChart` take `showFigure`, `showLegend`, `xTicks`, `yMax`, `formatTick`, `xReference`, `details`, `showTotal` and `showMissing`. A series can be `dashed`, or go without its fill with `area: false`.
+* `LineChart` takes `yTicks`, `joinGaps` and `legendIcon`.
+* `BarChart` takes `stacked={false}` for bars side by side, and `showLegend`.
+* `DonutChart` binds `hoveredIndex`.
+
+### Features
+
+* feat(ui): PointerMenu opens a menu at a point, CanvasButton is the canvas bar's button (TSK-5322)
+* feat(ui): ListRow, FilterFacets and FilterChip, the rows and filters an app wrote by hand (TSK-5322)
+* feat(ui): BarChart sets series side by side, DonutChart binds its hovered slice, LineChart joins gaps (TSK-5322)
+* feat(ui): LineChart and AreaChart take a legend, an x marker, a total row and dashed series (TSK-5322)
+* feat(ui): the parts no app uses are gone, the toast button and success check are quieter (TSK-5313)
+
+### Bug Fixes
+
+* fix(site): the zoom and pointer menu demos are named by the words they show (TSK-5341)
+* fix(slides): a deck shows its first slide and its count before the script runs (TSK-5341)
+* fix(ui): the keyboard scrolls a Gantt and a crowded slide, and small targets are gone (TSK-5303)
+
+
 ## [4.2.1](https://github.com/heyramzi/ui/compare/ui-v4.2.0...ui-v4.2.1) (2026-12-29)
 
 ### Bug Fixes
