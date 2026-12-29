@@ -49,8 +49,7 @@ const FOLDER_LAYER: Record<string, Layer> = {
 };
 /** Parts whose demo is a whole page of the site and not one of the component pages. */
 const SHOWN_ON: [string, string][] = [
-  ["src/record/", "/work/record"],
-  ["src/work/docs/", "/work/docs"],
+  ["src/record/info-list", "/components/side-panel"],
   ["src/work/detail/", "/work"],
   ["src/onboarding/", "/onboarding"],
   ["src/slides/", "/slides/presenter"],
