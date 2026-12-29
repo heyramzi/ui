@@ -9,16 +9,15 @@
 		CaretDown,
 		Code,
 		LinkSimple,
-		LinkSimpleBreak,
 		TextB,
 		TextItalic,
 		TextStrikethrough,
 		TextUnderline,
 	} from "phosphor-svelte";
-	import { tick as settled } from "svelte";
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
 	import { keyLabel } from "#src/editor/editor-keys.js";
-	import { typedLink } from "#src/editor/safe-url.js";
+	import LinkField from "#src/editor/link-field.svelte";
+	import { TOOL } from "#src/editor/tool-class.js";
 	import { topLayer } from "#src/editor/top-layer.js";
 	import {
 		KIND_ICONS,
@@ -29,7 +28,6 @@
 	} from "#src/editor/turn-into.js";
 	import { Button } from "#src/ui/button/index.js";
 	import * as DropdownMenu from "#src/ui/dropdown-menu/index.js";
-	import { Input } from "#src/ui/input/index.js";
 	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Popover from "#src/ui/popover/index.js";
 	import { Separator } from "#src/ui/separator/index.js";
@@ -61,7 +59,6 @@
 	// =========================
 	// CONSTANTS
 	// =========================
-	const TOOL = "text-muted-foreground aria-pressed:bg-brand/10 aria-pressed:text-brand";
 	/** The bar's own height and gap, kept clear above a selection that starts over the fold. */
 	const BAR = 48;
 
@@ -69,14 +66,12 @@
 	// STATE
 	// =========================
 	let content = $state<HTMLElement | null>(null);
-	let linkInput = $state<HTMLInputElement | null>(null);
 	let pressing = $state(false);
 	let focused = $state(false);
 	let inText = $state(false);
 	let dismissed = $state("");
 	let linking = $state(false);
 	let linkUrl = $state("");
-	let linkError = $state(false);
 	let turnOpen = $state(false);
 	let anchor = $state.raw<{ getBoundingClientRect: () => DOMRect } | null>(null);
 
@@ -223,13 +218,9 @@
 	}
 
 	/** Shows the link field, filled with the link under the selection. */
-	export async function openLink() {
+	export function openLink() {
 		linkUrl = editor.getAttributes("link").href ?? "";
-		linkError = false;
 		linking = true;
-		await settled();
-		linkInput?.focus();
-		linkInput?.select();
 	}
 
 	function closeLink() {
@@ -237,10 +228,7 @@
 		toText();
 	}
 
-	function applyLink() {
-		const href = typedLink(linkUrl);
-		linkError = !href;
-		if (!href) return;
+	function applyLink(href: string) {
 		const chain = editor.chain();
 		if (linked) chain.extendMarkRange("link");
 		chain.setLink({ href }).run();
@@ -326,46 +314,12 @@
 						<Tooltip.Provider>
 							<div {...root} aria-label={labels.formatting}>
 								{#if linking}
-									<form
-										class="flex items-center gap-1"
-										novalidate
-										onsubmit={(e) => {
-											e.preventDefault();
-											applyLink();
-										}}
-									>
-										<Input
-											bind:ref={linkInput}
-											bind:value={linkUrl}
-											type="url"
-											size="sm"
-											class="w-56"
-											placeholder={labels.linkPlaceholder}
-											aria-label={labels.link}
-											aria-invalid={linkError || undefined}
-											aria-describedby={linkError ? `${id}-error` : undefined}
-											oninput={() => (linkError = false)}
-										/>
-										{#if linkError}
-											<span id="{id}-error" role="alert" class="px-1 text-xs text-destructive-ink">
-												{labels.linkInvalid}
-											</span>
-										{/if}
-										<Button type="submit" size="sm">{labels.applyLink}</Button>
-										{#if linked}
-											<Button
-												variant="ghost"
-												size="sm"
-												icon
-												class="text-muted-foreground"
-												aria-label={labels.removeLink}
-												title={labels.removeLink}
-												onclick={removeLink}
-											>
-												<LinkSimpleBreak aria-hidden="true" class="size-4" />
-											</Button>
-										{/if}
-									</form>
+									<LinkField
+										url={linkUrl}
+										{labels}
+										onApply={applyLink}
+										onRemove={linked ? removeLink : undefined}
+									/>
 								{:else}
 									<DropdownMenu.Root bind:open={turnOpen}>
 										<DropdownMenu.Trigger>

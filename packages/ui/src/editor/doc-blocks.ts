@@ -13,6 +13,9 @@ const LINK_ICON = `<svg width="12" height="12" viewBox="0 0 256 256" fill="curre
 export type HeadingAnchorsOptions = {
   /** The word on the hover button. */
   label: string;
+  /** What the button says once the link is copied, and when the browser refused. */
+  copied?: string;
+  failed?: string;
   /** Runs after the link is copied; a host shows a toast here. */
   onCopy?: (url: string, id: string) => void;
 };
@@ -36,7 +39,7 @@ export const HeadingAnchors = Extension.create<HeadingAnchorsOptions>({
   name: "headingAnchors",
 
   addOptions() {
-    return { label: "Copy link", onCopy: undefined };
+    return { label: "Copy link", copied: "Link copied", failed: "The link was not copied" };
   },
 
   addProseMirrorPlugins() {
@@ -67,12 +70,23 @@ export const HeadingAnchors = Extension.create<HeadingAnchorsOptions>({
                     button.type = "button";
                     button.className = "heading-anchor";
                     button.contentEditable = "false";
-                    button.innerHTML = `${LINK_ICON}<span>${options.label}</span>`;
+                    // For the pointer only. The block menu copies the link too, by keyboard, and
+                    // this word would be read out as part of the heading.
+                    button.tabIndex = -1;
+                    button.ariaHidden = "true";
+                    button.innerHTML = `${LINK_ICON}<span></span>`;
+                    const word = button.querySelector("span");
+                    const say = (text = "") => word && (word.textContent = text);
+                    say(options.label);
                     button.addEventListener("mousedown", (event) => event.preventDefault());
                     button.addEventListener("click", async () => {
-                      if (!(await copyAnchor(id, options.onCopy))) return;
-                      button.dataset.copied = "true";
-                      setTimeout(() => delete button.dataset.copied, 1400);
+                      const copied = await copyAnchor(id, options.onCopy);
+                      button.dataset.copied = String(copied);
+                      say(copied ? options.copied : options.failed);
+                      setTimeout(() => {
+                        delete button.dataset.copied;
+                        say(options.label);
+                      }, 1400);
                     });
                     return button;
                   },

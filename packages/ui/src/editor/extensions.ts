@@ -6,7 +6,11 @@ import { TaskItem, TaskList } from "@tiptap/extension-list";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import { BlockIdExtension } from "#src/editor/block-id.js";
 import { BlockMove } from "#src/editor/block-move.js";
-import { CodeBlockChrome, HeadingAnchors } from "#src/editor/doc-blocks.js";
+import {
+  CodeBlockChrome,
+  HeadingAnchors,
+  type HeadingAnchorsOptions,
+} from "#src/editor/doc-blocks.js";
 
 const CmsBlock = TiptapNode.create({
   name: "cmsBlock",
@@ -137,8 +141,8 @@ export type ExtensionOptions = {
   /** In an empty heading, by its level. */
   headingPlaceholder?: (level: number) => string;
   blockIds: boolean;
-  /** A document page: heading anchors with a hover "Copy link", and the label for it. */
-  anchors?: { label: string; onCopy?: (url: string, id: string) => void } | false;
+  /** A document page: heading anchors with a hover "Copy link", and the words on it. */
+  anchors?: HeadingAnchorsOptions | false;
 };
 
 /** The extension list for a preset: `full` adds CMS blocks, YouTube, images and H4. */

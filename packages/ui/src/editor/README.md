@@ -48,7 +48,7 @@ pnpm add @heyramzi/ui
 
 ## Translate it
 
-Every word in the selection toolbar, the block menu and the slash menu comes from `labels`. Pass the ones you translate, and the rest stay in English. The slash menu finds a block by its translated name, with or without its accents.
+Every word in the two toolbars, the block menu and the slash menu comes from `labels`. Pass the ones you translate, and the rest stay in English. The slash menu finds a block by its translated name, with or without its accents.
 
 ```svelte
 <RichEditor

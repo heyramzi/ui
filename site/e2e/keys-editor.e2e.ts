@@ -133,7 +133,7 @@ test("the toolbar is one Tab stop and the arrows move along it", async ({ page }
   await page.keyboard.press("ArrowLeft");
   await expect(toolbar.getByRole("radio", { name: "Heading 3" })).toBeFocused();
   await page.keyboard.press("End");
-  await expect(toolbar.getByRole("button", { name: "Insert YouTube video" })).toBeFocused();
+  await expect(toolbar.getByRole("button", { name: "YouTube video" })).toBeFocused();
   // The arrows wrap at both ends.
   await page.keyboard.press("ArrowRight");
   await expect(h1).toBeFocused();
