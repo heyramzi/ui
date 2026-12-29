@@ -54,14 +54,14 @@
 			{#if href}
 				<a
 					{href}
-					class="group inline-flex items-center gap-1 rounded-md text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-quick)] hover:text-foreground focus-visible:shadow-(--ring-focus) focus-visible:outline-none"
+					class="group inline-flex items-center gap-1 rounded-md text-xs font-medium text-muted-foreground transition-colors duration-quick ease-smooth-out any-pointer-coarse:min-h-11 hover:text-foreground focus-visible:shadow-(--ring-focus) focus-visible:outline-hidden"
 				>
 					{openLabel}
 					<ArrowRight
 						aria-hidden="true"
 						size={12}
 						weight="bold"
-						class="shrink-0 transition-transform duration-[var(--duration-quick)] ease-out group-hover:translate-x-0.5"
+						class="shrink-0 transition-transform duration-quick ease-smooth-out group-hover:translate-x-0.5 motion-reduce:transition-none"
 					/>
 				</a>
 			{/if}

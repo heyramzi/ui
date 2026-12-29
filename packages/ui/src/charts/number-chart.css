@@ -106,7 +106,7 @@
 
   /* A loss is the one case where the figure itself carries colour. */
   .hr-number-chart[data-negative] .hr-number-value {
-    color: var(--destructive);
+    color: var(--color-destructive-ink, var(--destructive));
   }
 
   .hr-number-delta {
@@ -191,6 +191,24 @@
   @media (prefers-reduced-motion: reduce) {
     .hr-number-fill {
       animation: none;
+    }
+  }
+
+  /* High contrast mode drops shadows and fills, so the card and its track get a drawn edge. */
+  @media (forced-colors: active) {
+    .hr-number-chart:not([data-bare]),
+    .hr-number-track {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+
+    .hr-number-track {
+      height: 0.5rem;
+    }
+
+    .hr-number-fill {
+      forced-color-adjust: none;
+      background: CanvasText !important;
     }
   }
 }
