@@ -40,7 +40,10 @@ test("Alt+arrows move the focused row between groups and keep focus on it", asyn
   const named = (scope: ReturnType<typeof group>) =>
     scope.getByRole("listitem").filter({ hasText: title.trim() });
 
-  await expect(row).toHaveAttribute("aria-keyshortcuts", "Alt+ArrowUp Alt+ArrowDown");
+  await expect(row).toHaveAttribute(
+    "aria-keyshortcuts",
+    "Alt+ArrowUp Alt+ArrowDown Alt+Shift+ArrowUp Alt+Shift+ArrowDown",
+  );
   await row.focus();
   await page.keyboard.press("Alt+ArrowDown");
   await expect(named(group("In progress"))).toHaveCount(1);

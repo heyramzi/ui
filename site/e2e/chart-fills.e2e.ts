@@ -12,10 +12,10 @@ const open = (page: Page, slug: string) =>
 
 test("the line chart's fill follows its line through the dashed tail", async ({ page }) => {
   await open(page, "line-chart");
-  const plot = page.getByRole("application", { name: "Line chart" }).first();
+  const plot = page.getByRole("application", { name: "Signups this week" }).first();
   const fill = await plot.locator(".hr-line-area").first().getAttribute("d");
   const lines = plot.locator("path.lc-path:not(.lc-area-path)");
-  // Visits draws a solid and a dashed copy of one curve, and the fill starts with that curve.
+  // Signups draws a solid and a dashed copy of one curve, and the fill starts with that curve.
   for (const i of [0, 1]) {
     const line = await lines.nth(i).getAttribute("d");
     expect(line).toBeTruthy();
@@ -26,16 +26,16 @@ test("the line chart's fill follows its line through the dashed tail", async ({ 
 for (const { slug, name, labels } of [
   {
     slug: "line-chart",
-    name: "Line chart",
+    name: "Visits this week",
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
   },
   {
     slug: "area-chart",
-    name: "Area chart",
+    name: "Revenue and cost",
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
   },
 ]) {
-  test(`${name}: the pill names the point under the pointer and stays in the plot`, async ({
+  test(`${slug}: the pill names the point under the pointer and stays in the plot`, async ({
     page,
   }) => {
     await open(page, slug);

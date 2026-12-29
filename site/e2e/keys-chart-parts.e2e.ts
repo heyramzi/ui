@@ -22,7 +22,7 @@ test("bars and their line read out as one row", async ({ page }) => {
   await page.goto("/components/bar-chart", { waitUntil: "networkidle" });
   const live = await plotOf(page, "Revenue and margin");
   await page.keyboard.press("ArrowRight");
-  await expect(live).toHaveText("Jan: Revenue $48,200, Margin 31%");
+  await expect(live).toHaveText("Jan: Revenue €18,200, Margin 22%");
 });
 
 for (const [slug, center] of [

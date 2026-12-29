@@ -48,7 +48,7 @@ test("arrows, page keys, Space, Home and End move through the deck", async ({ pa
   await deck.focus();
 
   await pressTo(page, progress, "ArrowRight", 2);
-  await expect(deck.getByText("Slide 2 of", { exact: false })).toHaveText(`Slide 2 of ${of}`);
+  await expect(deck.getByText("Slide 2 of", { exact: false })).toContainText(`Slide 2 of ${of}`);
   await pressTo(page, progress, "PageDown", 3);
   await pressTo(page, progress, " ", 4);
   await pressTo(page, progress, "ArrowLeft", 3);

@@ -13,7 +13,7 @@ test.use({ actionTimeout: 3000 });
 
 async function openCanvas(page: Page) {
   await page.goto("/components/canvas", { waitUntil: "networkidle" });
-  const canvas = page.getByRole("group", { name: "Canvas" });
+  const canvas = page.getByRole("group", { name: "Launch plan", exact: true });
   const toolbar = canvas.getByRole("toolbar", { name: "Canvas tools" });
   await expect(toolbar).toBeVisible();
   // The tools are one single-select group in the toolbar, so each is a radio.
@@ -74,7 +74,7 @@ test("the tool rail is one Tab stop that arrows move along", async ({ page }) =>
 
 test("a node is selected by Enter, nudged by arrows and freed by Esc", async ({ page }) => {
   const { canvas, tool } = await openCanvas(page);
-  const idea = canvas.getByLabel("Rectangle: Idea");
+  const idea = canvas.getByLabel("Rectangle: Write the page");
   await expect(idea).toBeVisible();
 
   await idea.focus();
@@ -102,16 +102,16 @@ test("a node is selected by Enter, nudged by arrows and freed by Esc", async ({ 
 
 test("Delete and Backspace remove the selected node", async ({ page }) => {
   const { canvas } = await openCanvas(page);
-  const idea = canvas.getByLabel("Rectangle: Idea");
+  const idea = canvas.getByLabel("Rectangle: Write the page");
   await idea.focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Delete");
   await expect(idea).toHaveCount(0);
 
-  const title = canvas.getByLabel("Draw on me");
+  const title = canvas.getByLabel("Plan the launch", { exact: true });
   await title.focus();
   await page.keyboard.press("Space");
   await page.keyboard.press("Backspace");
   await expect(title).toHaveCount(0);
-  await expect(canvas.getByLabel(/Ship/)).toBeVisible();
+  await expect(canvas.getByLabel("Ellipse: Send the email")).toBeVisible();
 });

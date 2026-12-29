@@ -13,7 +13,7 @@ test.use({ actionTimeout: 3000 });
 
 test("the line chart steps its points by keyboard", async ({ page }) => {
   await page.goto("/components/line-chart", { waitUntil: "networkidle" });
-  const plot = page.getByRole("application", { name: "Line chart" }).first();
+  const plot = page.getByRole("application", { name: "Visits this week" }).first();
   await expect(plot).toHaveAttribute("tabindex", "0");
   await plot.focus();
   await expect(plot).toBeFocused();
@@ -23,7 +23,7 @@ test("the line chart steps its points by keyboard", async ({ page }) => {
   await expect(live).toHaveText("");
 
   await page.keyboard.press("ArrowRight");
-  await expect(live).toHaveText("Mon: Visits 1,240, Signups 120");
+  await expect(live).toHaveText("Mon: Visits 1,240");
   await page.keyboard.press("ArrowRight");
   await expect(live).toHaveText(/^Tue: Visits 1,480/);
   await page.keyboard.press("ArrowLeft");

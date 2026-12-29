@@ -92,7 +92,9 @@ test("a delete moves focus to the next comment", async ({ page }) => {
   // Deleting the last comment sends focus to the one before it.
   await comment("Ship it Monday").getByRole("button", { name: "Delete comment" }).first().focus();
   await page.keyboard.press("Enter");
-  await expect(thread.getByText("Ship it Monday")).toHaveCount(0);
+  // The live region still holds the words it read out when the comment was posted.
+  await expect(comment("Ship it Monday")).toHaveCount(0);
+  await expect(thread.locator("[data-comment]", { hasText: "Ship it Monday" })).toHaveCount(0);
   await expect
     .poll(() => page.evaluate(() => document.activeElement?.getAttribute("data-comment") ?? ""))
     .not.toBe("");
