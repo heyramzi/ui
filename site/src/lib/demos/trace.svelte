@@ -34,9 +34,7 @@
 		{ text: "Compare the totals", status: "pending" },
 	];
 
-	// It opens while the model thinks and folds once it's done, until you press it yourself.
 	let run = $state<{ thought: number; step: 0 | 1 | 2 }>({ thought: THOUGHT.length, step: 2 });
-	let chosen = $state<boolean>();
 	let played = $state(false);
 	let timer: ReturnType<typeof setInterval> | undefined;
 	const thinking = $derived(run.step === 0);
@@ -44,7 +42,6 @@
 
 	function replay() {
 		clearInterval(timer);
-		chosen = undefined;
 		played = true;
 		run = { thought: 0, step: 0 };
 		timer = setInterval(() => {
@@ -159,7 +156,8 @@
 
 {#snippet live()}
 	<Trace.Root>
-		<Trace.Collapsible open={chosen ?? thinking} onOpenChange={(open) => (chosen = open)}>
+		<!-- `running` opens it and folds it. Press it halfway and it stays as you left it. -->
+		<Trace.Collapsible running={thinking}>
 			<Trace.CollapsibleTrigger>
 				{@render step(
 					thinking ? "running" : undefined,
@@ -241,7 +239,11 @@
 	<section id="trace-states" class="flex flex-col gap-5">
 		<SectionHeader title="States" />
 		<ul class="flex flex-col gap-10">
-			{@render row(live, "Live", "The thought stays open while it's written, then folds.")}
+			{@render row(
+				live,
+				"Live",
+				"It opens when the thought starts and folds when it ends. You can fold it sooner.",
+			)}
 			{@render row(running, "Running", "The words shimmer until the step is over.")}
 			{@render row(waiting, "Waiting", "The circle is dashed until the step starts.")}
 			{@render row(failed, "Failed", "It turns red, and the reason is under it.")}
