@@ -2,6 +2,7 @@ export { default as DetailHeader } from "#src/components/list-page/detail-header
 export { default as DetailPanel } from "#src/lib/panel.svelte";
 export { default as DetailStack } from "#src/components/list-page/detail-stack.svelte";
 export { default as EmptyState } from "#src/components/list-page/empty-state.svelte";
+export { default as FilterFacets } from "#src/components/list-page/filter-facets.svelte";
 export { default as FilterItem } from "#src/components/list-page/filter-item.svelte";
 export { default as PrevNext } from "#src/components/list-page/prev-next.svelte";
 export { stepTo } from "#src/components/list-page/step.js";
@@ -20,7 +21,7 @@ export { default as MasterDetail } from "#src/components/list-page/master-detail
 export { default as ToolbarSearch } from "#src/components/toolbar/toolbar-search.svelte";
 export { toolbarTriggerClass } from "#src/components/toolbar/toolbar-trigger.js";
 export { listTable } from "#src/components/list-page/list-table.js";
-export type { ViewMode } from "#src/components/list-page/types.js";
+export type { FilterFacet, FilterFacetOption, ViewMode } from "#src/components/list-page/types.js";
 export {
   getSectionHost,
   setSectionHost,

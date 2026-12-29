@@ -629,6 +629,25 @@ export const meta: Record<string, Meta> = {
     description: "A small grey label for a tag, a category or a linked thing.",
     height: 700,
   },
+  "filter-chip": {
+    title: "Filter chip",
+    icon: "tag",
+    description: "A filter that is on, beside the menu that set it. One press clears it.",
+    height: 560,
+  },
+  "list-row": {
+    title: "List row",
+    icon: "list",
+    description:
+      "A full-width row you press: an icon, a name and a count. It opens a page, picks a view or folds what's under it.",
+    height: 1300,
+  },
+  "filter-facets": {
+    title: "Filter facets",
+    icon: "select",
+    description: "A filter menu in two steps: what to filter by, then its values.",
+    height: 560,
+  },
   "work-parts": {
     title: "Work parts",
     icon: "kanban",

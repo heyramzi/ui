@@ -10,6 +10,9 @@ export const workLooks = {
   card: "rounded-xl",
   /** A list row or a rail entry: control radius. */
   row: "rounded-lg",
+  /** A row that is one button or link: the press, and a focus ring drawn inside so no scroller cuts it. */
+  rowPress:
+    "t-press focus-visible:outline-hidden focus-visible:-outline-offset-2 focus-visible:shadow-(--ring-focus-inset)",
   /** A one-line row: 32px, 44px on touch (DESIGN.md, Patterns: list rows). The snippet stretches to fill it and never widens it, so a long title is cut; a two-line row grows. */
   rowHeight: "grid grid-cols-[minmax(0,1fr)] min-h-8 any-pointer-coarse:min-h-11",
   /** A row-sized hole: an empty list group. */

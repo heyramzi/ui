@@ -185,7 +185,7 @@ rule 12.
   `TableView`; `bare` is a no-op kept for old callers. Lint: `table-frame`.
 - **List rows.** A list is rows, never a card per row (rule 19). One line is 32px, 44px on
   touch. A two-line row holds a name over one muted meta line (`text-xs`), and the meta
-  line never repeats a column. Carried by `TableView` and `GroupedList`; `RailRow` is the
+  line never repeats a column. Carried by `TableView`, `GroupedList` and `ListRow`; `RailRow` is the
   exception, for a master and detail rail: the rail is one grey surface, head included, and
   only the open row is a white card on it, its corners concentric with the rail's (rule 14).
   Hover is the same shape in a quiet grey. Rows part by space, never a line, and fade under the
@@ -212,7 +212,8 @@ rule 12.
   `rightActions`). A detail page's title comes from `DetailHeader`.
 - **Filter and view chips.** Mutually exclusive views are one `Segmented` track; a filter is a
   `FilterPopover` trigger, never a row of toggle buttons. A count sits inside the segment, in
-  `tabular-nums`, muted, with no pill behind it. Carried by `Segment` (`count`).
+  `tabular-nums`, muted, with no pill behind it. Carried by `Segment` (`count`), `FilterFacets` for
+  a menu with several facets, and `FilterChip` for a filter that is on, beside the menu that set it.
 - **Counts beside tabs and headings.** A bare muted number after the label, `tabular-nums`,
   no brackets and no pill. A pill is only for a count that needs the user (unread, overdue).
   Carried by `Segment` and `SectionHeader`.

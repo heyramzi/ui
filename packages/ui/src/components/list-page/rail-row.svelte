@@ -72,11 +72,11 @@
 	let facts = $derived((meta ?? []).filter((item): item is string => Boolean(item)));
 	let rowClass = $derived(
 		cn(
-			"t-press flex w-full items-start gap-3 px-3 text-left",
+			"flex w-full items-start gap-3 px-3 text-left",
 			density === "compact" ? "py-1 any-pointer-coarse:py-2.5" : "py-3 any-pointer-coarse:py-3.5",
 			workLooks.row,
+			workLooks.rowPress,
 			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
-			"focus-visible:outline-hidden focus-visible:-outline-offset-2 focus-visible:shadow-(--ring-focus-inset)",
 			// Room for the actions only where they always show; a hover-only reserve
 			// cost every title 96px. The overlay below sits on its own surface instead.
 			actions && "any-pointer-coarse:pr-24",

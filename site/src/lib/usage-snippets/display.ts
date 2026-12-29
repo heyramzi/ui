@@ -22,6 +22,13 @@ export const display: Record<string, string> = {
   <CodeBlock.Content {code} lineNumbers />
 </CodeBlock.Root>`,
 
+  "list-row": `
+<ListRow label="Clients" active={view === "clients"} onclick={() => (view = "clients")}>
+  {#snippet leading()}<span class="size-1.5 rounded-full bg-success"></span>{/snippet}
+  {#snippet end()}42{/snippet}
+</ListRow>
+<ListRow label="Brightwell Legal" href="/clients/brightwell" caret />`,
+
   table: `
 <Table.Root>
   <Table.Caption>Invoices sent this month</Table.Caption>

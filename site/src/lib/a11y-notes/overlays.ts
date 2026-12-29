@@ -113,6 +113,20 @@ export const overlayNotes: Record<string, A11yNote> = {
       "Command.Dialog adds a hidden title, and works like a dialog: Esc closes it.",
     ],
   },
+  "filter-facets": {
+    keys: [
+      { keys: ["ArrowDown", "ArrowUp", "Home", "End"], does: "Moves through the rows." },
+      { keys: ["Enter", "Space", "ArrowRight"], does: "On a facet, opens its values." },
+      { keys: ["Space", "Enter"], does: "On a value, turns it on or off. The menu stays open." },
+      { keys: ["ArrowLeft"], does: "Goes back to the facets, on the one you left." },
+      { keys: ["Esc"], does: "Closes the menu and returns focus to its button." },
+    ],
+    notes: [
+      "The values are a group named by their facet, and each one reports checked.",
+      "The row that goes back is read as backLabel and the facet's name.",
+      "With reduced motion on, the values fade in and don't slide.",
+    ],
+  },
   picker: {
     keys: [
       { keys: ["Space", "Enter"], does: "On the trigger, opens the menu." },

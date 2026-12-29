@@ -29,6 +29,7 @@ export const sections: Section[] = [
           "hold-to-confirm",
           "toggle",
           "toggle-group",
+          "filter-chip",
           "theme-toggle",
         ],
       },
@@ -47,7 +48,16 @@ export const sections: Section[] = [
       },
       {
         title: "Data display",
-        items: ["avatar", "flag", "tag-chip", "kbd", "code-block", "table", "table-view"],
+        items: [
+          "avatar",
+          "flag",
+          "tag-chip",
+          "kbd",
+          "code-block",
+          "list-row",
+          "table",
+          "table-view",
+        ],
       },
       {
         title: "Layout",
@@ -89,6 +99,7 @@ export const sections: Section[] = [
           "sheet",
           "command",
           "picker",
+          "filter-facets",
         ],
       },
       {

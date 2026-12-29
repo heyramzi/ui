@@ -102,6 +102,18 @@ export const componentNotes: Record<string, A11yNote> = {
       "The type icons are hidden from screen readers. Say success or failure in the message itself.",
     ],
   },
+  "filter-chip": {
+    keys: [
+      {
+        keys: ["Space", "Enter"],
+        does: "Clears the filter and moves focus to the control beside it.",
+      },
+    ],
+    notes: [
+      'Its name is clearLabel, "Clear" and the label by default. Keep the label in your own.',
+      "With pressed set it's a toggle: it reports pressed or not pressed, and focus stays on it.",
+    ],
+  },
 
   // Components: Data display
   avatar: {
@@ -119,6 +131,17 @@ export const componentNotes: Record<string, A11yNote> = {
   "tag-chip": {
     keys: [{ keys: ["Space", "Enter"], does: "On the remove button, removes the tag." }],
     notes: ['The remove button is named by removeLabel. Name the tag in it, like "Remove design".'],
+  },
+  "list-row": {
+    keys: [
+      { keys: ["Space", "Enter"], does: "Presses the row. A row with href takes Enter alone." },
+    ],
+    notes: [
+      "It's a link with href, a button with onclick, and plain text with neither.",
+      "active reports the row as current, pressed reports it pressed or not, and expanded reports it open or closed.",
+      "The end slot is read as part of the row's name, so keep a button out of it. Put one beside the row.",
+      "With density roomy or on a touch screen the row is 44px tall.",
+    ],
   },
   "code-block": {
     keys: [
