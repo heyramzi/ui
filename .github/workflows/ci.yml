@@ -30,12 +30,12 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: false
 
-# Light jobs, each in its own 2560M container: sharing one container got a build killed (137) before.
 jobs:
   # Lint, the tests that import each changed file and its typecheck, since the last green run (TSK-4458).
+  # Heavy: a typecheck of a wide diff was killed twice at a light runner's 2560 MB (run 52549583362).
   check:
     if: ${{ !inputs.update_baselines && !inputs.record_axe }}
-    runs-on: [self-hosted, Linux, X64, studio-linux]
+    runs-on: [self-hosted, Linux, X64, studio-linux-heavy]
     timeout-minutes: 20
     steps:
       # Full history: the base is the last green run's commit, however far back.

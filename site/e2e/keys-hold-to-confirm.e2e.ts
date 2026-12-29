@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 
 // Keyboard behaviour from the hold-to-confirm entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 test.beforeEach(() => {

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 
 /*
  * Table view by keyboard, as its entry in site/src/lib/a11y-notes.ts states it: a sortable head

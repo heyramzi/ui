@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 
 /*
  * The viewer's one bar: Preview, Code and Prompt, a part's examples as variants, and a Copy prompt

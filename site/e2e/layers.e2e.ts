@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator } from "./ready.ts";
 
 /*
  * Kit CSS sits in Tailwind's components layer, so a caller's utility on a kit part beats the

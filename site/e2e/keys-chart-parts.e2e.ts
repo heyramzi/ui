@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 /*
  * Bars under a line, the donut and the ring: the arrows read each part out, and a tap keeps the

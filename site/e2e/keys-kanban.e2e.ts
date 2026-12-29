@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the kanban-board entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310),
 // driven on the task app at /work, which opens on the board: To do, In progress, Review, Done.

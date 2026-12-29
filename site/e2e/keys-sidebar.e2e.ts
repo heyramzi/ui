@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the sidebar entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 // The first demo folds to icons. Its open state is read from the cookie the provider writes on

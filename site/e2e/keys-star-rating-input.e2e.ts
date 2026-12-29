@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the star-rating-input entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 // The first demo is "Rate the delivery", 5 stars with labels, starting at zero.

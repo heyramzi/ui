@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 /*
  * The rich editor on /components/rich-editor by keyboard, as its entry in site/src/lib/a11y-notes.ts

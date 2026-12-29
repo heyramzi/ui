@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 
 /*
  * Charts by keyboard, as site/src/lib/a11y-notes.ts states them: Tab reaches the plot, the arrows,

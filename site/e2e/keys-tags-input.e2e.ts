@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the tags-input entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 // The demo starts with Docusign and SharePoint, from 7 tools.

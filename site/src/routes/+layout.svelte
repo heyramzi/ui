@@ -1,5 +1,6 @@
 <script lang="ts">
 	import "#src/app.css";
+	import { onMount } from "svelte";
 	import { page } from "$app/state";
 	import Nav from "#lib/Nav.svelte";
 	import Sidebar from "#lib/Sidebar.svelte";
@@ -7,6 +8,11 @@
 	import { TooltipProvider } from "@heyramzi/ui/shadcn/tooltip";
 	import { ThemeProvider } from "@heyramzi/ui/components/theme";
 	let { children } = $props();
+
+	// The browser specs wait for this before they press or click (e2e/ready.ts).
+	onMount(() => {
+		document.documentElement.dataset.hydrated = "";
+	});
 
 	const twin = $derived(twinOf(page.url.pathname));
 

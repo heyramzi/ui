@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 
 /*
  * The Customize panel under a docs page's preview, and the Recipes page: a setting reaches the

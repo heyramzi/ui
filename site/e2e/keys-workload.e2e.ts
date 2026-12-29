@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the workload-view entry in src/lib/a11y-notes/work.ts (TSK-5279).
 test.beforeEach(() => {

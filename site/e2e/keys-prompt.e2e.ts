@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the ai-prompt entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 // The demo's reply runs for 2 s after a send, and its Stop button ends it.

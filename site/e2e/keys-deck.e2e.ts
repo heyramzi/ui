@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./ready.ts";
 
 /*
  * The deck on /slides by keyboard, as the slide-deck entry in site/src/lib/a11y-notes.ts states

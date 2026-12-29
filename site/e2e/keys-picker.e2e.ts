@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 // Keyboard behaviour from the picker entry in src/lib/a11y-notes.ts (TSK-2205, TSK-2310).
 // The first picker, Priority, has 4 options, so there's no search box: focus lands on the list.

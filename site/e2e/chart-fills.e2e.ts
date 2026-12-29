@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 /* Chart fills, backdrops, the dashed tail and the pill that names the hovered x value. */
 

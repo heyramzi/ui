@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./ready.ts";
 import { compareAxe, readAllowlist, recordObserved, recording } from "./axe.ts";
 import { galleryPages, pageSlug } from "./pages.ts";
 

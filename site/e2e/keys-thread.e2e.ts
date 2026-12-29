@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./ready.ts";
 
 /*
  * The thread on /components/thread by keyboard, as its entry in site/src/lib/a11y-notes.ts states
