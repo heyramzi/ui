@@ -7,6 +7,7 @@
 	import { Accordion } from "bits-ui";
 	import { CaretDown, Plus } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
+	import { Button } from "#src/ui/button/index.js";
 	import GroupHead from "#src/components/work-parts/group-head.svelte";
 	import { workLooks } from "#src/components/work-parts/looks.js";
 	import WorkWell from "#src/components/work-parts/work-well.svelte";
@@ -103,8 +104,8 @@
 		<!-- No Accordion.Header: it would make every group lid a heading. -->
 		<Accordion.Trigger
 			class={cn(
-				"flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch px-2.5 text-left outline-none focus-visible:shadow-[var(--ring-focus)]",
-				flat ? "rounded-lg" : "my-1 rounded-xl hover:bg-foreground/4",
+				"flex min-w-0 flex-1 cursor-pointer items-center gap-2 self-stretch px-2.5 text-left focus-visible:outline-hidden focus-visible:-outline-offset-2 focus-visible:shadow-[var(--ring-focus)]",
+				flat ? "rounded-lg" : "my-1 rounded-xl hover:bg-foreground/4 any-pointer-coarse:my-0",
 			)}
 			aria-controls={rowsId}
 		>
@@ -130,14 +131,16 @@
 			</div>
 		{/if}
 		{#if onAdd}
-			<button
-				type="button"
-				class="t-press me-1 grid size-6 shrink-0 place-items-center rounded-sm text-muted-foreground transition-colors duration-quick ease-smooth-out outline-none hover:bg-foreground/6 hover:text-foreground focus-visible:shadow-[var(--ring-focus)] motion-reduce:transition-none any-pointer-coarse:size-11"
+			<Button
+				variant="ghost"
+				size="sm"
+				icon
+				class="me-1 text-muted-foreground"
 				aria-label={addLabel}
 				onclick={() => onAdd(group)}
 			>
-				<Plus class="size-3.5" weight="bold" aria-hidden="true" />
-			</button>
+				<Plus weight="bold" aria-hidden="true" />
+			</Button>
 		{/if}
 	</div>
 

@@ -80,6 +80,7 @@
 	let pane = getContext<MasterDetailPane | undefined>(MASTER_DETAIL_PANE);
 
 	function select() {
+		if (!selected) pane?.toTop();
 		onclick();
 		pane?.open();
 	}
@@ -105,7 +106,7 @@
 			"t-press flex w-full items-start gap-3 px-3 py-3 text-left any-pointer-coarse:py-3.5",
 			workLooks.row,
 			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
-			"focus-visible:outline-none focus-visible:shadow-(--ring-focus-inset)",
+			"focus-visible:outline-hidden focus-visible:-outline-offset-2 focus-visible:shadow-(--ring-focus-inset)",
 			// Room for the actions only where they always show; a hover-only reserve
 			// cost every title 96px. The overlay below sits on its own surface instead.
 			actions && "any-pointer-coarse:pr-24",

@@ -22,4 +22,6 @@ export const MASTER_DETAIL_PANE = Symbol("master-detail-pane");
 export type MasterDetailPane = {
   /** Show the detail pane. No-op above the stack breakpoint, where both are visible. */
   open: () => void;
+  /** Scroll the detail back to its top, for a new record. */
+  toTop: () => void;
 };

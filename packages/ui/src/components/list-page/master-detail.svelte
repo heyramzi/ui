@@ -3,7 +3,7 @@
 	// IMPORTS
 	// =========================
 	import type { Snippet } from "svelte";
-	import { setContext, tick } from "svelte";
+	import { setContext, tick, untrack } from "svelte";
 	import { focusAfterRender } from "#src/lib/focus.js";
 	import { CaretLeft } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
@@ -68,6 +68,10 @@
 	// =========================
 	let railEl = $state<HTMLElement>();
 	let detailEl = $state<HTMLElement>();
+	let contentEl = $state<HTMLElement>();
+	// The swap plays when the pane flips, never as the page opens.
+	const firstPane = untrack(() => pane);
+	let flipped = $state(false);
 	// Plain, not state: only back() reads it.
 	let opener: HTMLElement | null = null;
 
@@ -89,12 +93,20 @@
 	let stackedOnly = $derived(stackBelow === "xl" ? "xl:hidden" : "lg:hidden");
 
 	// =========================
+	// EFFECTS
+	// =========================
+	$effect.pre(() => {
+		if (pane !== firstPane) flipped = true;
+	});
+
+	// =========================
 	// FUNCTIONS
 	// =========================
 	// `RailRow` calls this when a record is picked. Above the breakpoint the classes
 	// that read `pane` are all prefixed away, so the flag changes nothing there.
 	setContext<MasterDetailPane>(MASTER_DETAIL_PANE, {
 		open: () => void openDetail(),
+		toTop: () => contentEl?.scrollTo({ top: 0 }),
 	});
 
 	// Stacked, the rail hides under the focused row, so focus follows into the record.
@@ -106,10 +118,11 @@
 		if (railEl?.getClientRects().length === 0) await focusAfterRender(null, detailEl);
 	}
 
-	// Back puts focus on the row that opened the record, or the current one.
+	// Back puts focus on the row that opened the record, or the current one. A record the list
+	// doesn't show, opened from a link, has neither, so the list itself takes it.
 	function back() {
 		pane = "rail";
-		void focusAfterRender(railEl, opener, '[aria-current="page"]');
+		void focusAfterRender(railEl, opener, '[aria-current="page"]', railEl);
 	}
 </script>
 
@@ -129,9 +142,11 @@
 		style="--md-cols: {railWidth} minmax(0, 1fr)"
 		data-pane={stackBelow ? pane : undefined}
 		data-stack={stackBelow ?? undefined}
+		data-flipped={flipped || undefined}
 	>
 		<aside
 			bind:this={railEl}
+			tabindex="-1"
 			class={cn("md-rail min-h-0", railClass, stackBelow && pane === "detail" && hideWhileStacked)}
 		>
 			{@render rail()}
@@ -159,7 +174,7 @@
 			{/if}
 			<!-- p-px: a card's edge is a 1px outer shadow, and every caller makes this a
 			     scroller, which clipped the top edge of a card flush with it. -->
-			<div class={cn("min-h-0 min-w-0 flex-1 p-px", detailClass)}>
+			<div bind:this={contentEl} class={cn("min-h-0 min-w-0 flex-1 p-px", detailClass)}>
 				{@render detail()}
 			</div>
 		</div>
@@ -183,54 +198,48 @@
 
 	@layer components {
 		/* The stacked list-to-record swap. The incoming pane moves: forward from the
-		   right, back from the left. It runs when `data-pane` flips. */
-		@media (max-width: 1023px) {
-			.md-cols[data-stack="lg"][data-pane="detail"] > .md-detail {
-				animation: md-in-forward var(--duration-fast) var(--ease-smooth-out) both;
-			}
+		   right, back from the left. */
+		.md-detail {
+			--md-from: var(--distance-large);
+		}
 
-			.md-cols[data-stack="lg"][data-pane="rail"] > .md-rail {
-				animation: md-in-back var(--duration-fast) var(--ease-smooth-out) both;
+		.md-rail {
+			--md-from: calc(var(--distance-large) * -1);
+		}
+
+		/* The panes take focus from code, not from Tab, so the page's ring stays off them. */
+		.md-rail:focus-visible,
+		.md-detail:focus-visible {
+			box-shadow: none;
+		}
+
+		@media (max-width: 1023px) {
+			.md-cols[data-flipped][data-stack="lg"][data-pane="detail"] > .md-detail,
+			.md-cols[data-flipped][data-stack="lg"][data-pane="rail"] > .md-rail {
+				animation: md-in var(--duration-fast) var(--ease-smooth-out) both;
 			}
 		}
 
 		@media (max-width: 1279px) {
-			.md-cols[data-stack="xl"][data-pane="detail"] > .md-detail {
-				animation: md-in-forward var(--duration-fast) var(--ease-smooth-out) both;
-			}
-
-			.md-cols[data-stack="xl"][data-pane="rail"] > .md-rail {
-				animation: md-in-back var(--duration-fast) var(--ease-smooth-out) both;
+			.md-cols[data-flipped][data-stack="xl"][data-pane="detail"] > .md-detail,
+			.md-cols[data-flipped][data-stack="xl"][data-pane="rail"] > .md-rail {
+				animation: md-in var(--duration-fast) var(--ease-smooth-out) both;
 			}
 		}
 
+		/* The pane still fades in, in place. */
 		@media (prefers-reduced-motion: reduce) {
-			.md-cols > .md-rail,
-			.md-cols > .md-detail {
-				animation: none;
+			.md-rail,
+			.md-detail {
+				--md-from: 0px;
 			}
 		}
 	}
 
-	@keyframes md-in-forward {
+	@keyframes md-in {
 		from {
 			opacity: 0;
-			transform: translateX(var(--distance-large));
-		}
-		to {
-			opacity: 1;
-			transform: none;
-		}
-	}
-
-	@keyframes md-in-back {
-		from {
-			opacity: 0;
-			transform: translateX(calc(var(--distance-large) * -1));
-		}
-		to {
-			opacity: 1;
-			transform: none;
+			transform: translateX(var(--md-from));
 		}
 	}
 </style>

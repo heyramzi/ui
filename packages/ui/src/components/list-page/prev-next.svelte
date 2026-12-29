@@ -2,9 +2,14 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { getContext } from "svelte";
 	import { CaretLeft, CaretRight } from "phosphor-svelte";
 	import { cn } from "#src/lib/utils.js";
 	import { Button } from "#src/ui/button/index.js";
+	import {
+		MASTER_DETAIL_PANE,
+		type MasterDetailPane,
+	} from "#src/components/list-page/queue-rail.js";
 	import { stepTo } from "#src/components/list-page/step.js";
 
 	// =========================
@@ -45,6 +50,14 @@
 	// =========================
 	// HANDLERS
 	// =========================
+	const pane = getContext<MasterDetailPane | undefined>(MASTER_DETAIL_PANE);
+
+	function step(id: string | null) {
+		if (!id) return;
+		pane?.toTop();
+		onSelect(id);
+	}
+
 	function isTyping(event: KeyboardEvent): boolean {
 		const target = event.target as HTMLElement | null;
 		return Boolean(target?.closest("input, textarea, select, [contenteditable='true']"));
@@ -67,7 +80,7 @@
 		const id = targetFor(event.key);
 		if (!id) return;
 		event.preventDefault();
-		onSelect(id);
+		step(id);
 	}
 </script>
 
@@ -81,7 +94,7 @@
 			icon
 			class="text-muted-foreground"
 			disabled={!prev}
-			onclick={() => prev && onSelect(prev)}
+			onclick={() => step(prev)}
 			aria-label={previousLabel}
 			title={`${previousLabel} (K)`}
 		>
@@ -94,7 +107,7 @@
 			icon
 			class="text-muted-foreground"
 			disabled={!next}
-			onclick={() => next && onSelect(next)}
+			onclick={() => step(next)}
 			aria-label={nextLabel}
 			title={`${nextLabel} (J)`}
 		>
