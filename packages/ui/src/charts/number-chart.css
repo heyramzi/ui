@@ -40,7 +40,7 @@
 
   .hr-number-label {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.375rem;
     margin: 0;
     font-size: 0.75rem;
@@ -49,16 +49,18 @@
     color: var(--muted-foreground, oklch(0.5 0.01 286));
   }
 
+  /* A long name takes a second line. Cut short, nothing on the card could show the rest. */
   .hr-number-label-text {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   .hr-number-icon {
     display: inline-flex;
     align-items: center;
+    height: 1lh;
     flex: none;
   }
 
@@ -92,6 +94,8 @@
     letter-spacing: -0.015em;
     color: var(--foreground, oklch(0.2 0.01 286));
     min-width: 0;
+    /* Only a figure wider than the whole card breaks, so it never runs onto the next card. */
+    overflow-wrap: anywhere;
   }
 
   .hr-number-chart[data-size="md"] .hr-number-value {
@@ -104,9 +108,10 @@
     font-size: 1.5rem;
   }
 
-  /* A loss is the one case where the figure itself carries colour. */
+  /* A loss is the one case where the figure itself carries colour. The plain red is 4.38:1 on
+     the card, under AA, so it takes the chart colours' own 15% of the text. */
   .hr-number-chart[data-negative] .hr-number-value {
-    color: var(--destructive);
+    color: color-mix(in oklab, var(--destructive) 85%, var(--foreground));
   }
 
   .hr-number-delta {
@@ -177,9 +182,8 @@
     font-size: 0.75rem;
     line-height: 1.4;
     color: var(--muted-foreground, oklch(0.5 0.01 286));
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   .hr-number-share {
@@ -188,8 +192,23 @@
     color: var(--foreground, oklch(0.2 0.01 286));
   }
 
+  /* The card's edge is a shadow and the rail is a fill. High contrast drops both. */
+  @media (forced-colors: active) {
+    .hr-number-chart:not([data-bare]) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+    .hr-number-track {
+      outline: 1px solid;
+    }
+    .hr-number-fill {
+      background: CanvasText !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hr-number-fill {
+      transition: none;
       animation: none;
     }
   }
