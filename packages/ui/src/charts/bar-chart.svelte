@@ -11,6 +11,7 @@
 	import BarLines from "#src/charts/bar-lines.svelte";
 	import { chartTable, withDetails } from "#src/charts/chart-a11y.js";
 	import ReferenceLine, { type ChartReference } from "#src/charts/reference-line.svelte";
+	import { HoverPoint } from "#src/charts/hover-point.svelte.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand, type ScaleBand } from "d3-scale";
@@ -134,32 +135,18 @@
 	// =========================
 	const propsId = $props.id();
 	const uid = `hr-bar-${propsId}`;
-	let active = $state<TData | null>(null);
+	const hover = new HoverPoint<TData, ChartState<TData, ScaleBand<string>, ScaleBand<string>>>();
+	const active = $derived(hover.active);
 	/** The legend row under the pointer: its bars or line stay, the others step back. */
 	let pointedAt = $state<number | null>(null);
-	let context = $state<ChartState<TData, ScaleBand<string>, ScaleBand<string>>>();
+	const context = $derived(hover.context);
 
 	// =========================
 	// FUNCTIONS
 	// =========================
 
-	// WHY: the tooltip header calls this so it re-runs per active band; an unread {@const} runs once.
-
-	// The microtask defers the state write out of template evaluation.
-	function trackActive(d: TData): string {
-		queueMicrotask(() => {
-			active = d;
-		});
-		return formatX(d[xKey]);
-	}
-
 	function step(i: number | null) {
-		if (i === null) {
-			context?.tooltip.hide();
-			active = null;
-			return;
-		}
-		context?.tooltip.show({ data: data[i] });
+		hover.step(i === null ? null : data[i]);
 	}
 
 	function valueOf(d: TData): number {
@@ -362,9 +349,7 @@
 		},
 	]}
 	style:--hr-bar-zero={zeroAt === undefined ? undefined : `${zeroAt}px`}
-	onpointerleave={(e) => {
-		if (e.pointerType !== "touch") active = null;
-	}}
+	onpointerleave={hover.leave}
 >
 	{#if showFigure && reading}
 		<Figure
@@ -431,7 +416,7 @@
 					right: axes ? 48 : 12,
 				}}
 				tooltipContext={{ mode: "band" }}
-				bind:context
+				bind:context={hover.context}
 			>
 				<Svg aria-hidden="true">
 					{#if horizontal}
@@ -551,7 +536,7 @@
 					xOffset={TOOLTIP_GAP}
 				>
 					{#snippet children({ data: d })}
-						<Tooltip.Header value={trackActive(d as TData)} />
+						<Tooltip.Header value={hover.track(d as TData, formatX((d as TData)[xKey]))} />
 						<Tooltip.List>
 							{#if series}
 								{#each series as s (s.key)}

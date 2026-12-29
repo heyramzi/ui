@@ -19,6 +19,7 @@
 	import AreaDither from "#src/charts/area-dither.svelte";
 	import AxisPill from "#src/charts/axis-pill.svelte";
 	import Backdrop from "#src/charts/backdrop.svelte";
+	import { HoverPoint } from "#src/charts/hover-point.svelte.js";
 	import ChartHead from "#src/charts/chart-head.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { TICK_DROP } from "#src/charts/label-ticks.js";
@@ -46,7 +47,12 @@
 		type ChartReference,
 		type ChartXReference,
 	} from "#src/charts/reference-line.svelte";
-	import { smoothSeries, ticksForWidth, type Smoothing } from "#src/charts/smoothing.js";
+	import {
+		smoothSeries,
+		smoothedLabel,
+		ticksForWidth,
+		type Smoothing,
+	} from "#src/charts/smoothing.js";
 	import { pointerMode } from "#src/charts/plot-x.js";
 	import { sinks, stackSeries } from "#src/charts/stack.js";
 	import { axisTop, fitAxis, labelAtEnd } from "#src/charts/value-axis.js";
@@ -171,26 +177,18 @@
 	// =========================
 	const propsId = $props.id();
 	const uid = `hr-area-${propsId}`;
-	let active = $state<TData | null>(null);
+	const hover = new HoverPoint<TData, ChartState<TData>>();
+	const active = $derived(hover.active);
 	/** The legend row under the pointer: its area stays, the others step back. */
 	let pointedAt = $state<number | null>(null);
-	let context = $state<ChartState<TData>>();
 
-	// ========================= FUNCTIONS ========================= WHY: called from the tooltip header's value expression so it re-runs on every active-point change; an unread {@const} side effect only evaluates once.
-
-	// The microtask defers the state write out of template evaluation.
-	function trackActive(d: TData): string {
-		queueMicrotask(() => {
-			active = d;
-		});
-		return pointLabel(d);
-	}
+	// =========================
+	// FUNCTIONS
+	// =========================
 
 	/** What a drawn point is: a day, the week it opens, or the end of a 7 or 28-day average. */
 	function pointLabel(d: TData): string {
-		const x = formatX(d[xKey]);
-		if (mode === "weekly") return words.weekOf(x);
-		return mode === "rolling" ? words.averageTo(x, smoothed.window) : x;
+		return smoothedLabel(formatX(d[xKey]), smoothed, words);
 	}
 
 	/** A right-axis series has its own scale, so only its line is drawn. */
@@ -204,12 +202,7 @@
 	}
 
 	function step(i: number | null) {
-		if (i === null) {
-			context?.tooltip.hide();
-			active = null;
-			return;
-		}
-		context?.tooltip.show({ data: plotData[i] });
+		hover.step(i === null ? null : plotData[i]);
 	}
 
 	// =========================
@@ -322,12 +315,7 @@
 <!-- =========================== -->
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div
-	class={["hr-area-chart", { "hr-chart-fill": grows }, className]}
-	onpointerleave={(e) => {
-		if (e.pointerType !== "touch") active = null;
-	}}
->
+<div class={["hr-area-chart", { "hr-chart-fill": grows }, className]} onpointerleave={hover.leave}>
 	<ChartHead
 		{series}
 		row={display}
@@ -373,7 +361,7 @@
 					padding={{ left: 48, bottom: 28, top: xReference ? 24 : 8, right: axes ? 48 : 12 }}
 					tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 					motion={several ? DOMAIN_MOTION : undefined}
-					bind:context
+					bind:context={hover.context}
 				>
 					<Svg aria-hidden="true">
 						<g class="hr-axis-tone" style:--hr-axis-tone={leftTone}>
@@ -493,7 +481,7 @@
 					</Svg>
 					<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
 						{#snippet children({ data: d })}
-							<Tooltip.Header value={trackActive(d as TData)} />
+							<Tooltip.Header value={hover.track(d as TData, pointLabel(d as TData))} />
 							<Tooltip.List>
 								{#each tooltipRows(d as TData, readout) as row, i (i)}
 									<Tooltip.Item label={row.label} value={row.value} color={row.color} />

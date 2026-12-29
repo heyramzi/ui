@@ -25,6 +25,12 @@ export const averageLabel = (days: number) => `${days}-day average`;
 export const ROLLING_LABEL = averageLabel(7);
 export const weekOf = (start: string) => `Week of ${start}`;
 export const averageTo = (end: string, days = 7) => `${averageLabel(days)} to ${end}`;
+/** What a drawn point stands for: its own day, the week it opens, or the end of an average. */
+export const smoothedLabel = (
+  x: string,
+  { mode, window }: Pick<Smoothed<unknown>, "mode" | "window">,
+  words: { weekOf: (start: string) => string; averageTo: (end: string, days: number) => string },
+) => (mode === "weekly" ? words.weekOf(x) : mode === "rolling" ? words.averageTo(x, window) : x);
 /** What a point the collector never measured reads as, where a number would claim a 0. */
 export const NO_DATA = "No data";
 

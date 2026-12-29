@@ -18,13 +18,14 @@
 		type ChartState,
 	} from "layerchart";
 	import { chartTable } from "#src/charts/chart-a11y.js";
+	import { HoverPoint } from "#src/charts/hover-point.svelte.js";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
 	import { scaleBand } from "d3-scale";
 	import { curveMonotoneX } from "d3-shape";
 	import LoneDots from "#src/charts/lone-dots.svelte";
 	import Reveal from "#src/charts/reveal.svelte";
-	import { smoothSeries, type Smoothing } from "#src/charts/smoothing.js";
+	import { smoothSeries, smoothedLabel, type Smoothing } from "#src/charts/smoothing.js";
 	import ZeroLine from "#src/charts/zero-line.svelte";
 
 	// =========================
@@ -98,39 +99,27 @@
 	// =========================
 	// STATE
 	// =========================
-	let active = $state<TData | null>(null);
-	let context = $state<ChartState<TData>>();
+	const propsId = $props.id();
+	const uid = `hr-spark-${propsId}`;
+	const hover = new HoverPoint<TData, ChartState<TData>>();
+	const active = $derived(hover.active);
 
-	// ========================= FUNCTIONS ========================= WHY: called from the tooltip header's value expression so it re-runs on every active-point change; an unread {@const} side effect only evaluates once.
-
-	// The microtask defers the state write out of template evaluation.
-	function trackActive(d: TData): string {
-		queueMicrotask(() => {
-			active = d;
-		});
-		return pointLabel(d);
-	}
+	// =========================
+	// FUNCTIONS
+	// =========================
 
 	function pointLabel(d: TData): string {
-		const x = formatX(d[xKey]);
-		if (mode === "weekly") return words.weekOf(x);
-		return mode === "rolling" ? words.averageTo(x, smoothed.window) : x;
+		return smoothedLabel(formatX(d[xKey]), smoothed, words);
 	}
 
 	function step(i: number | null) {
-		if (i === null) {
-			context?.tooltip.hide();
-			active = null;
-			return;
-		}
-		context?.tooltip.show({ data: data[i] });
+		hover.step(i === null ? null : data[i]);
 	}
 
 	// =========================
 	// DERIVED
 	// =========================
 	const words = $derived(chartLabels(labels));
-	const uid = `hr-spark-${Math.random().toString(36).slice(2, 8)}`;
 	const smoothed = $derived(
 		smoothing
 			? smoothSeries(input, xKey, [yKey], smoothing)
@@ -200,9 +189,7 @@
 	class={["hr-sparkline", className, { "hr-sparkline-has-active": active !== null }]}
 	aria-hidden={bare ? "true" : undefined}
 	data-bare={bare ? "" : undefined}
-	onpointerleave={(e) => {
-		if (e.pointerType !== "touch") active = null;
-	}}
+	onpointerleave={hover.leave}
 >
 	{#if data.length > 0}
 		<ChartPlot
@@ -221,7 +208,7 @@
 				{yDomain}
 				{padding}
 				tooltipContext={{ mode: bars ? "band" : "quadtree-x" }}
-				bind:context
+				bind:context={hover.context}
 			>
 				<Svg aria-hidden="true">
 					<LinearGradient id={uid} vertical>
@@ -264,7 +251,7 @@
 				{#if !bare}
 					<Tooltip.Root>
 						{#snippet children({ data: d })}
-							<Tooltip.Header value={trackActive(d as TData)} />
+							<Tooltip.Header value={hover.track(d as TData, pointLabel(d as TData))} />
 							<Tooltip.List>
 								<Tooltip.Item
 									label={valueLabel}

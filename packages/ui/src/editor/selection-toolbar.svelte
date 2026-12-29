@@ -15,9 +15,8 @@
 		TextUnderline,
 	} from "phosphor-svelte";
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
-	import { keyLabel } from "#src/editor/editor-keys.js";
 	import LinkField from "#src/editor/link-field.svelte";
-	import { TOOL } from "#src/editor/tool-class.js";
+	import ToolButton from "#src/editor/tool-button.svelte";
 	import { topLayer } from "#src/editor/top-layer.js";
 	import {
 		KIND_ICONS,
@@ -28,7 +27,6 @@
 	} from "#src/editor/turn-into.js";
 	import { Button } from "#src/ui/button/index.js";
 	import * as DropdownMenu from "#src/ui/dropdown-menu/index.js";
-	import { Kbd } from "#src/ui/kbd/index.js";
 	import * as Popover from "#src/ui/popover/index.js";
 	import { Separator } from "#src/ui/separator/index.js";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
@@ -258,32 +256,6 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-{#snippet tool(
-	label: string,
-	Icon: typeof TextB,
-	run: () => void,
-	pressed?: boolean,
-	keys?: string,
-)}
-	<Tooltip.Root>
-		<Tooltip.Trigger aria-label={label} aria-pressed={pressed} onclick={run}>
-			{#snippet child({ props: trigger })}
-				<Toolbar.Button {...trigger}>
-					{#snippet child({ props })}
-						<Button {...props} variant="ghost" size="sm" icon class={TOOL}>
-							<Icon aria-hidden="true" class="size-4" weight={pressed ? "bold" : "regular"} />
-						</Button>
-					{/snippet}
-				</Toolbar.Button>
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content>
-			{label}
-			{#if keys}<Kbd>{keyLabel(keys)}</Kbd>{/if}
-		</Tooltip.Content>
-	</Tooltip.Root>
-{/snippet}
-
 <Popover.Root
 	bind:open={
 		() => shown,
@@ -366,10 +338,25 @@
 									</DropdownMenu.Root>
 									<Separator orientation="vertical" class="mx-1 h-4 self-center" />
 									{#each marks as m (m.name)}
-										{@render tool(m.label, m.icon, m.run, isActive(m.name), m.keys)}
+										{const on = $derived(isActive(m.name))}
+										<ToolButton
+											label={m.label}
+											keys={m.keys}
+											icon={m.icon}
+											bold={on}
+											pressed={on}
+											run={m.run}
+										/>
 									{/each}
 									<Separator orientation="vertical" class="mx-1 h-4 self-center" />
-									{@render tool(labels.link, LinkSimple, openLink, linked, "mod+K")}
+									<ToolButton
+										label={labels.link}
+										keys="mod+K"
+										icon={LinkSimple}
+										bold={linked}
+										pressed={linked}
+										run={openLink}
+									/>
 								{/if}
 							</div>
 						</Tooltip.Provider>

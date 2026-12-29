@@ -5,58 +5,11 @@
 
 @layer components {
   .hr-gauge {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    aspect-ratio: 1;
-    container-type: size;
-  }
-
-  .hr-gauge svg {
-    grid-area: 1 / 1;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+    --value-max: max(0.78rem, 11cqmin);
   }
 
   .hr-gauge .center {
-    grid-area: 1 / 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 0.15cqmin;
-    /* WHY: keep the readout inside the inner ring so long values never collide
-  	   with the notches. */
-    width: var(--room);
-    text-align: center;
-    pointer-events: none;
-  }
-
-  .hr-gauge .value {
-    /* A digit is about 0.58em wide, so a long figure shrinks until it fits. */
-    font-size: clamp(0.5625rem, calc(var(--room) / var(--chars) / 0.58), max(0.78rem, 11cqmin));
-    white-space: nowrap;
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--foreground);
-  }
-
-  .hr-gauge .label {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    max-width: 90%;
-    margin-top: 1.5cqmin;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    font-size: max(0.6875rem, 5cqmin);
-    font-weight: 500;
-    line-height: 1.25;
-    color: var(--muted-foreground);
   }
 
   /* WHY: active paint comes from the fill attribute (flat or gradient url), so

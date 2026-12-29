@@ -181,6 +181,19 @@
 	);
 </script>
 
+{#snippet more()}
+	{#if commandCut || expanded}
+		<button
+			type="button"
+			class="text-muted-foreground hover:text-foreground text-xs underline-offset-2 hover:underline"
+			aria-expanded={expanded}
+			onclick={() => (expanded = !expanded)}
+		>
+			{expanded ? "Show less" : "Show all"}
+		</button>
+	{/if}
+{/snippet}
+
 <!-- Only a waiting item is a card; the card step draws its own hairline, so a border here
      doubles it. Focusable so j and k move card to card. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -281,16 +294,7 @@
 								{message.body}
 							</p>
 						</div>
-						{#if commandCut || expanded}
-							<button
-								type="button"
-								class="text-muted-foreground hover:text-foreground text-xs underline-offset-2 hover:underline"
-								aria-expanded={expanded}
-								onclick={() => (expanded = !expanded)}
-							>
-								{expanded ? "Show less" : "Show all"}
-							</button>
-						{/if}
+						{@render more()}
 					</section>
 				{:else if facts.command}
 					<div class="flex flex-col items-start gap-1">
@@ -307,16 +311,7 @@
 								)}><span class="text-muted-foreground select-none"
 									>{facts.command.tool} </span>{facts.command.text}</pre>
 						</div>
-						{#if commandCut || expanded}
-							<button
-								type="button"
-								class="text-muted-foreground hover:text-foreground text-xs underline-offset-2 hover:underline"
-								aria-expanded={expanded}
-								onclick={() => (expanded = !expanded)}
-							>
-								{expanded ? "Show less" : "Show all"}
-							</button>
-						{/if}
+						{@render more()}
 					</div>
 				{/if}
 				{#each facts.lines as line, i (i)}

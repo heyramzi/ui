@@ -3,8 +3,8 @@
 	// IMPORTS
 	// =========================
 	import { Toolbar } from "bits-ui";
+	import ToolButton from "#src/editor/tool-button.svelte";
 	import { topLayer } from "#src/editor/top-layer.js";
-	import { Button } from "#src/ui/button/index.js";
 	import * as Popover from "#src/ui/popover/index.js";
 	import { Separator } from "#src/ui/separator/index.js";
 	import * as Tooltip from "#src/ui/tooltip/index.js";
@@ -24,7 +24,6 @@
 	type Tool = {
 		label: string;
 		icon: typeof Trash;
-		destructive?: boolean;
 		run: () => void;
 	};
 
@@ -68,32 +67,6 @@
 <!-- =========================== -->
 <!-- MARKUP -->
 <!-- =========================== -->
-{#snippet tool(t: Tool)}
-	<Tooltip.Root>
-		<Tooltip.Trigger aria-label={t.label} onclick={t.run}>
-			{#snippet child({ props: trigger })}
-				<Toolbar.Button {...trigger}>
-					{#snippet child({ props })}
-						<Button
-							{...props}
-							variant="ghost"
-							size="sm"
-							icon
-							class={[
-								"text-muted-foreground",
-								t.destructive && "hover:bg-destructive/10 hover:text-destructive-ink",
-							]}
-						>
-							<t.icon aria-hidden="true" class="size-4" />
-						</Button>
-					{/snippet}
-				</Toolbar.Button>
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content>{t.label}</Tooltip.Content>
-	</Tooltip.Root>
-{/snippet}
-
 <!-- Not portaled, so a press in it is still a press in the editor. Focus stays in the text when it opens. -->
 <Popover.Root bind:open>
 	<Popover.Content
@@ -122,15 +95,15 @@
 						<Tooltip.Provider>
 							<div {...root}>
 								{#each ALIGN as t (t.label)}
-									{@render tool(t)}
+									<ToolButton {...t} />
 								{/each}
 								<Separator orientation="vertical" class="mx-1 h-4 self-center" />
-								{@render tool({
-									label: "Delete image",
-									icon: Trash,
-									destructive: true,
-									run: onDelete,
-								})}
+								<ToolButton
+									label="Delete image"
+									icon={Trash}
+									class="hover:bg-destructive/10 hover:text-destructive-ink"
+									run={onDelete}
+								/>
 							</div>
 						</Tooltip.Provider>
 					{/snippet}

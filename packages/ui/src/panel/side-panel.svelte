@@ -11,10 +11,10 @@
 	import * as Sheet from "#src/ui/sheet/index.js";
 	import { OpenIn, type OpenInTool } from "#src/components/open-in/index.js";
 	import { CopyButton } from "#src/components/copy/index.js";
-	import { TONE_TEXT, type Tone } from "#src/lib/tone.js";
+	import type { Tone } from "#src/lib/tone.js";
 	import { cn } from "#src/lib/utils.js";
+	import RecordStats from "#src/record/record-stats.svelte";
 	import StatusBadge from "#src/status/status-badge.svelte";
-	import PopValue from "#src/charts/pop-value.svelte";
 
 	// =========================
 	// PROPS
@@ -76,12 +76,6 @@
 	// DERIVED
 	// =========================
 	let hasRow = $derived(badges.length > 0 || openIn.length > 0 || Boolean(handoff || actions));
-	const STAT_TONE = {
-		default: "",
-		muted: TONE_TEXT.neutral,
-		good: TONE_TEXT.success,
-		bad: TONE_TEXT.destructive,
-	} as const;
 	const WIDTH: Record<SidePanelWidth, string> = {
 		sm: "sm:max-w-sm",
 		md: "sm:max-w-md",
@@ -161,26 +155,7 @@
 						</div>
 					</div>
 				{/if}
-				{#if stats.length > 0}
-					<dl class="flex flex-wrap gap-x-6 gap-y-3 pt-3">
-						{#each stats as stat (stat.label)}
-							<div class="min-w-0">
-								<dt class="text-xs text-muted-foreground">{stat.label}</dt>
-								<dd
-									class={cn(
-										"text-lg leading-tight font-semibold tabular-nums",
-										STAT_TONE[stat.tone ?? "default"],
-									)}
-								>
-									<PopValue value={stat.value} />
-									{#if stat.sub}
-										<span class="ms-1 text-xs font-normal text-muted-foreground">{stat.sub}</span>
-									{/if}
-								</dd>
-							</div>
-						{/each}
-					</dl>
-				{/if}
+				<RecordStats {stats} gutter={false} class="gap-y-3 pt-3" />
 			</Sheet.Header>
 
 			<!-- The panel has no gap of its own, so the body gives back the margins that close one. -->

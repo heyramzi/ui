@@ -8,6 +8,7 @@
 	import { keyLabel } from "#src/editor/editor-keys.js";
 	import type { EditorLabels } from "#src/editor/editor-labels.js";
 	import LinkField from "#src/editor/link-field.svelte";
+	import ToolButton from "#src/editor/tool-button.svelte";
 	import { TOOL } from "#src/editor/tool-class.js";
 	import { Toolbar } from "bits-ui";
 	import { Button } from "#src/ui/button/index.js";
@@ -37,15 +38,6 @@
 		labels: EditorLabels;
 		onInsertYoutube: () => void;
 	}
-
-	type Tool = {
-		label: string;
-		keys?: string;
-		icon: typeof TextB;
-		bold?: boolean;
-		pressed?: boolean;
-		run: () => void;
-	};
 
 	// =========================
 	// PROPS
@@ -135,23 +127,6 @@
 	{#if keys}<Kbd>{keyLabel(keys)}</Kbd>{/if}
 {/snippet}
 
-{#snippet tool(t: Tool)}
-	<Tooltip.Root>
-		<Tooltip.Trigger aria-label={t.label} aria-pressed={t.pressed} onclick={t.run}>
-			{#snippet child({ props: trigger })}
-				<Toolbar.Button {...trigger}>
-					{#snippet child({ props })}
-						<Button {...props} variant="ghost" size="sm" icon class={TOOL}>
-							<t.icon aria-hidden="true" class="size-4" weight={t.bold ? "bold" : undefined} />
-						</Button>
-					{/snippet}
-				</Toolbar.Button>
-			{/snippet}
-		</Tooltip.Trigger>
-		<Tooltip.Content>{@render tip(t.label, t.keys)}</Tooltip.Content>
-	</Tooltip.Root>
-{/snippet}
-
 <Tooltip.Provider>
 	<Toolbar.Root aria-label="Formatting">
 		{#snippet child({ props: root })}
@@ -191,28 +166,28 @@
 
 					<div class="toolbar-divider"></div>
 
-					{@render tool({
-						label: labels.bold,
-						keys: "mod+B",
-						icon: TextB,
-						bold: true,
-						pressed: isActive("bold"),
-						run: () => editor?.chain().focus().toggleBold().run(),
-					})}
-					{@render tool({
-						label: labels.italic,
-						keys: "mod+I",
-						icon: TextItalic,
-						pressed: isActive("italic"),
-						run: () => editor?.chain().focus().toggleItalic().run(),
-					})}
-					{@render tool({
-						label: labels.strike,
-						keys: "mod+shift+S",
-						icon: TextStrikethrough,
-						pressed: isActive("strike"),
-						run: () => editor?.chain().focus().toggleStrike().run(),
-					})}
+					<ToolButton
+						label={labels.bold}
+						keys="mod+B"
+						icon={TextB}
+						bold
+						pressed={isActive("bold")}
+						run={() => editor?.chain().focus().toggleBold().run()}
+					/>
+					<ToolButton
+						label={labels.italic}
+						keys="mod+I"
+						icon={TextItalic}
+						pressed={isActive("italic")}
+						run={() => editor?.chain().focus().toggleItalic().run()}
+					/>
+					<ToolButton
+						label={labels.strike}
+						keys="mod+shift+S"
+						icon={TextStrikethrough}
+						pressed={isActive("strike")}
+						run={() => editor?.chain().focus().toggleStrike().run()}
+					/>
 
 					<div class="toolbar-divider"></div>
 
@@ -245,37 +220,37 @@
 
 					<div class="toolbar-divider"></div>
 
-					{@render tool({
-						label: labels.bulletList,
-						keys: "mod+shift+8",
-						icon: ListBullets,
-						pressed: isActive("bulletList"),
-						run: () => editor?.chain().focus().toggleBulletList().run(),
-					})}
-					{@render tool({
-						label: labels.orderedList,
-						keys: "mod+shift+7",
-						icon: ListNumbers,
-						pressed: isActive("orderedList"),
-						run: () => editor?.chain().focus().toggleOrderedList().run(),
-					})}
-					{@render tool({
-						label: labels.quote,
-						keys: "mod+shift+B",
-						icon: Quotes,
-						pressed: isActive("blockquote"),
-						run: () => editor?.chain().focus().toggleBlockquote().run(),
-					})}
+					<ToolButton
+						label={labels.bulletList}
+						keys="mod+shift+8"
+						icon={ListBullets}
+						pressed={isActive("bulletList")}
+						run={() => editor?.chain().focus().toggleBulletList().run()}
+					/>
+					<ToolButton
+						label={labels.orderedList}
+						keys="mod+shift+7"
+						icon={ListNumbers}
+						pressed={isActive("orderedList")}
+						run={() => editor?.chain().focus().toggleOrderedList().run()}
+					/>
+					<ToolButton
+						label={labels.quote}
+						keys="mod+shift+B"
+						icon={Quotes}
+						pressed={isActive("blockquote")}
+						run={() => editor?.chain().focus().toggleBlockquote().run()}
+					/>
 
 					{#if preset === "full"}
 						<div class="toolbar-divider"></div>
 
-						{@render tool({
-							label: labels.youtube,
-							icon: VideoCamera,
-							pressed: isActive("youtube"),
-							run: onInsertYoutube,
-						})}
+						<ToolButton
+							label={labels.youtube}
+							icon={VideoCamera}
+							pressed={isActive("youtube")}
+							run={onInsertYoutube}
+						/>
 					{/if}
 				{/if}
 			</div>

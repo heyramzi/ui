@@ -22,6 +22,7 @@
 		type ChartReference,
 		type ChartXReference,
 	} from "#src/charts/reference-line.svelte";
+	import { HoverPoint } from "#src/charts/hover-point.svelte.js";
 	import ChartHead from "#src/charts/chart-head.svelte";
 	import ChartPlot from "#src/charts/chart-plot.svelte";
 	import { chartLabels, type ChartLabels } from "#src/charts/labels.js";
@@ -180,20 +181,14 @@
 	// =========================
 	const propsId = $props.id();
 	const uid = `hr-line-${propsId}`;
-	let active = $state<TData | null>(null);
+	const hover = new HoverPoint<TData, ChartState<TData>>();
+	const active = $derived(hover.active);
 	/** The legend row under the pointer: its line stays, the others step back. */
 	let pointedAt = $state<number | null>(null);
-	let context = $state<ChartState<TData>>();
 
-	// ========================= FUNCTIONS ========================= WHY: called from the tooltip header's value expression so it re-runs on every active-point change; an unread {@const} side effect only evaluates once.
-
-	// The microtask defers the state write out of template evaluation.
-	function trackActive(d: TData): string {
-		queueMicrotask(() => {
-			active = d;
-		});
-		return formatX(d[xKey]);
-	}
+	// =========================
+	// FUNCTIONS
+	// =========================
 
 	/** Another series is pointed at in the legend. */
 	function stepsBack(i: number): boolean {
@@ -206,12 +201,7 @@
 	}
 
 	function step(i: number | null) {
-		if (i === null) {
-			context?.tooltip.hide();
-			active = null;
-			return;
-		}
-		context?.tooltip.show({ data: data[i] });
+		hover.step(i === null ? null : data[i]);
 	}
 
 	// =========================
@@ -259,12 +249,7 @@
 <!-- =========================== -->
 <!-- WHY: leaving only resets the hover readout; the keyboard path is ChartPlot's. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div
-	class={["hr-line-chart", { "hr-chart-fill": grows }, className]}
-	onpointerleave={(e) => {
-		if (e.pointerType !== "touch") active = null;
-	}}
->
+<div class={["hr-line-chart", { "hr-chart-fill": grows }, className]} onpointerleave={hover.leave}>
 	<ChartHead
 		{series}
 		row={display}
@@ -327,7 +312,7 @@
 					padding={{ left: 48, bottom: 28, top: xReference ? 24 : 8, right: 12 }}
 					tooltipContext={{ mode: pointerMode(data[0]?.[xKey]) }}
 					motion={several ? DOMAIN_MOTION : undefined}
-					bind:context
+					bind:context={hover.context}
 				>
 					<Svg aria-hidden="true">
 						<Axis placement="left" format={(v) => tick(Number(v))} ticks={axis.ticks} />
@@ -422,7 +407,7 @@
 					</Svg>
 					<Tooltip.Root x="data" y={TOOLTIP_TOP} xOffset={TOOLTIP_GAP}>
 						{#snippet children({ data: d })}
-							<Tooltip.Header value={trackActive(d as TData)} />
+							<Tooltip.Header value={hover.track(d as TData, formatX((d as TData)[xKey]))} />
 							<Tooltip.List>
 								{#each tooltipRows(d as TData, readout) as row, i (i)}
 									<Tooltip.Item label={row.label} value={row.value} color={row.color} />
