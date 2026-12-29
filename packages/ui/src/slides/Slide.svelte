@@ -152,6 +152,12 @@
 			transition-delay: 0s;
 		}
 
+		/* The ground covers the old slide at once and only the words arrive: a cross-fade drew two
+		   slides' words over each other. */
+		:global(.deck:not([data-view="overview"], [data-zoom])) .slide[data-active="true"] {
+			background: var(--deck-bg);
+		}
+
 		/*
 		 * The overview shows every slide. Opening and closing move them as one rigid grid, like a
 		 * camera pulling back or pushing in, so no slide gets its own delay.
@@ -194,7 +200,10 @@
 		.slide__surface[data-align="start"] {
 			display: flex;
 			flex-direction: column;
-			justify-content: center;
+			/* Too much text keeps its first line and scrolls, where plain centring cut both ends. */
+			justify-content: safe center;
+			overflow: hidden auto;
+			overflow-wrap: anywhere;
 			padding: var(--deck-pad);
 		}
 		.slide__surface[data-align="center"] {

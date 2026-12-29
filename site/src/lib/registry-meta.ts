@@ -561,7 +561,7 @@ export const meta: Record<string, Meta> = {
     title: "Slide deck",
     icon: "deck",
     description: "A deck with reveals, overview and print, on a canvas that scales.",
-    height: 380,
+    height: 1620,
   },
   "ai-prompt": {
     title: "Prompt input",

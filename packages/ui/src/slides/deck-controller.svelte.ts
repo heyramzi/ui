@@ -57,6 +57,9 @@ export type Zoom = { index: number; framed: boolean; running: boolean };
 /** Height the controls bar takes at the bottom of the overview, in px. */
 const CONTROLS_ROOM = 56;
 
+/** Room kept above and below the thumbnail the keys land on: its number is 25px deep. */
+const THUMB_ROOM = 32;
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /**
@@ -76,6 +79,10 @@ function isEditable(el: HTMLElement) {
   return el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName);
 }
 
+/** What a slide is called: its label, or the first heading on it. */
+export const titleOf = (entry: SlideEntry | undefined) =>
+  entry?.label ?? entry?.el?.querySelector("h1, h2, h3")?.textContent?.trim();
+
 const byDocumentOrder = (a: SlideEntry, b: SlideEntry) =>
   a.el && b.el
     ? a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING
@@ -91,6 +98,8 @@ export class DeckController {
   direction = $state<1 | -1>(1);
   zoom = $state<Zoom | null>(null);
   size = $state<Size>({ w: 0, h: 0 });
+  /** How far down the overview is scrolled, in px. Deck keeps the stage at it. */
+  scroll = $state(0);
 
   readonly options!: ControllerOptions;
   #listeners = new Set<Listener>();
@@ -122,15 +131,17 @@ export class DeckController {
   atStart = $derived(prevPosition(this.slides, this.position, this.options.loop) === null);
   atEnd = $derived(nextPosition(this.slides, this.position, this.options.loop) === null);
   fit = $derived(fitBox(this.size, this.canvas));
+  #room = $derived(this.options.controls === false ? 0 : CONTROLS_ROOM);
   grid = $derived(
     gridBoxes(
-      {
-        w: this.size.w,
-        h: Math.max(0, this.size.h - (this.options.controls === false ? 0 : CONTROLS_ROOM)),
-      },
+      { w: this.size.w, h: Math.max(0, this.size.h - this.#room) },
       this.canvas,
       this.visible.length,
     ),
+  );
+  /** The overview's full height when its thumbnails don't all fit the stage, else null. */
+  scrollHeight = $derived(
+    this.grid.height + this.#room > this.size.h + 1 ? this.grid.height + this.#room : null,
   );
 
   /** Where slide `index` sits right now: centred to fit, or in its overview cell. */
@@ -139,7 +150,8 @@ export class DeckController {
     const cell = this.grid.boxes[this.visible.indexOf(index)];
     if (zoom?.framed) {
       const target = this.grid.boxes[this.visible.indexOf(zoom.index)];
-      return cell && target ? frame(cell, target, this.fit) : this.fit;
+      const fit = { ...this.fit, y: this.fit.y + this.scroll };
+      return cell && target ? frame(cell, target, fit) : fit;
     }
     return this.overview || zoom ? cell : this.fit;
   }
@@ -208,7 +220,10 @@ export class DeckController {
     const open = force ?? !this.overview;
     if (open === this.overview) return;
     const index = this.position.index;
-    if (open) this.cursor = Math.max(0, this.visible.indexOf(index));
+    if (open) {
+      this.scroll = 0;
+      this.#moveCursor(this.visible.indexOf(index));
+    }
     this.view = open ? "overview" : "slide";
     this.#stopZoom();
     const ms = this.options.zoomMs?.() ?? 0;
@@ -242,7 +257,18 @@ export class DeckController {
   }
 
   #moveCursor(to: number) {
-    this.cursor = clamp(to, 0, this.visible.length - 1);
+    this.cursor = clamp(to, 0, Math.max(0, this.visible.length - 1));
+    this.#reveal(this.grid.boxes[this.cursor]);
+  }
+
+  /** Scrolls the overview just enough to show a thumbnail, its number and the row's gap. */
+  #reveal(cell: Box | undefined) {
+    if (!cell || this.scrollHeight === null) return;
+    const top = cell.y - THUMB_ROOM;
+    const bottom = cell.y + this.canvas.h * cell.scale + THUMB_ROOM + this.#room;
+    const max = this.scrollHeight - this.size.h;
+    if (top < this.scroll) this.scroll = clamp(top, 0, max);
+    else if (bottom > this.scroll + this.size.h) this.scroll = clamp(bottom - this.size.h, 0, max);
   }
 
   /**

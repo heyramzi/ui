@@ -18,7 +18,7 @@ Slide decks for Svelte 5. Slides lay out on a fixed canvas (960 by 540 px by def
 </Deck>
 ```
 
-Keys: arrows, Space (Shift+Space back), PageUp/PageDown, Home/End, `O` overview, `F` fullscreen, `P` presenter. Swipe works on touch. With several decks on a page, only the sole, focused or hovered deck answers keys.
+Keys: arrows, Space (Shift+Space back), PageUp/PageDown, Home/End, `O` overview, `F` fullscreen, `P` presenter. Swipe works on touch. A deck answers keys while focus is inside it, or while it fills the screen. An app that wants the whole page to drive it passes its own keys to `controller.handleKey(event)`.
 
 ## Deck props
 
@@ -86,4 +86,4 @@ Print gives one canvas per page, sized by an injected `@page` rule (960 by 540 p
 
 ## Accessibility
 
-The deck is a labelled region, inactive slides are `inert`, the progress bar has `role="progressbar"`, and a live region announces "Slide 3 of 12".
+The deck is a labelled region, inactive slides are `inert`, the progress bar has `role="progressbar"`, and a live region announces "Slide 3 of 12: Highlights" (the slide's `label`, or its first heading), then the words of each reveal.

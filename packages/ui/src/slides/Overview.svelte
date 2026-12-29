@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { DeckController } from "#src/slides/deck-controller.svelte.js";
+	import { titleOf, type DeckController } from "#src/slides/deck-controller.svelte.js";
 
 	interface Props {
 		deck: DeckController;
@@ -20,7 +20,7 @@
 <ol class="deck__tiles deck__chrome">
 	{#each deck.visible as slideIndex, n (slideIndex)}
 		{const box = $derived(deck.grid.boxes[n])}
-		{const label = $derived(deck.entries[slideIndex]?.label)}
+		{const label = $derived(titleOf(deck.entries[slideIndex]))}
 		{#if box}
 			<li
 				class="deck__tile-cell"
@@ -120,6 +120,21 @@
 		.deck__tile[aria-current="step"] .deck__tile-n {
 			color: var(--deck-on-accent);
 			background: var(--deck-accent);
+		}
+
+		/* High contrast draws every outline and drops the fill, so the current slide takes Highlight. */
+		@media (forced-colors: active) {
+			.deck__tile {
+				outline-offset: 0;
+			}
+			.deck__tile[aria-current="step"] {
+				outline: 4px solid Highlight;
+			}
+			.deck__tile[aria-current="step"] .deck__tile-n {
+				forced-color-adjust: none;
+				color: HighlightText;
+				background: Highlight;
+			}
 		}
 	}
 
