@@ -9,6 +9,10 @@
 		colors: Record<PenColor, string>;
 		/** Small, medium, large. */
 		sizes: readonly [string, string, string];
+		/** What a screen reader hears when the selection changes. English when left out. */
+		selected?: (names: readonly string[]) => string;
+		/** What it hears after a delete. English when left out. */
+		removed?: (count: number) => string;
 	}
 </script>
 
@@ -16,7 +20,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
-	import { Panel } from "@xyflow/svelte";
+	import { Panel, useSvelteFlowStore } from "@xyflow/svelte";
 	import { mergeProps, Toolbar } from "bits-ui";
 	import type { Snippet } from "svelte";
 	import "#src/canvas/pen/pen.css";
@@ -69,10 +73,25 @@
 	let styleBar = $state<HTMLElement | null>(null);
 	/** The value of the style bar item that had focus when its layout changed, or null when focus was elsewhere. */
 	let refocus: string | null = null;
+	const store = useSvelteFlowStore();
+	/** How many nodes the last delete took, until the selection changes again. */
+	let removed = $state(0);
 
 	// =========================
 	// DERIVED
 	// =========================
+	const selectedLabel = (names: readonly string[]) =>
+		names.length === 1 ? `${names[0] || "1"} selected` : `${names.length} selected`;
+	const removedLabel = (count: number) => `${count} removed`;
+
+	/* Svelte Flow announces a move and nothing else, so the selection is said here. */
+	let picked = $derived(store.nodes.filter((node) => node.selected));
+	let said = $derived.by(() => {
+		if (picked.length > 0)
+			return (labels.selected ?? selectedLabel)(picked.map((node) => node.ariaLabel ?? ""));
+		return removed > 0 ? (labels.removed ?? removedLabel)(removed) : "";
+	});
+
 	const BRUSHES = ["pen", "highlighter", "eraser"] as const;
 	const SHAPES = ["rectangle", "ellipse", "diamond"] as const;
 	const BRUSH_DOT = [4, 7, 11] as const;
@@ -91,6 +110,13 @@
 	// =========================
 	// EFFECTS
 	// =========================
+	// Nodes picked or brought back end the news of a delete, so the next one is said again.
+	let count = 0;
+	$effect(() => {
+		if (picked.length > 0 || store.nodes.length > count) removed = 0;
+		count = store.nodes.length;
+	});
+
 	$effect(() => {
 		if (isShapeTool(tool)) lastShape = tool;
 		if (isBrushTool(tool)) lastBrush = tool;
@@ -134,8 +160,32 @@
 			if (!node.matches(".svelte-flow__node") || !flow.contains(node)) return;
 			requestAnimationFrame(() => node.isConnected && node.focus());
 		};
+		const ondelete = (event: KeyboardEvent) => afterDelete(event, flow);
 		window.addEventListener("keydown", onkeydown);
-		return () => window.removeEventListener("keydown", onkeydown);
+		// Captured, so the nodes are counted before the host deletes them.
+		flow.addEventListener("keydown", ondelete, true);
+		return () => {
+			window.removeEventListener("keydown", onkeydown);
+			flow.removeEventListener("keydown", ondelete, true);
+		};
+	}
+
+	// A deleted node takes focus with it, and undo then has nothing to hear it. The board takes
+	// it, never the next node: Svelte Flow pans to a node that gets focus.
+	function afterDelete(event: KeyboardEvent, flow: HTMLElement) {
+		const node = event.target;
+		if (event.key !== "Delete" && event.key !== "Backspace") return;
+		if (!(node instanceof HTMLElement) || !node.matches(".svelte-flow__node")) return;
+		const before = store.nodes.length;
+		const settle = () => {
+			if (node.isConnected) return;
+			removed = before - store.nodes.length;
+			if (document.activeElement !== document.body) return;
+			flow.tabIndex = -1;
+			flow.focus({ preventScroll: true });
+		};
+		// Svelte Flow asks `onbeforedelete` first, so the node leaves a frame late.
+		requestAnimationFrame(() => requestAnimationFrame(settle));
 	}
 
 	function pickTool(value: string) {
@@ -155,6 +205,7 @@
 <!-- MARKUP -->
 <!-- =========================== -->
 <Panel position="center-left" class="cv-dock" {@attach keepNodeFocus}>
+	<p class="sr-only" role="status">{said}</p>
 	<Tooltip.Provider>
 		<div class="cv-row">
 			<Toolbar.Root

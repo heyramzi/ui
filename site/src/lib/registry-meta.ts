@@ -555,7 +555,7 @@ export const meta: Record<string, Meta> = {
     title: "Canvas",
     icon: "move",
     description: "A board for cards, arrows, shapes and freehand pen strokes.",
-    height: 460,
+    height: 2760,
   },
   "slide-deck": {
     title: "Slide deck",

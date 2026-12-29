@@ -187,9 +187,10 @@ export const blockNotes: Record<string, A11yNote> = {
       { keys: ["P"], does: "Opens the presenter view, when the deck has one." },
     ],
     notes: [
-      'The deck is a region named by its title. A live region says "Slide 3 of 12" when the slide changes.',
+      'The deck is a region named by its title. When the slide changes, a live region says "Slide 3 of 12: Highlights", from the slide\'s label or its first heading.',
       "A screen reader gets only the current slide. The others, and steps not shown yet, are hidden and can't take focus.",
-      "A step that appears isn't announced.",
+      "When a step appears, the live region reads its words.",
+      "On the first and last slide the arrow fades and keeps focus, so the keys go on working.",
       "The keys work while focus is inside the deck, or while it's fullscreen. Elsewhere Space and PageDown scroll the page as usual. Click the deck or Tab to it first.",
       "The presenter window puts focus on its deck when it opens.",
       "Space and Enter on a focused button or link stay with that control.",
@@ -218,14 +219,18 @@ export const blockNotes: Record<string, A11yNote> = {
         keys: ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
         does: "Moves the selected nodes 5px. Hold Shift for 20px.",
       },
-      { keys: ["Backspace", "Delete"], does: "Deletes the selected nodes." },
+      {
+        keys: ["Backspace", "Delete"],
+        does: "Deletes the selected nodes, and focus moves to the board.",
+      },
+      { keys: ["Cmd+Z", "Cmd+Shift+Z"], does: "Undoes and redoes, when the host wires them." },
       {
         keys: ["V", "H", "L", "P", "M", "E", "T", "R", "O", "D", "F"],
         does: "Picks the tool its tooltip names, while focus is on the canvas and not in a text field.",
       },
     ],
     notes: [
-      "A live region announces every arrow move.",
+      "A live region announces every arrow move, what is selected, and how many nodes a delete took away.",
       "Tools, colours and sizes are named radios that report checked, and each tool's tooltip and aria-keyshortcuts give its letter. resolveToolKey turns a key press into the tool, so a host binds the letters in one line.",
       'A node is named by its words: "Draw on me", "Rectangle: Idea", or "Pen stroke" for a drawing. The name follows edits.',
       "Drawing, placing a shape or text, connecting nodes and resizing a shape are still pointer only.",

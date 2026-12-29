@@ -120,6 +120,7 @@
 		{value}
 		{style}
 		{readonly}
+		tabindex={readonly ? -1 : undefined}
 		aria-label={ariaLabel}
 		oninput={(event) => onCommit(event.currentTarget.value, true)}
 		onfocus={() => (editing = true)}
