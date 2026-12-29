@@ -86,21 +86,21 @@ export const meta: Record<string, Meta> = {
     title: "Area chart",
     icon: "area",
     description: "Stacked or layered areas with a crosshair, soft edges and an entrance sweep.",
-    height: 380,
+    height: 1900,
   },
   "line-chart": {
     title: "Line chart",
     icon: "line",
     description:
       "Multi-series lines with markers and a dashed tail for the period still in progress.",
-    height: 380,
+    height: 1900,
   },
   "bar-chart": {
     title: "Bar chart",
     icon: "bar",
     description:
       "Vertical or horizontal bars, stacked series, and lines on the same or a second axis.",
-    height: 380,
+    height: 2250,
   },
   "donut-chart": {
     title: "Donut chart",
@@ -125,7 +125,7 @@ export const meta: Record<string, Meta> = {
     title: "Sparkline",
     icon: "activity",
     description: "A tiny trend line for tables and cards, with a dot on the latest value.",
-    height: 240,
+    height: 1150,
   },
   "number-chart": {
     title: "Number chart",
@@ -143,7 +143,7 @@ export const meta: Record<string, Meta> = {
     title: "Chart parts",
     icon: "dashboard",
     description:
-      "The legend, the sparkline, number and stat card variants, the center-value gauge and the five chart tokens.",
+      "The legend, the sparkline, number and stat card variants, the center-value gauge and the six chart tokens.",
     height: 1200,
   },
   button: {
