@@ -108,17 +108,28 @@ export const items: AtlasItem[] = levelsOf(
 const bySlug = new Map(items.map((item) => [item.slug, item]));
 export const itemBySlug = (slug: string) => bySlug.get(slug);
 
-/** What a part is built from and what uses it, each by level. Empty for a part that stands alone. */
-export const relationsOf = (item: AtlasItem) =>
-  [
-    { title: "Built from", slugs: item.uses },
-    { title: "Used by", slugs: item.usedBy },
-  ]
-    .map(({ title, slugs }) => ({
-      title,
-      levels: levelsOf(items.filter((one) => slugs.includes(one.slug))),
-    }))
-    .filter((relation) => relation.levels.length);
+/** What a part is built from and what uses it, each by level. Both sides are always there. */
+export function relationsOf(item: AtlasItem) {
+  const name = titleOf(item.slug);
+  return [
+    {
+      title: "Built from",
+      slugs: item.uses,
+      means: `Change one of these and ${name} can change too.`,
+      none: "It uses no other part of the kit.",
+    },
+    {
+      title: "Used by",
+      slugs: item.usedBy,
+      means: `Change ${name} and these can change too.`,
+      none: "No other part of the kit uses it.",
+    },
+  ].map(({ slugs, ...side }) => ({
+    ...side,
+    count: slugs.length,
+    levels: levelsOf(items.filter((one) => slugs.includes(one.slug))),
+  }));
+}
 
 const origins = new Map(items.map((item) => [item.slug, originOf(item)]));
 /** Whether a component is shadcn's, shadcn's with our changes, or ours. */

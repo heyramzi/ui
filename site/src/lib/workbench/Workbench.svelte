@@ -29,6 +29,7 @@
 		titleOf,
 	} from "#lib/workbench/kit.js";
 	import KitMap from "#lib/workbench/KitMap.svelte";
+	import LayerIcon from "#lib/workbench/LayerIcon.svelte";
 	import { Queue } from "#lib/workbench/queue.svelte.js";
 	import Rail from "#lib/workbench/Rail.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
@@ -214,7 +215,10 @@
 			<Sidebar.Trigger class="lg:hidden" aria-label="Components" />
 			<div class="flex min-w-0 flex-1 items-baseline gap-2 py-2">
 				<h1 class="truncate text-lg font-semibold tracking-tight">{titleOf(slug)}</h1>
-				<span class="text-xs text-muted-foreground max-sm:hidden">
+				<span
+					class="flex items-center gap-1.5 self-center text-xs text-muted-foreground max-sm:hidden"
+				>
+					<LayerIcon layer={item.layer} />
 					{LAYER_TITLE[item.layer].slice(0, -1)}
 					{isOurs(item) ? "made by us" : "from shadcn"}<span class="max-2xl:hidden">
 						: {LAYER_MEANS[item.layer]}

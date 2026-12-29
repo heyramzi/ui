@@ -20,7 +20,8 @@
 		SEVERITY,
 		titleOf,
 	} from "#lib/workbench/kit.js";
-	import { LAYERS } from "#lib/workbench/types.js";
+	import LayerIcon from "#lib/workbench/LayerIcon.svelte";
+	import { LAYERS, type Layer } from "#lib/workbench/types.js";
 
 	// Every component in its layer. Pointing at one lights what it's built from and what uses it,
 	// and a rule lights the ones that break it.
@@ -128,9 +129,11 @@
 	</ul>
 {/snippet}
 
-{#snippet band(title: string, facts: string[])}
+{#snippet band(title: string, facts: string[], layer?: Layer)}
 	<header class="flex items-baseline gap-3 xl:block xl:pt-1.5">
-		<h2 class="text-sm font-semibold">{title}</h2>
+		<h2 class="flex items-center gap-1.5 text-sm font-semibold">
+			{#if layer}<LayerIcon {layer} />{/if}{title}
+		</h2>
 		{#each facts as fact (fact)}
 			<p class="text-xs text-muted-foreground tabular-nums xl:mt-1">{fact}</p>
 		{/each}
@@ -194,10 +197,11 @@
 	>
 		{#each bands as { layer, own, breaks } (layer)}
 			<section class="grid gap-x-4 gap-y-2 xl:grid-cols-[8rem_minmax(0,1fr)]">
-				{@render band(LAYER_TITLE[layer], [
-					plural(own.length, "component"),
-					...(breaks ? [plural(breaks, "break")] : []),
-				])}
+				{@render band(
+					LAYER_TITLE[layer],
+					[plural(own.length, "component"), ...(breaks ? [plural(breaks, "break")] : [])],
+					layer,
+				)}
 				<div class="space-y-3">
 					{#each HALVES as { key, title, holds } (key)}
 						{const half = own.filter(holds)}

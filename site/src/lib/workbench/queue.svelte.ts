@@ -6,7 +6,6 @@ import {
   groupKeyOf,
   groupsOf,
   isUnused,
-  itemBySlug,
   items,
   originFor,
   titleOf,
@@ -20,16 +19,15 @@ const KEY = "ui-workbench-rail";
 const KEYS = GROUPINGS.flatMap(({ value }) => groupsOf(items, value).map(({ key }) => key));
 
 /** What the browser kept, less anything the kit no longer has. A blocked or broken store holds nothing. */
-function kept(): { by: Grouping; opened: string[]; closed: string[] } {
+function kept(): { by: Grouping; closed: string[] } {
   try {
-    const { by, opened, closed } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    const { by, closed } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     return {
       by: GROUPINGS.find(({ value }) => value === by)?.value ?? "level",
-      opened: Array.isArray(opened) ? opened.filter((slug) => itemBySlug(slug)) : [],
       closed: Array.isArray(closed) ? KEYS.filter((key) => closed.includes(key)) : [],
     };
   } catch {
-    return { by: "level", opened: [], closed: [] };
+    return { by: "level", closed: [] };
   }
 }
 
@@ -40,26 +38,20 @@ export class Queue {
   /** Keeps only what no app uses. */
   unused = $state(false);
 
-  /** The rows that show what they're built from and what uses them. */
-  #opened: SvelteSet<string>;
   /** The groups folded shut, by key. */
   #closed: SvelteSet<string>;
   #by = $state<Grouping>("level");
 
   constructor(unused = false) {
     this.unused = unused;
-    const { by, opened, closed } = kept();
+    const { by, closed } = kept();
     this.#by = by;
-    this.#opened = new SvelteSet(opened);
     this.#closed = new SvelteSet(closed);
   }
 
   #keep() {
     try {
-      localStorage.setItem(
-        KEY,
-        JSON.stringify({ by: this.#by, opened: [...this.#opened], closed: [...this.#closed] }),
-      );
+      localStorage.setItem(KEY, JSON.stringify({ by: this.#by, closed: [...this.#closed] }));
     } catch {
       // Storage is blocked or full, so it holds until the page closes.
     }
@@ -74,20 +66,13 @@ export class Queue {
     this.#keep();
   }
 
-  isOpen = (slug: string) => this.#opened.has(slug);
-  toggle = (slug: string) => {
-    if (!this.#opened.delete(slug)) this.#opened.add(slug);
-    this.#keep();
-  };
-
   /** A search looks in every group, so it draws them all. */
   isDrawn = (key: string) => this.searching || !this.#closed.has(key);
   toggleGroup = (key: string) => {
     if (!this.#closed.delete(key)) this.#closed.add(key);
     this.#keep();
   };
-  /** Whether the group that holds a part is drawn, and the way to open it. */
-  isShown = (item: AtlasItem) => this.isDrawn(groupKeyOf(item, this.#by));
+  /** Opens the group that holds a part. */
   show = (item: AtlasItem) => {
     if (this.#closed.delete(groupKeyOf(item, this.#by))) this.#keep();
   };

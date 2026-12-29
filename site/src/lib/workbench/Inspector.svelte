@@ -8,20 +8,19 @@
 	import { TONE_COLOR } from "@heyramzi/ui/lib/tone.js";
 	import { ORIGIN_LABEL, type Origin } from "#lib/origin.js";
 	import { creditsOf } from "#lib/credits.js";
-	import ItemLink from "#lib/workbench/ItemLink.svelte";
 	import {
 		aboutOf,
 		appsOf,
 		fileName,
 		originFor,
 		plural,
-		relationsOf,
 		ruleTitle,
 		SEVERITIES,
 		SEVERITY,
 		sourceUrl,
 	} from "#lib/workbench/kit.js";
 	import MotionList from "#lib/workbench/MotionList.svelte";
+	import Relations from "#lib/workbench/Relations.svelte";
 	import type { Played } from "#lib/workbench/recorder.js";
 	import type { AtlasItem, Finding } from "#lib/workbench/types.js";
 
@@ -70,28 +69,7 @@
 
 <div class="space-y-7 p-4 pb-10">
 	<p class="text-(length:--text-control) text-pretty">{aboutOf(item.slug)}</p>
-	{#each relationsOf(item) as { title, levels } (title)}
-		<section class="space-y-3">
-			<SectionHeader
-				{title}
-				count={levels.reduce((sum, { parts }) => sum + parts.length, 0)}
-				countLabel="components"
-			/>
-			{#each levels as level (level.layer)}
-				<div class="space-y-1.5">
-					<h3 class="text-xs text-muted-foreground tabular-nums">
-						{level.title}
-						{level.parts.length}
-					</h3>
-					<ul class="grid grid-cols-2 gap-1">
-						{#each level.parts as one (one.slug)}
-							<li class="min-w-0"><ItemLink item={one} /></li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</section>
-	{/each}
+	<Relations {item} />
 
 	<section class="space-y-2">
 		<SectionHeader title="Origin" />
