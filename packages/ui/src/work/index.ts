@@ -40,3 +40,12 @@ export type {
   TimeRunning,
   TimeStopInfo,
 } from "#src/work/time/time-types.js";
+export { default as TaskLibrary } from "#src/work/library/task-library.svelte";
+export { groupLibrary, searchLibrary } from "#src/work/library/library-logic.js";
+export type { LibraryHit, LibrarySection } from "#src/work/library/library-logic.js";
+export { DEFAULT_LIBRARY_LABELS } from "#src/work/library/library-types.js";
+export type {
+  LibraryGroup,
+  LibraryTask,
+  TaskLibraryLabels,
+} from "#src/work/library/library-types.js";

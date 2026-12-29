@@ -156,6 +156,7 @@ export const sections: Section[] = [
           "status-icon",
           "work-parts",
           "task-list",
+          "task-library",
           "kanban-board",
           "task-gantt",
           "side-panel",

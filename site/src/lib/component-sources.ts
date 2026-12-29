@@ -126,6 +126,11 @@ export const componentSources: Record<string, string[]> = {
   "animated-beam": ["packages/ui/src/effects/animated-beam/AnimatedBeam.svelte"],
   "kanban-board": ["packages/ui/src/work/kanban-board.svelte"],
   "task-list": ["packages/ui/src/work/task-list.svelte"],
+  "task-library": [
+    "packages/ui/src/work/library/task-library.svelte",
+    "packages/ui/src/work/library/library-logic.ts",
+    "packages/ui/src/work/library/library-types.ts",
+  ],
   "task-gantt": ["packages/ui/src/work/task-gantt.svelte"],
   "status-badge": ["packages/ui/src/status/status-badge.svelte"],
   "status-dot": ["packages/ui/src/status/status-dot.svelte"],

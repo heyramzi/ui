@@ -173,6 +173,20 @@ export const blocks: Record<string, string> = {
   {/snippet}
 </TaskList>`,
 
+  "task-library": `
+<TaskLibrary
+  {tasks}
+  {groups}
+  selectedId={page.params.task}
+  hrefFor={(task) => \`/tasks/library/\${task.id}\`}
+  listHref="/tasks/library"
+  {headings}
+>
+  {#snippet document(task)}
+    <DocumentBody html={task.html} />
+  {/snippet}
+</TaskLibrary>`,
+
   "task-gantt": `
 <TaskGantt
   items={tasks}

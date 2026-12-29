@@ -15,6 +15,8 @@
 	// =========================
 	interface Props {
 		title: string;
+		/** Who the page belongs to, right under the title. */
+		byline?: string;
 		/** One line under the title. Optional: a page with nothing to add leaves it out. */
 		summary?: string;
 		icon?: Component<{
@@ -26,6 +28,8 @@
 		section?: string;
 		/** Already worded and localised: "Updated 30 Jul 2026". */
 		updated?: string;
+		/** The page's own properties, as `PropertyRow`s at the foot of the header. */
+		facts?: Snippet;
 		/** Room at the right of the title for a page's own controls. */
 		actions?: Snippet;
 		/** The document's h2s, which the contents rail walks. Under two, there's no rail. */
@@ -36,8 +40,11 @@
 		locate?: LocateHeading;
 		/** Changes when the page is swapped without navigation, so the pane returns to the top. */
 		resetKey?: string;
-		/** The reading column's width. `wide` is for a document that brings tables and boards. */
-		measure?: "prose" | "wide";
+		/**
+		 * The reading column's width. `wide` is for a document that brings tables and boards,
+		 * `narrow` holds about 80 characters a line for one read top to bottom.
+		 */
+		measure?: "narrow" | "prose" | "wide";
 		/** The scroll box, for a document that has to place things inside it. */
 		scroller?: HTMLElement | null;
 		children: Snippet;
@@ -48,10 +55,12 @@
 	// =========================
 	let {
 		title,
+		byline,
 		summary,
 		icon: Icon,
 		section,
 		updated,
+		facts,
 		actions,
 		headings = [],
 		contentsLabel,
@@ -105,11 +114,15 @@
 	{/if}
 
 	<div
-		class="mx-auto flex w-full gap-10 px-5 @2xl/page:px-8 {measure === 'wide'
-			? 'max-w-[84rem]'
-			: 'max-w-[68rem]'}"
+		class={[
+			"mx-auto flex w-full gap-10 px-5 @2xl/page:px-8",
+			measure === "wide" ? "max-w-[84rem]" : "max-w-[68rem]",
+			measure === "narrow" && "justify-center",
+		]}
 	>
-		<article class="min-w-0 flex-1 pb-20 pt-8 @2xl/page:pt-10">
+		<article
+			class={["min-w-0 flex-1 pb-20 pt-8 @2xl/page:pt-10", measure === "narrow" && "max-w-[38rem]"]}
+		>
 			<header class="mb-8 border-b border-border pb-6">
 				<div class="flex items-start gap-4">
 					{#if Icon}
@@ -125,6 +138,9 @@
 						>
 							{title}
 						</h1>
+						{#if byline}
+							<p class="mt-1 text-sm text-muted-foreground">{byline}</p>
+						{/if}
 						{#if summary}
 							<p
 								class="mt-1.5 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground text-pretty"
@@ -150,6 +166,9 @@
 						<div class="flex shrink-0 items-center gap-2">{@render actions()}</div>
 					{/if}
 				</div>
+				{#if facts}
+					<div class="mt-4">{@render facts()}</div>
+				{/if}
 			</header>
 
 			{@render children()}

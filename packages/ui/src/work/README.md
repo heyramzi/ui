@@ -155,6 +155,43 @@ matches no group is drawn at the top level.
 />
 ```
 
+## Library
+
+`TaskLibrary` lists the jobs a team repeats and shows how each one is done. The list sits on the
+left, grouped, with who runs each task. The open task's SOP is on the right, with its contents
+list. Below 1024px the list is the page, and a task takes it over with a link back.
+
+You own the URL: `selectedId` comes from it and `hrefFor` writes it, so each task has its own link
+and the browser's back works. The search box covers the title, the owner, the lead and the SOP's
+section names, and a row names the section that matched.
+
+```svelte
+<TaskLibrary
+  tasks={data.tasks}
+  groups={[{ id: "content", label: "Content" }]}
+  selectedId={page.params.task}
+  hrefFor={(task) => `/tasks/library/${task.id}`}
+  listHref="/tasks/library"
+  headings={data.headings}
+>
+  {#snippet document()}
+    <DocumentBody html={data.html} />
+  {/snippet}
+</TaskLibrary>
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `tasks` | `LibraryTask[]` | `{ id, title, owner, lead, group, steps, hasSop, skill? }`. `steps` are the SOP's section names. |
+| `groups` | `LibraryGroup[]` | `{ id, label }`, in list order. |
+| `selectedId`, `hrefFor` | | The open task, and each task's URL. |
+| `listHref` | `string` | The library's URL with nothing open. Without it the phone's way back is a button, and the URL keeps the task. |
+| `document` | `Snippet<[LibraryTask]>` | The SOP's body. `DocumentBody` from `@heyramzi/ui/components/docs` sets rendered markdown. |
+| `headings` | `DocHeading[]` | The SOP's h2s for the contents list. |
+| `toolbar` | `Snippet` | A strip above both columns. |
+| `detailActions` | `Snippet<[LibraryTask]>` | Beside the task's name, or under "No SOP yet" when `hasSop` is false. |
+| `labels` | `Partial<TaskLibraryLabels>` | Overrides any string in `DEFAULT_LIBRARY_LABELS`. |
+
 ## Gantt
 
 `TaskGantt` draws each task as a bar from its start to its end date, both

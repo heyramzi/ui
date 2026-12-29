@@ -33,6 +33,9 @@
 		// WHY: the phone back button says where it goes back to. "Back" alone is the
 		// browser's word and the reader has to remember what they left.
 		backLabel?: string;
+		// The list's own url, for a page where opening a record navigates. The phone's way
+		// back is then a link to it.
+		backHref?: string;
 		// Bindable so a url naming a record opens on it after a refresh or a pasted
 		// link. The page sets it. Ignored above the stack breakpoint.
 		pane?: "rail" | "detail";
@@ -53,6 +56,7 @@
 		railWidth = "minmax(260px, 320px)",
 		stackBelow = "lg",
 		backLabel = "Back to the list",
+		backHref,
 		// The rail wins by default: an unpicked detail is an empty state or a
 		// guessed row, both worse than the list.
 		pane = $bindable("rail"),
@@ -145,13 +149,14 @@
 			)}
 		>
 			{#if stackBelow}
-				<!-- WHY a button and not a link: nothing navigated, so there is no url to
+				<!-- WHY a button without `backHref`: nothing navigated, so there is no url to
 				     go back to and the browser's own back would leave the page. -->
 				<Button
 					variant="ghost"
 					size="sm"
 					class={cn("-mx-1 mb-2 self-start px-1 text-muted-foreground", stackedOnly)}
-					onclick={back}
+					href={backHref}
+					onclick={backHref ? undefined : back}
 				>
 					<CaretLeft aria-hidden="true" class="size-4" />
 					{backLabel}

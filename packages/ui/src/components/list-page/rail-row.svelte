@@ -20,7 +20,9 @@
 		// facts.
 		title: string;
 		selected?: boolean;
-		onclick: () => void;
+		onclick?: () => void;
+		// Makes the row a link, for a record with its own url.
+		href?: string;
 		// A thumbnail or avatar ahead of the title.
 		leading?: Snippet;
 		// The record's state, at the end of the preview line. Never beside the title,
@@ -39,6 +41,8 @@
 		actions?: Snippet;
 		// Long records (thread titles) need two lines to be recognisable.
 		titleLines?: 1 | 2;
+		// `compact` is a name over one line at 45px, for a list that has to fit one screen.
+		density?: "default" | "compact";
 		class?: string;
 	}
 
@@ -49,6 +53,7 @@
 		title,
 		selected = false,
 		onclick,
+		href,
 		leading,
 		trailing,
 		preview,
@@ -57,6 +62,7 @@
 		metaTrail,
 		actions,
 		titleLines = 1,
+		density = "default",
 		class: className,
 	}: Props = $props();
 
@@ -79,9 +85,11 @@
 
 	let pane = getContext<MasterDetailPane | undefined>(MASTER_DETAIL_PANE);
 
-	function select() {
-		onclick();
-		pane?.open();
+	function select(event: MouseEvent) {
+		onclick?.();
+		// A link brings its record with the navigation. The open row goes nowhere, so it shows the pane.
+		const newTab = event.metaKey || event.ctrlKey || event.shiftKey;
+		if (!href || (selected && !newTab)) pane?.open();
 	}
 </script>
 
@@ -99,10 +107,13 @@
 		className,
 	)}
 >
-	<button
-		type="button"
+	<svelte:element
+		this={href ? "a" : "button"}
+		{href}
+		type={href ? undefined : "button"}
 		class={cn(
-			"t-press flex w-full items-start gap-3 px-3 py-3 text-left any-pointer-coarse:py-3.5",
+			"t-press flex w-full items-start gap-3 px-3 text-left",
+			density === "compact" ? "py-1 any-pointer-coarse:py-2.5" : "py-3 any-pointer-coarse:py-3.5",
 			workLooks.row,
 			selected ? "bg-card text-card-foreground shadow-card" : "group-hover/row:bg-foreground/4",
 			"focus-visible:outline-none focus-visible:shadow-(--ring-focus-inset)",
@@ -118,7 +129,7 @@
 		{/if}
 		<!-- The title owns its column. A chip beside it took a third of the width
 		     and clamped two-line titles. -->
-		<span class="flex min-w-0 flex-1 flex-col gap-1">
+		<span class={cn("flex min-w-0 flex-1 flex-col", density === "default" && "gap-1")}>
 			<span
 				class={cn(
 					"text-sm font-medium leading-snug",
@@ -148,9 +159,7 @@
 						{#if i > 0}
 							<span aria-hidden="true" class="mx-1.5 shrink-0 opacity-40">&middot;</span>
 						{/if}
-						{const flexible = $derived(
-							facts.length > 1 && i === (metaTruncate === "last" ? facts.length - 1 : 0),
-						)}
+						{const flexible = $derived(i === (metaTruncate === "last" ? facts.length - 1 : 0))}
 						<span class={flexible ? "truncate" : "shrink-0"} title={flexible ? fact : undefined}>
 							{fact}
 						</span>
@@ -161,7 +170,7 @@
 				</span>
 			{/if}
 		</span>
-	</button>
+	</svelte:element>
 	{#if actions}
 		<!-- WHY visible on a coarse pointer: there is no hover on a touchscreen, so
 		     the row's actions would be unreachable there. -->
