@@ -3,6 +3,7 @@
 	import { LineChart } from "@heyramzi/ui/charts";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
 	import { Skeleton } from "@heyramzi/ui/shadcn/skeleton";
+	import { ChatCircle, MagnifyingGlass } from "phosphor-svelte";
 
 	const week = [
 		{ day: "Mon", visits: 1240, signups: 620, trials: 180 },
@@ -32,6 +33,15 @@
 		{ day: "Fri", web: 390, api: 260 },
 		{ day: "Sat", web: 300, api: 205 },
 		{ day: "Sun", web: 330, api: 230 },
+	];
+
+	const mentions = [
+		{ week: "3 Nov", chat: 0.18, search: 0.42 },
+		{ week: "10 Nov", chat: 0.24, search: null },
+		{ week: "17 Nov", chat: null, search: 0.47 },
+		{ week: "24 Nov", chat: null, search: 0.55 },
+		{ week: "1 Dec", chat: 0.36, search: 0.52 },
+		{ week: "8 Dec", chat: 0.41, search: 0.63 },
 	];
 
 	const arr = [2021, 2022, 2023, 2024, 2025, 2026].map((year, i) => ({
@@ -133,6 +143,7 @@
 		showFigure={false}
 		showLegend
 		showTotal
+		showMissing={false}
 		xReference={{ value: new Date(2026, 5, 15), label: "Today" }}
 		formatValue={euro}
 		formatX={month}
@@ -190,6 +201,30 @@
 	/>
 {/snippet}
 
+{#snippet joined()}
+	<LineChart
+		data={mentions}
+		xKey="week"
+		series={[
+			{ key: "chat", label: "Chat answers" },
+			{ key: "search", label: "Search answers" },
+		]}
+		area={false}
+		joinGaps
+		showMarkers
+		yTicks={[0, 0.5, 1]}
+		showFigure={false}
+		showLegend
+		formatValue={percent}
+		label="Answers that name us"
+		height={200}
+	>
+		{#snippet legendIcon(s)}
+			{#if s.key === "chat"}<ChatCircle size={14} />{:else}<MagnifyingGlass size={14} />{/if}
+		{/snippet}
+	</LineChart>
+{/snippet}
+
 {#snippet big()}
 	<LineChart
 		data={arr}
@@ -239,7 +274,7 @@
 			{@render row(
 				ahead,
 				"Past and future",
-				"A line marks today. Point at a year to add the loans up.",
+				"A line marks today. Point at a year to add up the loans open then.",
 			)}
 			{@render row(
 				share,
@@ -257,6 +292,11 @@
 				gap,
 				"Missing days",
 				"The line breaks where nobody measured. It never drops to 0.",
+			)}
+			{@render row(
+				joined,
+				"Missing weeks, joined",
+				"The line runs on to the next check. Dots mark the weeks that have one.",
 			)}
 			{@render row(
 				big,

@@ -18,6 +18,7 @@
 		{ plan: "Enterprise contracts billed once a year", amount: 1_284_500_000 },
 		{ plan: "Monthly plans", amount: 640_200_000 },
 	];
+	let hovered = $state<number | null>(null);
 	const usd = (v: number) => `$${v.toLocaleString("en-US")}`;
 </script>
 
@@ -40,10 +41,12 @@
 			xLabel="Source"
 			colorKey="color"
 			centerLabel="Visits"
+			bind:hoveredIndex={hovered}
 			height={220}
 		/>
 		<Legend
 			items={visits.map((d) => ({ label: d.source, value: d.visits, color: d.color }))}
+			bind:hoveredIndex={hovered}
 			showValue
 		/>
 	</div>
@@ -117,7 +120,7 @@
 			{@render row(
 				legend,
 				"With a legend",
-				"The middle shows the total. Point at a slice, tap it or use the arrow keys to read it.",
+				"The middle shows the total. Point at a slice or its row to read it, or use the arrow keys.",
 			)}
 			{@render row(small, "Small", "The middle keeps the figure and drops the label.")}
 			{@render row(filled, "Pattern", "A pattern helps when two colours look alike.")}

@@ -4,6 +4,7 @@
 	// =========================
 	import "#src/charts/chart-tokens.css";
 	import "#src/charts/legend.css";
+	import type { Snippet } from "svelte";
 	import { cn } from "#src/lib/utils.js";
 
 	// =========================
@@ -29,6 +30,8 @@
 		showValue?: boolean;
 		/** Append a percentage (needs maxValue). */
 		showPercentage?: boolean;
+		/** Drawn before item `i`'s label, like a logo. The label names it, so it's hidden from screen readers. */
+		icon?: Snippet<[i: number]>;
 		formatValue?: (v: number) => string;
 		formatPercentage?: (p: number) => string;
 		/** Hovered index, bindable for chart hover-sync. */
@@ -47,6 +50,7 @@
 		showProgress = false,
 		showValue = true,
 		showPercentage = false,
+		icon,
 		formatValue = (v) => v.toLocaleString(),
 		formatPercentage = (p) => `${p.toFixed(0)}%`,
 		hoveredIndex = $bindable(null),
@@ -85,7 +89,10 @@
 				onmouseleave={() => setHover(null)}
 			>
 				<span class="hr-legend-marker" style:background={item.color}></span>
-				<span class="hr-legend-label">{item.label}</span>
+				<span class="hr-legend-label">
+					{#if icon}<span class="hr-legend-icon" aria-hidden="true">{@render icon(i)}</span
+						>{/if}{item.label}
+				</span>
 				{#if showValue && item.value !== undefined}
 					<span class="hr-legend-value">
 						{formatValue(item.value)}{#if showPercentage && item.maxValue}<span

@@ -117,6 +117,8 @@
 		details?: (d: TData) => ChartDetail[];
 		/** Adds the left-axis series up in a last tooltip row. A lone series has none. */
 		showTotal?: boolean;
+		/** `false` drops a series with no value at that x from the tooltip, in place of "No data". */
+		showMissing?: boolean;
 		/** Smooths the drawn line by the window shown; the resting figure stays the caller's total. */
 		smoothing?: Smoothing;
 		/** The chart's accessible name. Its data range and values are read after it. */
@@ -156,6 +158,7 @@
 		showLegend = false,
 		details,
 		showTotal = false,
+		showMissing = true,
 		smoothing,
 		label = "Area chart",
 		xLabel,
@@ -307,6 +310,7 @@
 		// A right-axis series is in another unit, so it stays out of the sum.
 		totalOf: showTotal && leftSeries.length > 1 ? leftSeries.map((s) => s.key) : [],
 		details,
+		showMissing,
 		format: formatValue,
 		words,
 	});

@@ -4,6 +4,7 @@
 	// =========================
 	import "#src/charts/chart-head.css";
 	import Figure from "#src/charts/figure.svelte";
+	import type { Snippet } from "svelte";
 	import type { ChartLabels } from "#src/charts/labels.js";
 	import Legend from "#src/charts/legend.svelte";
 	import type { ChartResting } from "#src/charts/line-series.js";
@@ -11,8 +12,10 @@
 	// =========================
 	// TYPES
 	// =========================
+	type Named = { key: keyof TData & string; label: string; color: string };
+
 	interface Props {
-		series: { key: keyof TData & string; label: string; color: string }[];
+		series: Named[];
 		/** The row the figures read: the hovered one, else the last. */
 		row: TData | null;
 		/** Whether `row` is hovered, which puts the resting headline away. */
@@ -28,6 +31,8 @@
 		spellsEmpty?: boolean;
 		showFigure: boolean;
 		showLegend: boolean;
+		/** Drawn beside a series' name in the legend. */
+		legendIcon?: Snippet<[Named]>;
 		/** The legend row under the pointer. */
 		pointedAt: number | null;
 	}
@@ -47,6 +52,7 @@
 		spellsEmpty = false,
 		showFigure,
 		showLegend,
+		legendIcon,
 		pointedAt = $bindable(),
 	}: Props = $props();
 </script>
@@ -89,10 +95,14 @@
 	{/if}
 {/if}
 {#if showLegend}
+	{#snippet icon(i: number)}
+		{@render legendIcon?.(series[i])}
+	{/snippet}
 	<Legend
 		class="hr-chart-head-legend"
 		layout="horizontal"
 		items={series.map((s) => ({ label: s.label, color: s.color }))}
+		icon={legendIcon && icon}
 		bind:hoveredIndex={pointedAt}
 	/>
 {/if}

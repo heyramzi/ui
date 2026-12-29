@@ -1213,6 +1213,12 @@
           "description": "Adds the left-axis series up in a last tooltip row. A lone series has none."
         },
         {
+          "name": "showMissing",
+          "type": "boolean",
+          "default": "true",
+          "description": "`false` drops a series with no value at that x from the tooltip, in place of \"No data\"."
+        },
+        {
           "name": "smoothing",
           "type": "Smoothing",
           "description": "Smooths the drawn line by the window shown; the resting figure stays the caller's total."
@@ -1819,7 +1825,13 @@
         {
           "name": "series",
           "type": "Series[]",
-          "description": "Stacks these keys into one bar per row; the bar's value is their sum."
+          "description": "Several values per row, stacked into one bar whose value is their sum."
+        },
+        {
+          "name": "stacked",
+          "type": "boolean",
+          "default": "true",
+          "description": "`false` sets the series side by side, for values that don't add up, like cash in and cash out."
         },
         {
           "name": "lines",
@@ -1915,6 +1927,12 @@
           "type": "boolean",
           "default": "true",
           "description": "Show the value/label figure above the chart."
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "false",
+          "description": "A dot and a name per series and line above the plot, for when the figures don't name them."
         },
         {
           "name": "class",
@@ -5278,6 +5296,13 @@
           "description": "`\"particles\"` gathers particles into the shape as it enters."
         },
         {
+          "name": "hoveredIndex",
+          "type": "number | null",
+          "default": "null",
+          "bindable": true,
+          "description": "The hovered row's index in `data`, bindable so a list beside the chart lights its slice and back."
+        },
+        {
           "name": "centerLabel",
           "type": "string",
           "description": "Center label shown when nothing is hovered"
@@ -7816,6 +7841,11 @@
           "description": "Append a percentage (needs maxValue)."
         },
         {
+          "name": "icon",
+          "type": "Snippet<[i: number]>",
+          "description": "Drawn before item `i`'s label, like a logo. The label names it, so it's hidden from screen readers."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -7884,6 +7914,12 @@
           "default": "true"
         },
         {
+          "name": "joinGaps",
+          "type": "boolean",
+          "default": "false",
+          "description": "Joins each line across its missing values, in place of a break. The tooltip still says what's missing."
+        },
+        {
           "name": "edgeFade",
           "type": "boolean | number",
           "default": "true",
@@ -7940,6 +7976,11 @@
           "description": "Where the value axis ends, like 1 for a share. A value over it runs off the top."
         },
         {
+          "name": "yTicks",
+          "type": "number[]",
+          "description": "The value axis's own labels and grid lines, like `[0, 0.5, 1]` for a share. The axis always reaches them."
+        },
+        {
           "name": "formatValue",
           "type": "(v: number) => string",
           "default": "(v) => v.toLocaleString()"
@@ -7987,6 +8028,11 @@
           "description": "A dot and a name per series above the plot, for when the figures don't name them."
         },
         {
+          "name": "legendIcon",
+          "type": "Snippet<[Series]>",
+          "description": "Drawn beside a series' name in the legend, like its logo."
+        },
+        {
           "name": "details",
           "type": "(d: TData) => ChartDetail[]",
           "description": "Extra tooltip rows under the values, for a second measure of the same row."
@@ -7996,6 +8042,12 @@
           "type": "boolean",
           "default": "false",
           "description": "Adds the series up in a last tooltip row. A lone series has none."
+        },
+        {
+          "name": "showMissing",
+          "type": "boolean",
+          "default": "true",
+          "description": "`false` drops a series with no value at that x from the tooltip, in place of \"No data\"."
         },
         {
           "name": "label",

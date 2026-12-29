@@ -45,6 +45,15 @@
 		{ month: "Jun", net: 3300 },
 	];
 
+	const flows = [
+		{ month: "Jan", in: 18_400, out: 12_900, balance: 31_200 },
+		{ month: "Feb", in: 15_100, out: 16_300, balance: 30_000 },
+		{ month: "Mar", in: 21_700, out: 13_800, balance: 37_900 },
+		{ month: "Apr", in: 12_600, out: 17_200, balance: 33_300 },
+		{ month: "May", in: 24_300, out: 14_500, balance: 43_100 },
+		{ month: "Jun", in: 22_800, out: 15_600, balance: 50_300 },
+	];
+
 	const daily = Array.from({ length: 30 }, (_, i) => ({
 		day: `${i + 1} Nov`,
 		revenue: 1_120_000 + ((i * 677) % 13) * 96_000,
@@ -85,6 +94,24 @@
 			{ key: "late", label: "Late", color: "var(--chart-3)" },
 		]}
 		label="Tasks by week"
+		height={200}
+	/>
+{/snippet}
+
+{#snippet grouped()}
+	<BarChart
+		data={flows}
+		xKey="month"
+		series={[
+			{ key: "in", label: "Cash in", color: "var(--chart-2)" },
+			{ key: "out", label: "Cash out", color: "var(--chart-3)" },
+		]}
+		stacked={false}
+		lines={[{ key: "balance", label: "Balance", color: "var(--chart-1)" }]}
+		showFigure={false}
+		showLegend
+		formatValue={euro}
+		label="Cash in, cash out and balance by month"
 		height={200}
 	/>
 {/snippet}
@@ -205,6 +232,7 @@
 		<ul class="grid grid-cols-1 gap-x-12 gap-y-10 @3xl:grid-cols-2">
 			{@render row(upright, "Upright", "Point at a bar, or press the arrow keys, to read it.")}
 			{@render row(stacked, "Stacked", "Each bar is the sum of its parts.")}
+			{@render row(grouped, "Side by side", "Point at a name to pick its bars or its line out.")}
 			{@render row(sideways, "Sideways", "Long names have room on the left.")}
 			{@render row(lines, "With a line", "The line reads on the right, in its own unit.")}
 			{@render row(
