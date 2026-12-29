@@ -121,6 +121,17 @@
 		const good = direction === "up-good" ? move > 0 : move < 0;
 		return good ? "up" : "down";
 	});
+	// A figure over 9 characters can outgrow a narrow card, so its size follows the card's width.
+	const chars = $derived(
+		typeof value === "string"
+			? value.length
+			: (
+					format?.(value) ??
+					(formatOptions
+						? new Intl.NumberFormat(locale, formatOptions).format(value)
+						: value.toFixed(0))
+				).length,
+	);
 	// The track stops at full; the label says the real figure, so a 111% overrun never reads 100%.
 	const pct = $derived(share == null ? null : Math.max(0, Math.min(1, share)));
 	const sharePct = $derived(share == null ? null : Math.round(Math.max(0, share) * 100));
@@ -151,7 +162,11 @@
 		</p>
 	{/if}
 
-	<div class="hr-number-row">
+	<div
+		class="hr-number-row"
+		data-long={chars > 9 ? "" : undefined}
+		style:--chars={chars > 9 ? chars : undefined}
+	>
 		<span class="hr-number-value">
 			{#if typeof value === "number"}
 				<AnimatedValue {value} {format} {formatOptions} {locale} duration={600} />

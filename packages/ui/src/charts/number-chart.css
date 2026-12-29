@@ -94,18 +94,33 @@
     letter-spacing: -0.015em;
     color: var(--foreground, oklch(0.2 0.01 286));
     min-width: 0;
-    /* Only a figure wider than the whole card breaks, so it never runs onto the next card. */
+    /* The last resort, past the smallest size: a figure never runs onto the next card. */
     overflow-wrap: anywhere;
   }
 
-  .hr-number-chart[data-size="md"] .hr-number-value {
-    font-size: 1.25rem;
+  /* A number split over two lines reads as two numbers, so a long one shrinks to fit. A digit is
+     about 0.6em wide. The intrinsic size keeps a card that hugs its content as wide as its figure. */
+  .hr-number-row[data-long] {
+    container-type: inline-size;
+    contain-intrinsic-inline-size: calc(var(--chars) * 0.6 * var(--figure));
+  }
+
+  .hr-number-row[data-long] .hr-number-value {
+    font-size: clamp(0.75rem, calc(100cqi / var(--chars) / 0.6), var(--figure));
+  }
+
+  .hr-number-chart {
+    --figure: 1.25rem;
   }
 
   /* WHY the lead figure is size and not colour: the accent is spent on actions,
      active states, marks and links. A number is none of those. */
-  .hr-number-chart[data-size="lg"] .hr-number-value {
-    font-size: 1.5rem;
+  .hr-number-chart[data-size="lg"] {
+    --figure: 1.5rem;
+  }
+
+  .hr-number-row:not([data-long]) .hr-number-value {
+    font-size: var(--figure);
   }
 
   /* A loss is the one case where the figure itself carries colour. The plain red is 4.38:1 on
