@@ -2674,73 +2674,6 @@
       ]
     }
   ],
-  "chart-variants": [
-    {
-      "name": "Legend",
-      "file": "packages/ui/src/charts/legend.svelte",
-      "props": [
-        {
-          "name": "items",
-          "type": "LegendItem[]",
-          "required": true
-        },
-        {
-          "name": "title",
-          "type": "string"
-        },
-        {
-          "name": "layout",
-          "type": "\"vertical\" | \"horizontal\"",
-          "default": "\"vertical\"",
-          "description": "Stacked rows vs inline wrap."
-        },
-        {
-          "name": "showProgress",
-          "type": "boolean",
-          "default": "false",
-          "description": "Render a progress bar under each row (needs maxValue)."
-        },
-        {
-          "name": "showValue",
-          "type": "boolean",
-          "default": "true",
-          "description": "Show the value beside each label."
-        },
-        {
-          "name": "showPercentage",
-          "type": "boolean",
-          "default": "false",
-          "description": "Append a percentage (needs maxValue)."
-        },
-        {
-          "name": "formatValue",
-          "type": "(v: number) => string",
-          "default": "(v) => v.toLocaleString()"
-        },
-        {
-          "name": "formatPercentage",
-          "type": "(p: number) => string",
-          "default": "(p) => `${p.toFixed(0)}%`"
-        },
-        {
-          "name": "hoveredIndex",
-          "type": "number | null",
-          "default": "null",
-          "bindable": true,
-          "description": "Hovered index, bindable for chart hover-sync."
-        },
-        {
-          "name": "onHoveredIndexChange",
-          "type": "(index: number | null) => void"
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    }
-  ],
   "chat-typing": [
     {
       "name": "TypingDots",
@@ -7802,6 +7735,73 @@
           "from": "bits-ui"
         }
       ]
+    }
+  ],
+  "legend": [
+    {
+      "name": "Legend",
+      "file": "packages/ui/src/charts/legend.svelte",
+      "props": [
+        {
+          "name": "items",
+          "type": "LegendItem[]",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "layout",
+          "type": "\"vertical\" | \"horizontal\"",
+          "default": "\"vertical\"",
+          "description": "Stacked rows vs inline wrap."
+        },
+        {
+          "name": "showProgress",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render a progress bar under each row (needs maxValue)."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the value beside each label."
+        },
+        {
+          "name": "showPercentage",
+          "type": "boolean",
+          "default": "false",
+          "description": "Append a percentage (needs maxValue)."
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "default": "(v) => v.toLocaleString()"
+        },
+        {
+          "name": "formatPercentage",
+          "type": "(p: number) => string",
+          "default": "(p) => `${p.toFixed(0)}%`"
+        },
+        {
+          "name": "hoveredIndex",
+          "type": "number | null",
+          "default": "null",
+          "bindable": true,
+          "description": "Hovered index, bindable for chart hover-sync."
+        },
+        {
+          "name": "onHoveredIndexChange",
+          "type": "(index: number | null) => void"
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
     }
   ],
   "line-chart": [
@@ -14484,82 +14484,6 @@
           "from": "bits-ui"
         }
       ]
-    }
-  ],
-  "toolbar": [
-    {
-      "name": "Toolbar",
-      "file": "packages/ui/src/components/toolbar/toolbar.svelte",
-      "props": [
-        {
-          "name": "search",
-          "type": "string",
-          "bindable": true,
-          "description": "The search text. Leave it out for no search."
-        },
-        {
-          "name": "searchPlaceholder",
-          "type": "string",
-          "default": "\"Search...\""
-        },
-        {
-          "name": "searchLabel",
-          "type": "string",
-          "default": "\"Search\"",
-          "description": "The search box's name, and the folded search button's. Translate at the call site."
-        },
-        {
-          "name": "closeSearchLabel",
-          "type": "string",
-          "default": "\"Close search\"",
-          "description": "The close button's name once the folded search is open."
-        },
-        {
-          "name": "tabs",
-          "type": "readonly TabDef<Tab>[]",
-          "description": "A strip of tabs, such as All, Open and Done."
-        },
-        {
-          "name": "tab",
-          "type": "Tab",
-          "bindable": true
-        },
-        {
-          "name": "tabsLabel",
-          "type": "string",
-          "default": "\"Show\""
-        },
-        {
-          "name": "views",
-          "type": "readonly (TabDef<View> & { icon: NonNullable<TabDef<View>[\"icon\"]> })[]",
-          "description": "How the page shows its records: a list, a board, a grid. Each one needs an icon."
-        },
-        {
-          "name": "view",
-          "type": "View",
-          "bindable": true
-        },
-        {
-          "name": "viewLabel",
-          "type": "string",
-          "default": "\"View\""
-        },
-        {
-          "name": "filters",
-          "type": "Snippet",
-          "description": "Controls that stay on the row at every width, such as filter chips. They scroll sideways before they wrap."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet",
-          "description": "The primary action and its neighbours, pinned to the right edge."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
     }
   ],
   "tooltip": [

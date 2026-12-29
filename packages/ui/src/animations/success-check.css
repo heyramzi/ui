@@ -5,16 +5,9 @@
    `components/success-check` draws the shape. */
 
 @layer components {
-  /* The green is livelier than `--success`, and a white tick still reads on it at 3 to 1. */
   .t-success-disc {
-    color: oklch(0.64 0.2 143);
-    background: linear-gradient(rgb(255 255 255 / 0.14), transparent 40%) currentColor;
-    box-shadow:
-      inset 0 0 0 1px rgb(0 0 0 / 0.07),
-      inset 0 1px 1px rgb(255 255 255 / 0.28),
-      inset 0 -1.5px 1.5px rgb(0 0 0 / 0.12),
-      0 1px 1px rgb(0 0 0 / 0.1),
-      0 2px 6px -1px color-mix(in oklab, currentColor 45%, transparent);
+    color: var(--color-success, var(--success));
+    background: currentColor;
     animation: t-success-focus var(--duration-slow, 300ms)
       var(--ease-smooth-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
@@ -42,7 +35,7 @@
     }
   }
 
-  /* High contrast mode drops the shadows and repaints the colours, so both take its own. */
+  /* High contrast mode repaints the colours, so both take its own. */
   @media (forced-colors: active) {
     .t-success-disc {
       background: CanvasText;

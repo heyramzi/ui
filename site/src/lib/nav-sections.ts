@@ -93,7 +93,7 @@ export const sections: Section[] = [
       },
       {
         title: "Navigation",
-        items: ["tabs", "segmented", "breadcrumb", "toolbar", "sidebar"],
+        items: ["tabs", "segmented", "breadcrumb", "sidebar"],
       },
     ],
   },
@@ -123,7 +123,7 @@ export const sections: Section[] = [
         items: ["donut-chart", "ring-chart", "gauge-chart"],
       },
       { title: "Figures", items: ["number-chart", "sparkline"] },
-      { title: "Parts", items: ["chart-variants"] },
+      { title: "Parts", items: ["legend"] },
     ],
   },
   {

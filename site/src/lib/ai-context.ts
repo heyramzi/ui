@@ -37,7 +37,6 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/components/chip/count-chip.svelte",
     "../../../packages/ui/src/components/work-parts/property-row.svelte",
     "../../../packages/ui/src/components/work-parts/looks.ts",
-    "../../../packages/ui/src/components/toolbar/toolbar.svelte",
     "../../../packages/ui/src/components/copy/copy-button.svelte",
     "../../../packages/ui/src/components/hold-to-confirm/hold-to-confirm.svelte",
     "../../../packages/ui/src/ui/field/simple-field.svelte",

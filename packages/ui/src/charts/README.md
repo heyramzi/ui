@@ -60,7 +60,7 @@ The `@source` line matters: the chart markup carries Tailwind classes, and Tailw
 | `Sparkline` | A tiny trend line for tables and cards |
 | `NumberChart`, `TrendPill`, `AnimatedValue` | A headline number that counts up, with a delta that knows whether up is good news |
 | `Legend`, `Figure`, `EdgeFade` | Legend rows, a captioned figure frame and an edge mask |
-| `ChartContainer`, `ChartTooltip`, `ChartStyle`, `useChart` | The shadcn-style wrapper, for a chart you build yourself on LayerChart |
+| `ChartContainer`, `ChartStyle`, `useChart` | The shadcn-style wrapper, for a chart you build yourself on LayerChart |
 
 ## Fills and backdrops
 

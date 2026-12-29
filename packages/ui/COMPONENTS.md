@@ -65,7 +65,6 @@ Generic pieces built on the primitives, imported from `@heyramzi/ui/components/<
 - `@heyramzi/ui/icons` — ICON_SIZES, ICON_WEIGHTS, ICON_MEANINGS: the five icon sizes, the three weights and one Phosphor glyph per meaning
 - `hold-to-confirm` — HoldToConfirm, press and hold to confirm
 - `list-page` — ListPageShell, MasterDetail, GroupedList, RailRow and the rest of the master-detail page kit, DetailPanel, ToolbarSearch, toolbarTriggerClass, NoticeBar, EmptyState, FilterPopover, setSectionHost
-- `toolbar` — Toolbar: `ListPageShell`'s toolbar row with search, tabs and the view switch wired in. It folds by measured width like the shell: tabs and views into a Picker, then search into an icon. Its search box is `list-page`'s ToolbarSearch
 - `open-in` — OpenIn, a link out to a tool that takes the tool's name, label and mark as a prop
 - `picker` — Picker, MarkPicker, pickerTriggerClass, a command palette at popover scale
 - `docs` — DocPage, OnThisPage, ScrollSpy: one page anatomy for documentation, an icon, title and summary header, a reading column and a contents rail that becomes a bar on a narrow pane
@@ -95,22 +94,14 @@ Named exports from `@heyramzi/ui/effects/<name>`, e.g.
 
 ## Animations (`src/animations`)
 
-- `avatar-group-hover` — keyframe utilities
-- `card-tilt` — keyframe utilities
 - `digit-pop-in` — keyframe utilities
 - `dropdown` — keyframe utilities
-- `input-clear-dissolve` — keyframe utilities
 - `input-shake` — keyframe utilities
 - `learn-more-hover` — keyframe utilities
-- `like-button` — keyframe utilities
 - `list-row` — rowIn, rowOut: Svelte `in:` and `out:` for a `.t-row` that joins or leaves a live list. Leave them off a list that filters, pages or is virtualized
 - `modal` — keyframe utilities
-- `number-subtle-change` — changeNumber, the default for a number that updates on its own: `<span {@attach (el) => changeNumber(el, total)}>`
 - `page-side-by-side` — keyframe utilities
-- `plus-menu-morph` — keyframe utilities
-- `resize` — keyframe utilities
 - `shimmer-text` — keyframe utilities
-- `spinning-counter` — keyframe utilities
 - `success-check` — keyframe utilities
 - `text-swap` — keyframe utilities
 - `thinking-states` — keyframe utilities

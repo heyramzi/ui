@@ -122,12 +122,6 @@
       "node": "./dist/animations/text-swap.js",
       "default": "./src/animations/text-swap.ts"
     },
-    "./animations/number-subtle-change": {
-      "svelte": "./src/animations/number-subtle-change.ts",
-      "types": "./src/animations/number-subtle-change.ts",
-      "node": "./dist/animations/number-subtle-change.js",
-      "default": "./src/animations/number-subtle-change.ts"
-    },
     "./animations/list-row": {
       "svelte": "./src/animations/list-row.ts",
       "types": "./src/animations/list-row.ts",

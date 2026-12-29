@@ -8,7 +8,7 @@ export const componentSources: Record<string, string[]> = {
   "gauge-chart": ["packages/ui/src/charts/gauge-chart.svelte"],
   sparkline: ["packages/ui/src/charts/sparkline.svelte"],
   "number-chart": ["packages/ui/src/charts/number-chart.svelte"],
-  "chart-variants": ["packages/ui/src/charts/legend.svelte"],
+  legend: ["packages/ui/src/charts/legend.svelte"],
   dashboard: [
     "packages/ui/src/charts/dashboard/dashboard-section.svelte",
     "packages/ui/src/charts/dashboard/stat-band.svelte",
@@ -34,7 +34,6 @@ export const componentSources: Record<string, string[]> = {
     "packages/ui/src/components/segmented/segmented-track.svelte",
   ],
   picker: ["packages/ui/src/components/picker/picker.svelte"],
-  toolbar: ["packages/ui/src/components/toolbar/toolbar.svelte"],
   "success-check": ["packages/ui/src/components/success-check/success-check.svelte"],
   "copy-button": ["packages/ui/src/components/copy/copy-button.svelte"],
   "doc-page": [

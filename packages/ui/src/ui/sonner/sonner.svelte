@@ -42,7 +42,16 @@
 	}
 
 	:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]) {
+		border: 1px solid var(--color-border);
 		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--color-popover-foreground);
+	}
+
+	@media (hover: hover) {
+		:global([data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button]:hover) {
+			background: var(--color-accent);
+		}
 	}
 
 	:global(

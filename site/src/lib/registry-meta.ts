@@ -139,11 +139,11 @@ export const meta: Record<string, Meta> = {
     description: "A named section, number cards with a trend behind them, and panels in a row.",
     height: 2400,
   },
-  "chart-variants": {
-    title: "Chart parts",
+  legend: {
+    title: "Legend",
     icon: "dashboard",
     description:
-      "The legend, the sparkline, number and stat card variants, the center-value gauge and the six chart tokens.",
+      "The names, colours and values beside a chart. Point at a row and its series lights up.",
     height: 1200,
   },
   button: {
@@ -289,13 +289,6 @@ export const meta: Record<string, Meta> = {
     icon: "select",
     description: "A small button that shows a value and opens a list to change it.",
     height: 900,
-  },
-  toolbar: {
-    title: "Toolbar",
-    icon: "list",
-    description:
-      "The row above a list, with search, tabs, views and an action, which folds instead of wrapping.",
-    height: 1300,
   },
   "copy-button": {
     title: "Copy button",
