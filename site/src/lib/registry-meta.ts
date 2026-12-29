@@ -7,7 +7,7 @@ export const meta: Record<string, Meta> = {
   colors: {
     title: "Colors",
     icon: "brand",
-    description: "The colour tokens the kit reads, in the current theme.",
+    description: "Your app sets the brand and the surfaces. The kit adds 8 utility colours.",
     height: 520,
   },
   theming: {

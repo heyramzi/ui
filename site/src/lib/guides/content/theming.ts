@@ -88,7 +88,7 @@ export default {
       body: [
         "A token is a CSS variable named for its job, like `--card` or `--border`. The `tokens.css` file you imported sets them all, once for light and once for dark.",
         "Tailwind knows them too. Write `bg-card`, `text-muted-foreground`, `border-border` or `text-brand` in your own markup and it matches the parts in both themes.",
-        "You change a token by setting it again under the imports in your stylesheet. The [colours page](/components/colors) shows every colour in the current theme. The [motion page](/components/motion) does the same for the animations.",
+        "You change a token by setting it again under the imports in your stylesheet. The [colours page](/components/colors) shows which ones your brand sets and which ones stay. The [motion page](/components/motion) does the same for the animations.",
       ],
     },
     {
@@ -123,6 +123,7 @@ export default {
         "Pick one for a series with `color`. It takes any CSS colour, so a hex value works too.",
         { code: series, lang: "svelte" },
         "To change a colour in every chart, set the hue behind it. `--chart-2` comes from `--cat-blue`. The next ones come from `--cat-orange`, `--cat-green`, `--cat-pink` and `--cat-teal`.",
+        "The status colours use the same hues. `--success` is the green, `--warning` the amber, `--info` the blue and `--error` the red. Move a hue and its status moves with it.",
         { code: hue, lang: "css", title: "src/routes/layout.css" },
         "Setting `--chart-2` itself on `:root` won't change what you see. Charts set their series colours again on themselves, so an older shadcn theme in your app can't change them by accident.",
       ],

@@ -188,14 +188,9 @@
 			line-height: 1.4;
 		}
 
-		/* signal-600, not --color-destructive: that token is tuned for fills, and at
-		   L=0.6 small text on the pale tint fails. Dark mode uses the lighter step. */
+		/* The plain red is tuned for fills. Small text on the pale tint needs the mix. */
 		.gen-failed .gen-label {
-			color: var(--color-signal-600);
-		}
-
-		:global(.dark) .gen-failed .gen-label {
-			color: var(--color-signal-400);
+			color: color-mix(in oklab, var(--color-destructive) 70%, var(--color-foreground));
 		}
 
 		.gen-meta {

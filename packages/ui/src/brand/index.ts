@@ -13,7 +13,7 @@ export type BrandColors = {
   brandOnDark?: CssColor;
   /** Warmth: badges, highlights, soft accents. */
   highlight?: CssColor;
-  /** Attention: warnings, errors, energy. */
+  /** Attention: energy, a mark that stands out. Errors and deletes keep the kit's red. */
   signal?: CssColor;
   /** The dark page background. */
   ink?: CssColor;

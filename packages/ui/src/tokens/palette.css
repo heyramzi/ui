@@ -27,7 +27,9 @@
   --brand: oklch(0.28 0 0); /* The signature colour: focus ring, links, active states, the mark */
   --brand-on-dark: oklch(0.92 0 0); /* The same colour lifted for a dark page */
   --brand-highlight: oklch(0.78 0 0); /* Warmth: badges, highlights, soft accents */
-  --brand-signal: oklch(0.62 0.2 28); /* Attention: warnings, errors, energy */
+  --brand-signal: var(
+    --cat-red
+  ); /* Attention: energy, a mark that stands out. Errors read --error */
 
   /* Dark surfaces. Light pendants are surface-light, line-light and paper. */
   --brand-ink: oklch(0.145 0 0); /* Page background */
@@ -73,7 +75,7 @@
   --success-100: oklch(0.94 0.05 150);
   --success-200: oklch(0.88 0.09 148);
   --success-400: oklch(0.75 0.15 146);
-  --success-600: oklch(0.62 0.17 145); /* = --success */
+  --success-600: oklch(0.62 0.17 145);
   --success-800: oklch(0.45 0.13 148);
   /* Warning (amber) — attention, caution */
   --warning-100: oklch(0.95 0.05 85);
@@ -88,21 +90,23 @@
   --info-600: oklch(0.6 0.16 252);
   --info-800: oklch(0.45 0.15 255);
 
-  /* === Categorical Palette (diagram groups, tags, chart series) === */
-  /* WHY: identity colors for grouping/visual distinction, not semantic state. */
+  /* === Utility palette ===
+     The only fixed hues. Tags and groups read them by name, and the status and chart colours
+     below are names for them, so an app that moves one moves it everywhere. */
+  --cat-red: oklch(0.6 0.2 25);
   --cat-blue: oklch(0.62 0.18 250);
-  --cat-green: oklch(0.65 0.17 150);
+  --cat-green: oklch(0.62 0.17 147);
   --cat-amber: oklch(0.75 0.14 75);
   --cat-pink: oklch(0.65 0.21 350);
   --cat-teal: oklch(0.68 0.12 195);
   --cat-orange: oklch(0.7 0.19 45);
   --cat-purple: oklch(0.58 0.22 305);
 
-  /* === Semantic Colors === */
-  --success: oklch(0.62 0.17 145); /* Green — positive states */
-  --error: oklch(0.6 0.2 25); /* Red — destructive actions */
-  --warning: oklch(0.78 0.14 75); /* Amber — warnings, attention */
-  --info: oklch(0.68 0.16 250); /* Blue — informational */
+  /* === Status: names for four of the utility hues === */
+  --success: var(--cat-green);
+  --error: var(--cat-red);
+  --warning: var(--cat-amber);
+  --info: var(--cat-blue);
 
   /* === Pure Colors === */
   --white: oklch(1 0 0);
@@ -188,7 +192,8 @@
   --color-info-600: var(--info-600);
   --color-info-800: var(--info-800);
 
-  /* Categorical palette (diagram groups, tags, chart series) */
+  /* Utility palette (status, tags, diagram groups, chart series) */
+  --color-cat-red: var(--cat-red);
   --color-cat-blue: var(--cat-blue);
   --color-cat-green: var(--cat-green);
   --color-cat-amber: var(--cat-amber);
@@ -199,6 +204,7 @@
 
   /* A hue as text on its own tint mixes 40% toward the foreground to clear AA in both themes,
      where plain destructive text on that tint is 3.6:1. */
+  --color-cat-red-ink: color-mix(in oklab, var(--color-cat-red) 60%, var(--color-foreground));
   --color-cat-blue-ink: color-mix(in oklab, var(--color-cat-blue) 60%, var(--color-foreground));
   --color-cat-green-ink: color-mix(in oklab, var(--color-cat-green) 60%, var(--color-foreground));
   --color-cat-amber-ink: color-mix(in oklab, var(--color-cat-amber) 60%, var(--color-foreground));
@@ -331,7 +337,13 @@
   --color-accent: color-mix(in oklab, var(--brand-paper) 10%, var(--brand-surface));
   --color-accent-foreground: var(--brand-paper);
 
-  --color-destructive: var(--signal-400);
+  /* The light red is 4.15:1 as text on a dark card, so it lifts to 4.5. Set again down the chain,
+     because a `.dark` subtree inherits what the root worked out. */
+  --cat-red: oklch(0.62 0.2 25);
+  --error: var(--cat-red);
+  --color-cat-red: var(--cat-red);
+  --color-error: var(--error);
+  --color-destructive: var(--error);
   --color-destructive-foreground: var(--brand-paper);
 
   --color-border: var(--brand-line);
