@@ -3,6 +3,7 @@
 	// First, because the page reads its Usage line from the first import.
 	import { SimpleField } from "@heyramzi/ui/shadcn/field";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
+	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { Input } from "@heyramzi/ui/shadcn/input";
 	import * as InputGroup from "@heyramzi/ui/shadcn/input-group";
 	import { Label } from "@heyramzi/ui/shadcn/label";
@@ -19,6 +20,18 @@
 	let owner = $state("");
 	let send = $state("");
 	let email = $state("team@");
+
+	let invitee = $state("");
+	let invited = $state("");
+	const ready = $derived(/@.+\..+/.test(invitee));
+
+	function invite() {
+		if (!ready) return;
+		invited = invitee;
+		invitee = "";
+		// The button goes grey and would drop the focus, so the next address can be typed at once.
+		document.getElementById(`${uid}-invite`)?.focus();
+	}
 
 	const emailError = $derived(
 		/@.+\..+/.test(email) ? undefined : "Add the end of the address, like studio.example.",
@@ -98,6 +111,41 @@
 			{@render options("reports")}
 		</RadioGroup.Root>
 	</SimpleField>
+{/snippet}
+
+{#snippet button()}
+	<SimpleField label="Portal link" for="{uid}-link" description="Anyone with the link can open it.">
+		<Input
+			id="{uid}-link"
+			autocomplete="off"
+			readonly
+			value="studio.example/portal/harbour-dental-lisbon"
+		/>
+		{#snippet action()}<Button variant="outline" href="#{uid}-link">Open</Button>{/snippet}
+	</SimpleField>
+{/snippet}
+
+{#snippet waiting()}
+	<form
+		onsubmit={(event) => {
+			event.preventDefault();
+			invite();
+		}}
+	>
+		<SimpleField label="Invite someone" for="{uid}-invite" description="They get one email.">
+			<Input
+				id="{uid}-invite"
+				type="email"
+				autocomplete="off"
+				placeholder="name@studio.example"
+				bind:value={invitee}
+			/>
+			{#snippet action()}<Button type="submit" disabled={!ready}>Invite</Button>{/snippet}
+		</SimpleField>
+		<p role="status" class="text-xs text-muted-foreground not-empty:mt-1.5">
+			{invited ? `We invited ${invited}.` : ""}
+		</p>
+	</form>
 {/snippet}
 
 {#snippet muted()}
@@ -194,6 +242,11 @@
 				"Around several controls",
 				"The label names the whole group, so it points at no single control.",
 			)}
+			{@render row(
+				button,
+				"With a button",
+				"The button keeps its width and the field takes the rest.",
+			)}
 			{@render row(muted, "Muted label", "It's small and grey, for a tight side panel.")}
 		</ul>
 	</section>
@@ -214,6 +267,7 @@
 				"Disabled",
 				"The label fades with the control. The hint stays readable, because it says why.",
 			)}
+			{@render row(waiting, "Button not ready", "It's grey until the address is complete.")}
 			{@render row(readOnly, "Read-only", "You can select and copy it. A form still sends it.")}
 		</ul>
 	</section>

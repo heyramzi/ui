@@ -77,9 +77,11 @@
 		</FieldLabel>
 	{/if}
 	{#if action}
-		<!-- WHY the coarse-pointer height: Button grows to 44px on touch and Input does not, so the
-		     pair drew a 12px step. -->
-		<div class="flex items-start gap-2 any-pointer-coarse:[&_[data-slot=input]]:h-11">
+		<!-- WHY the coarse-pointer height: Button grows to 44px on touch and a text field does not, so
+		     the pair drew a 12px step. -->
+		<div
+			class="flex items-start gap-2 any-pointer-coarse:[&_:is([data-slot=input],[data-slot=input-group],[data-slot=select-trigger])]:h-11"
+		>
 			<div class="min-w-0 flex-1">{@render children()}</div>
 			<!-- A disabled action reads as a muted button and never a half-faded one. -->
 			<div
