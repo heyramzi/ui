@@ -308,7 +308,8 @@
 								class={cn(
 									"text-foreground font-mono text-xs leading-5 break-words whitespace-pre-wrap",
 									!expanded && "line-clamp-3",
-								)}><span class="text-muted-foreground select-none"
+								)}
+							><span class="text-muted-foreground select-none"
 									>{facts.command.tool} </span>{facts.command.text}</pre>
 						</div>
 						{@render more()}

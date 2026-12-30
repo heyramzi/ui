@@ -155,7 +155,8 @@
 						{readonly}
 						aria-label={labels.kinds.list}
 						oninput={(event) =>
-							onCommit({ items: setItem(items, at, event.currentTarget.value) }, true)}
+							onCommit({ items: setItem(items, at, event.currentTarget.value) }, true)
+						}
 						onblur={onEnd}
 						onkeydown={(event) => itemKey(event, at)}
 					/>

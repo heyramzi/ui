@@ -146,7 +146,10 @@
 	onkeydown={(e) => void onKeyDown(e)}
 >
 	{#if progress > 0}
-		<span class="g-progress absolute inset-0" style:--g-progress={progress} aria-hidden="true"
+		<span
+			class="g-progress absolute inset-0"
+			style:--g-progress={progress}
+			aria-hidden="true"
 		></span>
 	{/if}
 	{#if inlineTitle}
@@ -164,7 +167,10 @@
 			aria-hidden="true"
 			onpointerdown={(e) => onPointerDown(e, "start")}
 		></span>
-		<span class="g-handle right-0" aria-hidden="true" onpointerdown={(e) => onPointerDown(e, "end")}
+		<span
+			class="g-handle right-0"
+			aria-hidden="true"
+			onpointerdown={(e) => onPointerDown(e, "end")}
 		></span>
 	{/if}
 	{#if dragging && drag && drag.dx !== 0}

@@ -81,11 +81,11 @@
 			<h2
 				class="min-w-0 font-heading text-lg [overflow-wrap:anywhere] font-semibold leading-snug tracking-tight"
 			>
-				{title}{#if badge}<span class="[word-spacing:0.25em]">{" "}</span><span
-						class="inline-flex align-middle"
-					>
+				{title}{#if badge}
+					<span class="[word-spacing:0.25em]">{" "}</span><span class="inline-flex align-middle">
 						{@render badge()}
-					</span>{/if}
+					</span>
+				{/if}
 			</h2>
 			{#if facts.length > 0}
 				<!-- Each dot hangs off the fact it leads, so a wrapped line's dot stays

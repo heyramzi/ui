@@ -50,7 +50,12 @@
 
 {#snippet described()}
 	<RadioGroup.Root value="team" aria-label="Who can open the portal">
-		{#each [{ value: "team", label: "Your team", hint: "Only people you invite." }, { value: "link", label: "Anyone with the link", hint: "They don't need to sign in." }] as { value, label, hint } (value)}
+		{#each
+			[
+				{ value: "team", label: "Your team", hint: "Only people you invite." },
+				{ value: "link", label: "Anyone with the link", hint: "They don't need to sign in." },
+			] as { value, label, hint } (value)
+		}
 			<div class="flex items-start gap-2">
 				<RadioGroup.Item
 					{value}
@@ -104,7 +109,12 @@
 			aria-label="Reason for the refund"
 			aria-describedby={reason ? undefined : `${uid}-reason-error`}
 		>
-			{#each [["late", "It came too late"], ["wrong", "It's the wrong one"]] as [value, label] (value)}
+			{#each
+				[
+					["late", "It came too late"],
+					["wrong", "It's the wrong one"],
+				] as [value, label] (value)
+			}
 				<div class="flex items-center gap-2">
 					<RadioGroup.Item {value} id="{uid}-reason-{value}" aria-invalid={!reason || undefined} />
 					<Label for="{uid}-reason-{value}" class="font-normal">{label}</Label>

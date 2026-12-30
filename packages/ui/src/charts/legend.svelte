@@ -90,17 +90,19 @@
 			>
 				<span class="hr-legend-marker" style:background={item.color}></span>
 				<span class="hr-legend-label">
-					{#if icon}<span class="hr-legend-icon" aria-hidden="true">
+					{#if icon}
+						<span class="hr-legend-icon" aria-hidden="true">
 							{@render icon(i)}
-						</span>{/if}{item.label}
+						</span>
+					{/if}{item.label}
 				</span>
 				{#if showValue && item.value !== undefined}
 					<span class="hr-legend-value">
-						{formatValue(item.value)}{#if showPercentage && item.maxValue}<span
-								class="hr-legend-pct"
-							>
+						{formatValue(item.value)}{#if showPercentage && item.maxValue}
+							<span class="hr-legend-pct">
 								{formatPercentage(pct(item))}
-							</span>{/if}
+							</span>
+						{/if}
 					</span>
 				{/if}
 				{#if showProgress && item.maxValue}

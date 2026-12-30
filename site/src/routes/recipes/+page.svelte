@@ -88,7 +88,8 @@
 <svelte:document {onkeydown} />
 
 <svelte:head>
-	<title>{recipesTitle} | heyramzi/ui</title><meta name="description" content={recipesIntro} />
+	<title>{recipesTitle} | heyramzi/ui</title>
+	<meta name="description" content={recipesIntro} />
 </svelte:head>
 
 <article class="mx-auto max-w-4xl">

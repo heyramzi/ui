@@ -33,9 +33,8 @@
 		leftPadding={72}
 		showFigure={false}
 		colorOf={(d) =>
-			d === stages[leak]
-				? "var(--chart-3)"
-				: "color-mix(in oklab, var(--chart-1) 24%, var(--card))"}
+			d === stages[leak] ? "var(--chart-3)" : "color-mix(in oklab, var(--chart-1) 24%, var(--card))"
+		}
 		details={(d) => {
 			const i = stages.indexOf(d);
 			return i > 0

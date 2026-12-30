@@ -48,9 +48,7 @@
 {/snippet}
 
 {#snippet worked(text: string)}
-	<p class="flex items-start gap-1.5">
-		<SuccessCheck bare class="mt-0.5" />{text}
-	</p>
+	<p class="flex items-start gap-1.5"><SuccessCheck bare class="mt-0.5" />{text}</p>
 {/snippet}
 
 {#snippet refused(text: string)}
@@ -132,7 +130,13 @@
 		</ConfirmationState>
 		<ConfirmationState when="accepted">{@render worked(answer)}</ConfirmationState>
 		<ConfirmationActions>
-			{#each [{ label: "Send", said: "Anna has your reply." }, { label: "Rewrite", said: "A new version is on its way." }, { label: "Leave it", said: "The reply is in your drafts." }] as { label, said }, i (label)}
+			{#each
+				[
+					{ label: "Send", said: "Anna has your reply." },
+					{ label: "Rewrite", said: "A new version is on its way." },
+					{ label: "Leave it", said: "The reply is in your drafts." },
+				] as { label, said }, i (label)
+			}
 				<ConfirmationAction
 					variant={i ? "outline" : "default"}
 					onclick={() => {
@@ -147,10 +151,12 @@
 	</Confirmation>
 {/snippet}
 
-{#snippet held(kind: ConfirmationKind, executing = false)}{@render views({
+{#snippet held(kind: ConfirmationKind, executing = false)}
+	{@render views({
 		kind,
 		executing,
-	})}{/snippet}
+	})}
+{/snippet}
 {#snippet working()}{@render held("requested", true)}{/snippet}
 {#snippet failed()}{@render views(broken)}{/snippet}
 {#snippet accepted()}{@render held("accepted")}{/snippet}

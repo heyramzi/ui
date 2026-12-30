@@ -61,7 +61,9 @@
 	onMount(() => (mounted = true));
 </script>
 
-<svelte:head><title>Break UI | heyramzi/ui</title></svelte:head>
+<svelte:head>
+	<title>Break UI | heyramzi/ui</title>
+</svelte:head>
 
 {#if import.meta.env.DEV && mounted}
 	<div class="flex flex-col gap-10 py-12 pb-28">
@@ -104,11 +106,8 @@
 					{#snippet action()}<Button variant="outline">Save</Button>{/snippet}
 				</Field.Simple>
 				<p class="text-sm">
-					{formatCount(0, 1, "members")} | {formatCount(1, 1, "members")} | {formatCount(
-						first?.count ?? 0,
-						1000000,
-						"members",
-					)}
+					{formatCount(0, 1, "members")} | {formatCount(1, 1, "members")} |
+					{formatCount(first?.count ?? 0, 1000000, "members")}
 				</p>
 			</div>
 		</section>
@@ -127,9 +126,11 @@
 							onclick={() => {}}
 						>
 							{#snippet leading()}<Avatar.Root src={p.avatar} name={p.name} />{/snippet}
-							{#snippet trailing()}<StatusBadge tone="info" capitalize={false}>
+							{#snippet trailing()}
+								<StatusBadge tone="info" capitalize={false}>
 									{p.status}
-								</StatusBadge>{/snippet}
+								</StatusBadge>
+							{/snippet}
 						</RailRow>
 					{:else}
 						<p class="p-4 text-sm text-muted-foreground">No rows</p>
@@ -142,9 +143,11 @@
 							meta={[first.email, first.role]}
 							note={BAD_URL}
 						>
-							{#snippet badge()}<StatusBadge tone="warning" capitalize={false}>
+							{#snippet badge()}
+								<StatusBadge tone="warning" capitalize={false}>
 									{first.status}
-								</StatusBadge>{/snippet}
+								</StatusBadge>
+							{/snippet}
 							{#snippet actions()}<Button size="sm">Resend invitation</Button>{/snippet}
 						</DetailHeader>
 					{/if}

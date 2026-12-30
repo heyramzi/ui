@@ -51,7 +51,8 @@
 </script>
 
 <svelte:head>
-	<title>{card.title} | heyramzi/ui</title><meta name="description" content={card.description} />
+	<title>{card.title} | heyramzi/ui</title>
+	<meta name="description" content={card.description} />
 </svelte:head>
 
 <!-- A wrapper, so the contents list stays a sibling of the article when the guide changes. -->

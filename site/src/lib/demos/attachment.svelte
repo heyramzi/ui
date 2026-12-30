@@ -164,25 +164,31 @@
 	{const down = $derived(upload.state === "error")}
 	<Attachment.Root state={upload.state} class="w-full">
 		<Attachment.Media>
-			{#if down}<Warning aria-hidden="true" />
-			{:else if upload.state === "done"}<SuccessCheck class="size-5" />
-			{:else}<Spinner role={undefined} aria-hidden="true" />{/if}
+			{#if down}
+				<Warning aria-hidden="true" />
+			{:else if upload.state === "done"}
+				<SuccessCheck class="size-5" />
+			{:else}
+				<Spinner role={undefined} aria-hidden="true" />
+			{/if}
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title title="contract-2026.pdf">contract-2026.pdf</Attachment.Title>
 			<!-- The words are read out as they change. The figure isn't, or it would never stop. -->
 			<Attachment.Description class="tabular-nums">
-				<span role="status">{said}</span>{#if upload.state === "uploading"}<span aria-hidden="true">
-						, {upload.done}%
-					</span>{/if}
+				<span role="status">{said}</span>{#if upload.state === "uploading"}
+					<span aria-hidden="true">, {upload.done}%</span>
+				{/if}
 			</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
 			<!-- One button all along, so the focus stays on it. -->
 			<Attachment.Action
-				aria-label={down
-					? "Send contract-2026.pdf again"
-					: `${upload.state === "done" ? "Remove" : "Stop uploading"} contract-2026.pdf`}
+				aria-label={
+					down
+						? "Send contract-2026.pdf again"
+						: `${upload.state === "done" ? "Remove" : "Stop uploading"} contract-2026.pdf`
+				}
 				onclick={down ? send : stop}
 			>
 				{#if down}<ArrowsClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}

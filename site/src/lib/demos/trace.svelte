@@ -68,10 +68,15 @@
 
 {#snippet mark(status: Status)}
 	<Trace.Icon>
-		{#if status === "running"}<Spinner />
-		{:else if status === "pending"}<CircleDashed aria-hidden="true" />
-		{:else if status === "error"}<XCircle aria-hidden="true" />
-		{:else}<CheckCircle aria-hidden="true" />{/if}
+		{#if status === "running"}
+			<Spinner />
+		{:else if status === "pending"}
+			<CircleDashed aria-hidden="true" />
+		{:else if status === "error"}
+			<XCircle aria-hidden="true" />
+		{:else}
+			<CheckCircle aria-hidden="true" />
+		{/if}
 	</Trace.Icon>
 {/snippet}
 

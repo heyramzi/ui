@@ -316,7 +316,8 @@
 			onRowClick={(client) =>
 				(open = open.includes(client.id)
 					? open.filter((id) => id !== client.id)
-					: [...open, client.id])}
+					: [...open, client.id])
+			}
 			expanded={(client) => open.includes(client.id)}
 		>
 			{#snippet subRow(client)}

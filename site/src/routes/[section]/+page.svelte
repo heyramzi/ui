@@ -25,7 +25,8 @@
 </script>
 
 <svelte:head>
-	<title>{section.title} | heyramzi/ui</title><meta name="description" content={lede} />
+	<title>{section.title} | heyramzi/ui</title>
+	<meta name="description" content={lede} />
 </svelte:head>
 
 <div>

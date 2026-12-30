@@ -146,7 +146,9 @@
 					</Accordion.Trigger>
 					<Accordion.Content class="pt-1 pb-0">
 						<ul>
-							{#each item.motion as motion (`${motion.kind} ${motion.name} ${motion.file}:${motion.line}`)}
+							{#each
+								item.motion as motion (`${motion.kind} ${motion.name} ${motion.file}:${motion.line}`)
+							}
 								<li>
 									<a
 										href={sourceUrl(motion.file, motion.line)}

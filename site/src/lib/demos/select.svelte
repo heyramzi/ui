@@ -154,7 +154,13 @@
 			</Select.Trigger>
 			<Select.Content>
 				<Select.Group>
-					{#each ["Waiting for photos", "Waiting for the client", "The printer is late"] as reason (reason)}
+					{#each
+						[
+							"Waiting for photos",
+							"Waiting for the client",
+							"The printer is late",
+						] as reason (reason)
+					}
 						<Select.Item value={reason} label={reason} />
 					{/each}
 				</Select.Group>

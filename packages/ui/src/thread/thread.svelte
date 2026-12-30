@@ -348,15 +348,14 @@
 							onclick={() => onAnchor(comment)}
 						>
 							<TagChip>
-								{#snippet icon()}<MapPin
-										aria-hidden="true"
-										weight="bold"
-									/>{/snippet}{labels.pinned}
+								{#snippet icon()}<MapPin aria-hidden="true" weight="bold" />{/snippet}
+								{labels.pinned}
 							</TagChip>
 						</Button>
 					{:else}
 						<TagChip>
-							{#snippet icon()}<MapPin aria-hidden="true" weight="bold" />{/snippet}{labels.pinned}
+							{#snippet icon()}<MapPin aria-hidden="true" weight="bold" />{/snippet}
+							{labels.pinned}
 						</TagChip>
 					{/if}
 				{/if}
@@ -417,7 +416,8 @@
 							event,
 							() => saveEdit(comment),
 							() => closeEdit(comment.id),
-						)}
+						)
+					}
 					class="mt-1 resize-y leading-relaxed"
 				/>
 				<div class="mt-2 flex items-center justify-end gap-1.5">

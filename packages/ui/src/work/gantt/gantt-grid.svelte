@@ -46,7 +46,8 @@
 			style:left="{dayX(layout, layout.todayDay) + layout.dayWidth / 2}px"
 		>
 			{#if flat}
-				<span class={cn("absolute -top-1 -left-[3px] size-[7px] bg-primary", ganttLooks.day)}
+				<span
+					class={cn("absolute -top-1 -left-[3px] size-[7px] bg-primary", ganttLooks.day)}
 				></span>
 			{/if}
 		</div>

@@ -97,7 +97,12 @@
 {/snippet}
 
 {#snippet options(group: string, invalid = false)}
-	{#each [["email", "By email"], ["portal", "In the client portal"]] as [value, label] (value)}
+	{#each
+		[
+			["email", "By email"],
+			["portal", "In the client portal"],
+		] as [value, label] (value)
+	}
 		<div class="flex items-center gap-2">
 			<RadioGroup.Item {value} id="{uid}-{group}-{value}" aria-invalid={invalid || undefined} />
 			<Label for="{uid}-{group}-{value}" class="font-normal">{label}</Label>

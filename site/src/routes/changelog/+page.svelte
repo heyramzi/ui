@@ -9,7 +9,8 @@
 </script>
 
 <svelte:head>
-	<title>Changelog | heyramzi/ui</title><meta name="description" content={description} />
+	<title>Changelog | heyramzi/ui</title>
+	<meta name="description" content={description} />
 </svelte:head>
 
 <article class="max-w-3xl">

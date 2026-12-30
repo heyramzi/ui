@@ -187,7 +187,8 @@
 			options={days}
 			value={sent}
 			onSelect={(day) =>
-				(sent = sent.includes(day) ? sent.filter((other) => other !== day) : [...sent, day])}
+				(sent = sent.includes(day) ? sent.filter((other) => other !== day) : [...sent, day])
+			}
 			triggerClass={pickerTriggerClass({ empty: sent.length === 0 })}
 			triggerLabel={names ? `Report days: ${names}` : "Set report days"}
 		>
@@ -238,9 +239,11 @@
 {/snippet}
 
 {#snippet disabled()}
-	{#snippet part()}{@render single("disabled", "Priority", priorities, {
+	{#snippet part()}
+		{@render single("disabled", "Priority", priorities, {
 			disabled: true,
-		})}{/snippet}
+		})}
+	{/snippet}
 	{@render property("Priority", part)}
 {/snippet}
 

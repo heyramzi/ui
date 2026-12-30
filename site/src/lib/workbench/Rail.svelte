@@ -120,9 +120,7 @@
 					onclick={() => sidebar.setOpenMobile(false)}
 				>
 					<StatusIcon statuses={states} status={state} animate={false} />
-					<span>
-						{titleOf(item.slug)}<span class="sr-only">, {states.label(state)}</span>
-					</span>
+					<span>{titleOf(item.slug)}<span class="sr-only">, {states.label(state)}</span></span>
 					<!-- Grouped by level, the heading above says it for every row. -->
 					{#if queue.by !== "level"}
 						<span class="ml-auto flex"><LayerIcon layer={item.layer} label /></span>

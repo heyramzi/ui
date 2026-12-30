@@ -269,11 +269,11 @@
 					</span>
 				{:else if total > 0}
 					<span>
-						{formatMinutes(total)}{#if estimate}<span
-								class="ms-1 font-normal text-muted-foreground"
-							>
+						{formatMinutes(total)}{#if estimate}
+							<span class="ms-1 font-normal text-muted-foreground">
 								/ {formatMinutes(estimate)}
-							</span>{/if}
+							</span>
+						{/if}
 					</span>
 				{:else}
 					<span class="text-muted-foreground">{labels.timer}</span>
@@ -359,9 +359,9 @@
 							>
 								<div
 									class={cn("time-segment h-full", ganttLooks.track)}
-									style:background={tone === "neutral"
-										? "var(--color-foreground)"
-										: TONE_COLOR[tone]}
+									style:background={
+										tone === "neutral" ? "var(--color-foreground)" : TONE_COLOR[tone]
+									}
 									style:width="{Math.min(100, percent)}%"
 								></div>
 							</Meter.Root>
@@ -433,9 +433,11 @@
 										<span class="min-w-0 flex-1 truncate">
 											<span class="sr-only">{name},</span>
 											{#if text}{text}{:else}<span class="text-muted-foreground">{name}</span>{/if}
-											{#if renderMeta}<span class="ms-1.5 text-xs text-muted-foreground">
+											{#if renderMeta}
+												<span class="ms-1.5 text-xs text-muted-foreground">
 													{@render renderMeta(entry)}
-												</span>{/if}
+												</span>
+											{/if}
 										</span>
 										<span class="shrink-0 font-medium tabular-nums">
 											{formatMinutes(getMinutes(entry))}

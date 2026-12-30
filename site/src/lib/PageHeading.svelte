@@ -29,7 +29,9 @@
 								<a href={crumb.href} class="transition-colors hover:text-foreground">
 									{crumb.label}
 								</a>
-							{:else}{crumb.label}{/if}
+							{:else}
+								{crumb.label}
+							{/if}
 						</li>
 					{/each}
 				</ol>

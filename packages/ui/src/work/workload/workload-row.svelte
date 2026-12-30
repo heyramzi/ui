@@ -117,11 +117,13 @@
 						load.over > 0 && ["font-medium", TONE_TEXT.destructive],
 					)}
 				>
-					{#if verdict}{verdict}{:else if row.person && capacity === null}{@render hours(
-							labels.setHours,
-						)}{:else if capacity !== null && !inSummary}{@render hours(
-							labels.weekly(capacity),
-						)}{/if}
+					{#if verdict}
+						{verdict}
+					{:else if row.person && capacity === null}
+						{@render hours(labels.setHours)}
+					{:else if capacity !== null && !inSummary}
+						{@render hours(labels.weekly(capacity))}
+					{/if}
 				</span>
 			</div>
 			{#if load.capacity !== null && load.minutes > 0}

@@ -77,13 +77,19 @@
 	{...restProps}
 >
 	<!-- One line: a break before the busy note would read as a space before its comma. -->
-	{#if children}{@render children()}{:else}{#key resolvedLabel}<span
-				class={changed.current
-					? "transition-opacity duration-quick ease-smooth-out starting:opacity-0"
-					: undefined}
+	{#if children}
+		{@render children()}
+	{:else}
+		{#key resolvedLabel}
+			<span
+				class={
+					changed.current
+						? "transition-opacity duration-quick ease-smooth-out starting:opacity-0"
+						: undefined
+				}
 			>
 				{resolvedLabel}
-			</span>{/key}{/if}{#if busy}<span class="sr-only">
-			, {busyLabel}
-		</span>{/if}
+			</span>
+		{/key}
+	{/if}{#if busy}<span class="sr-only">, {busyLabel}</span>{/if}
 </StatusPill>

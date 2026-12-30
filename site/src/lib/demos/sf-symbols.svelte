@@ -24,7 +24,9 @@
 <!-- A long name breaks after a dot, never inside a word. -->
 {#snippet label(name: string)}
 	<code class="min-w-0 font-mono text-xs">
-		{#each name.split(".") as part, i (i)}{#if i}.<wbr />{/if}{part}{/each}
+		{#each name.split(".") as part, i (i)}
+			{#if i}.<wbr />{/if}{part}
+		{/each}
 	</code>
 {/snippet}
 

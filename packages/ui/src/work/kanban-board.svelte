@@ -250,7 +250,12 @@
 	{const atOrigin = $derived(
 		!dnd.dragOver || (dnd.dragOver.columnId === column.id && dnd.dragOver.overId === nextId),
 	)}
-	{#if dnd.showIndicatorBefore(column.id, id) && !outOfSight && !isSource && board.idAt(list, index - 1) !== dnd.draggedId}
+	{#if
+		dnd.showIndicatorBefore(column.id, id) &&
+		!outOfSight &&
+		!isSource &&
+		board.idAt(list, index - 1) !== dnd.draggedId
+	}
 		{@render dropSlot()}
 	{/if}
 	<!-- WHY: a card is a list item that takes focus for the Alt+arrow move; making it a button would hide the list from screen readers. -->

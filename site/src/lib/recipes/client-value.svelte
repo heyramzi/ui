@@ -22,9 +22,7 @@
 
 <div class="flex w-full max-w-2xl flex-col gap-6">
 	<div>
-		<p class="text-xl font-semibold">
-			{low.length} clients leave less than {money(floor)} an hour
-		</p>
+		<p class="text-xl font-semibold">{low.length} clients leave less than {money(floor)} an hour</p>
 		<p class="text-xs text-muted-foreground">They took {hours} hours this year.</p>
 	</div>
 	<BarChart

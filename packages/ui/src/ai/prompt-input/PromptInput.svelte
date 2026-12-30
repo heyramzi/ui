@@ -57,8 +57,9 @@
 <form onsubmit={handleSubmit} {...rest}>
 	<InputGroup
 		class={cn("block h-auto overflow-hidden rounded-xl bg-card", className)}
-		style={accent &&
-			`--color-ring: ${accent}; --ring-color: ${accent}; --ring-focus: ${accentRing}`}
+		style={
+			accent && `--color-ring: ${accent}; --ring-color: ${accent}; --ring-focus: ${accentRing}`
+		}
 	>
 		{@render children?.()}
 		{#if error}

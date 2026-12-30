@@ -24,9 +24,11 @@
 		aria-label={recording ? "Stop recording" : "Start recording"}
 		onclick={() => (recording = !recording)}
 	>
-		{#if recording}<Stop aria-hidden="true" weight="fill" />{:else}<Microphone
-				aria-hidden="true"
-			/>{/if}
+		{#if recording}
+			<Stop aria-hidden="true" weight="fill" />
+		{:else}
+			<Microphone aria-hidden="true" />
+		{/if}
 		<VoiceWaveform active={recording} />
 	</Button>
 {/snippet}

@@ -20,9 +20,8 @@
 	<Card.Header>
 		<Card.Title>Finished projects, 2026</Card.Title>
 		<Card.Description>
-			{losses.length} of {projects.length} projects lost {money(
-				losses.reduce((sum, p) => sum - p.profit, 0),
-			)} between them.
+			{losses.length} of {projects.length} projects lost
+			{money(losses.reduce((sum, p) => sum - p.profit, 0))} between them.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content>

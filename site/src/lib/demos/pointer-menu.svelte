@@ -106,9 +106,7 @@
 		</PointerMenu.Item>
 		<PointerMenu.Item><Copy aria-hidden="true" />Duplicate</PointerMenu.Item>
 		<PointerMenu.Separator />
-		<PointerMenu.Item variant="destructive">
-			<Trash aria-hidden="true" />Delete
-		</PointerMenu.Item>
+		<PointerMenu.Item variant="destructive"><Trash aria-hidden="true" />Delete</PointerMenu.Item>
 	</PointerMenu.Root>
 {/snippet}
 

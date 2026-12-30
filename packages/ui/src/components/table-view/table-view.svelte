@@ -511,9 +511,13 @@
 						</SortableHead>
 					{:else}
 						<Table.Head class={headClass} style={headStyle}>
-							{#if head}{@render head(column)}{:else}<Hint text={column.hint}>
+							{#if head}
+								{@render head(column)}
+							{:else}
+								<Hint text={column.hint}>
 									{column.label}
-								</Hint>{/if}
+								</Hint>
+							{/if}
 						</Table.Head>
 					{/if}
 				{/each}
@@ -577,7 +581,9 @@
 			{/if}
 			{#if trailing}
 				<tbody>
-					<tr><td colspan={span} class="p-0">{@render trailing()}</td></tr>
+					<tr>
+						<td colspan={span} class="p-0">{@render trailing()}</td>
+					</tr>
 				</tbody>
 			{/if}
 		{/if}

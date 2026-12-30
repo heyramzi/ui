@@ -349,7 +349,8 @@
 		groups={ORDER}
 		getKey={(group) => group}
 		getCount={(group) =>
-			quotes.filter((q) => q.status === group).length + (group === "draft" ? drafts : 0)}
+			quotes.filter((q) => q.status === group).length + (group === "draft" ? drafts : 0)
+		}
 		defaultCollapsed={["won"]}
 		onAdd={() => (drafts += 1)}
 		addLabel="Add a quote"

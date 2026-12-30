@@ -31,17 +31,13 @@
 	<span class="rounded-sm bg-black/60 px-2 py-0.5 text-xs font-medium text-white">{text}</span>
 {/snippet}
 
-{#snippet light()}<ImageComparison
-		class={FRAME}
-		label="Compare the desk photos"
-		{...desk}
-	/>{/snippet}
+{#snippet light()}
+	<ImageComparison class={FRAME} label="Compare the desk photos" {...desk} />
+{/snippet}
 
-{#snippet dark()}<ImageComparison
-		class={FRAME}
-		label="Compare the meeting room photos"
-		{...office}
-	/>{/snippet}
+{#snippet dark()}
+	<ImageComparison class={FRAME} label="Compare the meeting room photos" {...office} />
+{/snippet}
 
 {#snippet badges()}
 	<ImageComparison class={FRAME} label="Compare the photo edit" {...office}>

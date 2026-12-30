@@ -93,9 +93,13 @@
 {#snippet upload({ name, done, state }: Upload, action?: Snippet)}
 	<Attachment.Root {state} class="mt-2 w-full">
 		<Attachment.Media>
-			{#if state === "error"}<Warning aria-hidden="true" />
-			{:else if state === "done"}<CheckCircle aria-hidden="true" class="text-success" />
-			{:else}<FilePdf aria-hidden="true" />{/if}
+			{#if state === "error"}
+				<Warning aria-hidden="true" />
+			{:else if state === "done"}
+				<CheckCircle aria-hidden="true" class="text-success" />
+			{:else}
+				<FilePdf aria-hidden="true" />
+			{/if}
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title title={name}>{name}</Attachment.Title>
@@ -163,9 +167,11 @@
 	{const down = $derived(failed.state === "error")}
 	<!-- One button all along, so the focus stays on it. -->
 	<Attachment.Action
-		aria-label={down
-			? `Send ${failed.name} again`
-			: `${failed.state === "done" ? "Remove" : "Stop sending"} ${failed.name}`}
+		aria-label={
+			down
+				? `Send ${failed.name} again`
+				: `${failed.state === "done" ? "Remove" : "Stop sending"} ${failed.name}`
+		}
 		onclick={down ? retry : fail}
 	>
 		{#if down}<ArrowsClockwise aria-hidden="true" />{:else}<X aria-hidden="true" />{/if}

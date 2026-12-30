@@ -33,7 +33,8 @@
 			leftPadding={76}
 			showFigure={false}
 			colorOf={(d) =>
-				d === margin ? "var(--chart-4)" : "color-mix(in oklab, var(--chart-2) 45%, var(--card))"}
+				d === margin ? "var(--chart-4)" : "color-mix(in oklab, var(--chart-2) 45%, var(--card))"
+			}
 			details={(d) => [{ label: "Share of the price", value: percent(d.value) }]}
 			formatValue={money}
 			height={240}

@@ -146,9 +146,11 @@
 	<Panel
 		position="center-right"
 		class="cv-dock cv-style-dock {placed ? 'is-placed' : ''}"
-		style={placed
-			? `--cv-style-x:${Math.round(placed.x)}px;--cv-style-y:${Math.round(placed.y)}px`
-			: undefined}
+		style={
+			placed
+				? `--cv-style-x:${Math.round(placed.x)}px;--cv-style-y:${Math.round(placed.y)}px`
+				: undefined
+		}
 		data-side={placed?.side}
 	>
 		<Tooltip.Provider>

@@ -12,36 +12,11 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
-# WHY: TypeScript 7.1.2 (and its svelte2tsx 0.7.67) were under a day old on 18 Dec 2026 and
-# Ramzi asked to skip the 24h wait (TSK-4762). Pinned to those versions, so later releases
-# still wait.
 minimumReleaseAgeExclude:
   - '@heyramzi/*'
-  - '@typescript/typescript-aix-ppc64@7.1.2'
-  - '@typescript/typescript-android-arm64@7.1.2'
-  - '@typescript/typescript-darwin-arm64@7.1.2'
-  - '@typescript/typescript-darwin-x64@7.1.2'
-  - '@typescript/typescript-freebsd-arm64@7.1.2'
-  - '@typescript/typescript-freebsd-x64@7.1.2'
-  - '@typescript/typescript-linux-arm64@7.1.2'
-  - '@typescript/typescript-linux-arm@7.1.2'
-  - '@typescript/typescript-linux-loong64@7.1.2'
-  - '@typescript/typescript-linux-mips64el@7.1.2'
-  - '@typescript/typescript-linux-ppc64@7.1.2'
-  - '@typescript/typescript-linux-riscv64@7.1.2'
-  - '@typescript/typescript-linux-s390x@7.1.2'
-  - '@typescript/typescript-linux-x64@7.1.2'
-  - '@typescript/typescript-netbsd-arm64@7.1.2'
-  - '@typescript/typescript-netbsd-x64@7.1.2'
-  - '@typescript/typescript-openbsd-arm64@7.1.2'
-  - '@typescript/typescript-openbsd-x64@7.1.2'
-  - '@typescript/typescript-sunos-x64@7.1.2'
-  - '@typescript/typescript-win32-arm64@7.1.2'
-  - '@typescript/typescript-win32-x64@7.1.2'
-  - 'typescript@7.1.2'
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
-  vite-plus: 1.11.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
 peerDependencyRules:
   allowAny:
     - vite

@@ -66,7 +66,8 @@
 		ariaLabel="Shape label"
 		color={ink}
 		onCommit={(next, live) =>
-			editor?.patchNodeData(id, { label: next }, live ? { coalesce: true } : undefined)}
+			editor?.patchNodeData(id, { label: next }, live ? { coalesce: true } : undefined)
+		}
 		onExit={() => editor?.endTextEdit()}
 	/>
 {/if}

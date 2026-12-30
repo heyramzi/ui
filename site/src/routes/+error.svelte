@@ -13,9 +13,11 @@
 <div class="min-h-[60dvh]">
 	<PageHeading
 		title={missing ? "This page isn't here." : "This page didn't load."}
-		lede={missing
-			? "The part may have been renamed or removed. Search finds it if it still exists."
-			: (page.error?.message ?? "Try again in a moment.")}
+		lede={
+			missing
+				? "The part may have been renamed or removed. Search finds it if it still exists."
+				: (page.error?.message ?? "Try again in a moment.")
+		}
 		crumbs={[{ label: String(page.status) }]}
 	/>
 	<div class="flex flex-wrap gap-2">

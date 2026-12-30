@@ -305,21 +305,25 @@
 				aria-label={getLabel?.(item)}
 				aria-labelledby={draggable && !getLabel ? rowId : undefined}
 				aria-describedby={draggable ? hintId : undefined}
-				aria-keyshortcuts={draggable
-					? `Alt+ArrowUp Alt+ArrowDown${ordered ? " Alt+Shift+ArrowUp Alt+Shift+ArrowDown" : ""}`
-					: undefined}
+				aria-keyshortcuts={
+					draggable
+						? `Alt+ArrowUp Alt+ArrowDown${ordered ? " Alt+Shift+ArrowUp Alt+Shift+ArrowDown" : ""}`
+						: undefined
+				}
 				draggable={draggable ? "true" : undefined}
 				animate:flip={{ duration: () => durationMs("fast"), easing: cubicOut }}
-				ondragstart={draggable
-					? (e) => {
-							liftDragImage(e);
-							dnd.onDragStart(e, id);
-						}
-					: undefined}
+				ondragstart={
+					draggable
+						? (e) => {
+								liftDragImage(e);
+								dnd.onDragStart(e, id);
+							}
+						: undefined
+				}
 				ondragend={draggable ? () => dnd.resetDrag() : undefined}
-				ondragover={draggable
-					? (e) => dnd.onItemDragOver(e, group.id, id, idAt(rows, index + 1))
-					: undefined}
+				ondragover={
+					draggable ? (e) => dnd.onItemDragOver(e, group.id, id, idAt(rows, index + 1)) : undefined
+				}
 				onkeydown={draggable ? (e) => void onRowKeyDown(e, id) : undefined}
 				style:--tl-i={Math.min(index, STAGGER_CAP)}
 				class={cn(
@@ -336,7 +340,11 @@
 			</div>
 		{/each}
 
-		{#if (flat || rows.length > 0) && dnd.showIndicatorEnd(group.id) && idAt(rows, rows.length - 1) !== dnd.draggedId}
+		{#if
+			(flat || rows.length > 0) &&
+			dnd.showIndicatorEnd(group.id) &&
+			idAt(rows, rows.length - 1) !== dnd.draggedId
+		}
 			<div class="tl-drop-end relative mx-1.5 h-2" aria-hidden="true"></div>
 		{/if}
 

@@ -86,7 +86,8 @@
 </script>
 
 <svelte:head>
-	<title>{entry.title} | heyramzi/ui</title><meta name="description" content={entry.description} />
+	<title>{entry.title} | heyramzi/ui</title>
+	<meta name="description" content={entry.description} />
 </svelte:head>
 
 <!-- At least one viewport tall less the nav band, so a short page's pager sits at the bottom. -->

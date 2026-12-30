@@ -86,7 +86,12 @@
 			<line x1="9" y1="5" x2="5" y2="9" class={[live && "sd-cross sd-cross-second"]}></line>
 		</g>
 	{:else if resolvedVariant === "filled"}
-		<circle cx="7" cy="7" r="6" fill={resolvedColor} class={["sd-solid", live && "sd-pop"]}
+		<circle
+			cx="7"
+			cy="7"
+			r="6"
+			fill={resolvedColor}
+			class={["sd-solid", live && "sd-pop"]}
 		></circle>
 	{:else}
 		<circle

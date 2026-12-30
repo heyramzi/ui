@@ -116,7 +116,9 @@
 	<!-- A table ignores width: 1px and spills past the page, so the clipping box is a div. -->
 	<div class="hr-sr-only">
 		<table>
-			<caption>{label}</caption>
+			<caption>
+				{label}
+			</caption>
 			<thead>
 				<tr>
 					<th scope="col">{table.xLabel}</th>

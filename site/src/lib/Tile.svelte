@@ -109,10 +109,11 @@
 			Fig. {String(figure).padStart(2, "0")}
 		</span>
 		<button type="button" class="row-action {action}" aria-label="Copy" title="Copy" onclick={copy}>
-			{#if copied}<Check aria-hidden="true" class="size-4 text-emerald-500" />{:else}<Copy
-					aria-hidden="true"
-					class="size-4"
-				/>{/if}
+			{#if copied}
+				<Check aria-hidden="true" class="size-4 text-emerald-500" />
+			{:else}
+				<Copy aria-hidden="true" class="size-4" />
+			{/if}
 		</button>
 		<button
 			type="button"

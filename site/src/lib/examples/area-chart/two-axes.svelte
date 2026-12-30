@@ -32,7 +32,8 @@
 	}}
 	formatValue={(v) => Math.round(v).toLocaleString("en-US")}
 	formatX={(v) =>
-		(v as Date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
+		(v as Date).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+	}
 	height={240}
 	label="Search clicks and impressions"
 />

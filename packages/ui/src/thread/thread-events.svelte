@@ -36,20 +36,30 @@
 					{const record = $derived(event.record)}
 					{const [before, after] = $derived(split(event))}
 					{const recordHref = $derived(safeHref(record.href))}
-					{before}{#if recordHref}<a
+					{before}{#if recordHref}
+						<a
 							href={recordHref}
 							class="rounded-sm align-middle outline-none focus-visible:shadow-[var(--ring-focus)]"
 						>
 							<TagChip>
-								{#snippet icon()}{#if record.icon}{const RecordIcon = $derived(
-											record.icon,
-										)}<RecordIcon aria-hidden="true" />{/if}{/snippet}{record.label}
+								{#snippet icon()}
+									{#if record.icon}
+										{const RecordIcon = $derived(record.icon)}<RecordIcon aria-hidden="true" />
+									{/if}
+								{/snippet}
+								{record.label}
 							</TagChip>
-						</a>{:else}<TagChip class="align-middle">
-							{#snippet icon()}{#if record.icon}{const RecordIcon = $derived(
-										record.icon,
-									)}<RecordIcon aria-hidden="true" />{/if}{/snippet}{record.label}
-						</TagChip>{/if}{after}
+						</a>
+					{:else}
+						<TagChip class="align-middle">
+							{#snippet icon()}
+								{#if record.icon}
+									{const RecordIcon = $derived(record.icon)}<RecordIcon aria-hidden="true" />
+								{/if}
+							{/snippet}
+							{record.label}
+						</TagChip>
+					{/if}{after}
 				{:else}
 					{event.title}
 				{/if}

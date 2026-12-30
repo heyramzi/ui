@@ -136,7 +136,9 @@
 		<div role="img" aria-label={strings.progress(index + 1, total)} class="flex items-center gap-1">
 			{#each { length: total } as _, i (i)}
 				<span class="bg-border h-1 w-4 overflow-hidden rounded-full">
-					<span class="tour-fill bg-foreground block size-full" data-on={i <= index || undefined}
+					<span
+						class="tour-fill bg-foreground block size-full"
+						data-on={i <= index || undefined}
 					></span>
 				</span>
 			{/each}

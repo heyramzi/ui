@@ -45,11 +45,25 @@
 {#snippet answer()}
 	<p>Your team logged <strong>86 hours</strong> on Harbor in week 45, 12 more than week 44.</p>
 	<table>
-		<thead><tr><th>Person</th><th>Hours</th></tr></thead>
+		<thead>
+			<tr>
+				<th>Person</th>
+				<th>Hours</th>
+			</tr>
+		</thead>
 		<tbody>
-			<tr><td>Ines</td><td>34</td></tr>
-			<tr><td>Marco</td><td>29</td></tr>
-			<tr><td>Yuki</td><td>23</td></tr>
+			<tr>
+				<td>Ines</td>
+				<td>34</td>
+			</tr>
+			<tr>
+				<td>Marco</td>
+				<td>29</td>
+			</tr>
+			<tr>
+				<td>Yuki</td>
+				<td>23</td>
+			</tr>
 		</tbody>
 	</table>
 	<p>Most of the rise is Ines's Thursday on the roof survey.</p>

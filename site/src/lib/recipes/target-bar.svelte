@@ -34,7 +34,8 @@
 		colorOf={(d) =>
 			d.revenue >= target
 				? "var(--chart-2)"
-				: "color-mix(in oklab, var(--chart-2) 28%, transparent)"}
+				: "color-mix(in oklab, var(--chart-2) 28%, transparent)"
+		}
 		details={(d) => [{ label: "Against target", value: gap(d.revenue - target) }]}
 		reference={{ value: target, label: `Target ${money(target)}` }}
 		formatValue={money}

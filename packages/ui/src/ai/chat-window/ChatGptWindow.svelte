@@ -195,13 +195,7 @@
 				0 0 0 1px var(--gpt-rim),
 				var(--elev-overlay);
 			font-family:
-				ui-sans-serif,
-				-apple-system,
-				system-ui,
-				"Segoe UI",
-				Helvetica,
-				Arial,
-				sans-serif;
+				ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
 			font-size: 16px;
 			line-height: 1.5;
 			text-align: left;

@@ -44,7 +44,13 @@
 {#snippet counts()}
 	<Tabs.Root value="open">
 		<Tabs.List class="w-full" aria-label="Tasks">
-			{#each [["open", "Open", 12], ["review", "In review", 3], ["done", "Done", 48]] as [value, label, count] (value)}
+			{#each
+				[
+					["open", "Open", 12],
+					["review", "In review", 3],
+					["done", "Done", 48],
+				] as [value, label, count] (value)
+			}
 				<Tabs.Trigger value={String(value)}>
 					{label}
 					<span class="text-xs tabular-nums text-muted-foreground">{count}</span>

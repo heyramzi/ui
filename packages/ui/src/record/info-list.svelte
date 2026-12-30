@@ -201,13 +201,15 @@
 {#snippet list(row: InfoRow, key: string, multi: boolean)}
 	<Picker
 		options={row.options ?? []}
-		value={multi
-			? Array.isArray(row.editValue)
-				? row.editValue
-				: []
-			: typeof row.editValue === "string"
-				? row.editValue
-				: null}
+		value={
+			multi
+				? Array.isArray(row.editValue)
+					? row.editValue
+					: []
+				: typeof row.editValue === "string"
+					? row.editValue
+					: null
+		}
 		onSelect={(value) => (multi ? toggle(row, value) : pick(row, value))}
 		triggerClass={cn(buttonVariants({ variant: "text", size: "sm" }), OPENER)}
 		searchable

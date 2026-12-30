@@ -32,9 +32,8 @@
 			leftPadding={112}
 			showFigure={false}
 			colorOf={(d) =>
-				d === clients[0]
-					? "var(--chart-2)"
-					: "color-mix(in oklab, var(--chart-2) 28%, transparent)"}
+				d === clients[0] ? "var(--chart-2)" : "color-mix(in oklab, var(--chart-2) 28%, transparent)"
+			}
 			details={(d) => [{ label: "Share", value: `${Math.round((d.revenue / total) * 100)}%` }]}
 			formatValue={money}
 			height={240}

@@ -186,7 +186,9 @@
 			<Message.Bubble>
 				<Message.BubbleContent>
 					<Response
-						content={"Can you check the export? It stops at `row 412` every time I run it for the March invoices, and the total at the bottom is 38 euros short.\n\nThe file is here: [export-invoices-2026-03-final-v2_with-notes_and_totals.csv](#message-states)"}
+						content={
+							"Can you check the export? It stops at `row 412` every time I run it for the March invoices, and the total at the bottom is 38 euros short.\n\nThe file is here: [export-invoices-2026-03-final-v2_with-notes_and_totals.csv](#message-states)"
+						}
 					/>
 				</Message.BubbleContent>
 			</Message.Bubble>

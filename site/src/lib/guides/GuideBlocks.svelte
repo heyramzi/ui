@@ -30,7 +30,9 @@
 			<p class="max-w-2xl"><GuideText text={block} /></p>
 		{:else if "list" in block}
 			<ul class="flex max-w-2xl list-disc flex-col gap-2 pl-5 marker:text-foreground/30">
-				{#each block.list as item (item)}<li><GuideText text={item} /></li>{/each}
+				{#each block.list as item (item)}
+					<li><GuideText text={item} /></li>
+				{/each}
 			</ul>
 		{:else if "code" in block}
 			<div data-box class="min-w-0">

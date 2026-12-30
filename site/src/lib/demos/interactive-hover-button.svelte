@@ -23,17 +23,17 @@
 
 {#snippet ink()}<InteractiveHoverButton>Book a call</InteractiveHoverButton>{/snippet}
 
-{#snippet coral()}<InteractiveHoverButton tone="coral">
-		See the pricing
-	</InteractiveHoverButton>{/snippet}
+{#snippet coral()}
+	<InteractiveHoverButton tone="coral">See the pricing</InteractiveHoverButton>
+{/snippet}
 
-{#snippet still()}<InteractiveHoverButton beam={false}>
-		Start the trial
-	</InteractiveHoverButton>{/snippet}
+{#snippet still()}
+	<InteractiveHoverButton beam={false}>Start the trial</InteractiveHoverButton>
+{/snippet}
 
-{#snippet arrow()}<InteractiveHoverButton dot={false}>
-		Read the guide
-	</InteractiveHoverButton>{/snippet}
+{#snippet arrow()}
+	<InteractiveHoverButton dot={false}>Read the guide</InteractiveHoverButton>
+{/snippet}
 
 {#snippet wide()}
 	<InteractiveHoverButton beam={false} dot={false} class="w-full">
@@ -56,9 +56,9 @@
 	<InteractiveHoverButton loading={sending} onclick={send}>Send the brief</InteractiveHoverButton>
 {/snippet}
 
-{#snippet disabled()}<InteractiveHoverButton disabled>
-		Send the brief
-	</InteractiveHoverButton>{/snippet}
+{#snippet disabled()}
+	<InteractiveHoverButton disabled>Send the brief</InteractiveHoverButton>
+{/snippet}
 
 <div class="@container flex w-full max-w-3xl flex-col gap-12">
 	<section class="flex flex-col gap-5">

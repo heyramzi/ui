@@ -29,7 +29,8 @@
 </script>
 
 <svelte:head>
-	<title>heyramzi/ui</title><meta name="description" content={description} />
+	<title>heyramzi/ui</title>
+	<meta name="description" content={description} />
 	{@html `<script type="application/ld+json">${jsonLd}</${"script"}>`}
 </svelte:head>
 

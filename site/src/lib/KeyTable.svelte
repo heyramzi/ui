@@ -16,9 +16,13 @@
 
 {#snippet key(name: string)}
 	<Kbd class="h-6 min-w-6 border border-border bg-card px-1.5 font-mono text-foreground">
-		{#if glyphs[name]}<span aria-hidden="true">{glyphs[name]}</span><span class="sr-only">
+		{#if glyphs[name]}
+			<span aria-hidden="true">{glyphs[name]}</span><span class="sr-only">
 				{name.replace("Arrow", "Arrow ")}
-			</span>{:else}{name}{/if}
+			</span>
+		{:else}
+			{name}
+		{/if}
 	</Kbd>
 {/snippet}
 
@@ -38,9 +42,9 @@
 							{#each row.keys as alt (alt)}
 								<span class="flex items-center gap-1">
 									{#each alt.split("+") as part, i (part)}
-										{#if i}<span aria-hidden="true" class="text-xs text-muted-foreground">
-												+
-											</span>{/if}
+										{#if i}
+											<span aria-hidden="true" class="text-xs text-muted-foreground">+</span>
+										{/if}
 										{@render key(part)}
 									{/each}
 								</span>

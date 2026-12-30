@@ -144,5 +144,10 @@
 	</div>
 {/if}
 <!-- Shown at once: a fade would sit over the component's own entrance, the thing being judged. -->
-<iframe {@attach watch} {@attach link} {src} {title} class={["size-full", !ready && "opacity-0"]}
+<iframe
+	{@attach watch}
+	{@attach link}
+	{src}
+	{title}
+	class={["size-full", !ready && "opacity-0"]}
 ></iframe>

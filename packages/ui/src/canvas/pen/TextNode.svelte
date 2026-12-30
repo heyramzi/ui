@@ -87,7 +87,8 @@
 		center={text.align === "center"}
 		column={text.fixedWidth}
 		onCommit={(next, live) =>
-			editor?.patchNodeData(id, { text: next }, live ? { coalesce: true } : undefined)}
+			editor?.patchNodeData(id, { text: next }, live ? { coalesce: true } : undefined)
+		}
 		{onExit}
 	/>
 	{#if rule.length > 0}

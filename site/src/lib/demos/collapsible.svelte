@@ -115,7 +115,9 @@
 						{@render folder("Shop sign")}
 					</Collapsible.Trigger>
 					<Collapsible.Content>
-						<ul>{@render file("sign-final.pdf")}</ul>
+						<ul>
+							{@render file("sign-final.pdf")}
+						</ul>
 					</Collapsible.Content>
 				</Collapsible.Root>
 			</div>

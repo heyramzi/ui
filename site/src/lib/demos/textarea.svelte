@@ -39,7 +39,9 @@
 			id="{uid}-notes"
 			autocomplete="off"
 			class="max-h-24"
-			value={"Menu: two pages, no photos.\nSign: painted, not printed.\nOpening: the first Friday of spring.\nBudget: agreed on the call.\nNext: send three moodboards."}
+			value={
+				"Menu: two pages, no photos.\nSign: painted, not printed.\nOpening: the first Friday of spring.\nBudget: agreed on the call.\nNext: send three moodboards."
+			}
 		/>
 	</SimpleField>
 {/snippet}

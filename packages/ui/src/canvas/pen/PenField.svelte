@@ -133,5 +133,6 @@
 			// Typing must never reach the canvas shortcuts, where Delete would remove the node.
 			event.stopPropagation();
 			if (event.key === "Escape") event.currentTarget.blur();
-		}}></textarea>
+		}}
+	></textarea>
 {/if}

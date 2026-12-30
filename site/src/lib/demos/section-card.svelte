@@ -72,10 +72,9 @@
 				<Select.Root type="single" bind:value={currency}>
 					<Select.Trigger id="{uid}-currency" class="w-full">{currency}</Select.Trigger>
 					<Select.Content>
-						{#each currencies as option (option)}<Select.Item
-								value={option}
-								label={option}
-							/>{/each}
+						{#each currencies as option (option)}
+							<Select.Item value={option} label={option} />
+						{/each}
 					</Select.Content>
 				</Select.Root>
 			</Field.Simple>
