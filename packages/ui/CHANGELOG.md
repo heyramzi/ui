@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.1](https://github.com/heyramzi/ui/compare/ui-v5.1.0...ui-v5.1.1) (2026-12-30)
+
+### Bug Fixes
+
+* fix(canvas): a card shows a mark only while it can be used (TSK-5395)
+
+
 ## [5.1.0](https://github.com/heyramzi/ui/compare/ui-v5.0.0...ui-v5.1.0) (2026-12-30)
 
 ### New
