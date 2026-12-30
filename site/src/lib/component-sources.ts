@@ -44,6 +44,10 @@ export const componentSources: Record<string, string[]> = {
   "tag-chip": ["packages/ui/src/components/chip/tag-chip.svelte"],
   "filter-chip": ["packages/ui/src/components/chip/filter-chip.svelte"],
   "list-row": ["packages/ui/src/components/list-row/list-row.svelte"],
+  "contact-sheet": [
+    "packages/ui/src/components/contact-sheet/contact-sheet.svelte",
+    "packages/ui/src/components/contact-sheet/download-slides.svelte",
+  ],
   "pointer-menu": [
     "packages/ui/src/components/pointer-menu/pointer-menu.svelte",
     "packages/ui/src/components/pointer-menu/pointer-menu-section.svelte",

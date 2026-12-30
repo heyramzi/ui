@@ -168,6 +168,26 @@ export const componentNotes: Record<string, A11yNote> = {
       "A table that fits takes no focus. One that scrolls is read out with its caption or its aria-label.",
     ],
   },
+  "contact-sheet": {
+    keys: [
+      { keys: ["Space", "Enter"], does: "Opens the slide full size." },
+      {
+        keys: ["ArrowRight", "ArrowLeft"],
+        does: "In the viewer, goes to the next or previous slide.",
+      },
+      { keys: ["Home", "End"], does: "In the viewer, goes to the first or last slide." },
+      {
+        keys: ["Esc"],
+        does: "Closes the viewer. Focus lands on the tile of the slide you saw last.",
+      },
+    ],
+    notes: [
+      "The viewer is a dialog: Tab stays inside it, and the page behind doesn't scroll.",
+      'Each move is read out, like "Slide 3 of 7".',
+      "On a touch screen every download button stays in view, and a finger swipes the slides.",
+      "A slide that can't load says so and offers to try again.",
+    ],
+  },
   "table-view": {
     keys: [
       {

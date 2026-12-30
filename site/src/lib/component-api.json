@@ -3902,6 +3902,71 @@
       ]
     }
   ],
+  "contact-sheet": [
+    {
+      "name": "ContactSheet",
+      "file": "packages/ui/src/components/contact-sheet/contact-sheet.svelte",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The set's name: the viewer's heading and the start of each picture's description."
+        },
+        {
+          "name": "slides",
+          "type": "RenderedSlide[]",
+          "required": true,
+          "description": "In swipe order."
+        },
+        {
+          "name": "preset",
+          "type": "string",
+          "default": "\"4:5\"",
+          "description": "The shape every slide shares: \"4:5\", \"9:16\", \"1:1\", \"16:9\"."
+        },
+        {
+          "name": "index",
+          "type": "number | null",
+          "default": "null",
+          "bindable": true,
+          "description": "The slide open in the viewer, by its place in `slides`. `null` when it's closed."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ContactSheetLabels>"
+        },
+        {
+          "name": "class",
+          "type": "ClassValue"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "DownloadSlides",
+      "file": "packages/ui/src/components/contact-sheet/download-slides.svelte",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Names the zip."
+        },
+        {
+          "name": "slides",
+          "type": "RenderedSlide[]",
+          "required": true,
+          "description": "The ones with a `download` name go in, under that name."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ContactSheetLabels>"
+        }
+      ],
+      "bases": []
+    }
+  ],
   "context-menu": [
     {
       "name": "ContextMenu.Root",

@@ -29,6 +29,10 @@ export const display: Record<string, string> = {
 </ListRow>
 <ListRow label="Brightwell Legal" href="/clients/brightwell" caret />`,
 
+  "contact-sheet": `
+<DownloadSlides title={post.title} slides={post.slides} />
+<ContactSheet title={post.title} slides={post.slides} preset="4:5" />`,
+
   table: `
 <Table.Root>
   <Table.Caption>Invoices sent this month</Table.Caption>

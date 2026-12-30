@@ -57,6 +57,7 @@ export const sections: Section[] = [
           "list-row",
           "table",
           "table-view",
+          "contact-sheet",
         ],
       },
       {

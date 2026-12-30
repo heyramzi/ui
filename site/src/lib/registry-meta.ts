@@ -688,6 +688,13 @@ export const meta: Record<string, Meta> = {
       "A whole table from a list of columns and a list of rows. It sorts, picks and groups rows, and has a look for loading and for no rows.",
     height: 4000,
   },
+  "contact-sheet": {
+    title: "Contact sheet",
+    icon: "deck",
+    description:
+      "Every slide of a rendered carousel in a grid. Press one to see it full size and swipe through the set.",
+    height: 1900,
+  },
   "code-block": {
     title: "Code block",
     icon: "square",
