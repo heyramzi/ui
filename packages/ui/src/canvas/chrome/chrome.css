@@ -83,9 +83,13 @@
 
 /* ── Selection ─────────────────────────────────────────── */
 
-/* One selected card shows its grips, size chip and quick-add. A group shows outlines and one box. ChromeZoom sets the flag. */
-[data-cv-multi] .svelte-flow__resize-control,
-[data-cv-multi] .cv-size-chip {
+/* One selected card shows its grips and quick-add. A group shows outlines and one box. ChromeZoom sets the flag. */
+[data-cv-multi] .svelte-flow__resize-control {
+  display: none;
+}
+
+/* The size is only news while an edge or a grip is being dragged. */
+.svelte-flow__node:not(:has(.svelte-flow__resize-control:active)) .cv-size-chip {
   display: none;
 }
 
@@ -147,9 +151,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* A selected card shows what shapes it. Its dots keep their grab area and appear under the pointer. */
   .svelte-flow__node:hover .cv-handle {
-    opacity: 1;
     --cv-grow: 1;
+  }
+
+  .svelte-flow__node:hover:not(.selected) .cv-handle {
+    opacity: 1;
   }
 }
 
