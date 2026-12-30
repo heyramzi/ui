@@ -101,6 +101,47 @@
     pointer-events: none;
   }
 
+  /* A bar opens out of what it belongs to: the rail, the selection, or the board's edge. */
+  .cv-bar.t-enter {
+    animation-name: cv-enter;
+  }
+
+  .cv-row > .cv-bar.t-enter,
+  .cv-style-dock[data-side="right"] .cv-bar.t-enter {
+    --cv-from-x: calc(-1 * var(--distance-micro, 4px));
+
+    transform-origin: left center;
+  }
+
+  .cv-style-dock:is([data-side="left"], :not([data-side])) .cv-bar.t-enter {
+    --cv-from-x: var(--distance-micro, 4px);
+
+    transform-origin: right center;
+  }
+
+  .cv-style-dock[data-side="below"] .cv-bar.t-enter {
+    --cv-from-y: calc(-1 * var(--distance-micro, 4px));
+
+    transform-origin: center top;
+  }
+
+  .cv-style-dock[data-side="above"] .cv-bar.t-enter {
+    --cv-from-y: var(--distance-micro, 4px);
+
+    transform-origin: center bottom;
+  }
+
+  /* A phone stacks both above the bar at the bottom, wherever the selection is. */
+  @media (max-width: 639px) {
+    .cv-row > .cv-bar.t-enter,
+    .cv-style-dock:is([data-side], :not([data-side])) .cv-bar.t-enter {
+      --cv-from-x: 0px;
+      --cv-from-y: var(--distance-micro, 4px);
+
+      transform-origin: center bottom;
+    }
+  }
+
   /* A toolbar group lays its items out as if they sat in the bar itself. */
   .cv-group {
     display: flex;
@@ -189,6 +230,8 @@
     width: var(--cv-btn);
     height: var(--cv-btn);
     border: 0;
+    /* A disc has no corners to show, but its focus ring takes the shape of a bar button. */
+    border-radius: var(--cv-radius-btn);
     background: transparent;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -282,6 +325,21 @@
   }
 }
 
+/* `t-enter` with a side: the bar's own rule says where it comes from. */
+@keyframes cv-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--cv-from-x, 0px), var(--cv-from-y, 0px))
+      scale(var(--scale-medium, 0.97));
+    filter: blur(var(--blur-small, 2px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 @keyframes cv-busy {
   to {
     opacity: 0.35;
@@ -341,29 +399,31 @@
   pointer-events: none;
 }
 
-/* xyflow's centring assumes a 15px margin. Along the centred axis ours goes, or it shifts the bar by it. */
-.svelte-flow .svelte-flow__panel.cv-dock.left.center {
-  margin-block: 0;
-  transform: translateY(-50%);
+/* Centred by margins: xyflow's transform assumes a 15px margin, and half of an odd height lands
+   the bar's 1px border between two pixels. */
+.svelte-flow .svelte-flow__panel.cv-dock:is(.left, .right).center {
+  inset-block: 0;
+  height: fit-content;
+  margin-block: auto;
+  transform: none;
 }
 
-.svelte-flow .svelte-flow__panel.cv-dock.top.center,
-.svelte-flow .svelte-flow__panel.cv-dock.bottom.center {
-  margin-inline: 0;
-  transform: translateX(-50%);
+.svelte-flow .svelte-flow__panel.cv-dock:is(.top, .bottom).center {
+  inset-inline: 0;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--cv-edge));
+  margin-inline: auto;
+  transform: none;
 }
 
 /* A phone has no room for a side rail: at 390px it covers the board xyflow just
    fitted, so the dock moves to the bottom edge. */
 @media (max-width: 639px) {
   .svelte-flow .svelte-flow__panel.cv-dock.left.center {
-    top: auto;
-    bottom: 0;
-    left: 50%;
+    inset: auto 0 0;
     width: max-content;
     max-width: calc(100% - 2 * var(--cv-edge));
-    margin: var(--cv-edge) 0;
-    transform: translateX(-50%);
+    margin: var(--cv-edge) auto;
   }
 }
 
@@ -380,10 +440,10 @@
 
 /* Narrow screens: the style panel docks above the pill as a scrolling row, so it never covers the canvas. */
 @media (max-width: 639px) {
-  .svelte-flow .svelte-flow__panel.cv-dock.cv-style-dock {
+  .svelte-flow .svelte-flow__panel.cv-dock.cv-style-dock.center {
     /* Starts right of the rail, so the two never overlap. */
     inset: auto 0 calc(var(--cv-edge) + 64px) calc(var(--cv-edge) * 2 + var(--cv-btn) + 10px);
-    transform: none;
+    margin: var(--cv-edge);
   }
 
   .svelte-flow .cv-style-dock .cv-style {

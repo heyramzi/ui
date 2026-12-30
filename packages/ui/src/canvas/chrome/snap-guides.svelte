@@ -2,6 +2,7 @@
 	// =========================
 	// IMPORTS
 	// =========================
+	import { useSvelteFlowStore } from "@xyflow/svelte";
 	import type { SnapGuide } from "#src/canvas/headless/snap-guides.js";
 
 	// =========================
@@ -9,7 +10,7 @@
 	// =========================
 	interface Props {
 		guides: SnapGuide[];
-		/** Canvas zoom, so the line stays one screen pixel at every scale. */
+		/** Canvas zoom, so the line and its halo keep one size on screen. */
 		zoom: number;
 	}
 
@@ -19,9 +20,29 @@
 	let { guides, zoom }: Props = $props();
 
 	// =========================
+	// STATE
+	// =========================
+	const store = useSvelteFlowStore();
+
+	// =========================
 	// DERIVED
 	// =========================
-	let thickness = $derived(1 / Math.max(zoom, 0.05));
+	let scale = $derived(Math.max(zoom, 0.05));
+
+	// =========================
+	// FUNCTIONS
+	// =========================
+	// The box is laid out in screen pixels and scaled back, because the browser rounds a box to whole
+	// pixels before the zoom: a line 0.5 wide came out 2 pixels thick at 200%.
+	function place({ axis, position, start, end }: SnapGuide) {
+		const { x, y } = store.viewport;
+		// Half a pixel back, so the line's middle is the closest it can be to the edge it marks.
+		const line = axis === "x" ? position * scale + x - 0.5 : position * scale + y - 0.5;
+		const from = start * scale + (axis === "x" ? y : x);
+		const left = (Math.round(axis === "x" ? line : from) - x) / scale;
+		const top = (Math.round(axis === "x" ? from : line) - y) / scale;
+		return `translate(${left}px, ${top}px) scale(${1 / scale})`;
+	}
 </script>
 
 <!-- =========================== -->
@@ -32,11 +53,10 @@
      the operator reads the relationship and not just a stray rule. -->
 {#each guides as guide (guide.axis + ":" + guide.position)}
 	<div
-		class="snap-guide pointer-events-none absolute"
-		style:left={guide.axis === "x" ? `${guide.position}px` : `${guide.start}px`}
-		style:top={guide.axis === "y" ? `${guide.position}px` : `${guide.start}px`}
-		style:width={guide.axis === "x" ? `${thickness}px` : `${guide.end - guide.start}px`}
-		style:height={guide.axis === "y" ? `${thickness}px` : `${guide.end - guide.start}px`}
+		class="snap-guide pointer-events-none absolute top-0 left-0 origin-top-left"
+		style:width={guide.axis === "x" ? "1px" : `${(guide.end - guide.start) * scale}px`}
+		style:height={guide.axis === "y" ? "1px" : `${(guide.end - guide.start) * scale}px`}
+		style:transform={place(guide)}
 	></div>
 {/each}
 

@@ -13,7 +13,13 @@
     --cv-chrome-line: var(--cv-line, var(--border, #e4e4e9));
     --cv-chrome-halo: color-mix(in oklch, var(--cv-chrome-ring) 18%, transparent);
     --cv-chrome-radius: 12px;
-    /* The one selection line: thin, in the accent, and 1.5px on screen at any zoom. */
+  }
+
+  /* The one selection line: thin, in the accent, and about 1.5px on screen. Set on the node too,
+     because a variable set on the root alone never sees the node's `--canvas-unzoom`. The browser
+     rounds an outline down to whole pixels, never under 1, before the zoom: 1px at 100%, 2px at 200%. */
+  :root,
+  .svelte-flow__node {
     --cv-select-outline: calc(1.5px * var(--canvas-unzoom, 1)) solid var(--cv-chrome-ring);
   }
 
@@ -42,8 +48,8 @@
   /* Shows on hover and selection. */
   .cv-lock-badge {
     position: absolute;
-    top: -8px;
-    right: -8px;
+    top: calc(-8px * var(--canvas-unzoom, 1));
+    right: calc(-8px * var(--canvas-unzoom, 1));
     z-index: 3;
     display: flex;
     width: 20px;
@@ -179,16 +185,16 @@
   [data-cv-linking] .svelte-flow__node:hover:not(:has(.connectingfrom)) {
     border-radius: var(--cv-chrome-radius);
     box-shadow:
-      0 0 0 2px var(--cv-chrome-ring),
-      0 0 0 7px var(--cv-chrome-halo);
+      0 0 0 calc(2px * var(--canvas-unzoom, 1)) var(--cv-chrome-ring),
+      0 0 0 calc(7px * var(--canvas-unzoom, 1)) var(--cv-chrome-halo);
   }
 }
 
 [data-cv-linking] .svelte-flow__node:has(.connectingto) {
   border-radius: var(--cv-chrome-radius);
   box-shadow:
-    0 0 0 2px var(--cv-chrome-ring),
-    0 0 0 7px var(--cv-chrome-halo);
+    0 0 0 calc(2px * var(--canvas-unzoom, 1)) var(--cv-chrome-ring),
+    0 0 0 calc(7px * var(--canvas-unzoom, 1)) var(--cv-chrome-halo);
 }
 
 .svelte-flow__node {
@@ -235,8 +241,10 @@
     transition: opacity 1ms;
   }
 
+  /* The colour still marks the dot. The visible target reads the pointer through :has, as above. */
   @media (hover: hover) and (pointer: fine) {
-    .svelte-flow .svelte-flow__handle.cv-handle:hover {
+    .svelte-flow .svelte-flow__handle.cv-handle:hover,
+    .svelte-flow .svelte-flow__handle.cv-handle:has(+ .cv-handle:hover) {
       --cv-grow: 1;
     }
   }

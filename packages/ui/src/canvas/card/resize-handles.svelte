@@ -107,22 +107,20 @@
 		{minHeight}
 		keepAspectRatio={ratio}
 		resizeDirection={direction}
-		class={variant === ResizeControlVariant.Line
-			? "cv-edge"
-			: direction
-				? "cv-grip cv-grip-x"
-				: "cv-grip"}
+		class={variant === ResizeControlVariant.Line ? "cv-edge" : "cv-grip"}
 		onResizeStart={start}
 		onResizeEnd={(_, size) => finish(size)}
 	/>
 {/snippet}
 
-<!-- A text card moves only sideways, so it gets a grip on each side edge and no corners. -->
+<!-- A text card resizes only sideways, by its bare side edges: it has no corners to grab. -->
 {#each both || ratio ? EDGES : SIDES as edge (edge)}
 	{#if !ratio}
 		{@render control(edge, ResizeControlVariant.Line)}
 	{/if}
 {/each}
-{#each direction ? SIDES : CORNERS as grip (grip)}
-	{@render control(grip, ResizeControlVariant.Handle)}
-{/each}
+{#if !direction}
+	{#each CORNERS as grip (grip)}
+		{@render control(grip, ResizeControlVariant.Handle)}
+	{/each}
+{/if}
