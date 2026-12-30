@@ -52,7 +52,7 @@ test("Tab stays in the viewer, and Esc lands on the slide seen last", async ({ p
 
 test("Esc still closes the viewer after a slide is asked for again", async ({ page }) => {
   await page.goto(PAGE, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Open slide 2", exact: true }).last().click();
+  await page.getByRole("button", { name: "Open slide 2 Couldn't load", exact: true }).click();
   const viewer = page.getByRole("dialog");
   await viewer.getByRole("button", { name: "Try again" }).click();
   await page.keyboard.press("Escape");
