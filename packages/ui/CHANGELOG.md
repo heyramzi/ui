@@ -1,5 +1,20 @@
 # Changelog
 
+## [5.1.0](https://github.com/heyramzi/ui/compare/ui-v5.0.0...ui-v5.1.0) (2026-12-30)
+
+### New
+
+* `ContactSheet`, a rendered carousel's slides in a grid with a full-size viewer you can swipe, from `components/contact-sheet`. `DownloadSlides` saves the set as one zip, and `slideAspect` turns "4:5" into a CSS ratio.
+
+### Features
+
+* feat(ui): ContactSheet shows a rendered carousel's slides, with a viewer you can swipe (TSK-5396)
+
+### Bug Fixes
+
+* fix(canvas): bars and card chrome hold their size, centre and side at every zoom (TSK-5395)
+
+
 ## [5.0.0](https://github.com/heyramzi/ui/compare/ui-v4.2.1...ui-v5.0.0) (2026-12-29)
 
 ### Breaking changes
