@@ -7,6 +7,7 @@ export { default as FilterItem } from "#src/components/list-page/filter-item.sve
 export { default as PrevNext } from "#src/components/list-page/prev-next.svelte";
 export { stepTo } from "#src/components/list-page/step.js";
 export { default as NoticeBar } from "#src/components/list-page/notice-bar.svelte";
+export { default as QueueRail } from "#src/components/list-page/queue-rail.svelte";
 export { default as RailBody } from "#src/components/list-page/rail-body.svelte";
 export { default as RailHead } from "#src/components/list-page/rail-head.svelte";
 export { default as RailRow } from "#src/components/list-page/rail-row.svelte";

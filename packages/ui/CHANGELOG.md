@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+* `QueueRail`, the inside of a `MasterDetail` rail in one fixed order: label and action, search, stage filter, any other filter, then the rows or an empty message. Import it from `components/list-page`. A page with a list rail keeps that list's search in the rail, and its toolbar holds none.
+
 ## [5.1.1](https://github.com/heyramzi/ui/compare/ui-v5.1.0...ui-v5.1.1) (2026-12-30)
 
 ### Bug Fixes

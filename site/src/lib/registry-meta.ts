@@ -79,8 +79,15 @@ export const meta: Record<string, Meta> = {
   "list-page": {
     title: "List page",
     icon: "list",
-    description: "A toolbar with search and filters over a list and detail split.",
+    description: "A toolbar over a list and detail split, with the search in the list.",
     height: 3400,
+  },
+  "queue-rail": {
+    title: "Queue rail",
+    icon: "list",
+    description:
+      "The list beside a record: its label, search, filters and rows, always in that order.",
+    height: 2900,
   },
   "area-chart": {
     title: "Area chart",

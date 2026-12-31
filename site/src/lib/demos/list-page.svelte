@@ -13,15 +13,14 @@
 		MasterDetail,
 		NoticeBar,
 		PrevNext,
+		QueueRail,
 		queueRailClass,
 		queueRailWidth,
 		RailBody,
 		RailHead,
 		RailRow,
-		ToolbarSearch,
 	} from "@heyramzi/ui/components/list-page";
 	import { SectionHeader } from "@heyramzi/ui/components/section-header";
-	import { SegmentedFilter } from "@heyramzi/ui/components/segmented";
 	import { Button } from "@heyramzi/ui/shadcn/button";
 	import { Skeleton } from "@heyramzi/ui/shadcn/skeleton";
 	import { StatusBadge } from "@heyramzi/ui/status";
@@ -152,7 +151,14 @@
 			)
 			.sort((a, b) => (order === "total" ? total(b) - total(a) : 0)),
 	);
-	let selected = $derived(visible.find((q) => q.id === selectedId) ?? visible[0]);
+	// A record the search hides stays open beside the list.
+	let selected = $derived(quotes.find((q) => q.id === selectedId) ?? quotes[0]);
+
+	function clear() {
+		query = "";
+		status = "all";
+		owner = "all";
+	}
 
 	let drafts = $state(0);
 
@@ -201,30 +207,7 @@
 
 {#snippet page()}
 	<div class="flex h-140 flex-col overflow-hidden rounded-xl border border-border bg-background">
-		<ListPageShell
-			maxWidth={false}
-			fillHeight
-			isEmpty={visible.length === 0}
-			emptyState={{
-				icon: MagnifyingGlass,
-				title: "No quote matches",
-				description: "Try another name or clear the filters.",
-				actionLabel: "Clear filters",
-				onAction: () => {
-					query = "";
-					status = "all";
-					owner = "all";
-				},
-			}}
-		>
-			{#snippet search()}
-				<ToolbarSearch
-					bind:value={query}
-					label="Search quotes"
-					placeholder="Search quotes"
-					class="w-56 max-w-full"
-				/>
-			{/snippet}
+		<ListPageShell maxWidth={false} fillHeight>
 			{#snippet filters()}
 				<FilterPopover
 					label="Filter"
@@ -240,19 +223,6 @@
 						</FilterItem>
 					{/each}
 				</FilterPopover>
-			{/snippet}
-			{#snippet tabs()}
-				<SegmentedFilter
-					options={[
-						{ value: "all", label: "All" },
-						{ value: "draft", label: "Draft" },
-						{ value: "sent", label: "Sent" },
-						{ value: "won", label: "Won" },
-					]}
-					bind:value={status}
-					ariaLabel="Status"
-					block={false}
-				/>
 			{/snippet}
 			{#snippet rightActions()}
 				<FilterPopover label="Display" icon={SlidersHorizontal} align="end">
@@ -281,8 +251,30 @@
 						backLabel="All quotes"
 					>
 						{#snippet rail()}
-							<RailHead label={visible.length === 1 ? "1 quote" : `${visible.length} quotes`} />
-							<RailBody>
+							<QueueRail
+								label={visible.length === 1 ? "1 quote" : `${visible.length} quotes`}
+								bind:search={query}
+								searchPlaceholder="Search quotes"
+								bind:stage={status}
+								stages={[
+									{ value: "all", label: "All" },
+									{ value: "draft", label: "Draft" },
+									{ value: "sent", label: "Sent" },
+									{ value: "won", label: "Won" },
+								]}
+								stageAriaLabel="Status"
+								empty={
+									visible.length
+										? null
+										: {
+												icon: MagnifyingGlass,
+												title: "No quote matches",
+												description: "Try another name or clear the filters.",
+												actionLabel: "Clear filters",
+												onAction: clear,
+											}
+								}
+							>
 								{#each visible as q (q.id)}
 									<RailRow
 										title={q.client}
@@ -298,7 +290,7 @@
 										{/snippet}
 									</RailRow>
 								{/each}
-							</RailBody>
+							</QueueRail>
 						{/snippet}
 						{#snippet detail()}
 							{#if selected}
@@ -540,7 +532,7 @@
 			{@render kind(
 				page,
 				"List and detail",
-				"Pick a row and its record opens beside it. Under 1024px the record takes the whole width, with a way back.",
+				"Pick a row and its record opens beside it. The search sits in the list it filters. Under 1024px the record takes the whole width, with a way back.",
 			)}
 			{@render kind(
 				grouped,

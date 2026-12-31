@@ -103,6 +103,7 @@ const sources = import.meta.glob(
     "../../../packages/ui/src/editor/inline-editor.svelte",
     "../../../packages/ui/src/components/list-page/list-page-shell.svelte",
     "../../../packages/ui/src/components/list-page/master-detail.svelte",
+    "../../../packages/ui/src/components/list-page/queue-rail.svelte",
     "../../../packages/ui/src/components/list-page/rail-row.svelte",
     "../../../packages/ui/src/components/list-page/detail-header.svelte",
     "../../../packages/ui/src/components/toolbar/toolbar-search.svelte",

@@ -8490,34 +8490,6 @@
       "bases": []
     },
     {
-      "name": "ToolbarSearch",
-      "file": "packages/ui/src/components/toolbar/toolbar-search.svelte",
-      "props": [
-        {
-          "name": "value",
-          "type": "string",
-          "default": "\"\"",
-          "bindable": true
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "default": "\"Search...\""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "default": "\"Search\"",
-          "description": "The box's accessible name. A placeholder isn't one, and it goes away once you type."
-        },
-        {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
       "name": "FilterPopover",
       "file": "packages/ui/src/components/list-page/filter-popover.svelte",
       "props": [
@@ -8682,40 +8654,83 @@
       "bases": []
     },
     {
-      "name": "RailHead",
-      "file": "packages/ui/src/components/list-page/rail-head.svelte",
+      "name": "QueueRail",
+      "file": "packages/ui/src/components/list-page/queue-rail.svelte",
       "props": [
         {
           "name": "label",
-          "type": "string"
+          "type": "string",
+          "description": "Names the list, at the top of the rail."
         },
         {
           "name": "action",
-          "type": "Snippet"
+          "type": "Snippet",
+          "description": "A quiet control or a badge beside the label."
         },
         {
-          "name": "children",
-          "type": "Snippet"
+          "name": "head",
+          "type": "Snippet",
+          "description": "Drawn above the search, like a composer the action opens."
         },
         {
-          "name": "class",
-          "type": "string"
-        }
-      ],
-      "bases": []
-    },
-    {
-      "name": "RailBody",
-      "file": "packages/ui/src/components/list-page/rail-body.svelte",
-      "props": [
+          "name": "search",
+          "type": "string",
+          "bindable": true,
+          "description": "Bind it to show the search. Leave it out for a list with nothing to search."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "description": "The search field's placeholder, and its accessible name."
+        },
+        {
+          "name": "filters",
+          "type": "Snippet",
+          "description": "Any other filter (a select, a second strip), under the stage filter."
+        },
+        {
+          "name": "empty",
+          "type": "ComponentProps<typeof EmptyState> | null",
+          "description": "Shown in place of the rows. Pass it only when the list came back empty."
+        },
         {
           "name": "children",
           "type": "Snippet",
-          "required": true
+          "description": "The rows, as `RailRow`s."
         },
         {
-          "name": "class",
-          "type": "string"
+          "name": "stage",
+          "type": "S",
+          "bindable": true,
+          "required": true,
+          "description": "The stage that's on. Bind it, through a function binding when it's derived."
+        },
+        {
+          "name": "stages",
+          "type": "readonly TabDef<S>[]",
+          "required": true,
+          "description": "Pass it to show the stage filter, with `stage` and `stageAriaLabel`."
+        },
+        {
+          "name": "stageAriaLabel",
+          "type": "string",
+          "required": true,
+          "description": "Names the stage filter for a screen reader."
+        },
+        {
+          "name": "counts",
+          "type": "Partial<Record<S, number>>",
+          "description": "Rows per stage, beside each label."
+        },
+        {
+          "name": "max",
+          "type": "number | \"none\"",
+          "description": "Segments drawn before the rest fold into a menu."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "description": "What that menu's segment says."
         }
       ],
       "bases": []
@@ -9112,6 +9127,45 @@
       "bases": []
     },
     {
+      "name": "RailHead",
+      "file": "packages/ui/src/components/list-page/rail-head.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "Snippet"
+        },
+        {
+          "name": "children",
+          "type": "Snippet"
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "RailBody",
+      "file": "packages/ui/src/components/list-page/rail-body.svelte",
+      "props": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "required": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
       "name": "NoticeBar",
       "file": "packages/ui/src/components/list-page/notice-bar.svelte",
       "props": [
@@ -9132,6 +9186,34 @@
           "name": "children",
           "type": "Snippet",
           "required": true
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "ToolbarSearch",
+      "file": "packages/ui/src/components/toolbar/toolbar-search.svelte",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "\"\"",
+          "bindable": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Search...\""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Search\"",
+          "description": "The box's accessible name. A placeholder isn't one, and it goes away once you type."
         },
         {
           "name": "class",
@@ -10396,6 +10478,158 @@
           "omit": ["child", "children"]
         }
       ]
+    }
+  ],
+  "queue-rail": [
+    {
+      "name": "QueueRail",
+      "file": "packages/ui/src/components/list-page/queue-rail.svelte",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the list, at the top of the rail."
+        },
+        {
+          "name": "action",
+          "type": "Snippet",
+          "description": "A quiet control or a badge beside the label."
+        },
+        {
+          "name": "head",
+          "type": "Snippet",
+          "description": "Drawn above the search, like a composer the action opens."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "bindable": true,
+          "description": "Bind it to show the search. Leave it out for a list with nothing to search."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "description": "The search field's placeholder, and its accessible name."
+        },
+        {
+          "name": "filters",
+          "type": "Snippet",
+          "description": "Any other filter (a select, a second strip), under the stage filter."
+        },
+        {
+          "name": "empty",
+          "type": "ComponentProps<typeof EmptyState> | null",
+          "description": "Shown in place of the rows. Pass it only when the list came back empty."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "description": "The rows, as `RailRow`s."
+        },
+        {
+          "name": "stage",
+          "type": "S",
+          "bindable": true,
+          "required": true,
+          "description": "The stage that's on. Bind it, through a function binding when it's derived."
+        },
+        {
+          "name": "stages",
+          "type": "readonly TabDef<S>[]",
+          "required": true,
+          "description": "Pass it to show the stage filter, with `stage` and `stageAriaLabel`."
+        },
+        {
+          "name": "stageAriaLabel",
+          "type": "string",
+          "required": true,
+          "description": "Names the stage filter for a screen reader."
+        },
+        {
+          "name": "counts",
+          "type": "Partial<Record<S, number>>",
+          "description": "Rows per stage, beside each label."
+        },
+        {
+          "name": "max",
+          "type": "number | \"none\"",
+          "description": "Segments drawn before the rest fold into a menu."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "description": "What that menu's segment says."
+        }
+      ],
+      "bases": []
+    },
+    {
+      "name": "RailRow",
+      "file": "packages/ui/src/components/list-page/rail-row.svelte",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "onclick",
+          "type": "() => void"
+        },
+        {
+          "name": "href",
+          "type": "string"
+        },
+        {
+          "name": "leading",
+          "type": "Snippet"
+        },
+        {
+          "name": "trailing",
+          "type": "Snippet"
+        },
+        {
+          "name": "preview",
+          "type": "string | null"
+        },
+        {
+          "name": "meta",
+          "type": "Array<string | null | undefined | false>"
+        },
+        {
+          "name": "metaTruncate",
+          "type": "\"first\" | \"last\"",
+          "default": "\"first\""
+        },
+        {
+          "name": "metaTrail",
+          "type": "Snippet"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet"
+        },
+        {
+          "name": "titleLines",
+          "type": "1 | 2",
+          "default": "1"
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\"",
+          "default": "\"default\""
+        },
+        {
+          "name": "class",
+          "type": "string"
+        }
+      ],
+      "bases": []
     }
   ],
   "radio-group": [

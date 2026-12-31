@@ -204,6 +204,10 @@ export const componentSources: Record<string, string[]> = {
   "ai-button": ["packages/ui/src/ai/ai-button/AiButton.svelte"],
   "generation-progress": ["packages/ui/src/ai/generation-progress/GenerationProgress.svelte"],
   "inline-editor": ["packages/ui/src/editor/inline-editor.svelte"],
+  "queue-rail": [
+    "packages/ui/src/components/list-page/queue-rail.svelte",
+    "packages/ui/src/components/list-page/rail-row.svelte",
+  ],
   "list-page": [
     "packages/ui/src/components/list-page/list-page-shell.svelte",
     "packages/ui/src/components/list-page/master-detail.svelte",

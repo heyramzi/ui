@@ -63,6 +63,6 @@
 		{placeholder}
 		aria-label={label}
 		size="sm"
-		class="pr-2.5 pl-7 any-pointer-coarse:h-11 any-pointer-coarse:pl-7 any-pointer-coarse:text-base"
+		class="pr-2.5 pl-7 text-ellipsis any-pointer-coarse:h-11 any-pointer-coarse:pl-7 any-pointer-coarse:text-base"
 	/>
 </div>

@@ -180,7 +180,10 @@ export const sections: Section[] = [
         ],
       },
       { title: "Editor", items: ["inline-editor", "rich-editor"] },
-      { title: "Layouts", items: ["section-card", "doc-page", "list-page", "dashboard"] },
+      {
+        title: "Layouts",
+        items: ["section-card", "doc-page", "list-page", "queue-rail", "dashboard"],
+      },
       { title: "Onboarding", items: [{ title: "Page tour", href: "/onboarding" }] },
       { title: "Slides", items: ["slide-deck", { title: "Deck and presenter", href: "/slides" }] },
       { title: "Canvas", items: ["canvas"] },

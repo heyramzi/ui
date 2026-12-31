@@ -151,9 +151,25 @@ export const blockNotes: Record<string, A11yNote> = {
       "A filter button opens a menu, and each option reports checked.",
       "A GroupedList header reports open or closed and points at the rows it folds.",
       "The filter tabs are a named group of radio buttons. Arrows move between them, and the picked one reports checked.",
-      "The search field has only its placeholder for a name.",
+      "The search sits in the list, before the rows it filters.",
       "Under 1024px wide, the list and the record take turns. Picking a row moves focus into the record, and the back button returns it to that row.",
       "With reduced motion on, the list-to-record slide doesn't play.",
+    ],
+  },
+  "queue-rail": {
+    keys: [
+      { keys: ["Tab"], does: "Moves through the action, the search, the filters, then the rows." },
+      {
+        keys: ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"],
+        does: "On the stage filter, moves between the stages. Space or Enter picks one.",
+      },
+      { keys: ["Space", "Enter"], does: "On a row, opens its record." },
+    ],
+    notes: [
+      "The search is named by its placeholder text.",
+      "The stage filter is one Tab stop: a named group of radio buttons, and the picked one reports checked.",
+      "The empty message is read out when a search finds nothing. Its button hands focus back to the search.",
+      "Rows are buttons, and the open one reports itself as current.",
     ],
   },
   dashboard: {

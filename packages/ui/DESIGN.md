@@ -210,6 +210,9 @@ rule 12.
   at the start, filters beside it, view chips and the view switch at the end, then the single
   primary action last. Carried by `ListPageShell` (`search`, `filters`, `tabs`,
   `rightActions`). A detail page's title comes from `DetailHeader`.
+- **Search on a page with a list rail.** When a page has a list rail (`MasterDetail`), the search
+  that filters that list sits in the rail, under its label. The page toolbar holds a search only on
+  a page with no rail. Carried by `QueueRail`.
 - **Filter and view chips.** Mutually exclusive views are one `Segmented` track; a filter is a
   `FilterPopover` trigger, never a row of toggle buttons. A count sits inside the segment, in
   `tabular-nums`, muted, with no pill behind it. Carried by `Segment` (`count`), `FilterFacets` for

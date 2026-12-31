@@ -277,11 +277,11 @@ export const blocks: Record<string, string> = {
   {#snippet content()}
     <MasterDetail>
       {#snippet rail()}
-        <RailBody>
+        <QueueRail label="Quotes" bind:search searchPlaceholder="Search quotes">
           {#each quotes as quote (quote.id)}
             <RailRow title={quote.client} onclick={() => (selectedId = quote.id)} />
           {/each}
-        </RailBody>
+        </QueueRail>
       {/snippet}
       {#snippet detail()}
         <DetailHeader title={selected.client} />
@@ -289,6 +289,31 @@ export const blocks: Record<string, string> = {
     </MasterDetail>
   {/snippet}
 </ListPageShell>`,
+
+  "queue-rail": `
+<MasterDetail railClass={queueRailClass} railWidth={queueRailWidth}>
+  {#snippet rail()}
+    <QueueRail
+      label="Quotes"
+      bind:search
+      searchPlaceholder="Search quotes"
+      bind:stage
+      stages={[
+        { value: "draft", label: "Draft" },
+        { value: "sent", label: "Sent" },
+      ]}
+      stageAriaLabel="Filter by status"
+      empty={visible.length ? null : { title: "No quote matches" }}
+    >
+      {#each visible as quote (quote.id)}
+        <RailRow title={quote.client} onclick={() => (selectedId = quote.id)} />
+      {/each}
+    </QueueRail>
+  {/snippet}
+  {#snippet detail()}
+    <DetailHeader title={selected.client} />
+  {/snippet}
+</MasterDetail>`,
 
   dashboard: `
 <DashboardSection title="Sales">
