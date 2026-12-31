@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.0](https://github.com/heyramzi/ui/compare/ui-v5.1.1...ui-v5.2.0) (2026-12-31)
+
+### Features
+
+* feat(ui): QueueRail draws a list rail in one fixed order, search under its label (TSK-5421)
+
+
 ## Unreleased
 
 ### New
