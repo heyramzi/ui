@@ -61,6 +61,19 @@ test("arrows, page keys, Space, Home and End move through the deck", async ({ pa
   await expect(deck).toBeFocused();
 });
 
+test("focus on a slide goes back to the deck when the slide leaves", async ({ page }) => {
+  const { deck, progress } = await openDeck(page);
+  const surface = deck.locator('.slide[data-active="true"] .slide__surface');
+  // A slide with too much text takes focus like this. The demo has none, so the spec says so itself.
+  await surface.evaluate((el) => (el.tabIndex = 0));
+  await surface.click({ position: { x: 20, y: 20 } });
+  await expect(surface).toBeFocused();
+
+  await pressTo(page, progress, "ArrowRight", 2);
+  await expect(deck).toBeFocused();
+  await pressTo(page, progress, "ArrowRight", 3);
+});
+
 test("the controls are one Tab stop that arrows move along", async ({ page }) => {
   const { deck, progress } = await openDeck(page);
   const controls = deck.getByRole("toolbar");

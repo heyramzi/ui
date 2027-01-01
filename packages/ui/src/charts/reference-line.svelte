@@ -44,7 +44,17 @@
 	// A text x axis is a band scale, which places a name at its band's left edge.
 	const at = $derived(Number(scale(reference.value)) + (scale.bandwidth?.() ?? 0) / 2);
 	const late = $derived(upright && at > ctx.width / 2);
-	const inside = $derived(!upright || (at >= -0.5 && at <= ctx.width + 0.5));
+	// WHY the domain too: a scale with one date puts every date in the middle of the plot.
+	const single = $derived.by(() => {
+		const ends = scale.bandwidth ? [] : scale.domain().map(Number);
+		return ends.length > 0 && ends.every((end: number) => end === ends[0]) ? ends[0] : undefined;
+	});
+	const inside = $derived(
+		!upright ||
+			(at >= -0.5 &&
+				at <= ctx.width + 0.5 &&
+				(single === undefined || Number(reference.value) === single)),
+	);
 	const stroke = $derived(reference.color ?? "var(--foreground)");
 </script>
 

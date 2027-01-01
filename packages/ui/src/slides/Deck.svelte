@@ -124,6 +124,16 @@
 			.join(". ");
 	});
 
+	/* A crowded slide takes focus when clicked. It goes inert on the next move, which would drop focus
+	   on the page and take the keys with it, so the deck takes focus back before that. */
+	const shownIndex = $derived(deck.position.index);
+	$effect.pre(() => {
+		void shownIndex;
+		const held =
+			root?.contains(document.activeElement) && document.activeElement?.closest(".slide");
+		if (held) root?.focus({ preventScroll: true });
+	});
+
 	const inOverview = $derived(deck.overview || !!deck.zoom);
 	$effect(() => {
 		const top = inOverview ? deck.scroll : 0;
