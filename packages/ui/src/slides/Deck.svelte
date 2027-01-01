@@ -70,6 +70,9 @@
 		get canvas() {
 			return canvas;
 		},
+		get planned() {
+			return registry ? slides : undefined;
+		},
 		get labels() {
 			return labels;
 		},

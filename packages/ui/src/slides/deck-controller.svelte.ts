@@ -41,6 +41,8 @@ export type ControllerOptions = {
   /** Whether a presenter view is configured, so the `p` key has something to open. */
   presenter?: boolean;
   canvas?: Canvas;
+  /** A data deck's slides, known before any renders. Slides written as children aren't. */
+  planned?: readonly { hidden?: boolean }[];
   labels?: Partial<DeckLabels>;
   /** Wraps a position change so a View Transition can snapshot around it. */
   transition?: (update: () => void) => void;
@@ -107,6 +109,8 @@ export class DeckController {
   live = $state(false);
   #served = 0;
   #places = 0;
+  /** The served page's slide, as its number among the visible ones. 0 until it renders. */
+  #servedAt = 0;
 
   readonly options!: ControllerOptions;
   #listeners = new Set<Listener>();
@@ -130,7 +134,7 @@ export class DeckController {
   ordinal = $derived(
     this.live
       ? ordinalOf(this.slides, this.position.index)
-      : { n: Math.min(this.options.index + 1, this.#served), of: this.#served },
+      : { n: this.#servedAt || this.#served, of: this.#served },
   );
   progress = $derived(
     this.live
@@ -177,10 +181,25 @@ export class DeckController {
     return this.overview || zoom ? cell : this.fit;
   }
 
-  /** A slide's place in render order, taken as it renders. A hidden one takes a place, not a number. */
-  serve(hidden: boolean): number {
-    if (!hidden) this.#served += 1;
-    return this.#places++;
+  /**
+   * A slide's place in render order, taken as it renders, and whether the served page opens on it.
+   * A hidden one takes a place, not a number, and the next visible one stands in for it.
+   */
+  serve(hidden: boolean): { place: number; opens: boolean } {
+    const place = this.#places++;
+    if (hidden) return { place, opens: false };
+    this.#served += 1;
+    const opens = this.#servedAt === 0 && place >= this.#opening();
+    if (opens) this.#servedAt = this.#served;
+    return { place, opens };
+  }
+
+  /** A data deck that ends on hidden slides opens on the last visible one, as `settle` does live. */
+  #opening(): number {
+    const { index, planned } = this.options;
+    if (!planned) return index;
+    const states = planned.map((slide) => ({ steps: 0, hidden: !!slide.hidden }));
+    return settle(states, { index, step: 0 }).index;
   }
 
   register(entry: SlideEntry): () => void {

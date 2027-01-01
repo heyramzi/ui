@@ -64,12 +64,10 @@
 	$effect(() => deck.register(entry));
 
 	const served = untrack(() => deck.serve(hidden));
-	const index = $derived(deck.live ? deck.entries.indexOf(entry) : served);
-	const active = $derived(
-		index >= 0 && index === (deck.live ? deck.position.index : deck.options.index),
-	);
+	const index = $derived(deck.live ? deck.entries.indexOf(entry) : served.place);
+	const active = $derived(deck.live ? index >= 0 && index === deck.position.index : served.opens);
 	const box = $derived(deck.boxOf(index));
-	const order = $derived(deck.live ? Math.max(0, deck.visible.indexOf(index)) : served);
+	const order = $derived(deck.live ? Math.max(0, deck.visible.indexOf(index)) : served.place);
 
 	/* A slide that is leaving keeps the step it left at, so its fragments don't vanish mid-fade. */
 	let held = $state(0);
