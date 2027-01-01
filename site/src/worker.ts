@@ -40,7 +40,8 @@ export default {
     if ((isTwin || twin) && response.ok) {
       const page = isTwin ? url.pathname.slice(0, -3).replace(/^\/index$/, "/") : url.pathname;
       out.headers.set("x-robots-tag", "noindex");
-      out.headers.append("link", `<${url.origin}${page}>; rel="canonical"`);
+      // `/design.md` has no HTML page to point at.
+      if (twinOf(page)) out.headers.append("link", `<${url.origin}${page}>; rel="canonical"`);
     }
     if (twinOf(url.pathname)) out.headers.append("vary", "Accept");
     return out;

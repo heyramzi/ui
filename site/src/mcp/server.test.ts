@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Registry } from "#lib/component-registry.js";
-import { handleMcp, MAX_BODY_BYTES, MODERN, type Docs } from "#src/mcp/server.js";
+import { assetDocs, handleMcp, MAX_BODY_BYTES, MODERN, type Docs } from "#src/mcp/server.js";
 
 // Cases follow the MCP spec's Streamable HTTP page (revisions 2026-07-28 and 2025-11-25).
 
@@ -46,6 +46,7 @@ const registry: Registry = {
 const docs: Docs = {
   registry: async () => registry,
   markdown: async (slug) => (slug === "tabs" ? "# Tabs\n\nThe page." : null),
+  designRules: async () => "# Design rules\n\nThe rules.",
 };
 
 const ENDPOINT = "https://ui.heyramzi.com/mcp";
@@ -122,6 +123,7 @@ describe("clients that open with initialize", () => {
       "list_components",
       "search_components",
       "get_component",
+      "get_design_rules",
     ]);
     const call = await (
       await post(
@@ -187,6 +189,16 @@ describe("modern clients (per-request _meta)", () => {
     ).json();
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("`tabs`");
+  });
+
+  it("returns the design rules, and marks every tool read-only", async () => {
+    const { result } = await (
+      await modern("tools/call", { name: "get_design_rules", arguments: {} })
+    ).json();
+    expect(result.isError).toBeUndefined();
+    expect(result.content[0].text).toBe("# Design rules\n\nThe rules.");
+    const list = await (await modern("tools/list")).json();
+    for (const tool of list.result.tools) expect(tool.annotations.readOnlyHint).toBe(true);
   });
 
   it("rejects an Mcp-Name that doesn't match the body with HeaderMismatch", async () => {
@@ -256,6 +268,25 @@ describe("modern clients (per-request _meta)", () => {
     const res = await modern("ping");
     expect(res.status).toBe(404);
     expect((await res.json()).error.code).toBe(-32601);
+  });
+});
+
+describe("the docs read from the built assets", () => {
+  const assets = (status: number) => ({
+    fetch: async (input: RequestInfo | URL) => {
+      expect(String(input)).toBe("https://ui.heyramzi.com/design.md");
+      return new Response("# Design rules", { status });
+    },
+  });
+
+  it("takes the design rules from /design.md", async () => {
+    const found = assetDocs(assets(200), "https://ui.heyramzi.com");
+    expect(await found.designRules()).toBe("# Design rules");
+  });
+
+  it("throws when the build left the rules out", async () => {
+    const found = assetDocs(assets(404), "https://ui.heyramzi.com");
+    await expect(found.designRules()).rejects.toThrow("/design.md answered 404");
   });
 });
 

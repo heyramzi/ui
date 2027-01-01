@@ -7,6 +7,7 @@ const files: Record<string, [body: string, type: string]> = {
   "/": ["<h1>Home</h1>", "text/html"],
   "/work": ["<h1>Work</h1>", "text/html"],
   "/index.md": ["# Home", "text/markdown; charset=utf-8"],
+  "/design.md": ["# Design rules", "text/markdown; charset=utf-8"],
   "/components/button": ["<h1>Button</h1>", "text/html"],
   "/components/button.md": ["# Button", "text/markdown; charset=utf-8"],
 };
@@ -37,6 +38,13 @@ describe("the site's Markdown twins", () => {
     );
     const home = await get("/index.md");
     expect(home.headers.get("link")).toContain('<https://ui.heyramzi.com/>; rel="canonical"');
+  });
+
+  it("names no canonical page for the design rules, which have no HTML one", async () => {
+    const rules = await get("/design.md");
+    expect(await rules.text()).toBe("# Design rules");
+    expect(rules.headers.get("x-robots-tag")).toBe("noindex");
+    expect(rules.headers.get("link")).not.toContain("canonical");
   });
 
   it("answers a page's own address in Markdown when asked, and in HTML otherwise", async () => {

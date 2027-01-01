@@ -15,8 +15,10 @@ import {
 } from "#lib/recipes/index.js";
 import { importOf, loadEntry, type Entry } from "#lib/registry.js";
 import { usageSnippets } from "#lib/usage-snippets/index.js";
+import designRules from "../../../packages/ui/DESIGN.md?raw";
 
-export { SITE };
+/** `/design.md`: the package's own `DESIGN.md`, which the MCP server reads too. */
+export { designRules, SITE };
 
 // Every example's text up front: these files only run on the server, at prerender.
 const exampleSources = import.meta.glob<string>("./examples/*/*.svelte", {
@@ -122,13 +124,18 @@ export function llmsIndex(): string {
     "",
     "## For coding agents",
     "",
-    `- MCP server (Streamable HTTP, no auth): ${SITE}/mcp. Add it to Claude Code with \`${mcpInstall}\`. Tools: \`list_components\`, \`search_components\`, \`get_component\`.`,
+    `- MCP server (Streamable HTTP, no auth): ${SITE}/mcp. Add it to Claude Code with \`${mcpInstall}\`. Tools: \`list_components\`, \`search_components\`, \`get_component\`, \`get_design_rules\`.`,
     `- Registry: ${SITE}/registry.json lists every component with its section, import path, docs and Markdown links, and props.`,
     "",
     "## Docs",
     "",
     ...guides.map((g) => link(g.title, `${guideHref(g.slug)}.md`, g.description)),
     link(recipesTitle, "/recipes.md", recipesDescription),
+    link(
+      "Design rules",
+      "/design.md",
+      "How every part looks and moves, and what each layer may and may not do. Read it before you build or restyle a component.",
+    ),
   ];
   for (const section of sections) {
     const inSection = cards.filter((c) => c.section === section.id);
@@ -139,14 +146,14 @@ export function llmsIndex(): string {
   return parts.join("\n") + "\n";
 }
 
-/** `/llms-full.txt`: the guides, the recipes and every component page, in sidebar order, in one file. */
+/** `/llms-full.txt`: the guides, the recipes, the design rules and every component page, in sidebar order, in one file. */
 export async function llmsFull(): Promise<string> {
   const [found, loaded] = await Promise.all([
     Promise.all(guides.map((g) => loadGuide(g.slug))),
     Promise.all(cards.map((c) => loadEntry(c.slug))),
   ]);
   const docs = found.flatMap((guide) => (guide ? [guideMarkdown(guide)] : []));
-  const pages = [...docs, await recipesMarkdown(), ...loaded.map(componentMarkdown)];
+  const pages = [...docs, await recipesMarkdown(), designRules, ...loaded.map(componentMarkdown)];
   return `# ${NAME}\n\n> ${summary}\n\n---\n\n${pages.join("\n---\n\n")}`;
 }
 

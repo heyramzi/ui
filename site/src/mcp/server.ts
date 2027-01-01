@@ -20,10 +20,11 @@ const INTERNAL_ERROR = -32603;
 const HEADER_MISMATCH = -32020;
 const UNSUPPORTED_VERSION = -32022;
 
-/** Where the server reads the docs: the built `registry.json` and `.md` pages. */
+/** Where the server reads the docs: the built `registry.json`, `.md` pages and `design.md`. */
 export type Docs = {
   registry(): Promise<Registry>;
   markdown(slug: string): Promise<string | null>;
+  designRules(): Promise<string>;
 };
 
 type Id = string | number;
@@ -262,7 +263,7 @@ const serverInfo = (registry: Registry) => ({
 });
 
 const instructions =
-  "Docs for @heyramzi/ui, a Svelte 5 component library. Find a component with search_components or list_components, then call get_component with its slug for the import line, a working demo and the props table. Each part is imported by its own path, such as @heyramzi/ui/shadcn/button.";
+  "Docs for @heyramzi/ui, a Svelte 5 component library. Find a component with search_components or list_components, then call get_component with its slug for the import line, a working demo and the props table. Call get_design_rules before you build or restyle a component. Each part is imported by its own path, such as @heyramzi/ui/shadcn/button.";
 
 const readOnly = { readOnlyHint: true, openWorldHint: false };
 
@@ -314,6 +315,14 @@ function tools(registry: Registry) {
       },
       annotations: readOnly,
     },
+    {
+      name: "get_design_rules",
+      title: "Get the design rules",
+      description:
+        "The @heyramzi/ui design rules as Markdown: what tokens, atoms, molecules and organisms may and may not do, and how every part looks and moves. Read them before you build or restyle a component.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: readOnly,
+    },
   ];
 }
 
@@ -339,6 +348,8 @@ async function callTool(params: Params | undefined, registry: Registry, docs: Do
       return searchComponents(registry, args.query);
     case "get_component":
       return getComponent(registry, docs, args.slug);
+    case "get_design_rules":
+      return text(await docs.designRules());
     default:
       throw new RpcError(INVALID_PARAMS, `Unknown tool: ${String(name)}`);
   }
@@ -450,6 +461,11 @@ export function assetDocs(assets: { fetch: typeof fetch }, origin: string): Docs
     async markdown(slug) {
       const res = await assets.fetch(new URL(`/components/${encodeURIComponent(slug)}.md`, origin));
       return res.ok ? res.text() : null;
+    },
+    async designRules() {
+      const res = await assets.fetch(new URL("/design.md", origin));
+      if (!res.ok) throw new Error(`mcp: /design.md answered ${res.status}`);
+      return res.text();
     },
   };
 }

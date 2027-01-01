@@ -321,7 +321,9 @@
   --color-card: var(--brand-surface);
   --color-card-foreground: var(--brand-paper);
 
-  --color-popover: var(--brand-surface);
+  /* What floats is a step over the card: the brand's surface with 4.5% of its paper, so a brand
+     that moves either keeps the step. Neutral defaults: L 0.235 over the card's 0.2. */
+  --color-popover: color-mix(in oklab, var(--brand-paper) 4.5%, var(--brand-surface));
   --color-popover-foreground: var(--brand-paper);
 
   --color-primary: var(--brand-primary-on-dark);
@@ -333,8 +335,9 @@
   --color-muted: var(--brand-raised);
   --color-muted-foreground: var(--gray-300);
 
-  /* The picked row of a menu. `--brand-raised` is a 0.04 step from the menu here, too small to see. */
-  --color-accent: color-mix(in oklab, var(--brand-paper) 10%, var(--brand-surface));
+  /* The picked row of a menu, mixed from the menu under it: L 0.308, a 0.07 step.
+     `--brand-raised` is level with the menu, so it can't mark a row there. */
+  --color-accent: color-mix(in oklab, var(--brand-paper) 10%, var(--color-popover));
   --color-accent-foreground: var(--brand-paper);
 
   /* The light red is 4.15:1 as text on a dark card, so it lifts to 4.5. Set again down the chain,
@@ -375,6 +378,20 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Inside anything that floats, the greys tuned for a card move up with the surface, so a card's
+   part (a segment's thumb, a sticky cell) matches it and a muted fill still shows. The red lifts
+   too: at the card's L 0.62 it's 4.2:1 here as text. Both names, since a subtree sets its own. */
+.dark .bg-popover {
+  --color-card: var(--color-popover);
+  --color-muted: color-mix(in oklab, var(--brand-paper) 5%, var(--color-popover));
+  --color-secondary: var(--color-muted);
+  --color-destructive: oklch(from var(--error) calc(l + 0.03) c h);
+  --card: var(--color-card);
+  --muted: var(--color-muted);
+  --secondary: var(--color-secondary);
+  --destructive: var(--color-destructive);
 }
 
 /* === shadcn bare-name bridge ===

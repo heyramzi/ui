@@ -66,7 +66,7 @@ export default {
               ],
               [
                 "[llms-full.txt](/llms-full.txt)",
-                "It holds the guides, the recipes and the components in one file. It's close to 1 MB, so have the agent search it. It's too long to paste into a chat.",
+                "It holds the guides, the recipes, the design rules and the components in one file. It's close to 1 MB, so have the agent search it. It's too long to paste into a chat.",
               ],
               [
                 "[registry.json](/registry.json)",
@@ -81,9 +81,9 @@ export default {
       id: "mcp",
       title: "Add the MCP server",
       body: [
-        "In Claude Code, one line adds it. The agent can then list the components, search them and read a component's page.",
+        "In Claude Code, one line adds it. The agent can then list the components, search them, read a component's page and read the design rules.",
         { code: mcpInstall, lang: "bash" },
-        "Another agent can use it too, if it takes a server over HTTP. The address is `https://ui.heyramzi.com/mcp` and it needs no key. The server knows the components only, so send an agent to `llms.txt` for the guides and the recipes.",
+        "Another agent can use it too, if it takes a server over HTTP. The address is `https://ui.heyramzi.com/mcp` and it needs no key. The server knows the components and the [design rules](/design.md), so send an agent to `llms.txt` for the guides and the recipes.",
       ],
     },
     {

@@ -111,6 +111,7 @@ export default {
         { code: brandFile, lang: "typescript", title: "src/lib/brand.ts" },
         "Then put it on the page from the server, so the first paint already has the colours.",
         { code: hook, lang: "typescript", title: "src/hooks.server.ts" },
+        "If you leave out `primaryForeground`, the label on the main button turns light or dark, whichever reads better on your colour. This works for a hex, `rgb()`, `hsl()` or `oklch()` value. Set the label yourself when the colour is a name or a `var()`.",
         "Keep the single quotes around the style. A font name can hold double quotes, which would end the attribute early. On SvelteKit 2, `Handle` comes from `@sveltejs/kit` and the brand from `$lib/brand`.",
         "You can also preview a brand live in the browser. Call `applyBrand(brand)` from the same path. It returns a function that takes the brand off again.",
       ],

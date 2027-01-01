@@ -3,6 +3,8 @@
  * `<html style>`, or the first paint shows the neutral look.
  */
 
+import { readableTextOn } from "#src/brand/contrast.js";
+
 /** Any CSS colour: oklch(), hex, a named colour or a var(). */
 export type CssColor = string;
 
@@ -31,11 +33,11 @@ export type BrandColors = {
   lineLight?: CssColor;
   /** The key button on a light page. Falls back to the near-black neutral. */
   primary?: CssColor;
-  /** Text on the key button on a light page. */
+  /** Text on the key button on a light page. Left out, it's the kit's light or dark text, whichever reads better. */
   primaryForeground?: CssColor;
   /** The key button on a dark page. Falls back to paper. */
   primaryOnDark?: CssColor;
-  /** Text on the key button on a dark page. */
+  /** Text on the key button on a dark page. Left out, it's picked the same way. */
   primaryForegroundOnDark?: CssColor;
 };
 
@@ -96,11 +98,24 @@ function checked(name: string, value: string): string {
   return value;
 }
 
-/** The custom properties a brand sets, by name. Roles the brand leaves out keep the neutral default. */
+/** The brand's colours, with the key button's text picked for it where the brand leaves it out. */
+function withButtonText(colors: BrandColors): Partial<Record<keyof BrandColors, string>> {
+  return {
+    ...colors,
+    primaryForeground: colors.primaryForeground ?? readableTextOn(colors.primary),
+    primaryForegroundOnDark: colors.primaryForegroundOnDark ?? readableTextOn(colors.primaryOnDark),
+  };
+}
+
+/**
+ * The custom properties a brand sets, by name. Roles the brand leaves out keep the neutral default,
+ * except the text on a key button it recolours.
+ */
 export function brandVars(brand: Brand): Record<string, string> {
   const out: Record<string, string> = {};
+  const colors = withButtonText(brand.colors);
   for (const [key, name] of Object.entries(COLOR_VARS)) {
-    const value = brand.colors[key as keyof BrandColors];
+    const value = colors[key as keyof BrandColors];
     if (value !== undefined) out[name] = checked(name, value);
   }
   for (const [key, name] of Object.entries(FONT_VARS)) {
